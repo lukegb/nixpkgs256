@@ -1,13 +1,8 @@
-#! /bin/sh
-
-buildinputs="$x11 $glib"
+#! /bin/sh -e
 . $stdenv/setup
+genericBuild
 
-tar xvfz $src
-cd gtk+-*
-./configure --prefix=$out
-make
-make install
-
-mkdir $out/nix-support
-echo "$x11 $glib" > $out/nix-support/propagated-build-inputs
+if test -n "$_propagatedBuildInputs"; then
+    if ! test -x $out/nix-support; then mkdir $out/nix-support; fi
+    echo "$_propagatedBuildInputs" > $out/nix-support/propagated-build-inputs
+fi
