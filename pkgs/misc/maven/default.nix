@@ -4,6 +4,7 @@ assert jdk != null;
 
 stdenv.mkDerivation {
 	name = "maven-2.0.3";
+	mavenBinary = "mvn";
 	builder = ./builder.sh;
 	src = fetchurl {
 		url = http://apache.cs.uu.nl/dist/maven/binaries/maven-2.0.3-bin.tar.bz2;
