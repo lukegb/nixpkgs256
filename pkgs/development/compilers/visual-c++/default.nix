@@ -24,8 +24,4 @@ stdenv.mkDerivation {
   filemap = ./filemap;
 
   buildInputs = [cabextract];
-
-  # These should be downloaded eventually.
-#  vs8Path = "/cygdrive/c/Program Files/Microsoft Visual Studio 8";
-  sdkPath = "/cygdrive/c/Program Files/Microsoft Platform SDK";
 }
