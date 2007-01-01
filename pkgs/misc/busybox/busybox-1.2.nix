@@ -1,12 +1,12 @@
 {stdenv, fetchurl, gccCross ? null, binutilsCross ? null}:
 
 stdenv.mkDerivation {
-  name = "busybox-1.2.1";
+  name = "busybox-1.2.2.1";
   builder = ./builder.sh;
 
   src = fetchurl {
-    url = http://nix.cs.uu.nl/dist/tarballs/busybox-1.2.1.tar.bz2;
-    md5 = "362b3dc0f2023ddfda901dc1f1a74391";
+    url = http://busybox.net/downloads/busybox-1.2.2.1.tar.bz2;
+    md5 = "153f7a4d7580c19ed6f6570f039b64b5";
   };
 
   # inherit gccCross;
