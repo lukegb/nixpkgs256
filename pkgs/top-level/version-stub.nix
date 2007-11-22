@@ -1,2 +1,9 @@
+let
+    realPath=y: (__toPath ((toString ./JustNothing/.. )+"/"+y.version+".nix"));
+    dispatch=(x: ((import (realPath x)) x)); 
+in
 args : 
-(import (__toPath ((toString ./JustNothing/.. )+"/"+args.version+".nix"))) args
+with args; 
+with builderDefs {src="";} null;  
+let eater=(lib.sumArgs dispatch args); in
+eater
