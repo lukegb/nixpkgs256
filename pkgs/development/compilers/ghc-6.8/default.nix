@@ -16,7 +16,8 @@ stdenv.mkDerivation (rec {
   buildInputs = [ghc readline perl m4 pkgconfig gtk];
   patchPhase = "
   sed -e s@/bin/cat@\$(type -p cat)@ -i configure
-  ";
+  " + 
+  (if (stdenv.system == "x86_64-linx") then "patch -p2 < $patch64" else "");
 
   setupHook = ./setup-hook.sh;
 
@@ -32,7 +33,7 @@ stdenv.mkDerivation (rec {
     cat $setupHook    >> $out/nix-support/setup-hook
   ";
 
-  #configureFlags="--with-gmp-libraries=${gmp}/lib --with-readline-libraries=${readline}/lib";
+  patch64 = ./x86_64-linux_patch;
 
   # the presence of this file makes Cabal cry for happy while generating makefiles ...
   preConfigure = "
