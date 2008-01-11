@@ -9,12 +9,12 @@ args : with args;
 		buildInputs = [];
 		configureFlags = [];
 		makeFlags = [''KERNELPATH=${kernel}/lib/modules/*/build'' ''DESTDIR=$out''];
-		patchAR2425x86 = (if args ? pci001c_rev01 && args.pci001c_rev01 then
+		patchAR2425x86 = ""; /*(if args ? pci001c_rev01 && args.pci001c_rev01 then
 		fetchurl {
 			url = http://madwifi.org/attachment/ticket/1679/madwifi-ng-0933.ar2425.20071130.i386.patch?format=raw;
 			name = "madwifi-AR2425-x86.patch";
 			sha256 = "11xpx5g9w7ilagvj60prc3s8a3x0n5n4mr0b7nh0lxwrbjdgjjfg";
-		} else "");
+		} else "")*/;
 	} null; /* null is a terminator for sumArgs */
 let 
 doPatch = FullDepEntry (if patchAR2425x86 !="" then ''
