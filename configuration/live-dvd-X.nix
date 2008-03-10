@@ -57,6 +57,15 @@ in
 	extraInitrdKernelModules = 
 		import ./moduleList.nix;
 
+	arbitraryOverrides = config : config // {
+		services = config.services // {
+			gw6c = {
+				enable = true;
+				autorun = false;
+			};
+		};
+	};
+
 	packages = pkgs : [
 		pkgs.irssi
 		pkgs.ltrace
@@ -147,6 +156,9 @@ in
 		pkgs.xorg.xmodmap
 		pkgs.xorg.xkbcomp
 		pkgs.xorg.setxkbmap
+		pkgs.mssys
+		pkgs.testdisk
+		pkgs.gdb
 
 		/*
 		pkgs.elinks
