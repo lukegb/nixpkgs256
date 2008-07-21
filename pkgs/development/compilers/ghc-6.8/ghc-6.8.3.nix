@@ -1,15 +1,15 @@
 {stdenv, fetchurl, readline, ghc, perl, m4, gmp, ncurses}:
 
 stdenv.mkDerivation (rec {
-  name = "ghc-6.8.2.20080602";
+  name = "ghc-6.8.3";
   homepage = "http://www.haskell.org/ghc";
 
   src = map fetchurl [
     { url    = "${homepage}/dist/stable/dist/${name}-src.tar.bz2";
-      sha256 = "06374d2a65671a21b4ce44a84333cedf4a5f5e0adbb837e8985c6b46b5de4249";
+      sha256 = "1fc1ff82a555532f1c9d2dc628fd9de5e6ebab2ce6ee9490a34174ceb6f76e6b";
     }
     { url    = "${homepage}/dist/stable/dist/${name}-src-extralibs.tar.bz2";
-      sha256 = "0dfea592d6be5838fa7db85a65b7d38b97451b829afe3b03a790350a9591b470";
+      sha256 = "ee2f5ba6a46157fc53eae515cb6fa1ed3c5023e7eac15981d92af0af00ee2ba2";
     }
   ];
 
