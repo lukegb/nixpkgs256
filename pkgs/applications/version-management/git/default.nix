@@ -6,8 +6,7 @@
 }:
 
 # `git-svn' support requires Subversion and various Perl libraries.
-# FIXME: We should make sure Subversion comes with its Perl bindings.
-assert svnSupport -> (subversion != null && perlLibs != []);
+assert svnSupport -> (subversion != null && perlLibs != [] && subversion.perlBindings);
 
 
 stdenv.mkDerivation rec {
