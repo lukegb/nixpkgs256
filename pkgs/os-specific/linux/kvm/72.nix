@@ -3,11 +3,11 @@
 assert stdenv.isLinux;
    
 stdenv.mkDerivation {
-  name = "kvm-69";
+  name = "kvm-72";
    
   src = fetchurl {
-    url = mirror://sourceforge/kvm/kvm-69.tar.gz;
-    sha256 = "05zkzw81lk5ap99vi0jqs6lyp13gapyi1046zgjmjm19q4xzsjz4";
+    url = mirror://sourceforge/kvm/kvm-72.tar.gz;
+    sha256 = "1f28nbb7bkyq0h3a9ph4aha5qibs2p1ll61ydcf95c71blqdfh2h";
   };
 
   patches = [
