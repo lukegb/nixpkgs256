@@ -6,7 +6,7 @@
 , pythonBindings ? false
 , perlBindings ? false
 , javahlBindings ? false
-, stdenv, fetchurl, apr, aprutil, neon, zlib
+, stdenv, fetchurl, apr, aprutil, neon, zlib, sqlite
 , httpd ? null, expat, swig ? null, jdk ? null
 , static ? false
 }:
@@ -20,16 +20,16 @@ assert compressionSupport -> neon.compressionSupport;
 
 stdenv.mkDerivation rec {
 
-  version = "1.5.5";
+  version = "1.6.0";
 
   name = "subversion-${version}";
 
   src = fetchurl {
-    url = http://subversion.tigris.org/downloads/subversion-1.5.5.tar.bz2;
-    sha256 = "1gkpmnwspb3x1310l97kb7n1kh5bmdb7bzq92xwm34sqbnx29kw8";
+    url = "http://subversion.tigris.org/downloads/${name}.tar.bz2";
+    sha256 = "d6fb8bf61638580a0ad661edb642c38fbffad2a4c273e3f8631c6cc0da14d0a2";
   };
 
-  buildInputs = [zlib apr aprutil]
+  buildInputs = [zlib apr aprutil sqlite]
     ++ stdenv.lib.optional httpSupport neon
     ++ stdenv.lib.optional pythonBindings swig.python
     ++ stdenv.lib.optional perlBindings swig.perl
@@ -75,4 +75,3 @@ stdenv.mkDerivation rec {
     homepage = http://subversion.tigris.org/;
   };
 }
-
