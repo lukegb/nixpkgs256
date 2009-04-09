@@ -1,11 +1,14 @@
-args: with args;
+{ fetchurl, stdenv, pkgconfig, python, gstreamer
+, libX11, libXv, libXext, alsaLib, cdparanoia , libogg
+, libtheora, libvorbis, freetype, pango
+, liboil, gtk, which, gtkdoc }:
 
 stdenv.mkDerivation rec {
-  name = "gst-plugins-base-" + version;
+  name = "gst-plugins-base-0.10.22";
 
   src = fetchurl {
     url = "${meta.homepage}/src/gst-plugins-base/${name}.tar.bz2";
-    sha256 = "14vyshhxpdpfd06jyw1fgcfxb6nh0bg7n2aqd9h9kapkl12llgv7";
+    sha256 = "1yfmkji12gn8cl2nmgs8bbdadnc5hrywn0zwfsi3izpb0gnmlk0q";
   };
 
   patchPhase = "sed -i 's@/bin/echo@echo@g' configure";
@@ -20,5 +23,9 @@ stdenv.mkDerivation rec {
 
   meta = {
     homepage = http://gstreamer.freedesktop.org;
+
+    description = "Base plug-ins for GStreamer";
+
+    license = "LGPLv2+";
   };
 }
