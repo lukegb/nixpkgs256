@@ -17,7 +17,6 @@ stdenv.mkDerivation rec {
   configureFlags=[
     "--with-gmp-libraries=${gmp}/lib"
     "--with-gmp-includes=${gmp}/include"
-    #"--with-readline-libraries=${readline}/lib"
     "--with-gcc=${stdenv.gcc}/bin/gcc"
   ];
 
