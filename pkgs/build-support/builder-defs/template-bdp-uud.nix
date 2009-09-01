@@ -20,5 +20,7 @@ rec {
     maintainers = [
       a.lib.maintainers.(abort "Specify maintainer")
     ];
+    platforms = with a.lib.platforms; 
+      (abort "Specify supported platforms");
   };
 }
