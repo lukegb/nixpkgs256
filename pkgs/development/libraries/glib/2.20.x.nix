@@ -1,11 +1,11 @@
-args: with args;
+{ stdenv, fetchurl, pkgconfig, gettext, perl }:
 
 stdenv.mkDerivation rec {
-  name = "glib-2.21.4";
+  name = "glib-2.20.1";
 
   src = fetchurl {
-    url = "mirror://gnome/sources/glib/2.21/${name}.tar.bz2";
-    sha256 = "b772e4bdf1b28dd23cdb4c4d7f1d219ddb748226d0207e57c75992bf0100182d";
+    url = "mirror://gnome/sources/glib/2.20/${name}.tar.bz2";
+    sha256 = "0ndgshcqzpj3piwmag3vrsv3rg4pnr12y70knl7z0k2i03cy5bav";
   };
 
   buildInputs = [pkgconfig gettext perl];
