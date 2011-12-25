@@ -1,12 +1,13 @@
 { cabal, deepseq }:
 
 cabal.mkDerivation (self: {
-  pname = "parallel";
-  version = "3.2.0.0";
-  sha256 = "1wqdy9p7xqq84ffgzdakvqydxq9668r9xq3wyay9wlgrk83wd1sq";
+  pname = "text";
+  version = "0.11.1.5";
+  sha256 = "0fxxhw932gdvaqafsbw7dfzccc43hv92yhxppzp6jrg0npbyz04l";
   buildDepends = [ deepseq ];
   meta = {
-    description = "Parallel programming library";
+    homepage = "https://bitbucket.org/bos/text";
+    description = "An efficient packed Unicode text type";
     license = self.stdenv.lib.licenses.bsd3;
     platforms = self.ghc.meta.platforms;
     maintainers = [
