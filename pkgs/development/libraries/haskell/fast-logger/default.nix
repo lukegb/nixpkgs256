@@ -1,12 +1,12 @@
-{ cabal, deepseq }:
+{ cabal, blazeBuilder }:
 
 cabal.mkDerivation (self: {
-  pname = "parallel";
-  version = "3.2.0.0";
-  sha256 = "1wqdy9p7xqq84ffgzdakvqydxq9668r9xq3wyay9wlgrk83wd1sq";
-  buildDepends = [ deepseq ];
+  pname = "fast-logger";
+  version = "0.0.1";
+  sha256 = "19ff2dhkh62i1ljsl90wnsblzk30dz0yx4kw5gk1hb22md7hakim";
+  buildDepends = [ blazeBuilder ];
   meta = {
-    description = "Parallel programming library";
+    description = "A fast logging system";
     license = self.stdenv.lib.licenses.bsd3;
     platforms = self.ghc.meta.platforms;
     maintainers = [
