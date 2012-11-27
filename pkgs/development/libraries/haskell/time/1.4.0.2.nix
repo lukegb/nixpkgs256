@@ -1,9 +1,10 @@
-{ cabal }:
+{ cabal, deepseq }:
 
 cabal.mkDerivation (self: {
   pname = "time";
-  version = "1.2.0.3";
-  sha256 = "acb1e3cf2b98a73632d35b0665808b05df6c03fcefd62796fe291f5b2ef4348e";
+  version = "1.4.0.2";
+  sha256 = "0p4ncankr9968lp4fnbq6pc5xwv2198gxhbds656da9jbv74w7j8";
+  buildDepends = [ deepseq ];
   meta = {
     homepage = "http://semantic.org/TimeLib/";
     description = "A time library";
