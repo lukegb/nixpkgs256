@@ -33099,10 +33099,10 @@ self: {
        ];
        extraLibraries = [ curl ];
        configureFlags = [
-         "-f-libiconv" "-f-force-char8-encoding" "-f-warn-as-error"
-         "-foptimize" "-f-test" "-f-hpc" "-fmmap" "-fcolor" "-fexecutable"
-         "-flibrary" "-fthreaded" "-fterminfo" "-f-static" "-fnetwork-uri"
-         "-fhttp" "-fcurl"
+         "-flibrary" "-fforce-char8-encoding" "-f-libiconv"
+         "-fforce-char8-encoding" "-f-warn-as-error" "-foptimize" "-f-test"
+         "-f-hpc" "-fmmap" "-fcolor" "-fexecutable" "-flibrary" "-fthreaded"
+         "-fterminfo" "-f-static" "-fnetwork-uri" "-fhttp" "-fcurl"
        ];
        postInstall = ''
          mkdir -p $out/etc/bash_completion.d
