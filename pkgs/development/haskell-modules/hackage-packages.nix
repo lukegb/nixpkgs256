@@ -1865,6 +1865,31 @@ self: {
           opencv_legacy = null; opencv_ml = null; opencv_objdetect = null;
           opencv_video = null; };
 
+  "Cabal_1_18_1_6" = callPackage
+    ({ mkDerivation, array, base, bytestring, containers, deepseq
+     , directory, extensible-exceptions, filepath, HUnit, pretty
+     , process, QuickCheck, regex-posix, test-framework
+     , test-framework-hunit, test-framework-quickcheck2, time, unix
+     }:
+     mkDerivation {
+       pname = "Cabal";
+       version = "1.18.1.6";
+       sha256 = "15nn6f8bnqzy7pqxb45hdf30qid2hw608dcqgmwrcfrd8zrrvylw";
+       buildDepends = [
+         array base bytestring containers deepseq directory filepath pretty
+         process time unix
+       ];
+       testDepends = [
+         base bytestring directory extensible-exceptions filepath HUnit
+         process QuickCheck regex-posix test-framework test-framework-hunit
+         test-framework-quickcheck2 unix
+       ];
+       preCheck = "unset GHC_PACKAGE_PATH; export HOME=$NIX_BUILD_TOP";
+       homepage = "http://www.haskell.org/cabal/";
+       description = "A framework for packaging Haskell software";
+       license = stdenv.lib.licenses.bsd3;
+     }) {};
+
   "Cabal_1_20_0_3" = callPackage
     ({ mkDerivation, array, base, bytestring, containers, deepseq
      , directory, extensible-exceptions, filepath, HUnit, pretty
