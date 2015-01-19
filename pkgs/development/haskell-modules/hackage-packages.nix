@@ -4549,10 +4549,9 @@ self: {
     ({ mkDerivation, base, monad-control, mtl, resourcet }:
      mkDerivation {
        pname = "ForkableT";
-       version = "0.1.0.1";
-       sha256 = "1qw4qyfpax8y3pmb0sx717a294aamjb2mgvqhrkbqx2yi5d8jl66";
+       version = "0.1.0.2";
+       sha256 = "0lzrggy1j15cajb6k5qhz2s8ddngr3hhhsj781ya45fcx82mngvj";
        buildDepends = [ base monad-control mtl resourcet ];
-       jailbreak = true;
        homepage = "https://github.com/exFalso/ForkableT/";
        description = "Forkable monad transformers";
        license = stdenv.lib.licenses.bsd3;
@@ -4579,6 +4578,22 @@ self: {
        description = "(Context-free) grammars in formal language theory";
        license = stdenv.lib.licenses.gpl3;
        hydraPlatforms = stdenv.lib.platforms.none;
+     }) {};
+
+  "Foster" = callPackage
+    ({ mkDerivation, array, base, cmdtheline, containers, random
+     , strict
+     }:
+     mkDerivation {
+       pname = "Foster";
+       version = "1.1.2";
+       sha256 = "0w4jnxk32c0pvrh2k7y93fckvrkcj3q8w4yi12zsgj9k1ic7yb6a";
+       isLibrary = false;
+       isExecutable = true;
+       buildDepends = [ array base cmdtheline containers random strict ];
+       jailbreak = true;
+       description = "Utilities to generate and solve puzzles";
+       license = stdenv.lib.licenses.mit;
      }) {};
 
   "FpMLv53" = callPackage
@@ -17413,8 +17428,8 @@ self: {
      }:
      mkDerivation {
        pname = "amazonka";
-       version = "0.2.0";
-       sha256 = "0736n3pqydlv0xbp1xzk4ngw3lbh603046y9293bw679sch8hlyw";
+       version = "0.2.1";
+       sha256 = "10zcf9rg843chr6pns2mgds35cb3lpm8kfpwnjbrm763ahbl89mq";
        buildDepends = [
          amazonka-core base bytestring conduit exceptions http-conduit lens
          mmorph monad-control mtl resourcet retry text time transformers
@@ -17430,8 +17445,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-autoscaling";
-       version = "0.2.0";
-       sha256 = "1ffhngz23h4mc1cxbd6xkjzpkx3yncl5sm6b6idwwbi6f05k2f93";
+       version = "0.2.1";
+       sha256 = "1k8c91yrclgb1qy47204pl5ga671d9hjpm7r3gnwdg6z2526m4rl";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon Auto Scaling SDK";
@@ -17443,8 +17458,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-cloudformation";
-       version = "0.2.0";
-       sha256 = "0qsffvmlqrrk0dkb84dbgjla9hrsb9ivxs47jw4h5a2dnfsvclpj";
+       version = "0.2.1";
+       sha256 = "0ilnxsw78d7wd0i4n3falph9a6cxrhq56c8b0i1j9jxn6x3344c3";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon CloudFormation SDK";
@@ -17456,8 +17471,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-cloudfront";
-       version = "0.2.0";
-       sha256 = "00bnm5zgzbndhmr0w1v2rranp05ldznb9zvy45m144m2bzn2bh1m";
+       version = "0.2.1";
+       sha256 = "08waaz8i17n5ja2cj1jmh75qznw777ch89s3yw68dz6b4989kibp";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon CloudFront SDK";
@@ -17465,12 +17480,24 @@ self: {
        hydraPlatforms = stdenv.lib.platforms.none;
      }) {};
 
+  "amazonka-cloudhsm" = callPackage
+    ({ mkDerivation, amazonka-core, base }:
+     mkDerivation {
+       pname = "amazonka-cloudhsm";
+       version = "0.2.1";
+       sha256 = "1nr8m65xqh3x5nzzznar2n0rx0v2j8zxrvgx54i53b6vy8g1s8df";
+       buildDepends = [ amazonka-core base ];
+       homepage = "https://github.com/brendanhay/amazonka";
+       description = "Amazon CloudHSM SDK";
+       license = "unknown";
+     }) {};
+
   "amazonka-cloudsearch" = callPackage
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-cloudsearch";
-       version = "0.2.0";
-       sha256 = "0gy6qvq0czin9bpy2bvfb0r6095k8jm8wxrgsr3x07kdpgy6vlpv";
+       version = "0.2.1";
+       sha256 = "0sadcgx7ihgfw0vr78rskgy6p73h1kgg0kf30i5mx0kc1bw18p3g";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon CloudSearch SDK";
@@ -17482,8 +17509,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-cloudsearch-domains";
-       version = "0.2.0";
-       sha256 = "06pk2s3pbc07crz27k789diycy3s2yy7f1z22fzf9j8x5qbsbyx8";
+       version = "0.2.1";
+       sha256 = "02q111jvg37q58faxkkj925hmrq3bvkmzwqan2vgh22ww658z7z8";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon CloudSearch Domain SDK";
@@ -17495,8 +17522,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-cloudtrail";
-       version = "0.2.0";
-       sha256 = "0gsva5kz7swpdx1vgs1q7w6fhsdbcxk4912fg6j6z4wh1v110j8v";
+       version = "0.2.1";
+       sha256 = "125z2d8pxik1nahrlrvkyxa08x4kn16vpaw13459qrpbj7fr3g16";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon CloudTrail SDK";
@@ -17508,8 +17535,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-cloudwatch";
-       version = "0.2.0";
-       sha256 = "03csdz8q7ni0jkv1900mq78xz6d08qlpn8jrccvp6zkijc0mzskh";
+       version = "0.2.1";
+       sha256 = "0g32dl80m4fis7yywvc7v3jmkk9abjspskhyga6v8q22cd4y8x23";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon CloudWatch SDK";
@@ -17520,8 +17547,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-cloudwatch-logs";
-       version = "0.2.0";
-       sha256 = "1079yaq0hl7w5gkimsnma7a6xyv7rycmaxvjnyjacc80li4pki9m";
+       version = "0.2.1";
+       sha256 = "1qr0shavlcccwvb2ssqh40km4819q74i9xjhimmihn1n1k7p3c5b";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon CloudWatch Logs SDK";
@@ -17533,8 +17560,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-codedeploy";
-       version = "0.2.0";
-       sha256 = "0zsw08lpccyhsdd0sj3zfckbmkiwas5yzbb80xria8230b8r9fd9";
+       version = "0.2.1";
+       sha256 = "169x15i0vqhc9p0zz335vwdw5jybpywjv40a77wv6l3pr7rrpwy7";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon CodeDeploy SDK";
@@ -17546,8 +17573,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-cognito-identity";
-       version = "0.2.0";
-       sha256 = "015l0daqciglmnim4i6f0i0ak1iz58d6d947m1f6as23l7cgw0f9";
+       version = "0.2.1";
+       sha256 = "0y1vv5j9k96fy8708srg4ckl92mlm9g5vdagzm6d3v1bgkp0xymb";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon Cognito Identity SDK";
@@ -17559,8 +17586,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-cognito-sync";
-       version = "0.2.0";
-       sha256 = "0p3a9s6qh5snwvq3lk4zznk3ckykzvw8b1z48990v7wr7nc0mvvz";
+       version = "0.2.1";
+       sha256 = "0k2jq3pa8pkz45qc3k34hzfjfgyvh2nd79yrs5vff0s1i8jvwqz2";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon Cognito Sync SDK";
@@ -17572,8 +17599,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-config";
-       version = "0.2.0";
-       sha256 = "0vwbkbjmvvba5zma5iiy2h8pbr87778mbb5kwfw6d8j8yrhy2d5q";
+       version = "0.2.1";
+       sha256 = "19f4w8fj6wr0n9yp1q2pfa3xnyb4rivv571ygqllmwh6gq7cds86";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon Config SDK";
@@ -17592,8 +17619,8 @@ self: {
      }:
      mkDerivation {
        pname = "amazonka-core";
-       version = "0.2.0";
-       sha256 = "1775jzcq0705cj002f73sdi03hk64gink8yj5l4zli1f5wl6nhm6";
+       version = "0.2.1";
+       sha256 = "10hg16xqm0fcnwcqrs36lr211wz4smdh8lw3nsvmrppimjvg1gnh";
        buildDepends = [
          aeson attoparsec base base16-bytestring base64-bytestring
          bifunctors bytestring case-insensitive conduit conduit-extra
@@ -17615,8 +17642,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-datapipeline";
-       version = "0.2.0";
-       sha256 = "1d6x35fhcyhnb6fcr5jsgbqs9sxphxvl32iinv8ny5yq9scx5aga";
+       version = "0.2.1";
+       sha256 = "1xndm6p3gphbs79021383170j484acjsnh6y1hyh4vd7cyg3ia9d";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon Data Pipeline SDK";
@@ -17628,8 +17655,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-directconnect";
-       version = "0.2.0";
-       sha256 = "0wqz2r5cmzlh3m267jdy5mg7d7q7vlsv1hs8d8ndal7z0lmljskf";
+       version = "0.2.1";
+       sha256 = "15pxx4qilpb408cfvp6v1yad3dqzarsr8sd8z0jrb2vf25i7s8dk";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon Direct Connect SDK";
@@ -17641,8 +17668,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-dynamodb";
-       version = "0.2.0";
-       sha256 = "1d2r8rpbz71h8kaf2v7arlisyqs0kx21x7yrg5dkrf7px363k1d9";
+       version = "0.2.1";
+       sha256 = "05m8gkcy1hqqlj7q4rlz91l0ij226zblah79vl75g2s6r1hkmfbd";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon DynamoDB SDK";
@@ -17654,8 +17681,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-ec2";
-       version = "0.2.0";
-       sha256 = "0hjx6nmry3h7bbc6wmq9pfr5ddw8704sg0lcc34kmlyf4pwhcz3d";
+       version = "0.2.1";
+       sha256 = "04ipx9zcm7ilizymixflpk0i4q6nj2p3xpzj0v3irm8z4ljjd2vg";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon Elastic Compute Cloud SDK";
@@ -17667,8 +17694,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-elasticache";
-       version = "0.2.0";
-       sha256 = "0qygz71j8l1jzl9khljrw68xbs5mbs77qs7zgfy1822jsxg3lknk";
+       version = "0.2.1";
+       sha256 = "17ahn3sqwvkflns29rwpfv8hp7w75a2rkxkqbfkwcfkw3lfd60gn";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon ElastiCache SDK";
@@ -17680,8 +17707,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-elasticbeanstalk";
-       version = "0.2.0";
-       sha256 = "16p8cxn2wva7lk1pk9k5civh2qrhl4gaz97nm8haw1q3ihxcp35s";
+       version = "0.2.1";
+       sha256 = "0p33pm128cbia50dglknfrfd3hmgpzblfgjrz4y9nb4wx5cbcdf8";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon Elastic Beanstalk SDK";
@@ -17693,8 +17720,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-elastictranscoder";
-       version = "0.2.0";
-       sha256 = "0711pa4if4pz3k0jlan92gj6m4aiawwvkdf1zhplqyqlmnlbj98w";
+       version = "0.2.1";
+       sha256 = "1n4p1842cyair5jkjml25q7rk4l201whhm973wgrvq6xqqav2jhk";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon Elastic Transcoder SDK";
@@ -17706,8 +17733,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-elb";
-       version = "0.2.0";
-       sha256 = "1f98x8yznjky5gqdycvn3f4an3ac9dqq5i4a0a2b695ly9f0z5sw";
+       version = "0.2.1";
+       sha256 = "05d96ipfcnns4kc2qk3rps3gvkvfl5fdsqmsgl4ajbnx5zpjnn0q";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon Elastic Load Balancing SDK";
@@ -17719,8 +17746,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-emr";
-       version = "0.2.0";
-       sha256 = "1hjr1is0s3fbx25ih3sbndmpy272bk998llwpwy8m84wqwrymml2";
+       version = "0.2.1";
+       sha256 = "18pzahfqzyv9fmxwzk8br21n9mwrd2sri3i3hlbbgqpw3ncqqfja";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon Elastic MapReduce SDK";
@@ -17732,8 +17759,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-iam";
-       version = "0.2.0";
-       sha256 = "0fbabw20h8fdhfzlbkc9qwq95s9a51a0pvjxq66myn05z5m1glci";
+       version = "0.2.1";
+       sha256 = "0x10wl0a4n0dad4d9jp8ibx4dk55b1y7wl9si15d5gz1d8hszf01";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon Identity and Access Management SDK";
@@ -17745,8 +17772,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-importexport";
-       version = "0.2.0";
-       sha256 = "01nlsvq9i3mw7gikjsbb9w38sbd08g6mncbik4yhrn1ngx2fp1ag";
+       version = "0.2.1";
+       sha256 = "1w4p2csp3f1xw5ic2yavw7sa9s91wc8vv3ka6f62rj4v1f1klfms";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon Import/Export SDK";
@@ -17758,8 +17785,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-kinesis";
-       version = "0.2.0";
-       sha256 = "16fdapzi2ilrzwfj1qrgg225kqyr1gyx7v32v7a8abf8pwxb3ql5";
+       version = "0.2.1";
+       sha256 = "0mykfw9v25hzx5m0a9dil1sdrx4w0121lj7mal7gwrg89kzs1h4g";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon Kinesis SDK";
@@ -17771,8 +17798,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-kms";
-       version = "0.2.0";
-       sha256 = "1v2bs1hp2niv78s7bznj48qn06gv2mqm8sam58dr39gpya9br8x4";
+       version = "0.2.1";
+       sha256 = "0zybl31igj82fzhr2hmgjvpdsgbyk3086c50z3205gim8gckqg18";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon Key Management Service SDK";
@@ -17783,8 +17810,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-lambda";
-       version = "0.2.0";
-       sha256 = "1v5yjchljc255cbn8ff5brwmqbk813wdnkbc8z1678g27rndakx4";
+       version = "0.2.1";
+       sha256 = "14pwamp9mhy8dvkmbard8ncjbqcrlgw8wcmss964ghhy642szw6n";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon Lambda SDK";
@@ -17796,8 +17823,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-opsworks";
-       version = "0.2.0";
-       sha256 = "18ks55r13v34wgh7wqb41k9q7h4zxqy2br98y64qdl3zq400ivmx";
+       version = "0.2.1";
+       sha256 = "1a4algkmp9ha8lbszczxpixki87ziw0qwszn03l44prj4xcbvi2c";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon OpsWorks SDK";
@@ -17809,8 +17836,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-rds";
-       version = "0.2.0";
-       sha256 = "0qpn46xx2q3lqh0dra6f7i1s4s48zlv0v80jscvmr4y3dfi66mm0";
+       version = "0.2.1";
+       sha256 = "04hkzayf0jxvkwx0q1w33398xf8a14y0x6cms1819m7vyj4d67gc";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon Relational Database Service SDK";
@@ -17822,8 +17849,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-redshift";
-       version = "0.2.0";
-       sha256 = "0wk37jlx0xzajn8cqpr7g6nxcczqcr4x87l3l68fkb4xw78by8ll";
+       version = "0.2.1";
+       sha256 = "130ah4884g1g2d0f5hrvv8lbq7cbn2al9wqmjr7dy0n268d1wr1a";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon Redshift SDK";
@@ -17835,8 +17862,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-route53";
-       version = "0.2.0";
-       sha256 = "137x7cix3nvdnb2yqh12qrdljb959bfp75k6q40rw3ryz9lacicb";
+       version = "0.2.1";
+       sha256 = "15bckq5kf2ncqih1a6cwbz5qwp20fai15758x37rjhvrhm8pxadh";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon Route 53 SDK";
@@ -17848,8 +17875,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-route53-domains";
-       version = "0.2.0";
-       sha256 = "0722n7v7f0xlxvq7khfxy4rw1iwp1dl5d0dpvwc5vl8pbfdw5k55";
+       version = "0.2.1";
+       sha256 = "0nqv9n3f3ccy8rbp5d5vsvdxkmd0m9d9s2ljy4fzhp34101w3gsn";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon Route 53 Domains SDK";
@@ -17861,8 +17888,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-s3";
-       version = "0.2.0";
-       sha256 = "1zm9scqngski4sh00qx6b2jmgmzwcv5hc03g0a8yy5d6ylb633x6";
+       version = "0.2.1";
+       sha256 = "07371rs14dhl4j97bv3k42vr9yjlgvw52zianc7v368zgd1cpan2";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon Simple Storage Service SDK";
@@ -17874,8 +17901,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-sdb";
-       version = "0.2.0";
-       sha256 = "1dzpxld8fh95blb5blmld6c88qyqk3yid043xic3mhpd6wyzgmna";
+       version = "0.2.1";
+       sha256 = "1gp0hsd70qgyl78jfwbc1pdkan0vc8gn5954f06ddv9jvvv02xpm";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon SimpleDB SDK";
@@ -17887,8 +17914,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-ses";
-       version = "0.2.0";
-       sha256 = "08h9ddcwslp50lc1jzqx0m12097vy59may184psflnm05jn250s8";
+       version = "0.2.1";
+       sha256 = "10c3a6whnmpsifvs4210lz1wdadvg5jryi88bb4rh4zl8rjs2m9g";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon Simple Email Service SDK";
@@ -17900,8 +17927,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-sns";
-       version = "0.2.0";
-       sha256 = "1n2d3imbva7zjknx7jicjjccjgyq60cbcxbr61l70ldsaidrs9p7";
+       version = "0.2.1";
+       sha256 = "0yp3p7ahhnqlafdq00cxc7dv5wja5kccfvafifjgv554x40gav9s";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon Simple Notification Service SDK";
@@ -17913,8 +17940,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-sqs";
-       version = "0.2.0";
-       sha256 = "1l2f57j6mjrpcva02yba3dp6kvcf68c0bw1c6rx5865gq4m37n2h";
+       version = "0.2.1";
+       sha256 = "1vdqqlqh0r99xq4mc0xknz8l0426pf4yk4dq8kb890iry9na1b02";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon Simple Queue Service SDK";
@@ -17926,8 +17953,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-storagegateway";
-       version = "0.2.0";
-       sha256 = "07f9nvimgf0pvlggb8r9h2gaq8kmhcflc30hm9wpn1ihm9hqn13n";
+       version = "0.2.1";
+       sha256 = "1dji5j8v8wqn9g1zay2ac30py6ddczf45jd04ivlwzs4q3ch721k";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon Storage Gateway SDK";
@@ -17939,8 +17966,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-sts";
-       version = "0.2.0";
-       sha256 = "0jiks2pywzkxc7av1f2fynqvcq0x7501hijdyxdw3wm3rhpz14wh";
+       version = "0.2.1";
+       sha256 = "0g0i8sycan1i3dkf9ys5cl24vm9la2zy58c81cv8cnaj9agz2zd2";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon Security Token Service SDK";
@@ -17952,8 +17979,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-support";
-       version = "0.2.0";
-       sha256 = "0p57p7flfw5zzqypyyhj8l4xn42048lqvaz62l5r5s0q3yqpnqjz";
+       version = "0.2.1";
+       sha256 = "1w95ygw1anz0vxgvgqrdp8cjs8ck4d76n5ksb8hf2v19wc5d5z04";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon Support SDK";
@@ -17965,8 +17992,8 @@ self: {
     ({ mkDerivation, amazonka-core, base }:
      mkDerivation {
        pname = "amazonka-swf";
-       version = "0.2.0";
-       sha256 = "1a3vi2wvb0yz04py42pdwnimifslzq7w0mvy8qgf9cpvjs476g3k";
+       version = "0.2.1";
+       sha256 = "06y3ik2p0d9m5grr9d4mjlj33dcbh0qb18wivcpvyjdvf1pwhykh";
        buildDepends = [ amazonka-core base ];
        homepage = "https://github.com/brendanhay/amazonka";
        description = "Amazon Simple Workflow Service SDK";
@@ -19891,8 +19918,8 @@ self: {
      }:
      mkDerivation {
        pname = "atlassian-connect-descriptor";
-       version = "0.3.0.0";
-       sha256 = "0kq3gkjg1jl6mbg7id0ff9pwymyqxr8d57w76j9qmcpz7n0p4j7w";
+       version = "0.3.0.1";
+       sha256 = "1j8x28d2n5ivyrxs35ka2sahnj9d94izr2sihhgppjcgsnm93c8m";
        buildDepends = [
          aeson base cases network network-uri text time-units
          unordered-containers
@@ -20560,8 +20587,8 @@ self: {
      }:
      mkDerivation {
        pname = "aws";
-       version = "0.11";
-       sha256 = "19q7r74c5xw04vpwl2fwm675bvkp3vhlak63iqfl1927z2jsyva9";
+       version = "0.11.2";
+       sha256 = "15qn5fwaqzf6mqs6bahcddqhnhgbjbprw321yf2g68qq2h6dzqzi";
        isLibrary = true;
        isExecutable = true;
        buildDepends = [
@@ -21607,8 +21634,8 @@ self: {
      }:
      mkDerivation {
        pname = "basic-prelude";
-       version = "0.3.10";
-       sha256 = "10013ni7kpqlc6s3ryfvmklw3ic5h48rm4wsrb31pcp5xja0qk59";
+       version = "0.3.11";
+       sha256 = "05nbaba4ww24x326dd1x1r94yv9jl9r5hys2qg5qkyzldpzqndl6";
        buildDepends = [
          base bytestring containers hashable lifted-base ReadArgs safe
          system-filepath text transformers unordered-containers vector
@@ -24222,8 +24249,8 @@ self: {
      }:
      mkDerivation {
        pname = "blaze-markup";
-       version = "0.6.2.0";
-       sha256 = "034aqkvxw0g6ry4d82bkvxky7w6yx4q6bp1wn4ydj9rqw8yh6m08";
+       version = "0.6.3.0";
+       sha256 = "1x057jlp89js6xbbyp4ky7xf5wq1ckl516b8bzp4y3knz50jshll";
        buildDepends = [ base blaze-builder bytestring text ];
        testDepends = [
          base blaze-builder bytestring containers HUnit QuickCheck
@@ -26738,8 +26765,8 @@ self: {
     ({ mkDerivation, base, haskeline, mtl, parsec, QuickCheck }:
      mkDerivation {
        pname = "calculator";
-       version = "0.1.3.0";
-       sha256 = "14ryw3555vvmz1yvrvwi5djpmpky80ib3siwbicijnvv6xns9jsf";
+       version = "0.1.4.0";
+       sha256 = "1sf1fljg65fvwrnxmpj1s66yqb7j6q9kwsn3rmc0bac23s7nrrjh";
        isLibrary = false;
        isExecutable = true;
        buildDepends = [ base haskeline mtl parsec QuickCheck ];
@@ -31584,6 +31611,17 @@ self: {
        license = stdenv.lib.licenses.bsd3;
      }) {};
 
+  "containers_0_4_2_1" = callPackage
+    ({ mkDerivation, array, base, deepseq }:
+     mkDerivation {
+       pname = "containers";
+       version = "0.4.2.1";
+       sha256 = "10xjyxlx6raz5jx17wyw7zqif3bp3xsbzb1756l263g91gd20rsm";
+       buildDepends = [ array base deepseq ];
+       description = "Assorted concrete container types";
+       license = stdenv.lib.licenses.bsd3;
+     }) {};
+
   "containers_0_5_6_3" = callPackage
     ({ mkDerivation, array, base, ChasingBottoms, deepseq, ghc-prim
      , HUnit, QuickCheck, test-framework, test-framework-hunit
@@ -33940,8 +33978,8 @@ self: {
      }:
      mkDerivation {
        pname = "cudd";
-       version = "0.1.0.0";
-       sha256 = "0dazyg752g2wbp6nkpcybjg3vph7nmrb1hxj9ai0jhb761mskci5";
+       version = "0.1.0.1";
+       sha256 = "0p6gf6wwz5fd9hn2bf1lnmyc43cyh1pvgzbypfr85hy8zsy6byla";
        buildDepends = [ array base mtl transformers ];
        buildTools = [ c2hs ];
        extraLibraries = [ cudd dddmp epd mtr st util ];
@@ -34240,6 +34278,20 @@ self: {
        homepage = "https://github.com/scvalex/daemons";
        description = "Daemons in Haskell made fun and easy";
        license = stdenv.lib.licenses.gpl3;
+     }) {};
+
+  "dag" = callPackage
+    ({ mkDerivation, base, constraints, hspec, QuickCheck
+     , quickcheck-instances
+     }:
+     mkDerivation {
+       pname = "dag";
+       version = "0.0.1";
+       sha256 = "1yhr3c0v66xbqf06a056h515kkn4ansg5ynqrmh3571q39qfss6r";
+       buildDepends = [ base constraints ];
+       testDepends = [ base hspec QuickCheck quickcheck-instances ];
+       description = "Basic type-safe directed acyclic graphs";
+       license = stdenv.lib.licenses.bsd3;
      }) {};
 
   "damnpacket" = callPackage
@@ -36381,6 +36433,18 @@ self: {
        license = stdenv.lib.licenses.mit;
      }) {};
 
+  "deepseq_1_3_0_1" = callPackage
+    ({ mkDerivation, array, base }:
+     mkDerivation {
+       pname = "deepseq";
+       version = "1.3.0.1";
+       sha256 = "068zka6rwprbzpx7yisi1ajsxdly23zaf2vjklx1wp66yypx54lp";
+       buildDepends = [ array base ];
+       jailbreak = true;
+       description = "Deep evaluation of data structures";
+       license = stdenv.lib.licenses.bsd3;
+     }) {};
+
   "deepseq_1_4_0_0" = callPackage
     ({ mkDerivation, array, base, ghc-prim, HUnit, test-framework
      , test-framework-hunit
@@ -36962,8 +37026,8 @@ self: {
      }:
      mkDerivation {
        pname = "descriptive";
-       version = "0.1.1";
-       sha256 = "1rly83jadbs1kqq0ax1kjhxwazpk8s2k6xyhdh88w733rdl1qz8q";
+       version = "0.2.0";
+       sha256 = "0hskagbxpl1y9nz4xgcm4p60df9i5qw78yahbynd519d8k08bpz0";
        buildDepends = [
          aeson base bifunctors containers mtl text transformers
        ];
@@ -44846,6 +44910,18 @@ self: {
        ];
        homepage = "https://github.com/llelf/float-binstring";
        description = "C99 printf \"%a\" style formatting and parsing";
+       license = stdenv.lib.licenses.bsd3;
+     }) {};
+
+  "floating-bits" = callPackage
+    ({ mkDerivation, base }:
+     mkDerivation {
+       pname = "floating-bits";
+       version = "0.1.0.0";
+       sha256 = "1sprs296ppz8mdpxa9p4c397nkx20h3lddggk7ap0fr3zb300fi1";
+       editedCabalFile = "cec5d92b886e329078d4f4b4bf1f7981718c0ff4a54dc595ea9d70a7d46a211f";
+       buildDepends = [ base ];
+       description = "Conversions between floating and integral values";
        license = stdenv.lib.licenses.bsd3;
      }) {};
 
@@ -59882,8 +59958,8 @@ self: {
      }:
      mkDerivation {
        pname = "hmatrix-gsl";
-       version = "0.16.0.2";
-       sha256 = "1l865v2vpjl7f5741z58m9gw1ksskgzfm5gzp9pxiqazsgb2h5ym";
+       version = "0.16.0.3";
+       sha256 = "07hg9rfrr1029n9q8xyicyh4rr9x4c02cqn1xxnks9p9qyccf4kg";
        buildDepends = [ array base hmatrix process random vector ];
        pkgconfigDepends = [ gsl ];
        homepage = "https://github.com/albertoruiz/hmatrix";
@@ -68334,10 +68410,9 @@ self: {
     ({ mkDerivation, base, containers }:
      mkDerivation {
        pname = "interchangeable";
-       version = "0.0.1.0";
-       sha256 = "0j7jk7qnc74pl6fhwxy71v9i34s5ycgqxj2v9y9xig2i1n91isl7";
+       version = "0.2.0.0";
+       sha256 = "1r0gxwbl2k4i9r7jlbmabr1088q8nk1an4nhf79gsx2ybfdzlndh";
        buildDepends = [ base containers ];
-       jailbreak = true;
        homepage = "https://github.com/arowM/interchangeable";
        description = "A type class for interchangeable data";
        license = stdenv.lib.licenses.mit;
@@ -70304,18 +70379,21 @@ self: {
      }) {};
 
   "jsaddle" = callPackage
-    ({ mkDerivation, base, hslogger, lens, template-haskell, text
-     , transformers
+    ({ mkDerivation, base, glib, gtk3, hslogger, lens, template-haskell
+     , text, transformers, webkitgtk3, webkitgtk3-javascriptcore
      }:
      mkDerivation {
        pname = "jsaddle";
-       version = "0.2.0.2";
-       sha256 = "14lxxcl45bzj6g44vr0iq8ndjkxbv4sismamyafymb8hbb24ida3";
-       buildDepends = [ base lens template-haskell text transformers ];
-       testDepends = [
-         base hslogger lens template-haskell text transformers
+       version = "0.2.0.3";
+       sha256 = "0bldhn9bhhz07shcdcdc0p01ggxa8af43cf0bza9za8zywgq5i9x";
+       buildDepends = [
+         base lens template-haskell text transformers webkitgtk3
+         webkitgtk3-javascriptcore
        ];
-       jailbreak = true;
+       testDepends = [
+         base glib gtk3 hslogger lens template-haskell text transformers
+         webkitgtk3 webkitgtk3-javascriptcore
+       ];
        description = "High level interface for webkit-javascriptcore";
        license = stdenv.lib.licenses.mit;
        hydraPlatforms = stdenv.lib.platforms.none;
@@ -70901,8 +70979,8 @@ self: {
      }:
      mkDerivation {
        pname = "jwt";
-       version = "0.5.2";
-       sha256 = "1ks2dsi26cqz9q78lj6man14a86zdlkqv00lq1ffn00q3l7zxgmn";
+       version = "0.5.3";
+       sha256 = "1225fa53gghfpgwhr4x269a6kygfj39fh2qdapdi9mrrvlg302i4";
        buildDepends = [
          aeson base base64-bytestring bytestring containers cryptohash
          data-default http-types network network-uri scientific semigroups
@@ -73362,8 +73440,8 @@ self: {
      }:
      mkDerivation {
        pname = "leksah";
-       version = "0.14.3.0";
-       sha256 = "066k2lnij26lamim3948hm2ck893pyg981zdiaqqn6y06n22imxq";
+       version = "0.14.4.0";
+       sha256 = "13p6fil3s8pgjgicxgkn1qfcdhvv5j0lilk85a66nz7vw4rg3x2v";
        isLibrary = true;
        isExecutable = true;
        buildDepends = [
@@ -73391,20 +73469,20 @@ self: {
     ({ mkDerivation, attoparsec, attoparsec-conduit, base, binary
      , binary-shared, bytestring, Cabal, conduit, conduit-extra
      , containers, deepseq, directory, executable-path, filepath, ghc
-     , haddock, hslogger, HTTP, HUnit, ltk, network, network-uri, parsec
-     , pretty, process, process-leksah, resourcet, strict, text, time
-     , transformers, unix
+     , haddock-api, hslogger, HTTP, HUnit, ltk, network, network-uri
+     , parsec, pretty, process, process-leksah, resourcet, strict, text
+     , time, transformers, unix
      }:
      mkDerivation {
        pname = "leksah-server";
-       version = "0.14.3.0";
-       sha256 = "0nw2cp5sff91grryizsm8ziv63075y0vfdmn29ksim2g5k81az0v";
+       version = "0.14.3.2";
+       sha256 = "0gbjxbma0jyw0jli63f3apfsap9by6nr75qx77773nj2l48hxz3w";
        isLibrary = true;
        isExecutable = true;
        buildDepends = [
          attoparsec attoparsec-conduit base binary binary-shared bytestring
          Cabal conduit conduit-extra containers deepseq directory
-         executable-path filepath ghc haddock hslogger HTTP ltk network
+         executable-path filepath ghc haddock-api hslogger HTTP ltk network
          network-uri parsec pretty process process-leksah resourcet strict
          text time transformers unix
        ];
@@ -73412,7 +73490,6 @@ self: {
          base conduit conduit-extra hslogger HUnit process resourcet
          transformers
        ];
-       jailbreak = true;
        homepage = "http://leksah.org";
        description = "Metadata collection for leksah";
        license = "GPL";
@@ -89352,15 +89429,15 @@ self: {
      }) {};
 
   "plot" = callPackage
-    ({ mkDerivation, array, base, cairo, colour, hmatrix, MaybeT, mtl
-     , pango
+    ({ mkDerivation, array, base, cairo, colour, hmatrix, mtl, pango
+     , transformers
      }:
      mkDerivation {
        pname = "plot";
-       version = "0.2.3.3";
-       sha256 = "0i75p82r0ps4xlcz6zc4ja9wd06xscsv4lr7q75ycrd659dn1j02";
+       version = "0.2.3.4";
+       sha256 = "1dclv0z94xpxmx80yzzppahq92cqjwaqr0g1ama0spywxhz6l7h3";
        buildDepends = [
-         array base cairo colour hmatrix MaybeT mtl pango
+         array base cairo colour hmatrix mtl pango transformers
        ];
        homepage = "http://github.com/amcphail/plot";
        description = "A plotting library, exportable as eps/pdf/svg/png or renderable with gtk";
@@ -91029,6 +91106,19 @@ self: {
        buildDepends = [ base ];
        homepage = "http://github.com/sebfisch/primes";
        description = "Efficient, purely functional generation of prime numbers";
+       license = stdenv.lib.licenses.bsd3;
+     }) {};
+
+  "primitive_0_5_1_0" = callPackage
+    ({ mkDerivation, base, ghc-prim }:
+     mkDerivation {
+       pname = "primitive";
+       version = "0.5.1.0";
+       sha256 = "0a8mf8k62xga5r5dd0fna1swqbx2r94c0mvqnc4mfq640zrsa5w8";
+       editedCabalFile = "ee8bf53215343bfc18dc8d310fd0e03ad3eaab8b85afdbc97dea3b047e0d98ec";
+       buildDepends = [ base ghc-prim ];
+       homepage = "https://github.com/haskell/primitive";
+       description = "Primitive memory-related operations";
        license = stdenv.lib.licenses.bsd3;
      }) {};
 
@@ -94301,6 +94391,22 @@ self: {
        license = stdenv.lib.licenses.bsd3;
      }) {};
 
+  "record" = callPackage
+    ({ mkDerivation, attoparsec, base, base-prelude, template-haskell
+     , text, transformers
+     }:
+     mkDerivation {
+       pname = "record";
+       version = "0.1.0";
+       sha256 = "07iqzjl2aiy1d13f8yb17d2znjr5pfvrw8giian7l6gar922kkj9";
+       buildDepends = [
+         attoparsec base base-prelude template-haskell text transformers
+       ];
+       homepage = "https://github.com/nikita-volkov/record";
+       description = "First class records implemented with quasi-quotation";
+       license = stdenv.lib.licenses.mit;
+     }) {};
+
   "records" = callPackage
     ({ mkDerivation, base, kinds, type-functions }:
      mkDerivation {
@@ -95825,16 +95931,17 @@ self: {
      }) {};
 
   "repl-toolkit" = callPackage
-    ({ mkDerivation, base, functor-monadic, ListLike, listsafe
-     , monad-loops, mtl, numericpeano, parsec, text
+    ({ mkDerivation, base, exceptions, functor-monadic, ListLike
+     , listsafe, monad-loops, mtl, numericpeano, parsec, text
+     , transformers
      }:
      mkDerivation {
        pname = "repl-toolkit";
-       version = "0.2.0.0";
-       sha256 = "1qhsanbr7rvs2c35mw5lzfkvlj0mbdwz31q0ax5bfxsn01iks896";
+       version = "0.3.0.0";
+       sha256 = "19nlnn1zn8qg6264q9hjzns8rr2jadgbv9cr6ndjjyqlyx4qd9p2";
        buildDepends = [
-         base functor-monadic ListLike listsafe monad-loops mtl numericpeano
-         parsec text
+         base exceptions functor-monadic ListLike listsafe monad-loops mtl
+         numericpeano parsec text transformers
        ];
        jailbreak = true;
        homepage = "https://github.com/ombocomp/repl-toolkit";
@@ -101304,8 +101411,8 @@ self: {
      }:
      mkDerivation {
        pname = "simple";
-       version = "0.10.0.3";
-       sha256 = "0dnz1n0ys5lj47giacd412hai5d31kmb3vrfg7rbjjim784scy9j";
+       version = "0.10.1";
+       sha256 = "1s75cr2fjgicgf6mndaf659xrp0dga68i2ii8l5dbjz0b2sbhhm7";
        isLibrary = true;
        isExecutable = true;
        buildDepends = [
@@ -106743,8 +106850,8 @@ self: {
      }:
      mkDerivation {
        pname = "strive";
-       version = "0.6.2";
-       sha256 = "1nlvzl58s2n50pqgvicmslfgv550sk1nk05hx7vllsa92acypz6h";
+       version = "0.7.1";
+       sha256 = "1s2rbmkalrnyqfahrp5vibgdzykzanxk9g9hh9qzv8ap3j6yfi7l";
        buildDepends = [
          aeson base bytestring data-default gpolyline http-conduit
          http-types template-haskell text time transformers
@@ -111888,8 +111995,8 @@ self: {
      }:
      mkDerivation {
        pname = "tls";
-       version = "1.2.15";
-       sha256 = "025l7zl50v813i3z184gi33fcffi9y5k9c6fccxsp6hzjjggy9m1";
+       version = "1.2.16";
+       sha256 = "0z5w8bj6acr7517y25dkqi3scjn08kzq2hjkhrc1rs6cafn8cl20";
        buildDepends = [
          asn1-encoding asn1-types async base byteable bytestring cereal
          cipher-aes cipher-des cipher-rc4 crypto-cipher-types crypto-numbers
@@ -112973,6 +113080,26 @@ self: {
        license = stdenv.lib.licenses.publicDomain;
      }) {};
 
+  "tttool" = callPackage
+    ({ mkDerivation, aeson, base, binary, bytestring, containers
+     , directory, filepath, ghc-prim, JuicyPixels, mtl, old-locale
+     , parsec, text, time, yaml
+     }:
+     mkDerivation {
+       pname = "tttool";
+       version = "0.1";
+       sha256 = "1fp65wdbynrszzy73d7whxj8m75gp7jxq3j0330yqsd36nlqh2kg";
+       isLibrary = false;
+       isExecutable = true;
+       buildDepends = [
+         aeson base binary bytestring containers directory filepath ghc-prim
+         JuicyPixels mtl old-locale parsec text time yaml
+       ];
+       homepage = "https://github.com/entropia/tip-toi-reveng";
+       description = "Working with files for the Tiptoi® pen";
+       license = stdenv.lib.licenses.mit;
+     }) {};
+
   "tuntap" = callPackage
     ({ mkDerivation, base, bytestring, unix }:
      mkDerivation {
@@ -113486,20 +113613,21 @@ self: {
      }) {};
 
   "twitter-types" = callPackage
-    ({ mkDerivation, aeson, attoparsec, base, bytestring, directory
-     , filepath, HUnit, template-haskell, test-framework
-     , test-framework-hunit, test-framework-th-prime, text
-     , unordered-containers
+    ({ mkDerivation, aeson, attoparsec, base, bytestring, derive
+     , directory, filepath, HUnit, QuickCheck, template-haskell
+     , test-framework, test-framework-hunit, test-framework-quickcheck2
+     , test-framework-th-prime, text, unordered-containers
      }:
      mkDerivation {
        pname = "twitter-types";
-       version = "0.6.0";
-       sha256 = "0yvs57f3m0nq11qpxziazp9r95g1v231d2djmch9c5d8g22cjvdn";
+       version = "0.6.1";
+       sha256 = "0pg5l4nvkbvpn2zzn0wfpjv9j5wm89ik80xlsbmibcfc8xilyahn";
        buildDepends = [ aeson base text unordered-containers ];
        testDepends = [
-         aeson attoparsec base bytestring directory filepath HUnit
-         template-haskell test-framework test-framework-hunit
-         test-framework-th-prime text unordered-containers
+         aeson attoparsec base bytestring derive directory filepath HUnit
+         QuickCheck template-haskell test-framework test-framework-hunit
+         test-framework-quickcheck2 test-framework-th-prime text
+         unordered-containers
        ];
        homepage = "https://github.com/himura/twitter-types";
        description = "Twitter JSON parser and types";
@@ -113515,6 +113643,7 @@ self: {
        version = "0.6.0";
        sha256 = "0n2z7v2mcvj2czkszkp87sf7cv4zj82yccygs9ah5ax28dw823v3";
        buildDepends = [ base lens template-haskell text twitter-types ];
+       jailbreak = true;
        homepage = "https://github.com/himura/twitter-types-lens";
        description = "Twitter JSON types (lens powered)";
        license = stdenv.lib.licenses.bsd3;
@@ -117585,8 +117714,8 @@ self: {
      }:
      mkDerivation {
        pname = "wai-app-file-cgi";
-       version = "3.0.3";
-       sha256 = "17w5mapvn8vkwv9bcyw253qwz30rj19zw5qfxjy76j9hkffydwkv";
+       version = "3.0.4";
+       sha256 = "1f6dqlcxzw9m3flv9f14l0qgwhz2ywvn4i1hycywsvbdsj5ja4vh";
        buildDepends = [
          array attoparsec attoparsec-conduit base blaze-builder blaze-html
          bytestring case-insensitive conduit conduit-extra containers
