@@ -37145,8 +37145,8 @@ self: {
      }:
      mkDerivation {
        pname = "descriptive";
-       version = "0.3.0";
-       sha256 = "1nfi4895k9rlca0b6bakjr55690j7hkydagms7q9a44dw6px1m15";
+       version = "0.3.1";
+       sha256 = "1l7i40gr1501i1k76fp49flkpad6g0lc10i0waf6qkb6dwn2104n";
        buildDepends = [
          aeson base bifunctors containers mtl text transformers
        ];
@@ -59081,8 +59081,8 @@ self: {
      }:
      mkDerivation {
        pname = "hindent";
-       version = "4.2.4";
-       sha256 = "0jf4xh6j94vzw8pcf73gxrmgamw2hj9jmbmrfmxzmdkj6dy22b83";
+       version = "4.3.0";
+       sha256 = "0wlrhka9dk4b1vrp3x4wav3jhwzwka5acgmjad0ivkhi8259np9v";
        isLibrary = true;
        isExecutable = true;
        buildDepends = [
