@@ -32005,6 +32005,18 @@ self: {
      }) {};
 
   "control-monad-free" = callPackage
+    ({ mkDerivation, base, deepseq, transformers }:
+     mkDerivation {
+       pname = "control-monad-free";
+       version = "0.5.3";
+       sha256 = "1igwawcdpg8irayjax1xdrlpa9587k1v4y28ib3xfb7yk0xv7vk1";
+       buildDepends = [ base deepseq transformers ];
+       homepage = "http://github.com/pepeiborra/control-monad-free";
+       description = "Free monads and monad transformers";
+       license = stdenv.lib.licenses.publicDomain;
+     }) {};
+
+  "control-monad-free_0_6_0_1" = callPackage
     ({ mkDerivation, base, prelude-extras, transformers }:
      mkDerivation {
        pname = "control-monad-free";
@@ -119851,7 +119863,6 @@ self: {
        buildDepends = [
          base containers control-monad-free haskeline mtl transformers
        ];
-       jailbreak = true;
        description = "High level, generic library for interrogative user interfaces";
        license = stdenv.lib.licenses.bsd3;
      }) {};
