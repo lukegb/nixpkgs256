@@ -16794,8 +16794,8 @@ self: {
     ({ mkDerivation, array, base, containers, mtl, random, vector }:
      mkDerivation {
        pname = "aivika";
-       version = "3.0";
-       sha256 = "1qyya6bx0xhw09mshz6gysizdbbmpzcgx4b494lnmr9x6sb5fvz7";
+       version = "3.1";
+       sha256 = "0q9w4lwf2k6r36vb452z2ykkdz4z4xcc7x4kgjrjfcxfca7m0l50";
        buildDepends = [ array base containers mtl random vector ];
        homepage = "http://github.com/dsorokin/aivika";
        description = "A multi-paradigm simulation library";
@@ -16804,15 +16804,15 @@ self: {
 
   "aivika-experiment" = callPackage
     ({ mkDerivation, aivika, base, containers, directory, filepath, mtl
-     , network-uri, parallel-io, split, utf8-string
+     , network-uri, parallel-io, split
      }:
      mkDerivation {
        pname = "aivika-experiment";
-       version = "3.0";
-       sha256 = "0xay16jjcdf2hg3qbmhmx915b2psxg2vrir0dmzr98hv4p4fbc3v";
+       version = "3.1";
+       sha256 = "19x4y060r9cgkfffyxdgilmrrjv4ycpxv6w8gclkfrxj1ywwkwx4";
        buildDepends = [
          aivika base containers directory filepath mtl network-uri
-         parallel-io split utf8-string
+         parallel-io split
        ];
        homepage = "http://github.com/dsorokin/aivika-experiment";
        description = "Simulation experiments for the Aivika library";
@@ -16825,8 +16825,8 @@ self: {
      }:
      mkDerivation {
        pname = "aivika-experiment-cairo";
-       version = "3.0";
-       sha256 = "0cjlvm2bbm9sjixsknw88ki2fwrfjgx126jd6qxgrrkjrflqk11z";
+       version = "3.1";
+       sha256 = "0b4nwzrkpxhiwph93zvyk8bi9770bsdnhxkzhbri3l0zsm9250kz";
        buildDepends = [
          aivika-experiment aivika-experiment-chart base Chart Chart-cairo
        ];
@@ -16842,8 +16842,8 @@ self: {
      }:
      mkDerivation {
        pname = "aivika-experiment-chart";
-       version = "3.0";
-       sha256 = "0mn9raj0wxmm4f5n99nr3i1dmdfmi90y4fb9fywh76dwg00kjh7d";
+       version = "3.1";
+       sha256 = "17bp7bp3x7z3xlzd6922mjm44v8jlkw1ak3zfr31146hlifgfhyw";
        buildDepends = [
          aivika aivika-experiment array base Chart colour containers
          data-default-class filepath lens mtl split
@@ -16859,8 +16859,8 @@ self: {
      }:
      mkDerivation {
        pname = "aivika-experiment-diagrams";
-       version = "3.0";
-       sha256 = "1d56w3mpx8wm4fji72hbxzv3zb6h21ipw56y8ylbs8qr2l46f0cd";
+       version = "3.1";
+       sha256 = "1vjis6184cvw7jzg8a3nvs0d0sv30d6qx598phcq9ncs3bmh9h3f";
        buildDepends = [
          aivika-experiment aivika-experiment-chart base Chart Chart-diagrams
          containers filepath
@@ -18789,6 +18789,7 @@ self: {
          apiary base bytestring data-default-class filepath Glob parsec
          purescript text unordered-containers utf8-string
        ];
+       jailbreak = true;
        homepage = "https://github.com/philopon/apiary";
        description = "purescript compiler for apiary web framework";
        license = stdenv.lib.licenses.mit;
@@ -34391,11 +34392,11 @@ self: {
      }:
      mkDerivation {
        pname = "dag";
-       version = "0.0.2.1";
-       sha256 = "1r83nc00i0vk64lai8shbgvld8x12xq1s3al3r3ypclkw13vrrhl";
+       version = "0.1.0.2";
+       sha256 = "0khfyyzqzw7jj4n8p1k96wdrb2087jd380fzhlkmf0g7s4346pvp";
        buildDepends = [ base constraints singletons ];
        testDepends = [ base hspec QuickCheck quickcheck-instances ];
-       description = "Basic type-safe directed acyclic graphs";
+       description = "Compile-time, type-safe directed acyclic graphs";
        license = stdenv.lib.licenses.bsd3;
      }) {};
 
@@ -53237,11 +53238,12 @@ self: {
      }:
      mkDerivation {
        pname = "handsy";
-       version = "0.0.1";
-       sha256 = "0fmx48qamfb4kcdgild3zyw0mm93g6ap3gx4gc13y4ci63i1hp1s";
+       version = "0.0.2";
+       sha256 = "1xrj2ldcfdlgk05s8w4wsfb26ba2nf94jvpvsxziv5qg8hsiipgj";
        buildDepends = [
          base bytestring free process process-extras transformers
        ];
+       homepage = "https://github.com/utdemir/handsy";
        description = "A DSL to describe common shell operations and interpeters for running them locally and remotely";
        license = stdenv.lib.licenses.bsd3;
      }) {};
@@ -59260,6 +59262,7 @@ self: {
        pname = "hint";
        version = "0.4.2.1";
        sha256 = "0nc545y1v3s1897f3ims7m37wnn288xyz1zb9sxqs6immdxyly0g";
+       editedCabalFile = "5df279115fcd094b20af6f3f7b09ed9b13d8545ddba1f70e4dfb5d802c79aab2";
        buildDepends = [
          base directory exceptions extensible-exceptions filepath ghc
          ghc-mtl ghc-paths mtl random unix utf8-string
@@ -68270,8 +68273,8 @@ self: {
      }:
      mkDerivation {
        pname = "inflections";
-       version = "0.1.0.8";
-       sha256 = "1d4f5k2cmk5w13p8x1iy8cgqmi9rf9gqjd175i6z86kz6jj8q3cs";
+       version = "0.1.0.9";
+       sha256 = "10l7dnjc6h75bf61rp38w7pqm6yqvhssvjqmh01nwa2bxxayzl7m";
        buildDepends = [ base containers parsec ];
        testDepends = [
          base containers HUnit parsec QuickCheck test-framework
@@ -75982,8 +75985,8 @@ self: {
     ({ mkDerivation, array, base, lmdb }:
      mkDerivation {
        pname = "lmdb";
-       version = "0.2.4";
-       sha256 = "1fc466n8y5dqbp9v6a5av381gflj67rkbj7abs5kqb7h79fdaawa";
+       version = "0.2.5";
+       sha256 = "0z8wj06b5ii0w6pls2jlqmd3mhyrplhxd1c6h1my1p0w45b2hmc0";
        buildDepends = [ array base ];
        extraLibraries = [ lmdb ];
        homepage = "http://github.com/dmbarbour/haskell-lmdb";
@@ -87564,8 +87567,8 @@ self: {
      }:
      mkDerivation {
        pname = "paypal-adaptive-hoops";
-       version = "0.5.1.0";
-       sha256 = "0xsa881y93nqdv2qcrrz5kbbgpmj8wa6l1ng7qb8byvpk6qq40ny";
+       version = "0.5.2.0";
+       sha256 = "119kd200rndywwr7912hgc6z1r8kf70cpnap0vqfbwcfldh1vkxa";
        isLibrary = true;
        isExecutable = true;
        buildDepends = [
@@ -92744,8 +92747,8 @@ self: {
      }:
      mkDerivation {
        pname = "purescript";
-       version = "0.6.3";
-       sha256 = "0hd6aslsfw2jd06wyfzi1kr86vfj91ywvgl9rv9cyawzczk7l7v4";
+       version = "0.6.4";
+       sha256 = "1bmxp84aa2vkg3hcnaspdifkh9biiihyzibr1kgf6d3x7nd1x1sl";
        isLibrary = true;
        isExecutable = true;
        buildDepends = [
@@ -92755,9 +92758,9 @@ self: {
        ];
        testDepends = [
          base containers directory filepath mtl parsec process transformers
-         utf8-string
        ];
        buildTools = [ nodejs ];
+       jailbreak = true;
        homepage = "http://www.purescript.org/";
        description = "PureScript Programming Language Compiler";
        license = stdenv.lib.licenses.mit;
@@ -99597,7 +99600,7 @@ self: {
      }) { inherit (pkgs) SDL2;};
 
   "sdl2-image" = callPackage
-    ({ mkDerivation, base, sdl2, SDL2, SDL2_image }:
+    ({ mkDerivation, base, SDL2, sdl2, SDL2_image }:
      mkDerivation {
        pname = "sdl2-image";
        version = "0.1.1.0";
@@ -99612,7 +99615,7 @@ self: {
      }) { inherit (pkgs) SDL2;  inherit (pkgs) SDL2_image;};
 
   "sdl2-ttf" = callPackage
-    ({ mkDerivation, base, sdl2, SDL2, SDL2_ttf }:
+    ({ mkDerivation, base, SDL2, sdl2, SDL2_ttf }:
      mkDerivation {
        pname = "sdl2-ttf";
        version = "0.2.0";
