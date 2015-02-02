@@ -94912,16 +94912,16 @@ self: {
      }) {};
 
   "readline" = callPackage
-    ({ mkDerivation, base, process }:
+    ({ mkDerivation, base, ncurses, process, readline }:
      mkDerivation {
        pname = "readline";
        version = "1.0.3.0";
        sha256 = "1sszlx34qa88fad3wlhd4rkb1my1nrpzvyd8vq7dn806j5sf3ff0";
        buildDepends = [ base process ];
+       extraLibraries = [ ncurses readline ];
        description = "An interface to the GNU readline library";
        license = "GPL";
-       hydraPlatforms = stdenv.lib.platforms.none;
-     }) {};
+     }) { inherit (pkgs) ncurses;  inherit (pkgs) readline;};
 
   "readline-statevar" = callPackage
     ({ mkDerivation, base, readline, StateVar }:
