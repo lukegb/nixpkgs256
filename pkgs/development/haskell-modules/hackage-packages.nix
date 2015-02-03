@@ -67457,7 +67457,7 @@ self: {
        description = "Haskell client library for Apache Zookeeper";
        license = stdenv.lib.licenses.bsd3;
        hydraPlatforms = stdenv.lib.platforms.none;
-     }) { zookeeper_mt = null;};
+     }) { };
 
   "hzulip" = callPackage
     ({ mkDerivation, aeson, async, base, bytestring, conduit
