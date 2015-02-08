@@ -75862,8 +75862,8 @@ self: {
      }:
      mkDerivation {
        pname = "liquidhaskell";
-       version = "0.2.1.0";
-       sha256 = "172ki1pr096jc1azs6hq1p6czjr2gxb0zafmlg9bicn4nwp2h7vy";
+       version = "0.3.0.0";
+       sha256 = "1dq87nd22pm5imh5x4gdwwzg3crdsbgzbfjlrxax4f0xn2b2q4b9";
        isLibrary = true;
        isExecutable = true;
        buildDepends = [
