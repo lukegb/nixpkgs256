@@ -51345,9 +51345,7 @@ self: {
 
   "gstreamer" = callPackage
     ({ mkDerivation, array, base, bytestring, directory, glib
-     , gstreamer, gstreamer-audio, gstreamer-base, gstreamer-controller
-     , gstreamer-dataprotocol, gstreamer-net, gstreamer-plugins-base
-     , gtk2hs-buildtools, mtl
+     , gst_plugins_base, gstreamer, gtk2hs-buildtools, mtl
      }:
      mkDerivation {
        pname = "gstreamer";
@@ -51355,19 +51353,12 @@ self: {
        sha256 = "0grg20wsvdyfpm2y3ykw7d3j7s2hlbs8psjwfy0yfz3839yvccy6";
        buildDepends = [ array base bytestring directory glib mtl ];
        buildTools = [ gtk2hs-buildtools ];
-       pkgconfigDepends = [
-         gstreamer gstreamer-audio gstreamer-base gstreamer-controller
-         gstreamer-dataprotocol gstreamer-net gstreamer-plugins-base
-       ];
+       pkgconfigDepends = [ gst_plugins_base gstreamer ];
        jailbreak = true;
        homepage = "http://projects.haskell.org/gtk2hs/";
        description = "Binding to the GStreamer open source multimedia framework";
        license = stdenv.lib.licenses.lgpl21;
-       hydraPlatforms = stdenv.lib.platforms.none;
-     }) { inherit (pkgs) gstreamer;  gstreamer-audio = null;
-          gstreamer-base = null;  gstreamer-controller = null;
-          gstreamer-dataprotocol = null;  gstreamer-net = null;
-          gstreamer-plugins-base = null;};
+     }) { inherit (pkgs) gst_plugins_base;  inherit (pkgs) gstreamer;};
 
   "gt-tools" = callPackage
     ({ mkDerivation, base, containers, extensible-exceptions, haskeline
