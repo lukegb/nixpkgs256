@@ -11820,6 +11820,19 @@ self: {
        hydraPlatforms = stdenv.lib.platforms.none;
      }) {};
 
+  "QuickCheck_1_2_0_1" = callPackage
+    ({ mkDerivation, base, random }:
+     mkDerivation {
+       pname = "QuickCheck";
+       version = "1.2.0.1";
+       sha256 = "1gxpvbc0ab4n35b5zcbzng8qc7y3mzgym8cj42bci984f08y1bld";
+       editedCabalFile = "8f06f07cae74e90cd5bdde3eed23b0e3293ad494f42f0f0cb77074fa3b7950d9";
+       buildDepends = [ base random ];
+       homepage = "http://www.math.chalmers.se/~rjmh/QuickCheck/";
+       description = "Automatic testing of Haskell programs";
+       license = stdenv.lib.licenses.bsd3;
+     }) {};
+
   "QuickCheck" = callPackage
     ({ mkDerivation, base, random, template-haskell, test-framework
      , tf-random, transformers
