@@ -8725,7 +8725,6 @@ self: {
          base binary bytestring containers deepseq mtl primitive
          transformers vector zlib
        ];
-       jailbreak = true;
        homepage = "https://github.com/Twinside/Juicy.Pixels";
        description = "Picture loading/serialization (in png, jpeg, bitmap, gif, tga, tiff and radiance)";
        license = stdenv.lib.licenses.bsd3;
@@ -41798,7 +41797,6 @@ self: {
        version = "0.1.0.2";
        sha256 = "0pxl30zimy5733qn53xi30cfgksslc1wz6vqcfm8kg43919kdagn";
        buildDepends = [ base primitive vector ];
-       jailbreak = true;
        homepage = "https://github.com/AndrasKovacs/dynamic-mvector";
        description = "A wrapper around MVector that enables pushing, popping and extending";
        license = stdenv.lib.licenses.bsd3;
@@ -42516,7 +42514,6 @@ self: {
        sha256 = "14amg4g7gxsi529hz5ilhv8b8nzs8p2ypmxh21hq5x4sfnsl4n07";
        buildDepends = [ base bytestring primitive vector ];
        testDepends = [ base primitive vector ];
-       jailbreak = true;
        homepage = "https://github.com/osidorkin/haskell-eigen";
        description = "Eigen C++ library (linear algebra: matrices, vectors, numerical solvers)";
        license = stdenv.lib.licenses.bsd3;
@@ -47136,7 +47133,6 @@ self: {
        buildDepends = [
          base bytestring containers primitive text transformers vector
        ];
-       jailbreak = true;
        description = "Composable, streaming, and efficient left folds";
        license = stdenv.lib.licenses.bsd3;
      }) {};
@@ -48035,7 +48031,6 @@ self: {
        testDepends = [
          base QuickCheck test-framework test-framework-quickcheck2 vector
        ];
-       jailbreak = true;
        homepage = "https://github.com/RaphaelJ/friday";
        description = "A functional image processing library for Haskell";
        license = stdenv.lib.licenses.gpl3;
@@ -69285,7 +69280,6 @@ self: {
        version = "0.1.2.1";
        sha256 = "0xh6yvv7jyahzrqihc13g1nlv81v0mzxvaxib5fcyr1njwbcwv59";
        buildDepends = [ base deepseq primitive vector ];
-       jailbreak = true;
        homepage = "http://github.com/ekmett/hybrid-vectors";
        description = "Hybrid vectors e.g. Mixed Boxed/Unboxed vectors";
        license = stdenv.lib.licenses.bsd3;
@@ -71637,7 +71631,6 @@ self: {
          transformers vector zlib zlib-bindings
        ];
        configureFlags = [ "-fnointeractivetests" ];
-       jailbreak = true;
        description = "Simple, composable, and easy-to-use stream I/O";
        license = stdenv.lib.licenses.bsd3;
      }) {};
@@ -76631,7 +76624,6 @@ self: {
          test-framework-quickcheck2 test-framework-th text transformers
          unordered-containers vector
        ];
-       jailbreak = true;
        homepage = "http://github.com/ekmett/lens/";
        description = "Lenses, Folds and Traversals";
        license = stdenv.lib.licenses.bsd3;
@@ -81413,7 +81405,6 @@ self: {
        sha256 = "0i45k524z4hf43dab9dgis3ggcswjm0chlxqfc2rqh581gx85sgm";
        buildDepends = [ base deepseq loop primitive vector ];
        testDepends = [ base QuickCheck tasty tasty-quickcheck ];
-       jailbreak = true;
        description = "A native implementation of matrix operations";
        license = stdenv.lib.licenses.bsd3;
      }) {};
@@ -81611,7 +81602,6 @@ self: {
        buildDepends = [
          base containers hakaru hmatrix mwc-random primitive statistics
        ];
-       jailbreak = true;
        description = "Combinators for MCMC sampling";
        license = stdenv.lib.licenses.bsd3;
        hydraPlatforms = stdenv.lib.platforms.none;
@@ -87915,7 +87905,6 @@ self: {
        version = "0.3.7";
        sha256 = "147dbq19n18ixfz6bhx9yi9ppr9j3wnc5dfz8kx5gwihy64b8l1b";
        buildDepends = [ base primitive vector ];
-       jailbreak = true;
        description = "Various iterative algorithms for optimization of nonlinear functions";
        license = "GPL";
      }) {};
@@ -91213,7 +91202,6 @@ self: {
        sha256 = "0jflsspld5gfgcg2q9zmxqfyqdcdbld5d7vqfkr3ckgnwxx0kx61";
        buildDepends = [ base primitive random time ];
        testDepends = [ base doctest ];
-       jailbreak = true;
        homepage = "http://github.com/cchalmers/pcg-random";
        description = "Haskell bindings to the PCG random number generator";
        license = stdenv.lib.licenses.bsd3;
@@ -95141,6 +95129,21 @@ self: {
      }) {};
 
   "primitive" = callPackage
+    ({ mkDerivation, base, ghc-prim }:
+     mkDerivation {
+       pname = "primitive";
+       version = "0.5.4.0";
+       revision = "1";
+       sha256 = "05gdgj383xdrdkhxh26imlvs8ji0z28ny38ms9snpvv5i8l2lg10";
+       editedCabalFile = "df0a129c168c61a06a02123898de081b1d0b254cce6d7ab24b8f43ec37baef9e";
+       buildDepends = [ base ghc-prim ];
+       testDepends = [ base ghc-prim ];
+       homepage = "https://github.com/haskell/primitive";
+       description = "Primitive memory-related operations";
+       license = stdenv.lib.licenses.bsd3;
+     }) {};
+
+  "primitive_0_6" = callPackage
     ({ mkDerivation, base, ghc-prim, transformers }:
      mkDerivation {
        pname = "primitive";
@@ -100041,7 +100044,6 @@ self: {
          base bytestring containers directory filepath primitive repa-array
          repa-eval repa-stream text vector
        ];
-       jailbreak = true;
        homepage = "http://repa.ouroborus.net";
        description = "Data-parallel data flows";
        license = stdenv.lib.licenses.bsd3;
@@ -104894,7 +104896,6 @@ self: {
        sha256 = "1amfcnh3jrb54zpl6vrdmngqvmjiczzinhq3r9gx9hb1r635v04x";
        editedCabalFile = "e0b52289bb67a211186ecaa0f45275870e792430d71929cf4f1a66f29da071a4";
        buildDepends = [ base bytestring entropy primitive ];
-       jailbreak = true;
        homepage = "https://github.com/philopon/sfmt-hs";
        description = "SIMD-oriented Fast Mersenne Twister(SFMT) binding";
        license = stdenv.lib.licenses.bsd3;
@@ -105787,7 +105788,6 @@ self: {
        version = "0.1.0.1";
        sha256 = "0rmp715k7k41h7nnfg3ik28pf602jvh5wb23yzbpz0j8vkfysn8m";
        buildDepends = [ base ghc-prim primitive vector ];
-       jailbreak = true;
        homepage = "http://github.com/mikeizbicki/simd";
        description = "simple interface to GHC's SIMD instructions";
        license = stdenv.lib.licenses.bsd3;
@@ -110375,7 +110375,6 @@ self: {
        buildDepends = [
          base math-functions mwc-random primitive statistics
        ];
-       jailbreak = true;
        homepage = "https://github.com/srijs/statistics-hypergeometric-genvar";
        description = "Random variate generation from hypergeometric distributions";
        license = stdenv.lib.licenses.mit;
@@ -111650,7 +111649,6 @@ self: {
          QuickCheck semigroups tasty tasty-quickcheck tasty-th
          unordered-containers
        ];
-       jailbreak = true;
        homepage = "http://github.com/ekmett/structures";
        description = "\"Advanced\" Data Structures";
        license = stdenv.lib.licenses.bsd3;
@@ -122085,7 +122083,6 @@ self: {
        version = "0.10.9.3";
        sha256 = "08mlg0v7an6mm04skvxrgfndab0wikfs4glv7jj8ylxwc8959kdx";
        buildDepends = [ base deepseq ghc-prim primitive ];
-       jailbreak = true;
        homepage = "https://github.com/haskell/vector";
        description = "Efficient Arrays";
        license = stdenv.lib.licenses.bsd3;
@@ -122122,7 +122119,6 @@ self: {
        isExecutable = true;
        buildDepends = [ base bytestring mtl mwc-random primitive vector ];
        testDepends = [ base bytestring containers QuickCheck vector ];
-       jailbreak = true;
        homepage = "http://code.haskell.org/~dolio/";
        description = "Efficient algorithms for vector arrays";
        license = stdenv.lib.licenses.bsd3;
@@ -122233,7 +122229,6 @@ self: {
        sha256 = "0rfvr86yiwp4wb9qjggbbacmgkfj6xrk6h7xb4xmhmk88slvifm0";
        buildDepends = [ base primitive storable-complex vector ];
        extraLibraries = [ fftw3 ];
-       jailbreak = true;
        homepage = "http://hackage.haskell.org/package/vector-fftw";
        description = "A binding to the fftw library for one-dimensional vectors";
        license = stdenv.lib.licenses.bsd3;
@@ -124431,7 +124426,6 @@ self: {
          base bytestring primitive text types-compat unordered-containers
        ];
        testDepends = [ base doctest ];
-       jailbreak = true;
        homepage = "https://github.com/philopon/web-routing";
        description = "simple routing library";
        license = stdenv.lib.licenses.mit;
@@ -127790,7 +127784,6 @@ self: {
          base deepseq fixed-vector ghc-prim missing-foreign primitive
          template-haskell
        ];
-       jailbreak = true;
        description = "Yet another array library";
        license = stdenv.lib.licenses.mit;
      }) {};
