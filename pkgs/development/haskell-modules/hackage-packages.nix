@@ -98230,7 +98230,9 @@ self: {
      mkDerivation {
        pname = "pred-trie";
        version = "0.0.10";
+       revision = "1";
        sha256 = "0kjifpaj7by1h9x17j2pfpvx5200s905n4hzcqdgswl28fbp83aa";
+       editedCabalFile = "fc3f5f2ed8de7e5df119507504da00b7c056306b1abe3bd5291dfd48cd6c9083";
        buildDepends = [ base bifunctors semigroups ];
        testDepends = [ base hspec QuickCheck quickcheck-instances ];
        description = "Predicative tries";
