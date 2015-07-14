@@ -1,8 +1,7 @@
-{ lib, custom, ... }:
+{ lib, ... }:
 
 {
   config = {
     _module.args.custom = true;
-    enable = custom;
   };
 }
