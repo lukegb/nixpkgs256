@@ -54313,7 +54313,7 @@ self: {
          yesod-static
        ];
        buildTools = [
-         curl git gnupg openssh perl rsync wget which
+         bup curl git gnupg lsof openssh perl rsync wget which
        ];
        configureFlags = [ "-fassistant" "-fproduction" ];
        preConfigure = "export HOME=$TEMPDIR";
