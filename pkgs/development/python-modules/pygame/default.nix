@@ -16,6 +16,9 @@ buildPythonPackage rec {
     smpeg portmidi libX11
   ];
 
+  # http://ubuntuforums.org/showthread.php?t=1960262
+  disabled = isPy3k;
+
   # Tests fail because of no audio device and display.
   doCheck = false;
 
