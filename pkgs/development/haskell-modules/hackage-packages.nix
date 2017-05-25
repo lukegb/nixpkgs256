@@ -171519,8 +171519,8 @@ self: {
     ({ mkDerivation, base, pandoc, process }:
      mkDerivation {
        pname = "snipcheck";
-       version = "0.1.0.0";
-       sha256 = "0v44p82sn9kaflr3sa1jk0wlmxwl49zj709p8rjyxfk0hxq9g40k";
+       version = "0.1.0.1";
+       sha256 = "1kc3yzah4xss479lhzyb083qm0sfnkix7h03pd4da35i1q30k0w0";
        libraryHaskellDepends = [ base pandoc process ];
        homepage = "https://github.com/nmattia/snipcheck#readme";
        description = "Markdown tester";
@@ -177204,8 +177204,8 @@ self: {
      }:
      mkDerivation {
        pname = "stutter";
-       version = "0.1.0.0";
-       sha256 = "04fal5j1mdgpn5w4vh4gw4jb20j8jh3clsiz82llc392h5c8w0x3";
+       version = "0.1.0.1";
+       sha256 = "1s3bwwylbf7mcjzpnl8681aaw92q8kcyp074gns5cazsi0slfzl4";
        isLibrary = true;
        isExecutable = true;
        libraryHaskellDepends = [
