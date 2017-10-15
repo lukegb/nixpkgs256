@@ -1,25 +1,28 @@
+{ version
+, srcName
+, sha256
+}:
+
 { stdenv
 , lib
 , requireFile
 , cudatoolkit
-, fetchurl
 }:
 
 stdenv.mkDerivation rec {
-  version = "7.0";
-  cudatoolkit_version = "9.0";
+  name = "cudatoolkit-${cudatoolkit.majorVersion}-cudnn-${version}";
 
-  name = "cudatoolkit-${cudatoolkit_version}-cudnn-${version}";
+  inherit version;
 
   src = requireFile rec {
-    name = "cudnn-${cudatoolkit_version}-linux-x64-v7.tgz";
+    name = srcName;
+    inherit sha256;
     message = ''
       This nix expression requires that ${name} is already part of the store.
       Register yourself to NVIDIA Accelerated Computing Developer Program, retrieve the cuDNN library
       at https://developer.nvidia.com/cudnn, and run the following command in the download directory:
       nix-prefetch-url file://${name}
     '';
-    sha256 = "1ld5x819vya6p2ppmr7i3lz9ac2y81kssgbzgd0lsign7r2qjapc";
   };
 
   installPhase = ''
@@ -37,6 +40,11 @@ stdenv.mkDerivation rec {
   propagatedBuildInputs = [
     cudatoolkit
   ];
+
+  passthru = {
+    inherit cudatoolkit;
+    majorVersion = lib.head (lib.splitString "." version);
+  };
 
   meta = with stdenv.lib; {
     description = "NVIDIA CUDA Deep Neural Network library (cuDNN)";
