@@ -59113,7 +59113,6 @@ self: {
        description = "Cryptol: The Language of Cryptography";
        license = stdenv.lib.licenses.bsd3;
        hydraPlatforms = stdenv.lib.platforms.none;
-       broken = true;
      }) {};
 
   "cryptonite" = callPackage
