@@ -245,12 +245,12 @@
       melpaBuild {
         pname = "abs-mode";
         ename = "abs-mode";
-        version = "20190326.1002";
+        version = "20190404.1604";
         src = fetchFromGitHub {
           owner = "abstools";
           repo = "abs-mode";
-          rev = "a9a512992f681669dc59fe9ca86f12b9688b5454";
-          sha256 = "0v6d7cxnj4mil7c7y4m1csiznl6rmzxg9snwhhv6wdqfw112kn8j";
+          rev = "31fb36f9206203062b8c618fef6ad484e44af226";
+          sha256 = "0h0zsjqhjm18ppmaqv2kn4q1mchc1igcz80zwz8523n2w2gk9bri";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/aabccc4061e7764069796e12ee9688b67651cf70/recipes/abs-mode";
@@ -437,12 +437,12 @@
       melpaBuild {
         pname = "ac-dcd";
         ename = "ac-dcd";
-        version = "20190326.1245";
+        version = "20190425.207";
         src = fetchFromGitHub {
           owner = "atilaneves";
           repo = "ac-dcd";
-          rev = "143be7d67eeb03929f01fc04ee79db8f18f35604";
-          sha256 = "1xms02m8r5n2glzrw6kp5jdnqkar46g8kpq46sg5m1x61q9ny9iq";
+          rev = "9d444523ffa92a763ea8f532b8001829a51a2557";
+          sha256 = "1fkpvr7mix9wvhd6pgbcj6mrmhrffvlh5sp8wp5m48j0qc3wx7mi";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/64142a4b14531409f45f02a8053ed8948f48221d/recipes/ac-dcd";
@@ -924,12 +924,12 @@
       melpaBuild {
         pname = "ac-php";
         ename = "ac-php";
-        version = "20190406.716";
+        version = "20190423.1922";
         src = fetchFromGitHub {
           owner = "xcwen";
           repo = "ac-php";
-          rev = "bd5aa196a4ece8fd5f606fdbf0b27a61d5dbd4dd";
-          sha256 = "1apbsa63rvnf0jczrpvn9jxvgam8sn2lhzlxapn9b6pwgivlps4x";
+          rev = "6069c9bdf755384b6cda0ca70fc19cf951f08b3b";
+          sha256 = "1znjx2g5004w4f8hmm4gbdjrij2zmmf5ng18ld0pm2lgb3y3cib4";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/ac283f1b65c3ba6278e9d3236e5a19734e42b123/recipes/ac-php";
@@ -950,23 +950,24 @@
                                , melpaBuild
                                , php-mode
                                , popup
-                               , s }:
+                               , s
+                               , xcscope }:
       melpaBuild {
         pname = "ac-php-core";
         ename = "ac-php-core";
-        version = "20190406.1615";
+        version = "20190531.2322";
         src = fetchFromGitHub {
           owner = "xcwen";
           repo = "ac-php";
-          rev = "998313d7ebb775261b64a5347697d4926c75d3f1";
-          sha256 = "1lin8lsgmb31vn2rcry1bpmjgrwz4cjccdn7vyf96klw5a49a4wg";
+          rev = "19b34b56ebc0eaabf9b1f4a8ac6819bde9855d2b";
+          sha256 = "02j0dwzbvi744ybdqwx8dan1ahl2yar7cw20n619vbmxn0r6pml2";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/ac283f1b65c3ba6278e9d3236e5a19734e42b123/recipes/ac-php-core";
           sha256 = "0vk3jsxb7dgk5a6pap3bdqkqwpszil0rck1c3y0wyxrlj2y1jcvn";
           name = "recipe";
         };
-        packageRequires = [ dash f php-mode popup s ];
+        packageRequires = [ dash f php-mode popup s xcscope ];
         meta = {
           homepage = "https://melpa.org/#/ac-php-core";
           license = lib.licenses.free;
@@ -1415,12 +1416,12 @@
       melpaBuild {
         pname = "ace-window";
         ename = "ace-window";
-        version = "20190326.242";
+        version = "20190527.651";
         src = fetchFromGitHub {
           owner = "abo-abo";
           repo = "ace-window";
-          rev = "301c762f2fe36737ada479d9037776b1ec3741e3";
-          sha256 = "1d8jnpb6kxvv5rfmprgfpfv3vs537pwj0y1g597yx6xdl0ilan3m";
+          rev = "138a80cbc4e9ed17d3a085a3687f5223a142a9a3";
+          sha256 = "1b9b5zjm7lkdnj3zrk9sh271jdx96wd267774781dlf29i8mgm9q";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/42fe131d3c2ea498e4df30ba539a6b91c00f5b07/recipes/ace-window";
@@ -1509,9 +1510,11 @@
           license = lib.licenses.free;
         };
       }) {};
-    activity-watch-mode = callPackage ({ emacs
+    activity-watch-mode = callPackage ({ cl
+                                       , emacs
                                        , fetchFromGitHub
                                        , fetchurl
+                                       , json ? null
                                        , lib
                                        , melpaBuild
                                        , projectile
@@ -1519,19 +1522,19 @@
       melpaBuild {
         pname = "activity-watch-mode";
         ename = "activity-watch-mode";
-        version = "20181228.34";
+        version = "20190423.829";
         src = fetchFromGitHub {
           owner = "pauldub";
           repo = "activity-watch-mode";
-          rev = "27a0841b32dfd2b691a1dcf3a4a50d74660676b1";
-          sha256 = "1hfmll3g33529pshzvh2gxqr0h53p1v68wq0zlq2h2wfml89bzr9";
+          rev = "c2ad321952524d88dd34842a6989b6e2d8acb646";
+          sha256 = "1fan25w5zb33i8mbd06iwz8vjac0alcv1r73h9hyzdkn8ivl6k3s";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/9780c413da8001651191fb8f9708fe9691d714cf/recipes/activity-watch-mode";
           sha256 = "0k0ai6658gb43c4ylrq66zqzrfh6ksvkf0kxj2qx8a5a1aw9bd4d";
           name = "recipe";
         };
-        packageRequires = [ emacs projectile request ];
+        packageRequires = [ cl emacs json projectile request ];
         meta = {
           homepage = "https://melpa.org/#/activity-watch-mode";
           license = lib.licenses.free;
@@ -1899,6 +1902,32 @@
           license = lib.licenses.free;
         };
       }) {};
+    aio = callPackage ({ emacs
+                       , fetchFromGitHub
+                       , fetchurl
+                       , lib
+                       , melpaBuild }:
+      melpaBuild {
+        pname = "aio";
+        ename = "aio";
+        version = "20190601.53";
+        src = fetchFromGitHub {
+          owner = "skeeto";
+          repo = "emacs-aio";
+          rev = "0e8a18f1bbb5f7be0f88d8e02ef13494736d63bc";
+          sha256 = "1aikvka4s97p5s26vclrnamgj8agx1j8ls6q3x7mxf8mhpv4ghqz";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/95744cc13e7ac8d9acd794004d951f62e5880fa4/recipes/aio";
+          sha256 = "0sd8g2w4n9r2ndmp353v89xvky8043vmd92v2ggbl45chhpjl5zw";
+          name = "recipe";
+        };
+        packageRequires = [ emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/aio";
+          license = lib.licenses.free;
+        };
+      }) {};
     airline-themes = callPackage ({ fetchFromGitHub
                                   , fetchurl
                                   , lib
@@ -2073,12 +2102,12 @@
       melpaBuild {
         pname = "alect-themes";
         ename = "alect-themes";
-        version = "20190203.1312";
+        version = "20190506.740";
         src = fetchFromGitHub {
           owner = "alezost";
           repo = "alect-themes";
-          rev = "588eb9ef66c319705a4d94003eacd90ad9de29c2";
-          sha256 = "16ycqbd8g1gv8y5qk0j1q2ka4lfbgqpcdfa0mshjmfnw0kjvyshc";
+          rev = "da7305075d292cc1909bf26dc5634bc3cc8d2603";
+          sha256 = "06nsfmydlcdqi4fp3nn6yz4xys38f3q196pf3bmmdqgg7pbcm259";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/84c25a290ae4bcc4674434c83c66ae128e4c4282/recipes/alect-themes";
@@ -2289,12 +2318,12 @@
       melpaBuild {
         pname = "all-the-icons-ivy";
         ename = "all-the-icons-ivy";
-        version = "20190114.49";
+        version = "20190508.1103";
         src = fetchFromGitHub {
           owner = "asok";
           repo = "all-the-icons-ivy";
-          rev = "5d9c6bd5e6484398dd596663d0afe4be730f6f9f";
-          sha256 = "1d5jw9afpcs8g274fxd6zapxdg5wy096xv99y7r9ykbkfbfl6wz5";
+          rev = "babea626db20773de4c408acb2788e2b9c8277e3";
+          sha256 = "03fssygwia1gv35y6mzifnkg5cb4klaq240jfqmyfji9jq95jzrd";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/9496e6bb6f03f35444fb204860bc50e5e1b36214/recipes/all-the-icons-ivy";
@@ -2304,6 +2333,32 @@
         packageRequires = [ all-the-icons emacs ivy ];
         meta = {
           homepage = "https://melpa.org/#/all-the-icons-ivy";
+          license = lib.licenses.free;
+        };
+      }) {};
+    almost-mono-themes = callPackage ({ emacs
+                                      , fetchFromGitHub
+                                      , fetchurl
+                                      , lib
+                                      , melpaBuild }:
+      melpaBuild {
+        pname = "almost-mono-themes";
+        ename = "almost-mono-themes";
+        version = "20190526.2354";
+        src = fetchFromGitHub {
+          owner = "cryon";
+          repo = "almost-mono-themes";
+          rev = "c3a85c1a665530a5d830665969725cdba8eceb75";
+          sha256 = "034k32xkr5ma415hlkbl35z0jxc4sa1inf87hg3y6lrlfl83fyjh";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/71ca87a0dd28f911dd988e1c208896b1ec5bfcc7/recipes/almost-mono-themes";
+          sha256 = "1lv7c63lii8463mmsmxnldkwark2c6n46j9zvf990dhacwl4q1mg";
+          name = "recipe";
+        };
+        packageRequires = [ emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/almost-mono-themes";
           license = lib.licenses.free;
         };
       }) {};
@@ -2349,6 +2404,32 @@
           license = lib.licenses.free;
         };
       }) {};
+    ameba = callPackage ({ emacs
+                         , fetchFromGitHub
+                         , fetchurl
+                         , lib
+                         , melpaBuild }:
+      melpaBuild {
+        pname = "ameba";
+        ename = "ameba";
+        version = "20190503.513";
+        src = fetchFromGitHub {
+          owner = "veelenga";
+          repo = "ameba.el";
+          rev = "76258a17e9ac6dee05469740938920dc3b7a0bb9";
+          sha256 = "1crs6qq74krib1mi0z03d0r5xh0k3sf6j57g6s68v1x69zi9vc0a";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/3d31485fd7de5ebb97daccf3e28d51f320d4f8cd/recipes/ameba";
+          sha256 = "0500r0yihd208zc8cvdqgfn58a7mrhfnb0lqy509b4k0i8y0v5mq";
+          name = "recipe";
+        };
+        packageRequires = [ emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/ameba";
+          license = lib.licenses.free;
+        };
+      }) {};
     ammonite-term-repl = callPackage ({ emacs
                                       , fetchFromGitHub
                                       , fetchurl
@@ -2359,12 +2440,12 @@
       melpaBuild {
         pname = "ammonite-term-repl";
         ename = "ammonite-term-repl";
-        version = "20190228.2316";
+        version = "20190511.1712";
         src = fetchFromGitHub {
           owner = "zwild";
           repo = "ammonite-term-repl";
-          rev = "c5c1f6e2491282983cf55573b48a3e8de06aaae5";
-          sha256 = "061qvm6jqydsv7bgwcbaxh1d8ck3nab1szlql0ass1hsak6g028i";
+          rev = "e8fcb22099d58c8c2becff0c66a87acf46dab132";
+          sha256 = "05drkc8dz89i8j8y9smwz7yz0vhbg33cxb6bs1lh1mmhyw3kq9jp";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/cf0ece0efb1fcf0ea7364df0d35fca69862f5e9a/recipes/ammonite-term-repl";
@@ -2461,12 +2542,12 @@
       melpaBuild {
         pname = "amx";
         ename = "amx";
-        version = "20181011.1551";
+        version = "20190418.2030";
         src = fetchFromGitHub {
           owner = "DarwinAwardWinner";
           repo = "amx";
-          rev = "4b08edb34c4d9c807ef1a820a629cda15e2347a0";
-          sha256 = "1vs9hrldg3amxv61m2gpph8fdjidsa7x17djxx23r7px5mhkwqgn";
+          rev = "b46e77d8ef9d1edf225e67055001f7e85048f842";
+          sha256 = "0hrgq6kmfqx21y0dpvhwd82rap75lnn2lzlhria893yvqc7phzn5";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/c55bfad05343b2b0f3150fd2b4adb07a1768c1c0/recipes/amx";
@@ -2531,6 +2612,32 @@
         packageRequires = [];
         meta = {
           homepage = "https://melpa.org/#/anaphora";
+          license = lib.licenses.free;
+        };
+      }) {};
+    android-env = callPackage ({ emacs
+                               , fetchFromGitHub
+                               , fetchurl
+                               , lib
+                               , melpaBuild }:
+      melpaBuild {
+        pname = "android-env";
+        ename = "android-env";
+        version = "20190513.622";
+        src = fetchFromGitHub {
+          owner = "fernando-jascovich";
+          repo = "android-env.el";
+          rev = "e89361c53304f0db1120b031876b9a7ff992b8fb";
+          sha256 = "1qrjxg5bb2vg50cnmf8ifn3fs5vg55l2zydnx4j6yk7acicvj94m";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/570ad0e94736d9fd16f3909bcfa928a9153ea703/recipes/android-env";
+          sha256 = "1gfxrfg42rn2rzh5fr4w6h8ngczhl56jghfgrffz9x8wcxxmqgpr";
+          name = "recipe";
+        };
+        packageRequires = [ emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/android-env";
           license = lib.licenses.free;
         };
       }) {};
@@ -2701,12 +2808,12 @@
       melpaBuild {
         pname = "annotate";
         ename = "annotate";
-        version = "20171110.2336";
+        version = "20190519.6";
         src = fetchFromGitHub {
           owner = "bastibe";
           repo = "annotate.el";
-          rev = "dedbd9e5d5286f1ca8ad73e489d408a20f06156c";
-          sha256 = "12s5jc1i78x90s34ijljd75v1z6sisfrpix852gcisb9lpibbpz7";
+          rev = "09d0cd89e458779ca375ac28bc664ee2e20db530";
+          sha256 = "141pqfrrzbqaxxcr6m6ri9r6k1mg5i3cv8v2kili365cypnjdg1y";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/3aae88b8e3b080501195d291012deab31aaf35f7/recipes/annotate";
@@ -3059,12 +3166,12 @@
       melpaBuild {
         pname = "apache-mode";
         ename = "apache-mode";
-        version = "20180723.2051";
+        version = "20190521.2013";
         src = fetchFromGitHub {
           owner = "emacs-php";
           repo = "apache-mode";
-          rev = "d2ac57942f852a727db4fc73004e1e8f046cb657";
-          sha256 = "1srlkqa2bq2p1nyh6r7f3b2754dqlgw28h0wbafmdlfk12jc8xy3";
+          rev = "354f9302a8d805ac80d846adcd1cef10830b3d51";
+          sha256 = "1grs2x51k8pa6sgfa82s5pwwdfv7zw46ccw0zvd2rvzbhpq21p2z";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/eb13cb0dba1696cc51132cd1ff723fa17f892a7c/recipes/apache-mode";
@@ -3211,12 +3318,12 @@
       melpaBuild {
         pname = "aproject";
         ename = "aproject";
-        version = "20150605.206";
+        version = "20190530.2013";
         src = fetchFromGitHub {
           owner = "vietor";
           repo = "aproject";
-          rev = "3c7d23c341862dfd77fd0a64775df12ddb44ab54";
-          sha256 = "1wyz8jvdy4m0cn75mm3zvxagm2gl10q51479f91gnqv14b4rndfc";
+          rev = "702caf5392288dfd821b1e744fef0bb4fd9f9281";
+          sha256 = "18n3gsghj7sxxd6kpp21b2p7qwv93giwyr1zfvgbs8pzsbc8i9rx";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/de10c48976352f273e8363c2f6fa60602ee86c9b/recipes/aproject";
@@ -3628,12 +3735,12 @@
       melpaBuild {
         pname = "async";
         ename = "async";
-        version = "20181223.2054";
+        version = "20190502.2356";
         src = fetchFromGitHub {
           owner = "jwiegley";
           repo = "emacs-async";
-          rev = "81dc034572e963550c5403a2b3c28047e46b4029";
-          sha256 = "04lxfpdfvbh67cv9i3j7jya56lv3q97qp5b75zfy1k4dzqhjzfpz";
+          rev = "bd68cc1ab1ac6af890e250bdaa12ffb1cb9649be";
+          sha256 = "02n46dqbpdjlj65s1aka6ky49rgv2rpn06lzpfxwxl7kkzclc5f8";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/855ea20024b606314f8590129259747cac0bcc97/recipes/async";
@@ -3731,12 +3838,12 @@
       melpaBuild {
         pname = "atom-one-dark-theme";
         ename = "atom-one-dark-theme";
-        version = "20190107.821";
+        version = "20190605.946";
         src = fetchFromGitHub {
           owner = "jonathanchu";
           repo = "atom-one-dark-theme";
-          rev = "8714ebcb8f35a4a07fa98666eee2727f860da53a";
-          sha256 = "1z2w3szxwvgzqlg8zbdaw3jancyg421zawcgc317dyx7dryrpb5j";
+          rev = "bbad275cd51dcee14c42be647b15c39ffb26aac0";
+          sha256 = "01df7z5mkpvl6lvcz0jn4jyvs2q94mszviqaxvc65wswrvxa05di";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/3ba1c4625c9603372746a6c2edb69d65f0ef79f5/recipes/atom-one-dark-theme";
@@ -3946,12 +4053,12 @@
       melpaBuild {
         pname = "auth-source-pass";
         ename = "auth-source-pass";
-        version = "20190113.2049";
+        version = "20190528.1259";
         src = fetchFromGitHub {
           owner = "DamienCassou";
           repo = "auth-password-store";
-          rev = "e572c7a5a63710ddd2f979a83a4e16d248dc65c6";
-          sha256 = "1127rdyyl77yvr6gb2daa11hfbz145iw5bm6dwzd1f82qyfa58iv";
+          rev = "4b8e5e2d35ac3de1933e6ea55b3d59f181f4568f";
+          sha256 = "017jlxvzg31wmxsp04y71fnk80qgwbigsdp2z35y94xqcfnpij3k";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/5e268441634a6e58a00e577d6e2292fa226c11b8/recipes/auth-source-pass";
@@ -4599,16 +4706,16 @@
       melpaBuild {
         pname = "auto-rename-tag";
         ename = "auto-rename-tag";
-        version = "20181215.2324";
+        version = "20190524.2328";
         src = fetchFromGitHub {
-          owner = "jcs090218";
+          owner = "elpa-host";
           repo = "auto-rename-tag";
-          rev = "00080e323addaaca560842feb87ca688e7a3d9b6";
-          sha256 = "1pksqhfw3np7lkw0xjhpsq3zv3zbxmq3561g77n2c503qyzjpmx8";
+          rev = "4bd41b3107d3971c9533f9d0c8718c299669cb78";
+          sha256 = "1g6kllnl625h6vmnps15a7ivpxq3k6s4vdxj50dj2i76g19wi2cn";
         };
         recipe = fetchurl {
-          url = "https://raw.githubusercontent.com/milkypostman/melpa/edf44f990306d9edba7054cb8f530208e53d69bc/recipes/auto-rename-tag";
-          sha256 = "058fn84sw15kdyxgnjzdi4lq6s9xg63cw8vzparh6km3xf2pqw0x";
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/ec27ae185c0308c445e461dc84f398483ca08c5a/recipes/auto-rename-tag";
+          sha256 = "0ysm559b2p2v2v39cssx5cviy2qb78cjvhmy76hih09qimg2azrz";
           name = "recipe";
         };
         packageRequires = [ emacs ];
@@ -5069,12 +5176,12 @@
       melpaBuild {
         pname = "avy";
         ename = "avy";
-        version = "20190404.155";
+        version = "20190520.247";
         src = fetchFromGitHub {
           owner = "abo-abo";
           repo = "avy";
-          rev = "4d52b5cb7e1c565ca8dfe9c47b54330fd1a395bc";
-          sha256 = "13226jg9ndlnlvy73847rinn8wpx94jw42cj3pp84qplys9zfr2y";
+          rev = "f91ae613a86187c8ca75e86f22e3f5ac9958399c";
+          sha256 = "0kkglpk7x2hps176yzymp112fgmxng1r3pfbb48hh9ivsbmzykl7";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/77fac7a702d4086fb860514e377037acedc60412/recipes/avy";
@@ -5179,12 +5286,12 @@
       melpaBuild {
         pname = "avy-zap";
         ename = "avy-zap";
-        version = "20160921.1444";
+        version = "20190411.2020";
         src = fetchFromGitHub {
           owner = "cute-jumper";
           repo = "avy-zap";
-          rev = "6081738668ab726099ce1c711c580d9745dfaede";
-          sha256 = "0byanv32kxsd1lzvyq82xmyfx4drx5j5i10whyyq8a5hhvrpg1qy";
+          rev = "f1089c96b290225032a09c14e87568958ac93438";
+          sha256 = "14ihz0bj1grpy25l5mapcmfjxw2pvcmkxi53vc2db73di8panv3p";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/10a2a57c78ac1d8ab621031caa21e8574daeb9a0/recipes/avy-zap";
@@ -5233,12 +5340,12 @@
       melpaBuild {
         pname = "aws-snippets";
         ename = "aws-snippets";
-        version = "20180410.845";
+        version = "20190207.247";
         src = fetchFromGitHub {
           owner = "baron42bba";
           repo = "aws-snippets";
-          rev = "a2ebae582a8c8a5f5f16dbc42ecd2ded9d70fca8";
-          sha256 = "08mbi5g321n4ir7a7ggxmh7qpl8pr06pg4rcsk8pklylvkf89k2w";
+          rev = "9cb1edaaa86609b51a7fbf39ec643cc5ae80eaa1";
+          sha256 = "1rzfzb19h5d0ikysxi0xcbyvv733kdmcmydpc7wwq9qkb31wck56";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/485aa401a6a14cd4a916474d9a7df12cdf45d591/recipes/aws-snippets";
@@ -5629,12 +5736,12 @@
       melpaBuild {
         pname = "bart-mode";
         ename = "bart-mode";
-        version = "20180131.1829";
+        version = "20190601.304";
         src = fetchFromGitHub {
           owner = "mschuldt";
           repo = "bart-mode";
-          rev = "f6b82f0df2e2b863be7b9383a22413a2fc77f9e0";
-          sha256 = "09z1fk5wbdlqps1102l9fcccz4vb0wcxbbrc4w2r2xrphwjxy6wc";
+          rev = "f70b6c42452e47c0c6b3ebd4c90e555a9bedeec7";
+          sha256 = "0s47ijlnspndia6f1116g6nr6hnirmba6fkvdcvw4qm7mhn5xrc9";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/8f9cb09c07cb9fdef15de3e8dbfb6725d97dff6f/recipes/bart-mode";
@@ -5654,12 +5761,12 @@
       melpaBuild {
         pname = "base16-theme";
         ename = "base16-theme";
-        version = "20190329.1706";
+        version = "20190603.1342";
         src = fetchFromGitHub {
           owner = "belak";
           repo = "base16-emacs";
-          rev = "053c9da5ad0ecbac5652bcfbf3b5d1badb9ab272";
-          sha256 = "1nhirkx4ww9spqxkvdwbsf6lhj6a4ln5r0q6fjr2pdxnx7d02skp";
+          rev = "880646d8c574e3b4eecfa870e135fc564766c93d";
+          sha256 = "1kmnwbm1jgmrs6jdc3mlmx6ga9dzhiqpqa8a9js6ws4rdl2iz7dr";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/30862f6be74882cfb57fb031f7318d3fd15551e3/recipes/base16-theme";
@@ -5679,12 +5786,12 @@
       melpaBuild {
         pname = "bash-completion";
         ename = "bash-completion";
-        version = "20180519.920";
+        version = "20190516.1154";
         src = fetchFromGitHub {
           owner = "szermatt";
           repo = "emacs-bash-completion";
-          rev = "fbdc78b8770833752ac4bda28e2c3ea764bf8e76";
-          sha256 = "1ihmj2nx8sr4cfx03xrpmiqjljri6wv5ib8rgnl8ip42nqhv2g6c";
+          rev = "61592a1ce11efdff1d18bb7675c651a8f914c10d";
+          sha256 = "09chkvcwy12h24wlb92hjyanrsfc1nc735h8bpi0ffy1i8lxmlfm";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/8b528544841995045fb1f8344aaaa38946bb3915/recipes/bash-completion";
@@ -5802,6 +5909,50 @@
           license = lib.licenses.free;
         };
       }) {};
+    battle-haxe = callPackage ({ async
+                               , cl-lib ? null
+                               , company
+                               , dash
+                               , dash-functional
+                               , emacs
+                               , f
+                               , fetchFromGitHub
+                               , fetchurl
+                               , helm
+                               , lib
+                               , melpaBuild
+                               , s }:
+      melpaBuild {
+        pname = "battle-haxe";
+        ename = "battle-haxe";
+        version = "20190421.1924";
+        src = fetchFromGitHub {
+          owner = "AlonTzarafi";
+          repo = "battle-haxe";
+          rev = "c25894ef8a148b568922e5c9a5c90c52c5de5e3c";
+          sha256 = "0zlrrxqj95kn4pw8qh8xhldikzfbja61lvjcy7xxhsv5nvgrzc9j";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/75781ee881a8f3215ab40d47273c8a9d1fed7949/recipes/battle-haxe";
+          sha256 = "02x7hchk3jninas4mybn98m09wn1bfqqdjfq45b6rgw1am6mvvwz";
+          name = "recipe";
+        };
+        packageRequires = [
+          async
+          cl-lib
+          company
+          dash
+          dash-functional
+          emacs
+          f
+          helm
+          s
+        ];
+        meta = {
+          homepage = "https://melpa.org/#/battle-haxe";
+          license = lib.licenses.free;
+        };
+      }) {};
     bazel-mode = callPackage ({ emacs
                               , fetchFromGitHub
                               , fetchurl
@@ -5810,12 +5961,12 @@
       melpaBuild {
         pname = "bazel-mode";
         ename = "bazel-mode";
-        version = "20180222.2253";
+        version = "20190606.100";
         src = fetchFromGitHub {
           owner = "codesuki";
           repo = "bazel-mode";
-          rev = "b7aa14516feaed40ee4910eafa81db719de0fe56";
-          sha256 = "16yjxs62h8dm63nzc04i60bnbyhm2vrpvn98ap8rad6wib2ka3vj";
+          rev = "f07e75fc2dd97ba20e40806927409357aaad2496";
+          sha256 = "0grbvzqy4x6wh2951jsh5mmbhwbd6j5figqj7v9q5px5alprjqsl";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/3945f7eba7d5f248cace11a7946262ac2500b01a/recipes/bazel-mode";
@@ -5969,12 +6120,12 @@
       melpaBuild {
         pname = "bbdb-vcard";
         ename = "bbdb-vcard";
-        version = "20181005.319";
+        version = "20190410.1354";
         src = fetchFromGitHub {
           owner = "tohojo";
           repo = "bbdb-vcard";
-          rev = "3e8630a8c45add7b495d7ef290ba9f402b359489";
-          sha256 = "0f4ccbffp5j1jzgpqb26dgsb8k3aikzam21ilqfcq8ac4sl6l4g6";
+          rev = "853cbcd882be137a5488c70328c25f5982aca657";
+          sha256 = "0r8xcxvzalf5g12mqy6w7yv34nxd8n2wcqa5ib06nf40n162nrwg";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/dd5d9027c49beae89f78d2a30dfa4bd070dff1bd/recipes/bbdb-vcard";
@@ -6264,6 +6415,32 @@
         packageRequires = [];
         meta = {
           homepage = "https://melpa.org/#/better-defaults";
+          license = lib.licenses.free;
+        };
+      }) {};
+    better-jumper = callPackage ({ emacs
+                                 , fetchFromGitHub
+                                 , fetchurl
+                                 , lib
+                                 , melpaBuild }:
+      melpaBuild {
+        pname = "better-jumper";
+        ename = "better-jumper";
+        version = "20190510.947";
+        src = fetchFromGitHub {
+          owner = "gilbertw1";
+          repo = "better-jumper";
+          rev = "2c04d4bc09da88c5b8b276c87d3f9f56e517144e";
+          sha256 = "1gzmhgr17mvxj1qvcisfq74dbb2rsgzx2wrbjf36jrwfzx7sdjxw";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/b08970e3bd5d64e640158d98d7e3ab5031d82895/recipes/better-jumper";
+          sha256 = "0javbi799yijc3lb4dzkjwj4f4wxxrga9iixik544z98412ia8an";
+          name = "recipe";
+        };
+        packageRequires = [ emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/better-jumper";
           license = lib.licenses.free;
         };
       }) {};
@@ -6724,12 +6901,12 @@
       melpaBuild {
         pname = "bing-dict";
         ename = "bing-dict";
-        version = "20181110.1800";
+        version = "20190122.2102";
         src = fetchFromGitHub {
           owner = "cute-jumper";
           repo = "bing-dict.el";
-          rev = "51266b11bca22923c3a86bc101abf9145d1397d3";
-          sha256 = "0c6d1kmgf9gyrqqfxisdlaavb4rx5scnh7dgqswlmj2fqws3yvna";
+          rev = "7ac91fa718a5fb4620ccc13a53b1b82de8005ac8";
+          sha256 = "0swx68wmrlgqx9kp6jfzsfvi6v0r55cyal0p6b2xh1gj6iwa61ml";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/855ea20024b606314f8590129259747cac0bcc97/recipes/bing-dict";
@@ -6934,12 +7111,12 @@
       melpaBuild {
         pname = "blacken";
         ename = "blacken";
-        version = "20190301.605";
+        version = "20190521.141";
         src = fetchFromGitHub {
           owner = "proofit404";
           repo = "blacken";
-          rev = "17b48ee432d83517094635f8caaf2db1128d1db1";
-          sha256 = "04202qk6jsckvwc0zwg8513wgfjrnf33cbkv03k3vzwg6zhgmn9z";
+          rev = "1874018ae242176d0780cdcd0109e8f9a123a914";
+          sha256 = "1zgx7j4cp51r2cdlyf744jgfpid4lz7fwwjxbm6cvcp9hv57v7wz";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/69d9802996a338be937d61678f2cadf3497f6b85/recipes/blacken";
@@ -7149,12 +7326,12 @@
       melpaBuild {
         pname = "bm";
         ename = "bm";
-        version = "20181012.931";
+        version = "20190527.1410";
         src = fetchFromGitHub {
           owner = "joodland";
           repo = "bm";
-          rev = "b85d407b53e1d852c47fcea2a245a4e67e48c38a";
-          sha256 = "1ypa1971yh6g0kximqxiv90h1l3m6fprwza6l88gwgackhg9wiz0";
+          rev = "637dacf4cb9112fdfb949706a704dd53cbe79c7e";
+          sha256 = "180b3rc13asrmsdh7v405d54jkrininvaj52xhp71vw91ng51dkn";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/cae2ac3513e371a256be0f1a7468e38e686c2487/recipes/bm";
@@ -7206,12 +7383,12 @@
       melpaBuild {
         pname = "bnf-mode";
         ename = "bnf-mode";
-        version = "20190406.1326";
+        version = "20190514.347";
         src = fetchFromGitHub {
           owner = "sergeyklay";
           repo = "bnf-mode";
-          rev = "1dda3ef5f837959d007512d1278a02cf5babfe8e";
-          sha256 = "12y4f4r6rrl4gj0ibql1dj0h4j0z5k78lbxf51d06c2y1xk4xr4b";
+          rev = "2f217ecf76fa775da4b28de7dd2b615460d9f8ad";
+          sha256 = "17nhy9mwaji230d3dhi3d40wibqviapa5h60mlm20mc5b2vb0vyd";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/217bde4ccd2d68dc14b1bfee22fbc99cd4109952/recipes/bnf-mode";
@@ -7366,12 +7543,12 @@
       melpaBuild {
         pname = "boogie-friends";
         ename = "boogie-friends";
-        version = "20171024.1955";
+        version = "20190523.356";
         src = fetchFromGitHub {
           owner = "boogie-org";
           repo = "boogie-friends";
-          rev = "7fea709f13c6cb93e4ed672955484201ebe6c123";
-          sha256 = "1sfw59vd2ah054va5q52wf22cdrinv5m207prfzdqs9bsq1qfdac";
+          rev = "079df882503b7a9fb4cd270f3eca1cc8131b49a9";
+          sha256 = "0swiy4ixdn2ps0hm13dppnpq0yk30x58a19whn99nlfdy5fkwhi1";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/5bdd06b82d002677c046876642efe1dc01bc3e77/recipes/boogie-friends";
@@ -7421,12 +7598,12 @@
       melpaBuild {
         pname = "boon";
         ename = "boon";
-        version = "20181014.227";
+        version = "20190529.149";
         src = fetchFromGitHub {
           owner = "jyp";
           repo = "boon";
-          rev = "675719ec1f6608a690fc613214920ac3c0d350a3";
-          sha256 = "1h2mfvpsci60g7gwwwbb62n85sl1xvrmc1n2w3k8xvmszrmk05kq";
+          rev = "501adc6580a24a3dc59925ebcf31363ec2531cfa";
+          sha256 = "0wi6dvq25cd6594jwdiivm7as8j6mvr79982jk7jgk1r170yz9b0";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/091dcc3775ec2137cb61d66df4e72aca4900897a/recipes/boon";
@@ -7450,12 +7627,12 @@
       melpaBuild {
         pname = "borg";
         ename = "borg";
-        version = "20181227.946";
+        version = "20190505.348";
         src = fetchFromGitHub {
           owner = "emacscollective";
           repo = "borg";
-          rev = "5aad7edbaa8a37581af280db64f237619d6c8dc0";
-          sha256 = "16zxl0pmr8z3a2akhnh8g4sd1r7dag4g8p75niych272z0g96cll";
+          rev = "940af3d437b299ef81ce73da4e4ec8c2f52d7a79";
+          sha256 = "0lg2inxzfz6pcblynna4fyi5lxnmbrpl095d6574d0pnn22zdx5a";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/878ab90d444f3a1fd2c9f9068ca7b477e218f1da/recipes/borg";
@@ -8778,12 +8955,12 @@
       melpaBuild {
         pname = "cal-china-x";
         ename = "cal-china-x";
-        version = "20180211.1101";
+        version = "20190518.357";
         src = fetchFromGitHub {
           owner = "xwl";
           repo = "cal-china-x";
-          rev = "e9b309065829af3a9a0c526509bd64d9228fdced";
-          sha256 = "0wipcsr0dry2r9sw7lcz5hw16b5gpax7qr2nbdlcwj3j9axqipyg";
+          rev = "177f60e011606126f23c8ffed69458439f1c12e0";
+          sha256 = "1a0qdiihyc5qwz5j68hnpfp0fx3qbzgvzflrbfv072r7ldxzfi57";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/c1098d34012fa72f8c8c30d5f0f495fdbe1d3d65/recipes/cal-china-x";
@@ -8983,12 +9160,12 @@
       melpaBuild {
         pname = "call-graph";
         ename = "call-graph";
-        version = "20190116.2304";
+        version = "20190507.105";
         src = fetchFromGitHub {
           owner = "beacoder";
           repo = "call-graph";
-          rev = "641d600c3cdb002fd99bcf8040e9c4f372cd5de6";
-          sha256 = "0lbh2bhsj4xicyzcjnpp8794amaswc20ksh4qr7xcs6q8rgfpbbc";
+          rev = "495f192859c71e161f89aa14d530faf2df18139d";
+          sha256 = "0a2gn6a7f54j9x3qr3d2syrpwwxjbsdn41rzqp4jb64lmn4nv82m";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/a6acf099e2510c82b4b03e2f35051afc3d28af45/recipes/call-graph";
@@ -9061,12 +9238,12 @@
       melpaBuild {
         pname = "caml";
         ename = "caml";
-        version = "20190121.716";
+        version = "20190413.505";
         src = fetchFromGitHub {
           owner = "ocaml";
           repo = "caml-mode";
-          rev = "cd1142f1e6a9ad8d763688877ce76b2a7436d750";
-          sha256 = "1zzsjibiyl947fir1j0swzsq7pk4l1jh8dn86by24zgcpm14gj3c";
+          rev = "38ebde12d3d529e6ef8078967997d32226e69e82";
+          sha256 = "13gz0s7bnjsnab7wn8mk0zva7756hf68izqp9agd8vqnm0c75nlp";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/42667ee0d64bce19ad9081a4fae163a9655641d4/recipes/caml";
@@ -9266,8 +9443,8 @@
           sha256 = "14q76wdlnwg08ais2gpmdrjvshly1wp8p8ckyhdmnwq7x39qvh7d";
         };
         recipe = fetchurl {
-          url = "https://raw.githubusercontent.com/milkypostman/melpa/b86c666ee9b0620390a250dddd42b17cbec2409f/recipes/cask";
-          sha256 = "11nr6my3vlb1xiyai7qwii3nszda2mnkhkjlbh3d0699h0yw7dk5";
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/606e62bacfc6b6fc1d8bff3e716b743e6f32b29a/recipes/cask";
+          sha256 = "17jv9hhwh3azwa8rc5iljr3c2kz6razq67mvsxi9qnywq4rhrgm9";
           name = "recipe";
         };
         packageRequires = [ ansi cl-lib dash epl f package-build s shut-up ];
@@ -9475,12 +9652,12 @@
       melpaBuild {
         pname = "ccls";
         ename = "ccls";
-        version = "20181225.53";
+        version = "20190512.1857";
         src = fetchFromGitHub {
           owner = "MaskRay";
           repo = "emacs-ccls";
-          rev = "8345c08d1d8fb784d3cc8b35bfbaedfa1861cc2e";
-          sha256 = "1bs4jx36vrkrdfr6ah6hcy19fyv73d39dgrl8w6j555ahswk2c9h";
+          rev = "2764ddd57b03646f0327ea680a954b4a67450aef";
+          sha256 = "16427jvzhjy8kpvlgl3qzkzppv98124hkgi8q8pv1h7m46k9lhh3";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/be27a4022d58860917a659fce2b7d7791fbea4e2/recipes/ccls";
@@ -9550,12 +9727,12 @@
       melpaBuild {
         pname = "cdlatex";
         ename = "cdlatex";
-        version = "20140707.426";
+        version = "20190130.619";
         src = fetchFromGitHub {
           owner = "cdominik";
           repo = "cdlatex";
-          rev = "1d491c2dddb05cdace1ae0e1f56a36009b065d85";
-          sha256 = "1jj9vmhc4s3ych08bjm1c2xwi81z1p20rj7bvxrgvb5aga2ghi9d";
+          rev = "90d785a94c0db7aa0043ea62f5807af3df155438";
+          sha256 = "1yhry3wrqh1ijc0n7140pnbwcamrgi89a75pg03zx0cqb5g6c8i6";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/855ea20024b606314f8590129259747cac0bcc97/recipes/cdlatex";
@@ -9684,12 +9861,12 @@
       melpaBuild {
         pname = "centered-cursor-mode";
         ename = "centered-cursor-mode";
-        version = "20180112.755";
+        version = "20190306.206";
         src = fetchFromGitHub {
           owner = "andre-r";
           repo = "centered-cursor-mode.el";
-          rev = "319636448ffb7dba5fade3b2599ed9c1fd3bf8c8";
-          sha256 = "1fib5db8rjyjrr86nw1jvf30pz2zva0v21khyz7fkh2nkf8b3a7i";
+          rev = "152877108504c7cc6ebdcf51d08aea26506e2a6d";
+          sha256 = "0kks14ycvvrfm14hg18cv60gkijvgrija03pz6ibnmc34ab3gvjz";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/9a7a28caba49a20413dec3c3d0cc9c36b859834d/recipes/centered-cursor-mode";
@@ -9910,6 +10087,35 @@
         packageRequires = [ buffer-manage dash emacs ];
         meta = {
           homepage = "https://melpa.org/#/cframe";
+          license = lib.licenses.free;
+        };
+      }) {};
+    cfrs = callPackage ({ dash
+                        , emacs
+                        , fetchFromGitHub
+                        , fetchurl
+                        , lib
+                        , melpaBuild
+                        , posframe
+                        , s }:
+      melpaBuild {
+        pname = "cfrs";
+        ename = "cfrs";
+        version = "20190603.1031";
+        src = fetchFromGitHub {
+          owner = "Alexander-Miller";
+          repo = "cfrs";
+          rev = "809cdc642a18f7c2de34bdfb6ad78b2d577dbc09";
+          sha256 = "152dwl4xn2xncq5s16vl9w6z40mllfvc9n4a567i36f73s95p7ia";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/3ce16d27a9d73a5eaffebf7b0ff36d90c292248f/recipes/cfrs";
+          sha256 = "03mi5iz0yny2ddvp41l3yc49583zw0wqsv33rkycjfj562903syx";
+          name = "recipe";
+        };
+        packageRequires = [ dash emacs posframe s ];
+        meta = {
+          homepage = "https://melpa.org/#/cfrs";
           license = lib.licenses.free;
         };
       }) {};
@@ -10593,6 +10799,7 @@
                          , fetchurl
                          , lib
                          , melpaBuild
+                         , parseedn
                          , pkg-info
                          , queue
                          , seq
@@ -10601,12 +10808,12 @@
       melpaBuild {
         pname = "cider";
         ename = "cider";
-        version = "20190331.1314";
+        version = "20190606.223";
         src = fetchFromGitHub {
           owner = "clojure-emacs";
           repo = "cider";
-          rev = "957617895e532217ec0082faf1e80743baf5d4f2";
-          sha256 = "08l7q9ms0wby8r4aagcnw3dzqp20ahagpfwc2as787gd9hs45fac";
+          rev = "d5c551b9d44e4239db04887461efb747411336d6";
+          sha256 = "0shn1krnwa32pvnpyqj30w41xrk318c2jzf9bjbnj2887y28lndg";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/55a937aed818dbe41530037da315f705205f189b/recipes/cider";
@@ -10616,6 +10823,7 @@
         packageRequires = [
           clojure-mode
           emacs
+          parseedn
           pkg-info
           queue
           seq
@@ -10658,25 +10866,24 @@
                                       , eval-sexp-fu
                                       , fetchFromGitHub
                                       , fetchurl
-                                      , highlight
                                       , lib
                                       , melpaBuild }:
       melpaBuild {
         pname = "cider-eval-sexp-fu";
         ename = "cider-eval-sexp-fu";
-        version = "20160907.100";
+        version = "20190311.1452";
         src = fetchFromGitHub {
           owner = "clojure-emacs";
           repo = "cider-eval-sexp-fu";
-          rev = "06fefc17ea8a87997d1f18b25e78d874b10299ad";
-          sha256 = "1lhf5g5gi31pv2c80fsnw62zfikj3prbs6xwaikbywp48dzhx02y";
+          rev = "7fd229f1441356866aedba611fd0cf4e89b50921";
+          sha256 = "01gky548v3758fyr317lkwsc9aacab6m9d9vk1mrr3qyvmciwd51";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/947f4d106d70f95ca8aac124ab0d90b2975208df/recipes/cider-eval-sexp-fu";
           sha256 = "1n4sgv042qd9560pllabysx0c5snly6i22bk126y8f8rn0zj58iq";
           name = "recipe";
         };
-        packageRequires = [ emacs eval-sexp-fu highlight ];
+        packageRequires = [ emacs eval-sexp-fu ];
         meta = {
           homepage = "https://melpa.org/#/cider-eval-sexp-fu";
           license = lib.licenses.free;
@@ -10883,12 +11090,12 @@
       melpaBuild {
         pname = "citeproc";
         ename = "citeproc";
-        version = "20180429.57";
+        version = "20190422.1317";
         src = fetchFromGitHub {
           owner = "andras-simonyi";
           repo = "citeproc-el";
-          rev = "44f147d228d2d652cdd404d31e987e14519c3eef";
-          sha256 = "01cr362zgswplv0582hrw4y0wz5xgknd2a74ylffax38ws4lydd1";
+          rev = "fa45f1a16f1860b1d873daa75886218d70ab0f29";
+          sha256 = "06ldsw1668fgj5lrp8mk7c9bsxp1dsrl2s4f2j2yykl6rx0j3dyi";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/20aa56e9a4809cee1082224b1b4e65921a48bda1/recipes/citeproc";
@@ -11251,12 +11458,12 @@
       melpaBuild {
         pname = "clj-refactor";
         ename = "clj-refactor";
-        version = "20190405.333";
+        version = "20190516.554";
         src = fetchFromGitHub {
           owner = "clojure-emacs";
           repo = "clj-refactor.el";
-          rev = "cd6b6fb30fc5a429ff209d20af2f2f304937fe99";
-          sha256 = "0bn1bianch1f3c9pps7kxmk6lradmkgqa9bfjqr864w1yrv8yxv5";
+          rev = "9f508bbf7bf8dd439a78066a9d6fa47f4bc8f64f";
+          sha256 = "0kb5zcq8hy7s6ikln0fgfya4shhfvnbx1vigz7g733ppm27bxxsb";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/e608f40d00a3b2a80a6997da00e7d04f76d8ef0d/recipes/clj-refactor";
@@ -11446,12 +11653,12 @@
       melpaBuild {
         pname = "clojure-mode";
         ename = "clojure-mode";
-        version = "20190324.2328";
+        version = "20190508.822";
         src = fetchFromGitHub {
           owner = "clojure-emacs";
           repo = "clojure-mode";
-          rev = "e898a949d6789acbea53fd036af786268b46c620";
-          sha256 = "1hds3g0vcd12lhjjnjx7rr8xgll7vg8kxpk9hqbc72p563h1sy97";
+          rev = "a9cbe6a37f51da1c37035390d43500b437e8bff2";
+          sha256 = "1lam3927gmzzl78ikc4z1c5yc92w59fi3191qa4vg9y8qqslqxd0";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/5e3cd2e6ee52692dc7b2a04245137130a9f521c7/recipes/clojure-mode";
@@ -11739,12 +11946,12 @@
       melpaBuild {
         pname = "cmake-ide";
         ename = "cmake-ide";
-        version = "20190313.131";
+        version = "20190527.207";
         src = fetchFromGitHub {
           owner = "atilaneves";
           repo = "cmake-ide";
-          rev = "bcd890250f8937bf624671cdfbe7e8a87f465f8c";
-          sha256 = "08hrhcrbdl7wyflg7ijk44r5vhig383axn96vgb60nmj96iq5r8n";
+          rev = "6fc593e47d28bfe531d1029f61e4efeb2eefe982";
+          sha256 = "1yj3ah7mgarbl0zjqzvqnp9wl3aqsiarid6cwlc4fmcnpg6l6n9f";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/17e8a8a5205d222950dc8e9245549a48894b864a/recipes/cmake-ide";
@@ -11945,12 +12152,12 @@
       melpaBuild {
         pname = "code-archive";
         ename = "code-archive";
-        version = "20180705.1913";
+        version = "20190512.1437";
         src = fetchFromGitHub {
           owner = "mschuldt";
           repo = "code-archive";
-          rev = "735ba47be3db59d9af784f2a47f8585caa55a6fd";
-          sha256 = "1q022cw22xzn2ragx113ir04z37ff8y66fgc7hzcs32xs3l03g6z";
+          rev = "b4e7cda87b9cd6548071f784c4883d6019bc3d14";
+          sha256 = "1h0g0ikpz5q1xsj547b83df268znn3ilibj1p42cxpdkfkylnr9q";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/a8d0832eff966874d90e1d5ac1043c03e96b1c25/recipes/code-archive";
@@ -12412,12 +12619,12 @@
       melpaBuild {
         pname = "color-theme-sanityinc-tomorrow";
         ename = "color-theme-sanityinc-tomorrow";
-        version = "20190314.1939";
+        version = "20190502.144";
         src = fetchFromGitHub {
           owner = "purcell";
           repo = "color-theme-sanityinc-tomorrow";
-          rev = "9b3ff865632226baaefd92852e27ad5e3dcd0c70";
-          sha256 = "0dn9xsz1iwx9s398ynm8mk9xlf5yxvfbyqp9nsgfs4p8dd5cbiwz";
+          rev = "ecef4c09c5dfa9ebcc62867d3ccc023240bc2e1b";
+          sha256 = "1i7jcrk42wn2a7nsvyhzh3bh4fc12cykiwxj8vi39zii4v7rirqw";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/cae2ac3513e371a256be0f1a7468e38e686c2487/recipes/color-theme-sanityinc-tomorrow";
@@ -12427,32 +12634,6 @@
         packageRequires = [];
         meta = {
           homepage = "https://melpa.org/#/color-theme-sanityinc-tomorrow";
-          license = lib.licenses.free;
-        };
-      }) {};
-    color-theme-solarized = callPackage ({ color-theme
-                                         , fetchFromGitHub
-                                         , fetchurl
-                                         , lib
-                                         , melpaBuild }:
-      melpaBuild {
-        pname = "color-theme-solarized";
-        ename = "color-theme-solarized";
-        version = "20171024.825";
-        src = fetchFromGitHub {
-          owner = "sellout";
-          repo = "emacs-color-theme-solarized";
-          rev = "f3ca8902ea056fb8e46cb09f09c96294e31cd4ee";
-          sha256 = "16d7adqi07lzzr0qipl1fbag9l8kiyr3xrqxi528pimcisbg85d3";
-        };
-        recipe = fetchurl {
-          url = "https://raw.githubusercontent.com/milkypostman/melpa/17096b452740bf6b7afa38e62df8e623494aa6b2/recipes/color-theme-solarized";
-          sha256 = "011rzq38ffmq7f2nzwrq96wwz67p82p1f0p5nib4nwqa47xlx7kf";
-          name = "recipe";
-        };
-        packageRequires = [ color-theme ];
-        meta = {
-          homepage = "https://melpa.org/#/color-theme-solarized";
           license = lib.licenses.free;
         };
       }) {};
@@ -12543,16 +12724,16 @@
       melpaBuild {
         pname = "com-css-sort";
         ename = "com-css-sort";
-        version = "20190319.137";
+        version = "20190517.52";
         src = fetchFromGitHub {
-          owner = "jcs090218";
+          owner = "elpa-host";
           repo = "com-css-sort";
-          rev = "fd279a9ed89a8b9eb36e1be7764314b3b1be5e39";
-          sha256 = "0nndx0xib03sqhswwvfw1cfzvh70f3qi8d7y5iqk10bpwkmansz0";
+          rev = "d002012500fbe4ccdde525d64b8f69015aded9ee";
+          sha256 = "108500i75c56111q1pbk8fwylr31xpz4w1bn0xc3hm2xwr843kbb";
         };
         recipe = fetchurl {
-          url = "https://raw.githubusercontent.com/milkypostman/melpa/5189ae21fc97f6b96024a3279a26e43ddc23ae29/recipes/com-css-sort";
-          sha256 = "0hga2m735lvyj1wzybgp6wh1yv98xnandvavvg7g7mscvf2sl89f";
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/ec27ae185c0308c445e461dc84f398483ca08c5a/recipes/com-css-sort";
+          sha256 = "153yhyqrlmarz8rpcvb0rr7f388fhyb2val4qx2pzpsimklrwrcb";
           name = "recipe";
         };
         packageRequires = [ cl-lib emacs s ];
@@ -12883,12 +13064,12 @@
       melpaBuild {
         pname = "company";
         ename = "company";
-        version = "20190402.1623";
+        version = "20190430.1152";
         src = fetchFromGitHub {
           owner = "company-mode";
           repo = "company-mode";
-          rev = "5bd57455c611ce54c9acedc8c9d83a14ab4f12c5";
-          sha256 = "1ny758skhg7n827583rm2m976sc9mkm2ivdrr2ibhz4ccham2d15";
+          rev = "ad6ff0eecca99dc5ac8b6a8a6174df7d2ad88ae7";
+          sha256 = "0cps5sl9iij1wrpcnhi7xqv58cqsrswhc8r7hj1c00w8288z978w";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/96e7b4184497d0d0db532947f2801398b72432e4/recipes/company";
@@ -13177,12 +13358,12 @@
       melpaBuild {
         pname = "company-coq";
         ename = "company-coq";
-        version = "20190222.1104";
+        version = "20190425.1151";
         src = fetchFromGitHub {
           owner = "cpitclaudel";
           repo = "company-coq";
-          rev = "93168e134099541a923e70f9d633c78de1aa0c6f";
-          sha256 = "0qa96iq99cwlmylzbrknkg3fkhc1x4ngwlpz9rppgzlghpfb3xs7";
+          rev = "3262fcccc41eac8e1c589f4067dfff939ba72c5f";
+          sha256 = "14d4pkg8h1cwi4235wv3ml7l9a2dw6vxz2z8l6i1zhng5pi0vvk7";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/7f89e3097c654774981953ef125679fec0b5b7c9/recipes/company-coq";
@@ -13723,12 +13904,12 @@
       melpaBuild {
         pname = "company-lsp";
         ename = "company-lsp";
-        version = "20190325.2253";
+        version = "20190524.1907";
         src = fetchFromGitHub {
           owner = "tigersoldier";
           repo = "company-lsp";
-          rev = "4218f180688eb3ecba454d00b0e68931a0aef5c9";
-          sha256 = "0pq4zxviy1cxp28dfnnrxxsi57g0d91chg1pshdhgcpcd7rb53rh";
+          rev = "cd1a41583f2d71baef44604a14ea71f49b280bf0";
+          sha256 = "0qxwl5w9l3bab35r9d8g2yfrykj6gzn8jz2b8h2rfkzd36k7zv11";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/5125f53307c1af3d9ccf2bae3c25e7d23dfe1932/recipes/company-lsp";
@@ -13779,12 +13960,12 @@
       melpaBuild {
         pname = "company-math";
         ename = "company-math";
-        version = "20171016.814";
+        version = "20190507.1306";
         src = fetchFromGitHub {
           owner = "vspinu";
           repo = "company-math";
-          rev = "3481f03ebb6a613ff85b71ca8edd2d5842c49012";
-          sha256 = "0nbnqgl2jly1n5nx20hr2i84r2shxjb3axv2p597b5kw2bdbsva5";
+          rev = "600e49449644f6835f9dc3501bc58461999e8ab9";
+          sha256 = "1ps2lpkzn8mjbpcbvvy1qz3xbgrh6951x8y9bsd1fm32drdph9lh";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/fadff01600d57f5b9ea9c0c47ed109e058114998/recipes/company-math";
@@ -13916,12 +14097,12 @@
       melpaBuild {
         pname = "company-php";
         ename = "company-php";
-        version = "20190406.716";
+        version = "20190423.1922";
         src = fetchFromGitHub {
           owner = "xcwen";
           repo = "ac-php";
-          rev = "bd5aa196a4ece8fd5f606fdbf0b27a61d5dbd4dd";
-          sha256 = "1apbsa63rvnf0jczrpvn9jxvgam8sn2lhzlxapn9b6pwgivlps4x";
+          rev = "6069c9bdf755384b6cda0ca70fc19cf951f08b3b";
+          sha256 = "1znjx2g5004w4f8hmm4gbdjrij2zmmf5ng18ld0pm2lgb3y3cib4";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/ac283f1b65c3ba6278e9d3236e5a19734e42b123/recipes/company-php";
@@ -14057,12 +14238,12 @@
       melpaBuild {
         pname = "company-prescient";
         ename = "company-prescient";
-        version = "20190212.2235";
+        version = "20190523.1034";
         src = fetchFromGitHub {
           owner = "raxod502";
           repo = "prescient.el";
-          rev = "562d25a1c3c5b2e269d82f374f450e6aa90a970e";
-          sha256 = "1ncplx5p3cffyzg9ygzqqxj0vpvwrz9rp2n4z6c375a78fyydrk0";
+          rev = "ae414dde56f3430867faf41c04e4c3df75f9c960";
+          sha256 = "1cdjvlwlvxxazz7hlxgvdp0pznvj1gzqa2r6k4im0cpdrnnng6j6";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/b92c34e493bbefab1d7747b0855d1ab2f984cb7c/recipes/company-prescient";
@@ -14199,12 +14380,12 @@
       melpaBuild {
         pname = "company-restclient";
         ename = "company-restclient";
-        version = "20151202.401";
+        version = "20190426.612";
         src = fetchFromGitHub {
           owner = "iquiw";
           repo = "company-restclient";
-          rev = "12f05ab964ca811b5b8dcbe4f19e2eeba119cbe1";
-          sha256 = "0bra9rsxng3zbxk0q1sny3rabf2iwzz00snr65xswayjddigp33k";
+          rev = "e5a3ec54edb44776738c13e13e34c85b3085277b";
+          sha256 = "0yp0hlrgcr6yy1xkjvfckys2k24x9xg7y6336ma61bdwn5lpv0x0";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/3dd063bc3789772fdcc6a8555817588962e60825/recipes/company-restclient";
@@ -14604,12 +14785,12 @@
       melpaBuild {
         pname = "composable";
         ename = "composable";
-        version = "20170723.2347";
+        version = "20190520.909";
         src = fetchFromGitHub {
           owner = "paldepind";
           repo = "composable.el";
-          rev = "ac981974f89607393cc61314aaa19672d45b0650";
-          sha256 = "0xg46r6ibga27cdycbysm80n2ayi8vmxcff1b6bqjjrsc0wbdnac";
+          rev = "f5e6cf4d9fb41ab1d09bfac9aa7f5e8cf5e1d794";
+          sha256 = "094ds242xg0dxrpq18ab3qzs8dcpn2w5w0b0r6hn7ws76aq2bayh";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/1fc0f076198e4be46a33a26eea9f2d273dda12b8/recipes/composable";
@@ -14680,31 +14861,26 @@
           license = lib.licenses.free;
         };
       }) {};
-    conda = callPackage ({ dash
-                         , emacs
-                         , f
-                         , fetchFromGitHub
+    conda = callPackage ({ fetchFromGitHub
                          , fetchurl
                          , lib
-                         , melpaBuild
-                         , pythonic
-                         , s }:
+                         , melpaBuild }:
       melpaBuild {
         pname = "conda";
         ename = "conda";
-        version = "20190129.1002";
+        version = "20190531.1107";
         src = fetchFromGitHub {
           owner = "necaris";
           repo = "conda.el";
-          rev = "bc2f133d15e037e9dd24d61af734784b4b0d916d";
-          sha256 = "01iikrgljci3hv0v12dn07aqfq2yqky77h8kv48yv787gmlcx181";
+          rev = "7f2461b268af1d321f41cbf299a07f00f7305426";
+          sha256 = "1ccdl0836mm640qsxsf1ijxa6j4kzkjd7g38vldmji9jp25wyzac";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/fcf762e34837975f5440a1d81a7f09699778123e/recipes/conda";
           sha256 = "1hi292h6ccl7vkvyxcwwcdxw8q2brv3hy0mnlikzj2qy5pbnfg4y";
           name = "recipe";
         };
-        packageRequires = [ dash emacs f pythonic s ];
+        packageRequires = [];
         meta = {
           homepage = "https://melpa.org/#/conda";
           license = lib.licenses.free;
@@ -14824,12 +15000,12 @@
       melpaBuild {
         pname = "conllu-mode";
         ename = "conllu-mode";
-        version = "20190214.1317";
+        version = "20190215.1243";
         src = fetchFromGitHub {
           owner = "odanoburu";
           repo = "conllu-mode";
-          rev = "162846e03f8ccb9dcec393dbf98e9391cca1c070";
-          sha256 = "122qz6igksbxvnbkyfnbx4i4qn3sr2kspqm7z9kl8mwl5x1bxa2d";
+          rev = "21d337937290c5bac3f578996ed8d672a916adc0";
+          sha256 = "0sh0dqa6jr16pfg587d4hh65pyg9dk0p781ipqli17dmr8x0gi69";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/444f943baddfeafe29708d6d68aeeeedbb7aa7bd/recipes/conllu-mode";
@@ -15006,12 +15182,12 @@
       melpaBuild {
         pname = "copy-as-format";
         ename = "copy-as-format";
-        version = "20190119.811";
+        version = "20190522.1958";
         src = fetchFromGitHub {
           owner = "sshaw";
           repo = "copy-as-format";
-          rev = "d2376c64334fe3de65d89d6d138a2187f9bf802f";
-          sha256 = "0i158bkra7zgq75j08knq2camvlhbs2v8zrsxiyp0mc4q949xysd";
+          rev = "a0962b670e26b723ce304b14e3397da453aef84e";
+          sha256 = "0amgnl9d9sh69dh76vfb7ar6m995nka5zs3swa1pmqqnrmp8nr1w";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/42fe8a2113d1c15701abe7a7e0a68e939c3d789b/recipes/copy-as-format";
@@ -15197,12 +15373,12 @@
       melpaBuild {
         pname = "counsel";
         ename = "counsel";
-        version = "20190407.415";
+        version = "20190604.357";
         src = fetchFromGitHub {
           owner = "abo-abo";
           repo = "swiper";
-          rev = "998890460ebb2860638f2e4d761977080cdcad34";
-          sha256 = "185rp0asa0plnwkafl7rxb2z78b6lmyp8jn943b5j8h3wb3wcaa5";
+          rev = "92d5335caee6c8240fc2e0123858d2b239bffe0d";
+          sha256 = "0ldg6viwrn16wq6rd01jwq1ichad6z5h63zrqk9xwqd1p7b8vmjr";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/06c50f32b8d603db0d70e77907e36862cd66b811/recipes/counsel";
@@ -15299,31 +15475,30 @@
           license = lib.licenses.free;
         };
       }) {};
-    counsel-dash = callPackage ({ counsel
-                                , dash
-                                , dash-functional
+    counsel-dash = callPackage ({ cl-lib ? null
+                                , counsel
+                                , dash-docs
                                 , emacs
                                 , fetchFromGitHub
                                 , fetchurl
-                                , helm-dash
                                 , lib
                                 , melpaBuild }:
       melpaBuild {
         pname = "counsel-dash";
         ename = "counsel-dash";
-        version = "20160729.829";
+        version = "20190510.8";
         src = fetchFromGitHub {
           owner = "nathankot";
           repo = "counsel-dash";
-          rev = "07fa74a94ff4da5b6c8c4810f5e143e701b480d2";
-          sha256 = "17h2m9zsadq270mkq12kmdzmpbfjiwjbg8n1rg2apqnm1ndgcwf8";
+          rev = "5856b8766956428c183a2df911a05f845d014041";
+          sha256 = "1x0y6w5ivicckllznvljad42hgmbnilkrx9bz7rs4clr1baxzvyh";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/0f8af4d854f972bfed3d2122b4c089f72d8b5f2a/recipes/counsel-dash";
           sha256 = "0pzh8ww1p2jb859gdjr5ypya3rwhiyg3c79xhx8filxrqxgjv5fk";
           name = "recipe";
         };
-        packageRequires = [ counsel dash dash-functional emacs helm-dash ];
+        packageRequires = [ cl-lib counsel dash-docs emacs ];
         meta = {
           homepage = "https://melpa.org/#/counsel-dash";
           license = lib.licenses.free;
@@ -15339,12 +15514,12 @@
       melpaBuild {
         pname = "counsel-etags";
         ename = "counsel-etags";
-        version = "20190323.1754";
+        version = "20190603.1945";
         src = fetchFromGitHub {
           owner = "redguardtoo";
           repo = "counsel-etags";
-          rev = "b8ff1b12ee6b9456969a5bd974a8ed470f1f1eb9";
-          sha256 = "178idbpphsa486sas1242x954zd0vf8c1hlfhmahgsij5jjd1vyv";
+          rev = "fbeedab4ef1a3ea7ec3071580a31a4578d2c79ea";
+          sha256 = "19d6a1q8is1yjq4mc6p2hqwwwfwamnlj4xlpfa3z482zqs812xly";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/87528349a3ab305bfe98f30c5404913272817a38/recipes/counsel-etags";
@@ -15362,23 +15537,24 @@
                                  , fetchFromGitHub
                                  , fetchurl
                                  , lib
-                                 , melpaBuild }:
+                                 , melpaBuild
+                                 , seq }:
       melpaBuild {
         pname = "counsel-gtags";
         ename = "counsel-gtags";
-        version = "20170326.559";
+        version = "20190422.801";
         src = fetchFromGitHub {
-          owner = "syohex";
+          owner = "FelipeLema";
           repo = "emacs-counsel-gtags";
-          rev = "220ebb48419ee6891ecbf9ea8fe130b494b17ee2";
-          sha256 = "12ml45gwfh0lyvmf24pvryylrjx5g60yqpbjfcak7zvy7x5wmc1s";
+          rev = "3ebfd4159856e9dbd9531b2a43410f72175a90bb";
+          sha256 = "08n11nvf7p6clmha8r50r2fzp9f4nmrcm8j6byvn99vazdvych7p";
         };
         recipe = fetchurl {
-          url = "https://raw.githubusercontent.com/milkypostman/melpa/c7ccc35632219dbec5fdad7401545e7c071b910c/recipes/counsel-gtags";
-          sha256 = "12qyb1lnzyd2rr4ankpqi30h0bj66ap5qw87y4605k0j44vhnsax";
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/fe8fe6af7826a4b73ac784fde8859130b9ad7096/recipes/counsel-gtags";
+          sha256 = "1vxxcqijn3nab4146p06vhw6dn8zwb7arbk1610bajsvkyid428y";
           name = "recipe";
         };
-        packageRequires = [ counsel emacs ];
+        packageRequires = [ counsel emacs seq ];
         meta = {
           homepage = "https://melpa.org/#/counsel-gtags";
           license = lib.licenses.free;
@@ -15585,12 +15761,12 @@
       melpaBuild {
         pname = "counsel-tramp";
         ename = "counsel-tramp";
-        version = "20190124.2351";
+        version = "20190524.146";
         src = fetchFromGitHub {
           owner = "masasam";
           repo = "emacs-counsel-tramp";
-          rev = "ac7728bac51afdcb63cd85ad22a8be5737d9d66f";
-          sha256 = "0nz0733x2b9b5nkwivvhv5c8747dng451na1sdfbkx5x9fjs5gc7";
+          rev = "5ed06027a313b27ab17a8c8fabbc30c0e424c3b2";
+          sha256 = "1qy9lf7cyv6hp9mmpwh92cpdcffbxzyzchx6878d5pmk9qh6xy92";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/e1822b735b6bd533f658bd64ddccda29e19e9a5e/recipes/counsel-tramp";
@@ -15627,6 +15803,33 @@
         packageRequires = [ ivy s ];
         meta = {
           homepage = "https://melpa.org/#/counsel-world-clock";
+          license = lib.licenses.free;
+        };
+      }) {};
+    countdown = callPackage ({ emacs
+                             , fetchFromGitHub
+                             , fetchurl
+                             , lib
+                             , melpaBuild
+                             , stream }:
+      melpaBuild {
+        pname = "countdown";
+        ename = "countdown";
+        version = "20190527.436";
+        src = fetchFromGitHub {
+          owner = "xuchunyang";
+          repo = "countdown.el";
+          rev = "c60b6ff13a2c36e731132ef8775b7d09c5ad963d";
+          sha256 = "1vws72q9yl3s65f3qsn2s4s6sv1fl1y8l8yc7lspxpscskp277p9";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/ce30233b21be706ab3aaeeb61d5110143fa47c89/recipes/countdown";
+          sha256 = "0rjhc54f5dj55442b44yhvpicg98jg1jj1n0bv6alx699575vmym";
+          name = "recipe";
+        };
+        packageRequires = [ emacs stream ];
+        meta = {
+          homepage = "https://melpa.org/#/countdown";
           license = lib.licenses.free;
         };
       }) {};
@@ -15695,12 +15898,12 @@
       melpaBuild {
         pname = "coverlay";
         ename = "coverlay";
-        version = "20180518.1555";
+        version = "20190414.240";
         src = fetchFromGitHub {
           owner = "twada";
           repo = "coverlay.el";
-          rev = "8205a845d58755dd7640b2e2b5991bf842998935";
-          sha256 = "1mppan4ml4dblwxdgr8pli7nj864frc7n7c6h47q4vfb4flg29n0";
+          rev = "0beae208d0e7d746a94385428bd61aa5cd7ea828";
+          sha256 = "1qf1s0997n6bfx50bd0jln25p7z6y8pfibijnbqcg2011xmv5dqh";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/855ea20024b606314f8590129259747cac0bcc97/recipes/coverlay";
@@ -16087,12 +16290,12 @@
       melpaBuild {
         pname = "cryptol-mode";
         ename = "cryptol-mode";
-        version = "20190130.1344";
+        version = "20190531.1351";
         src = fetchFromGitHub {
           owner = "thoughtpolice";
           repo = "cryptol-mode";
-          rev = "1d6bc05380481056b0615670a890a8234d997da9";
-          sha256 = "04cicqwmnwq80jydvgax27nyw8vxfcz5aiqlnslj36mh9qbjr01g";
+          rev = "81ebbde83f7cb75b2dfaefc09de6a1703068c769";
+          sha256 = "1y24hssckqi8bapm24b6zw7lagdsh3gaacvq5pscgnjbqpk2rlvp";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/de12333bb429d84b2c214ac7ebb0219f67838f4f/recipes/cryptol-mode";
@@ -16105,32 +16308,6 @@
           license = lib.licenses.free;
         };
       }) {};
-    cryptsy-public-api = callPackage ({ fetchFromGitHub
-                                      , fetchurl
-                                      , json ? null
-                                      , lib
-                                      , melpaBuild }:
-      melpaBuild {
-        pname = "cryptsy-public-api";
-        ename = "cryptsy-public-api";
-        version = "20141008.528";
-        src = fetchFromGitHub {
-          owner = "Sodaware";
-          repo = "cryptsy-public-api.el";
-          rev = "c65abdbb2fac49913c27b5183e3fad1092f78b3d";
-          sha256 = "1hiip5q2vg729kzidj0jmq4idvqxhbkwvncfj9qnn51rmr23n17z";
-        };
-        recipe = fetchurl {
-          url = "https://raw.githubusercontent.com/milkypostman/melpa/7fabdb05de9b8ec18a3a566f99688b50443b6b44/recipes/cryptsy-public-api";
-          sha256 = "1331nrx57136k09a7p6imv0k9g6w8ibpwn5xmv33dxc22hsmc41j";
-          name = "recipe";
-        };
-        packageRequires = [ json ];
-        meta = {
-          homepage = "https://melpa.org/#/cryptsy-public-api";
-          license = lib.licenses.free;
-        };
-      }) {};
     crystal-mode = callPackage ({ emacs
                                 , fetchFromGitHub
                                 , fetchurl
@@ -16139,12 +16316,12 @@
       melpaBuild {
         pname = "crystal-mode";
         ename = "crystal-mode";
-        version = "20180826.2029";
+        version = "20190604.554";
         src = fetchFromGitHub {
           owner = "crystal-lang-tools";
           repo = "emacs-crystal-mode";
-          rev = "8649736fea8960a5e54c3ec934484f231a518ea5";
-          sha256 = "0ggg1zi3x7jphqa83zkcd19x2j30bqkfysn8cl8xahrikwhxmh49";
+          rev = "34124f546ff5c1136aed95bf0059015f9f6a1d60";
+          sha256 = "09cmbw190w6aiwwc2bg349xx6vcv9b9ajw8m70ajb3653qnq3mw4";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/d4b9b47d7deecf0cf24a42b26d50021cb1219a69/recipes/crystal-mode";
@@ -16259,6 +16436,32 @@
         packageRequires = [ emacs multi shut-up ];
         meta = {
           homepage = "https://melpa.org/#/csound-mode";
+          license = lib.licenses.free;
+        };
+      }) {};
+    csproj-mode = callPackage ({ emacs
+                               , fetchFromGitHub
+                               , fetchurl
+                               , lib
+                               , melpaBuild }:
+      melpaBuild {
+        pname = "csproj-mode";
+        ename = "csproj-mode";
+        version = "20190514.1158";
+        src = fetchFromGitHub {
+          owner = "omajid";
+          repo = "csproj-mode";
+          rev = "889334f8cd08dc79d133149b4504e0e001f5a769";
+          sha256 = "0j330rrj6abr7xay1h2kajwa22npij0fdh30fk5z7zgas7jz735h";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/49823bd653c3599bbc6662c99d0406e9886f1bab/recipes/csproj-mode";
+          sha256 = "08w22bfk6fs6cxyqxrcv3314vwmh868200axss5fsdfgbggs4vy1";
+          name = "recipe";
+        };
+        packageRequires = [ emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/csproj-mode";
           license = lib.licenses.free;
         };
       }) {};
@@ -16460,6 +16663,32 @@
         packageRequires = [];
         meta = {
           homepage = "https://melpa.org/#/ctl-mode";
+          license = lib.licenses.free;
+        };
+      }) {};
+    ctune = callPackage ({ emacs
+                         , fetchFromGitHub
+                         , fetchurl
+                         , lib
+                         , melpaBuild }:
+      melpaBuild {
+        pname = "ctune";
+        ename = "ctune";
+        version = "20190527.1725";
+        src = fetchFromGitHub {
+          owner = "maurooaranda";
+          repo = "ctune";
+          rev = "276257231e5c19fa476e01077611b5bbcec9f852";
+          sha256 = "0s9zbgibkfn7yr9dkpbvvprrn2ak62gsfzjmw4qfqgrg4y3s4x7w";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/927ecd888bc00abff13f5fc335a88dffc2bf6779/recipes/ctune";
+          sha256 = "1ymy508h19w6c7z93nww9fzirzk84w24j3dpbj08d08bifndhj1q";
+          name = "recipe";
+        };
+        packageRequires = [ emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/ctune";
           license = lib.licenses.free;
         };
       }) {};
@@ -17035,12 +17264,12 @@
       melpaBuild {
         pname = "danneskjold-theme";
         ename = "danneskjold-theme";
-        version = "20190222.200";
+        version = "20190508.1506";
         src = fetchFromGitHub {
           owner = "rails-to-cosmos";
           repo = "danneskjold-theme";
-          rev = "1a341399df66d008965fddb6348ae86d7e96d268";
-          sha256 = "1cbrjqh8p4ia2psw0v0qvvlmx9g567b7xmwqgjm58x8x38003ym0";
+          rev = "b48bc0ef6fff2d41a083006b0db040eb2b2e7a8b";
+          sha256 = "0p3bniim9rb3hsnm1ay12kjyh67mvlqswixjp0v2g8q8srmals33";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/557244a3b60c7cd3ca964ff843aa1e9d5a1e32ec/recipes/danneskjold-theme";
@@ -17068,12 +17297,12 @@
       melpaBuild {
         pname = "dante";
         ename = "dante";
-        version = "20190320.154";
+        version = "20190502.2345";
         src = fetchFromGitHub {
           owner = "jyp";
           repo = "dante";
-          rev = "d6be8fa2d49ac73b34578736ca6340573bbcb68a";
-          sha256 = "1lhzdvgy4jkzfx4p3cnprb68wray2d36x0aqcnw5g2dw7w6vc7fz";
+          rev = "4170ff57f3fd9414915d7a72b805de8727bd81ee";
+          sha256 = "0ii3fi8fwnl5q7j7mw165r6sqvyq4g6ymhdlcwb74agkzbssgs87";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/5afa8226077cbda4b76f52734cf8e0b745ab88e8/recipes/dante";
@@ -17101,12 +17330,12 @@
       melpaBuild {
         pname = "dap-mode";
         ename = "dap-mode";
-        version = "20190403.1040";
+        version = "20190524.2158";
         src = fetchFromGitHub {
           owner = "emacs-lsp";
           repo = "dap-mode";
-          rev = "f8f0f005f536ff22f6ca935dd804fa9ecb134d6a";
-          sha256 = "09ff6835aflmx0s1dj7bgn1m146c9cnd3j7dh54jrx1mcvywqrx4";
+          rev = "3440ea52f9062e2653d190bb1c5db42d5f73ca44";
+          sha256 = "1g7z8q1zc1b46khy11x6xv49nhxsvl90s2xarvfpmjvpic76bhn1";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/67942b34975015dd6f2b5f6b43829cc13b1832c6/recipes/dap-mode";
@@ -17311,12 +17540,12 @@
       melpaBuild {
         pname = "darkokai-theme";
         ename = "darkokai-theme";
-        version = "20181019.1159";
+        version = "20190603.1219";
         src = fetchFromGitHub {
           owner = "sjrmanning";
           repo = "darkokai";
-          rev = "b887fc6080f8e021058bff7f53fad84c82c81a7a";
-          sha256 = "1rjpzf6n9vclyqfdz1nqaf9ky2jhk9jn1jmx9h2bd4kil9bjbyrm";
+          rev = "a53815fbfb06604d7f51519c62cc11e507204a70";
+          sha256 = "01jd3y3kr4fplvdv32smbaxqa2dafs8vvp967jma7xm7r1frnbdw";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/81387a5a70f7c42fbae16b52db765136795a37e1/recipes/darkokai-theme";
@@ -17337,12 +17566,12 @@
       melpaBuild {
         pname = "darktooth-theme";
         ename = "darktooth-theme";
-        version = "20190201.1716";
+        version = "20190411.1842";
         src = fetchFromGitHub {
           owner = "emacsfodder";
           repo = "emacs-theme-darktooth";
-          rev = "507853d70d14201b108432b697fdcd3785fc006e";
-          sha256 = "0ly3v8a80b31ffmzvr3h0x4igr1bgcpi92wbxj86r3z1c05s31rp";
+          rev = "5cc7fbfb08d2f1a33b85eac92b6450407b915119";
+          sha256 = "164y8hrdz46gg1b6sfi7gdv7pj54hrin0lcmhxp6gc9x5dg3l354";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/b7f62ac1566ced7332e83253f79078dc30cb7889/recipes/darktooth-theme";
@@ -17392,12 +17621,12 @@
       melpaBuild {
         pname = "dash";
         ename = "dash";
-        version = "20190320.706";
+        version = "20190424.1104";
         src = fetchFromGitHub {
           owner = "magnars";
           repo = "dash.el";
-          rev = "677c1561142db89cb151f50ce21f24096ca1a328";
-          sha256 = "0183iaipz13n5ga80qy49q25h7hj8bs7sz68547hn46zlnnwnbih";
+          rev = "258c324d9840901db83b2cabef3fa75bba57c1ba";
+          sha256 = "150k48llqz2mb66vbznpyj47r6g16amfl7hbg8q46djq8mp7zc2v";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/57eed8767c3e98614259c408dc0b5c54d3473883/recipes/dash";
@@ -17432,6 +17661,34 @@
         packageRequires = [];
         meta = {
           homepage = "https://melpa.org/#/dash-at-point";
+          license = lib.licenses.free;
+        };
+      }) {};
+    dash-docs = callPackage ({ async
+                             , cl-lib ? null
+                             , emacs
+                             , fetchFromGitHub
+                             , fetchurl
+                             , lib
+                             , melpaBuild }:
+      melpaBuild {
+        pname = "dash-docs";
+        ename = "dash-docs";
+        version = "20190516.1002";
+        src = fetchFromGitHub {
+          owner = "gilbertw1";
+          repo = "dash-docs";
+          rev = "111fd9b97001f1ad887b45e5308a14ddd68ce70a";
+          sha256 = "0sckb7z0ylflva212bns7iq9mfnffgjghi0qspsbfwra35zb9xng";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/2f597ec52f4bf55a748231751b6e51328e8f6f59/recipes/dash-docs";
+          sha256 = "0vms4yr67l95rybvavd34a9gm57j7524swlf1c0rj8fff1wrmhn0";
+          name = "recipe";
+        };
+        packageRequires = [ async cl-lib emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/dash-docs";
           license = lib.licenses.free;
         };
       }) {};
@@ -17471,12 +17728,12 @@
       melpaBuild {
         pname = "dashboard";
         ename = "dashboard";
-        version = "20190320.25";
+        version = "20190604.939";
         src = fetchFromGitHub {
           owner = "emacs-dashboard";
           repo = "emacs-dashboard";
-          rev = "17accfce424a18c4120ad99dfc1d7d93591dbce0";
-          sha256 = "0f40xj3wchpj3g9pv15f88vy86d0vllbwr1xli0yfv326lm0j97r";
+          rev = "77e0720c3701cc3f868e701e85b358c0b18dec42";
+          sha256 = "141j6xjms8im6bkikh04nq58brdkb7v4fvaz3csjs7c2r087g4x6";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/ef3c6af6ff5d880e6336f8db32b22b64b182794e/recipes/dashboard";
@@ -17768,12 +18025,12 @@
       melpaBuild {
         pname = "ddskk";
         ename = "ddskk";
-        version = "20190215.1927";
+        version = "20190423.534";
         src = fetchFromGitHub {
           owner = "skk-dev";
           repo = "ddskk";
-          rev = "9a5397829359e2e0f37e26701a70515c0f9fcba8";
-          sha256 = "15463cf8vykh2865k52qs25awc4yv91bfk4x9swh7ccrczv0d33q";
+          rev = "3248b05c204d05019210e87ac7730fbbcf72df1d";
+          sha256 = "1j2wqks75ds7i22g18bcm9y36l14fiqw35vsks1n6brdvsv3ys91";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/6eccccb79881eaa04af3ed6395cd2ab981d9c894/recipes/ddskk";
@@ -17797,12 +18054,12 @@
       melpaBuild {
         pname = "deadgrep";
         ename = "deadgrep";
-        version = "20190314.1507";
+        version = "20190516.1459";
         src = fetchFromGitHub {
           owner = "Wilfred";
           repo = "deadgrep";
-          rev = "160e7adb7f043fc42ba6d4d891ad50ef1e063be7";
-          sha256 = "1sm92hj4ilq0h82fy5k5nzn7jq56yw2665ikqdcj89k9xldin6xi";
+          rev = "caeb37b8d6ab83f0eba353d6bbb29678190d4419";
+          sha256 = "158fqha8nilwfzmw15lcsq8b099j8wclzq303md0j4mfr2q2gfvs";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/93389fae7233b83ea904e17bdaf83f8247cda3d8/recipes/deadgrep";
@@ -18054,12 +18311,12 @@
       melpaBuild {
         pname = "define-word";
         ename = "define-word";
-        version = "20190128.759";
+        version = "20190506.825";
         src = fetchFromGitHub {
           owner = "abo-abo";
           repo = "define-word";
-          rev = "df1118858fae492cf476a963c1174bfada141c7f";
-          sha256 = "0sspnc95y70dcms4551sg93m8998i78lnnrngr59cldr5hwzbr2l";
+          rev = "11bfee628aee082a9a3a2fd5f083cbdb05d5d00a";
+          sha256 = "1yrhrvqiyp4cv6bpvdrkc5zfwflb1jx8kmivjkpv6765pnr11zp8";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/e318b30d8b2b89981f4b89d78e5a46e77d3de412/recipes/define-word";
@@ -18184,12 +18441,12 @@
       melpaBuild {
         pname = "demangle-mode";
         ename = "demangle-mode";
-        version = "20190116.1857";
+        version = "20190527.2006";
         src = fetchFromGitHub {
           owner = "liblit";
           repo = "demangle-mode";
-          rev = "b4659ca85c4f02e9043e91d71affb4a8ede87339";
-          sha256 = "1rybal9rvnhp4bsdpx57zjida6c9hm44qjvp1fha7fcynjp462iz";
+          rev = "06903d731dfde110e10b979dcc7624ef6dbb5ac8";
+          sha256 = "1j0fszql941kmbd3sf3rjynm4g01cgpkq20lvy9ayj3f2cy46ad4";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/6ced9f4ffb051a8474d3f72695156416cf2dd8be/recipes/demangle-mode";
@@ -18261,12 +18518,12 @@
       melpaBuild {
         pname = "desktop-environment";
         ename = "desktop-environment";
-        version = "20190401.835";
+        version = "20190526.128";
         src = fetchFromGitHub {
           owner = "DamienCassou";
           repo = "desktop-environment";
-          rev = "564a0f4e8acb747f825c34e0abc6d6690f5d5060";
-          sha256 = "0b8gnyhadnwppvwdlgm5fxiiawrwyf9kqxcas5hrjmlnyskdcall";
+          rev = "284c38fcb5b10746255ee4123eaa549e028df0c8";
+          sha256 = "14ija2rrz3zjhjbzxg84j5fq6xph4ah7w9bkqnq37by040cydvhw";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/dfe988e0dd4a1272ecf7b2fe758ef0c81e2acad2/recipes/desktop-environment";
@@ -18417,12 +18674,12 @@
       melpaBuild {
         pname = "dhall-mode";
         ename = "dhall-mode";
-        version = "20190113.1601";
+        version = "20190526.1413";
         src = fetchFromGitHub {
           owner = "psibi";
           repo = "dhall-mode";
-          rev = "b59698e9f81ef30cc784729ee4d8c719e6c21bf6";
-          sha256 = "1aw6b2gkpclzahyyzxmj2025l8c82w83lz4ixxv5fk63yc9vj96l";
+          rev = "1b71e8e7123647761d8f35916c06b7280b2929ea";
+          sha256 = "12xpzaby75fczxj885ij9wgrc9pn05mg5s7abgfr1irvkq7s467n";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/c7ab435077b2f47d75ddc0ff10c64ee2b46044e2/recipes/dhall-mode";
@@ -18432,6 +18689,32 @@
         packageRequires = [ emacs reformatter ];
         meta = {
           homepage = "https://melpa.org/#/dhall-mode";
+          license = lib.licenses.free;
+        };
+      }) {};
+    dianyou = callPackage ({ emacs
+                           , fetchFromGitHub
+                           , fetchurl
+                           , lib
+                           , melpaBuild }:
+      melpaBuild {
+        pname = "dianyou";
+        ename = "dianyou";
+        version = "20190604.515";
+        src = fetchFromGitHub {
+          owner = "redguardtoo";
+          repo = "dianyou";
+          rev = "1a1fe6da3196f91db7b76b6c552ca4f2629e36bf";
+          sha256 = "1bgyq4zrhzlqmfgv3az4csgsrqidlshwjbx4r9l2rydk3k3gl78n";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/059b003c74acdfdd917ecb6fecb782a0f54d155b/recipes/dianyou";
+          sha256 = "1mz3nvr62gfkhbayw7784c8kn8drbiq9hlqv1g5vd9pdfhxqs8jl";
+          name = "recipe";
+        };
+        packageRequires = [ emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/dianyou";
           license = lib.licenses.free;
         };
       }) {};
@@ -18975,12 +19258,12 @@
       melpaBuild {
         pname = "dired-collapse";
         ename = "dired-collapse";
-        version = "20180724.944";
+        version = "20190515.510";
         src = fetchFromGitHub {
           owner = "Fuco1";
           repo = "dired-hacks";
-          rev = "3fd347a0823312e966872bd0d26d9a75b2898c9c";
-          sha256 = "01q93n4b9js29r2grk53206f7blwp2pjyz8lf98x184f2sdrz9k7";
+          rev = "a9dc5eb34fc96da839f5cbd70eb096758f72b3fe";
+          sha256 = "09zv5k9na72r0gsh67mxg8ynrijl4yy53s9w9lymbdxysc4s53qs";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/6aab23df1451682ff18d9ad02c35cb7ec612bc38/recipes/dired-collapse";
@@ -19156,12 +19439,12 @@
       melpaBuild {
         pname = "dired-hacks-utils";
         ename = "dired-hacks-utils";
-        version = "20160527.1436";
+        version = "20190522.250";
         src = fetchFromGitHub {
           owner = "Fuco1";
           repo = "dired-hacks";
-          rev = "9bb7100d80b96bdfa2154c2b2f509d5b9f6cd7cd";
-          sha256 = "1pxvfrkxr4x0vbp313lhbwhrqhsv8kj3b8sbx89sym8f8fdn33js";
+          rev = "9523083f57c8278e3f52ca63b965249123139cd1";
+          sha256 = "1hqk6nipxg0pr0ksgc0rv0s99p5fllqsnfv88zv53g7mqyapx3wd";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/568e524b7bdf91b31655bdbb30fe9481d7a0ffbf/recipes/dired-hacks-utils";
@@ -19391,12 +19674,12 @@
       melpaBuild {
         pname = "dired-rainbow";
         ename = "dired-rainbow";
-        version = "20171202.1448";
+        version = "20190522.250";
         src = fetchFromGitHub {
           owner = "Fuco1";
           repo = "dired-hacks";
-          rev = "edea7534b36297211fe1c0e493220a5cc1bdec93";
-          sha256 = "1g05r0krgyyj91digvd07vn6qi9m8yigj6w97bg8zgcsrxhlmc07";
+          rev = "9523083f57c8278e3f52ca63b965249123139cd1";
+          sha256 = "1hqk6nipxg0pr0ksgc0rv0s99p5fllqsnfv88zv53g7mqyapx3wd";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/568e524b7bdf91b31655bdbb30fe9481d7a0ffbf/recipes/dired-rainbow";
@@ -19494,11 +19777,11 @@
       melpaBuild {
         pname = "dired-rmjunk";
         ename = "dired-rmjunk";
-        version = "20190209.1633";
+        version = "20190526.1329";
         src = fetchgit {
           url = "https://git.sr.ht/~jakob/dired-rmjunk";
-          rev = "5d94726b4e427bb21dcc6f043bc3fcfc98b27b7a";
-          sha256 = "0imxvaafxpndb3m07wd74xjn093hbib2g38kmrwxj26xkgzw60nc";
+          rev = "6a9fa6a35498e53e8c57282e3b08dedc896d880d";
+          sha256 = "0kpkd7qasrb303d0b01d62r82prhrmaasxqa14nf5lh01c213nr4";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/75d501ae9b64d9aa083f43358881a467a7cd2a04/recipes/dired-rmjunk";
@@ -19521,12 +19804,12 @@
       melpaBuild {
         pname = "dired-rsync";
         ename = "dired-rsync";
-        version = "20190301.540";
+        version = "20190508.905";
         src = fetchFromGitHub {
           owner = "stsquad";
           repo = "dired-rsync";
-          rev = "ff229a32008438a2bfce7ef6c23e8e0d7a5f0c74";
-          sha256 = "0wlb27d7isclp5j2cmk31mdix6wx1cavjfnkk5306iwrbpirpv96";
+          rev = "d7eb558c4efa73d9e1f50709dbd2374041c0f1a9";
+          sha256 = "074xy2wipdn2lvm7kxyf7rpsgp7hc62f7h1n77am7p4i7j5alw1f";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/ce9f41ad832cef527dde97f829a8b8339e6ac48b/recipes/dired-rsync";
@@ -19548,12 +19831,12 @@
       melpaBuild {
         pname = "dired-sidebar";
         ename = "dired-sidebar";
-        version = "20190319.1811";
+        version = "20190515.1859";
         src = fetchFromGitHub {
           owner = "jojojames";
           repo = "dired-sidebar";
-          rev = "c895f43e2ee77042f2f9596c4cde8f5f224b8403";
-          sha256 = "1wrlvlrv7lh71m6jambbpcxdg0416h1w5d5y673igkp0ri87n2q8";
+          rev = "2c742326a6b7a76e36666586809aaf5efa150b3f";
+          sha256 = "0s2d8lirv8s9az8a7g97yzg7na2n1340a8vg6zja315d43qljis9";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/30e15c8361b01195f198197e704828fbcac0e8d6/recipes/dired-sidebar";
@@ -19625,12 +19908,12 @@
       melpaBuild {
         pname = "dired-toggle";
         ename = "dired-toggle";
-        version = "20190402.2302";
+        version = "20190515.1804";
         src = fetchFromGitHub {
           owner = "fasheng";
           repo = "dired-toggle";
-          rev = "509bf1f3c6d5e5f9bc29f94d88127e2d82d5c6ed";
-          sha256 = "1h91z38bflj1z1zy798a4ngkny2f7gp03xbf222jiyhwc9djgg8q";
+          rev = "5bcdd9f13c0b0149c5125004e93bc2dfd22f3fce";
+          sha256 = "0dghbrx364fihzp5r8ar6vxkavd7mn74qjkijy1wvy34vl0b4911";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/17ae4c5ff42e0c48e53d93c88853f649f59034e6/recipes/dired-toggle";
@@ -19724,24 +20007,23 @@
                           , fetchFromGitHub
                           , fetchurl
                           , lib
-                          , melpaBuild
-                          , with-editor }:
+                          , melpaBuild }:
       melpaBuild {
         pname = "direnv";
         ename = "direnv";
-        version = "20190319.718";
+        version = "20190511.1321";
         src = fetchFromGitHub {
           owner = "wbolster";
           repo = "emacs-direnv";
-          rev = "8ad3672c56d65b1eacc012cc51a36ed544b4b160";
-          sha256 = "02blhinkkfh3iai6j1k5swplf5mkwijy3p7wy38rnd1gnyj2z4la";
+          rev = "468f2fb20d825dd7134e4efbaff3666917cd4ec3";
+          sha256 = "005ibyzsx1fdyrl5iyhqpb1bg83mphzahq7zvw58x00syyqi2z49";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/5419809ee62b920463e359c8e1314cd0763657c1/recipes/direnv";
           sha256 = "0zzmi5m6fh42kyf8dyjrjyrl03pkbipnh4mnssrhp83ljczxkyhd";
           name = "recipe";
         };
-        packageRequires = [ dash emacs with-editor ];
+        packageRequires = [ dash emacs ];
         meta = {
           homepage = "https://melpa.org/#/direnv";
           license = lib.licenses.free;
@@ -20705,12 +20987,12 @@
       melpaBuild {
         pname = "docker";
         ename = "docker";
-        version = "20190407.218";
+        version = "20190428.251";
         src = fetchFromGitHub {
           owner = "Silex";
           repo = "docker.el";
-          rev = "e127a157f8d0d9ffd465075ecf6558f36d2d3b24";
-          sha256 = "1g8r1faqp0z0vqp9qrl8m84pa0v2ddvc91klphdkfmldwv7rfipw";
+          rev = "dbd89c1cd05f9ec6f1921f8bc85d9411a80412c2";
+          sha256 = "1d5x04l4129wjjlzbfmjgw9w6gih28zv8c3q79hihnkpy81xhrnh";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/6c74bf8a41c17bc733636f9e7c05f3858d17936b/recipes/docker";
@@ -20756,6 +21038,31 @@
         packageRequires = [ dash request s ];
         meta = {
           homepage = "https://melpa.org/#/docker-api";
+          license = lib.licenses.free;
+        };
+      }) {};
+    docker-cli = callPackage ({ fetchFromGitHub
+                              , fetchurl
+                              , lib
+                              , melpaBuild }:
+      melpaBuild {
+        pname = "docker-cli";
+        ename = "docker-cli";
+        version = "20190524.924";
+        src = fetchFromGitHub {
+          owner = "bosko";
+          repo = "docker-cli";
+          rev = "328429219574555c5fb831a421b4b5d9a2338561";
+          sha256 = "15jsp1jsb13qv394js9pd6407ya7dgqk7blzbnyf9i9abyyr0v67";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/5664de22600c428b7931085985e6fe779e8876b2/recipes/docker-cli";
+          sha256 = "1pyrnxa9iwzp0a810250xy191xcbaq68c76fc5plh70c37gzribp";
+          name = "recipe";
+        };
+        packageRequires = [];
+        meta = {
+          homepage = "https://melpa.org/#/docker-cli";
           license = lib.licenses.free;
         };
       }) {};
@@ -20823,12 +21130,12 @@
       melpaBuild {
         pname = "dockerfile-mode";
         ename = "dockerfile-mode";
-        version = "20181104.1000";
+        version = "20190505.1107";
         src = fetchFromGitHub {
           owner = "spotify";
           repo = "dockerfile-mode";
-          rev = "7223d92718f78fa3ab15667cdb2ed90cfeb579e7";
-          sha256 = "0hmipgl4rk6aih11i8mnspwdijjiwk2y0wns6lzs8bgkvy3c064r";
+          rev = "ed73e82dcc636dad00d1a8c3b32a49136d25ee60";
+          sha256 = "0lri2rnx4lr23vqfphkpq39cd4xfgzkvz1xsz7ccdvl4qj0k7fdl";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/1406f5a24115d29e3b140c360a51b977a369e4f9/recipes/dockerfile-mode";
@@ -20972,7 +21279,6 @@
       }) {};
     doom-modeline = callPackage ({ all-the-icons
                                  , dash
-                                 , eldoc-eval
                                  , emacs
                                  , fetchFromGitHub
                                  , fetchurl
@@ -20982,19 +21288,19 @@
       melpaBuild {
         pname = "doom-modeline";
         ename = "doom-modeline";
-        version = "20190406.12";
+        version = "20190606.228";
         src = fetchFromGitHub {
           owner = "seagle0128";
           repo = "doom-modeline";
-          rev = "c5b5a4d2d24b67239993c398e5631e54908fe815";
-          sha256 = "0jfh10vnxaz93569yb11zqirj12487ly1gxxrr807583pn24b6n0";
+          rev = "94ddb2f68bff53cebdb3a001bde2cdc9975eca33";
+          sha256 = "1cv2420qpci4pfiskb7gg5s3gnacwzbpi3dg98wb647yv7jkbgj8";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/f4f610757f85fb01bd9b1dd212ddbea8f34f3ecd/recipes/doom-modeline";
           sha256 = "0pscrhhgk4wpz1f2r94ficgan4f9blbhqzvav1wjahwp7fn5m29j";
           name = "recipe";
         };
-        packageRequires = [ all-the-icons dash eldoc-eval emacs shrink-path ];
+        packageRequires = [ all-the-icons dash emacs shrink-path ];
         meta = {
           homepage = "https://melpa.org/#/doom-modeline";
           license = lib.licenses.free;
@@ -21010,12 +21316,12 @@
       melpaBuild {
         pname = "doom-themes";
         ename = "doom-themes";
-        version = "20190313.1520";
+        version = "20190520.2119";
         src = fetchFromGitHub {
           owner = "hlissner";
           repo = "emacs-doom-themes";
-          rev = "cbac92578aba8eff8edd18b3e1ea72c295e3631e";
-          sha256 = "0v0002smmwjszl94950wmggs0ss9kfigzrhfvayhwcqw0m5h531c";
+          rev = "55c49c8fd6152ebb748e75197c064b6ae7db1a57";
+          sha256 = "0pw47is23nvh72bvmh6c3wip8xjrjvjlal9rk39klkf50x52x3qh";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/c5084bc2c3fe378af6ff39d65e40649c6359b7b5/recipes/doom-themes";
@@ -21087,12 +21393,12 @@
       melpaBuild {
         pname = "dotnet";
         ename = "dotnet";
-        version = "20181117.731";
+        version = "20190415.537";
         src = fetchFromGitHub {
           owner = "julienXX";
           repo = "dotnet.el";
-          rev = "70ed170caeeecba5fddbd82b0d6aec967b6c6ee4";
-          sha256 = "1hdghrcyic1jng1k08fsq9fscyqx6s3rmsh9k21b91dfaxyaqj6b";
+          rev = "932d776ed739d20d57dbd6ba49f61d1b450571fc";
+          sha256 = "1h7y9vz64bv4slz9mpd7cjyyaxgqk92jn11y5ycfyncq70wyd3j4";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/6ef473594ec57a747ad7d9d57d7287bcacf4b446/recipes/dotnet";
@@ -21552,12 +21858,12 @@
       melpaBuild {
         pname = "dtk";
         ename = "dtk";
-        version = "20181213.946";
+        version = "20190531.2126";
         src = fetchFromGitHub {
           owner = "dtk01";
           repo = "dtk";
-          rev = "7c278b81ffdced72d160e302356ac29fe592dc10";
-          sha256 = "13p53byz2fbzyam2p8v4i8c43ffsawacjdjgsris8nrqhgmi0vp6";
+          rev = "dd1bda6b63a1679b60fee108cf7b7de7290be986";
+          sha256 = "0gfc9sw6fbrwd9yrpg7s5p0wlbnf89klry92g7dq50an035w75gn";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/39333468fb6e9493deb86511f0032610a412ec8a/recipes/dtk";
@@ -21759,12 +22065,12 @@
       melpaBuild {
         pname = "dune";
         ename = "dune";
-        version = "20190327.120";
+        version = "20190529.2005";
         src = fetchFromGitHub {
           owner = "ocaml";
           repo = "dune";
-          rev = "23f6db7f970293a992006025fcaea018e6485546";
-          sha256 = "1nzq3rrkz10gmvppdhwvhgf8nh1x912xizwn6nlj7qffin588r16";
+          rev = "060b6acabba7bf0713912afb28e4cdb0461c2199";
+          sha256 = "1mw8jspqf4wxawnshkbbqpnxzzdz576wl6mgnzbh6ddxr9pk2z7w";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/06648d1d37767cbdc7588d7a8f709d679d478a3b/recipes/dune";
@@ -21837,11 +22143,11 @@
       melpaBuild {
         pname = "dyalog-mode";
         ename = "dyalog-mode";
-        version = "20190305.137";
+        version = "20190416.701";
         src = fetchhg {
           url = "https://bitbucket.com/harsman/dyalog-mode";
-          rev = "6f2a9d8f86be";
-          sha256 = "1hgn86mgi0xaa3s85f5kn7crdhirghfq62ri3wn0ywkg6jc0bln6";
+          rev = "abe3de955fd6";
+          sha256 = "06csyjlxfjbhwhiin6ampxsxd6zhkkqxmv9nmmf8ryjlr99prs0n";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/e608f40d00a3b2a80a6997da00e7d04f76d8ef0d/recipes/dyalog-mode";
@@ -21965,12 +22271,12 @@
       melpaBuild {
         pname = "e2ansi";
         ename = "e2ansi";
-        version = "20180403.1215";
+        version = "20190517.1202";
         src = fetchFromGitHub {
           owner = "Lindydancer";
           repo = "e2ansi";
-          rev = "f886e687d50ff58063a92d40623f2400fa913af0";
-          sha256 = "0wg16hdmhbhll0ffp2hrqmr12ddai2s6gql52q6pz9k3lw6v0d5m";
+          rev = "6e1bb4e4e27885d1786db08b091cfa13b184fb54";
+          sha256 = "1rbbwz8a6gqyxkkh5fapzlbnny816yzqj4170fzrswhib610mcvz";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/5e655a3fdfae80ea120cdb2ce84dd4fd36f9a71e/recipes/e2ansi";
@@ -22207,12 +22513,12 @@
       melpaBuild {
         pname = "eacl";
         ename = "eacl";
-        version = "20190206.1725";
+        version = "20190518.2320";
         src = fetchFromGitHub {
           owner = "redguardtoo";
           repo = "eacl";
-          rev = "fe0091e62927e43e6ae2017e5170bc9c2272164b";
-          sha256 = "00zlb0lp16crqgp87fnmadphqrx1wc3lndcam4f3apcnxp1dybbg";
+          rev = "1a32676165c0e63dc85470272efaccd5f497870a";
+          sha256 = "0wp0sk10icpjmvzpb7dk2bf633lk4lbl7m09394lhxisl3zqq6cs";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/8223bec7eed97f0bad300af9caa4c8207322d39a/recipes/eacl";
@@ -22280,23 +22586,24 @@
                              , fetchurl
                              , lib
                              , melpaBuild
-                             , popup }:
+                             , popup
+                             , request }:
       melpaBuild {
         pname = "easy-hugo";
         ename = "easy-hugo";
-        version = "20181202.31";
+        version = "20190505.1813";
         src = fetchFromGitHub {
           owner = "masasam";
           repo = "emacs-easy-hugo";
-          rev = "e7b6c75a7e46290d9d0cdac9ec56fbf35a6b9c98";
-          sha256 = "1xhyky1593qxq7kfbv2ighx957w5pizkki0q77nrvjxlwbqghgz2";
+          rev = "c80b972faa2c3addc472fe6412ca28dc5583b1d6";
+          sha256 = "08lhs0nhd19irssq4w028wyiaf5d2a7pqd1b3hp7rgza411lvwji";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/855ea20024b606314f8590129259747cac0bcc97/recipes/easy-hugo";
           sha256 = "1m7iw6njxxsk82agyqay277iql578b3wz6z9wjs8ls30ps8s2b8g";
           name = "recipe";
         };
-        packageRequires = [ emacs popup ];
+        packageRequires = [ emacs popup request ];
         meta = {
           homepage = "https://melpa.org/#/easy-hugo";
           license = lib.licenses.free;
@@ -22306,23 +22613,24 @@
                                , fetchFromGitHub
                                , fetchurl
                                , lib
-                               , melpaBuild }:
+                               , melpaBuild
+                               , request }:
       melpaBuild {
         pname = "easy-jekyll";
         ename = "easy-jekyll";
-        version = "20181202.145";
+        version = "20190424.1529";
         src = fetchFromGitHub {
           owner = "masasam";
           repo = "emacs-easy-jekyll";
-          rev = "5ee52c0bb01336a03a8f07e072841caf13f86c0a";
-          sha256 = "1xibnw3jmmwrc1z7hnifjzhq4mn2834lk7f22x7rwh857iamlply";
+          rev = "6ce93c386ab32f08e23590d71489d8a1bd5a29c5";
+          sha256 = "0vf0966apf815j85nlbj74lqk874jwynfwpn1gnc0krkjgprxkjw";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/c3f281145bad12c27bdbef32ccc07b6a5f13b577/recipes/easy-jekyll";
           sha256 = "16jj70fr23z5qsaijv4d4xfiiypny2cama8rsaci9fk9haq19lxv";
           name = "recipe";
         };
-        packageRequires = [ emacs ];
+        packageRequires = [ emacs request ];
         meta = {
           homepage = "https://melpa.org/#/easy-jekyll";
           license = lib.licenses.free;
@@ -22471,12 +22779,12 @@
       melpaBuild {
         pname = "ebib";
         ename = "ebib";
-        version = "20190404.546";
+        version = "20190606.109";
         src = fetchFromGitHub {
           owner = "joostkremers";
           repo = "ebib";
-          rev = "6c1200a7e53ca192b3765f81006b586c557ab993";
-          sha256 = "1nbgjhd7whcr96szzjddynvyvm70qdrc92q82m8nkz9z2v514kz1";
+          rev = "960862f2a3058f9ca93850a148410d67e3b33ebb";
+          sha256 = "089wjdam5mpqyndry0fpnklrs9hya1rph7imma550irkisykma1w";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/4e39cd8e8b4f61c04fa967def6a653bb22f45f5b/recipes/ebib";
@@ -23062,12 +23370,12 @@
       melpaBuild {
         pname = "editorconfig";
         ename = "editorconfig";
-        version = "20190405.705";
+        version = "20190603.424";
         src = fetchFromGitHub {
           owner = "editorconfig";
           repo = "editorconfig-emacs";
-          rev = "df102f4eee98c541fd855cd7acc82aba206e3222";
-          sha256 = "0wlna9d22qn6ly1in0w8pd9np7p65f2hglpimm7n8lr3485q2sdd";
+          rev = "efc1ff4b1c3422d6e231b1c01138becab4b9eded";
+          sha256 = "122h57ccx0dba45a019cmp3797b85s5a60rq6w8ggin3yf623l0m";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/50d4f2ed288ef38153a7eab44c036e4f075b51d0/recipes/editorconfig";
@@ -23167,12 +23475,12 @@
       melpaBuild {
         pname = "editorconfig-generate";
         ename = "editorconfig-generate";
-        version = "20181115.2235";
+        version = "20190512.2133";
         src = fetchFromGitHub {
           owner = "10sr";
           repo = "editorconfig-generate-el";
-          rev = "2921b53700dedf16b57d684439add187663954cd";
-          sha256 = "0dqmq0hq603r2qn4wjdzlmsv4csci8d36i259jmwf71v8m1j4rc7";
+          rev = "47a31f928f46d2a0188db8e2cffa5d6354a81573";
+          sha256 = "01bv064rzxjpqvcs0x62qfqn51js51wmkbg04v28pvmwlmnigkg0";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/dc1cfe5ce6bc3d247c5b7730ac6cb2d6c6198a0c/recipes/editorconfig-generate";
@@ -23366,12 +23674,12 @@
       melpaBuild {
         pname = "eglot";
         ename = "eglot";
-        version = "20190213.124";
+        version = "20190512.347";
         src = fetchFromGitHub {
           owner = "joaotavora";
           repo = "eglot";
-          rev = "7d6e3cf5d7ae098aa6c8572343c8bc9b8453aace";
-          sha256 = "1q616yp9zi9a76sjb9f901r4cck40p8f5rgxmdwsavagl5w8d8cz";
+          rev = "5f629ebfb680f43849ca894c7166a2b54ff5ba50";
+          sha256 = "0jja8c2f6scy4bb3p79bn3sjkzkz10mmb8aivg9x1ynki96rc2ja";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/6c644530eca56f93d94fac2c9d7663c35c2b8c01/recipes/eglot";
@@ -23423,11 +23731,11 @@
       melpaBuild {
         pname = "eide";
         ename = "eide";
-        version = "20190108.1316";
+        version = "20190501.1422";
         src = fetchgit {
           url = "https://framagit.org/eide/eide.git";
-          rev = "3b6d48df2cc1731812b5bd72d11c205dee17b930";
-          sha256 = "1jl0fyiqiqqd9wf2cdk8l6fbnnbq72np6d2n6kya0gk4afj5kr6g";
+          rev = "0554252de694d01210e40cf071f212b6ca45e88e";
+          sha256 = "1ac8408m0rqyhda22b1c6jcn62mrmpvcn5d3nr2miiv7akvykvl9";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/a42244392719c620b47bc43a7a8501dab4b6f74e/recipes/eide";
@@ -23466,9 +23774,9 @@
         };
       }) {};
     ein = callPackage ({ auto-complete
-                       , cl-generic
                        , dash
                        , deferred
+                       , emacs
                        , fetchFromGitHub
                        , fetchurl
                        , lib
@@ -23482,12 +23790,12 @@
       melpaBuild {
         pname = "ein";
         ename = "ein";
-        version = "20190404.1625";
+        version = "20190605.1302";
         src = fetchFromGitHub {
           owner = "millejoh";
           repo = "emacs-ipython-notebook";
-          rev = "5accc13b518b0db584b8a1a0b782dbc3171f4ec6";
-          sha256 = "02m062f2nj3giccbfq7cl3i4qm19rbcyzan42q3w5hqm4y0zy8zc";
+          rev = "2207014453a739ecffda1075ea101fa21adc3a95";
+          sha256 = "07ybpylcbqy12k0xm6xl96mi36p9jhdayds2fzcz90nnd19l1zzb";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/215e163755fe391ce1f049622e7b9bf9a8aea95a/recipes/ein";
@@ -23496,9 +23804,9 @@
         };
         packageRequires = [
           auto-complete
-          cl-generic
           dash
           deferred
+          emacs
           markdown-mode
           polymode
           request
@@ -23575,12 +23883,12 @@
       melpaBuild {
         pname = "ejc-sql";
         ename = "ejc-sql";
-        version = "20190404.411";
+        version = "20190604.944";
         src = fetchFromGitHub {
           owner = "kostafey";
           repo = "ejc-sql";
-          rev = "8afdb7e8a28f916149b53345816e50667d4441b8";
-          sha256 = "1imc324b862d92yl7n9bqr92k1d1d7pnls73xy4q8lfrllik0ja2";
+          rev = "0d3e0da114b623e537fc076dbd08667f6653bca0";
+          sha256 = "1bqirwcjbnc5cq2y4c1s0znc43kpfz7vyqqc7m6s2dgmfv4g52yh";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/e01655679087504db1206b22435ba8eb7050aa23/recipes/ejc-sql";
@@ -23761,12 +24069,12 @@
       melpaBuild {
         pname = "el-patch";
         ename = "el-patch";
-        version = "20190127.1455";
+        version = "20190410.931";
         src = fetchFromGitHub {
           owner = "raxod502";
           repo = "el-patch";
-          rev = "879094151fa1b4d96435b92c53751b0b761ba46c";
-          sha256 = "1jn1mp0zhiyqgx6c4ywkq098c9k1pfzq128f2aq7a5vin4558s7p";
+          rev = "178111f98564551e18948b1f0dc4c539dbda5342";
+          sha256 = "0nsfax7rbg740q1mw0lrrk8i385pyxmi41lznish0b6abks385ca";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/2f4f57e0edbae35597aa4a7744d22d2f971d5de5/recipes/el-patch";
@@ -23967,12 +24275,12 @@
       melpaBuild {
         pname = "el2org";
         ename = "el2org";
-        version = "20190313.651";
+        version = "20190504.414";
         src = fetchFromGitHub {
           owner = "tumashu";
           repo = "el2org";
-          rev = "d9792a9a861d4d43b0d3aefb2ec9268a6fbc83bc";
-          sha256 = "169fgx42n2s4gr6mq3zffxgdvkawvbyd6xja3djmp0yi8k85jazl";
+          rev = "fbb2c5bff78564111ff1826976101555314bfc53";
+          sha256 = "17d85fdckbzj551j98j0hrhdj0ag8ba2kpk2ix8fmvdnssxdnvm0";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/855ea20024b606314f8590129259747cac0bcc97/recipes/el2org";
@@ -24051,12 +24359,12 @@
       melpaBuild {
         pname = "elcord";
         ename = "elcord";
-        version = "20190321.1145";
+        version = "20190531.1511";
         src = fetchFromGitHub {
           owner = "Mstrodl";
           repo = "elcord";
-          rev = "17d3e5b95e68d1b6c396ba0decd94a85226f6504";
-          sha256 = "1rhz34bwmjvi98yl9fq4did2pj62v3zpdyr1ryb9yfaz6b59baga";
+          rev = "0f311c2bcfd65721fe8c0ebec9da344f217d4061";
+          sha256 = "06yk9912xkz8sxzph57mzf45934qjcp29x4f844lrhrpmmbmb8xg";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/cf2c52366a8f60b68a33a40ea92cc96e7f0933d2/recipes/elcord";
@@ -24105,12 +24413,12 @@
       melpaBuild {
         pname = "eldoc-box";
         ename = "eldoc-box";
-        version = "20190305.1306";
+        version = "20190529.131";
         src = fetchFromGitHub {
           owner = "casouri";
           repo = "eldoc-box";
-          rev = "0d671026b923cef0b2e9f6e9339fa8b1de59543f";
-          sha256 = "02pqfdx8jxy5sn4iqamiqmkdllfdz56s1x9hh9qc6psxpjrb38m3";
+          rev = "c97fe860fa2a5b957a25219172ab596b2f4fc95b";
+          sha256 = "03asvv66i9jwmj5jkspb16d04q8rgkmrf1x9zbpiq12vb0wfbyf0";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/aac2e64f9e0d06b95bdf0dece214263f75470ea8/recipes/eldoc-box";
@@ -24131,12 +24439,12 @@
       melpaBuild {
         pname = "eldoc-cmake";
         ename = "eldoc-cmake";
-        version = "20190323.548";
+        version = "20190419.1544";
         src = fetchFromGitHub {
           owner = "ikirill";
           repo = "eldoc-cmake";
-          rev = "1347b4bd643e8011094c4036a397b0acc4d879d7";
-          sha256 = "0m2shpwh55dl1ymmin638ldwkpi5n62iljszlfi5gjwyshd58db5";
+          rev = "4453c03b5c95ff32842f13db2fc317fb0fe2f79e";
+          sha256 = "01jhfglj1v4p3qmhiri4k05p0dg10k59pj5608hjls6zsmxf2wbg";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/e19f92097e6003a893907aa46a2df755d2bf0b87/recipes/eldoc-cmake";
@@ -24156,12 +24464,12 @@
       melpaBuild {
         pname = "eldoc-eval";
         ename = "eldoc-eval";
-        version = "20190106.1200";
+        version = "20190423.1158";
         src = fetchFromGitHub {
           owner = "thierryvolpiatto";
           repo = "eldoc-eval";
-          rev = "4a1cf92dc5c4eca7519eb32f61b95e9e9f5755e4";
-          sha256 = "1x90yjzlilzfdkslxi5ijdqi0pcldlz2p3m6nk17b8b3mayi7zj7";
+          rev = "a67fe3637378dcb6c5f9e140acc8131f0d2346b3";
+          sha256 = "0504yyzxp1rk0br6f25395n4aa4w8ixf59vqxxb55a7agxplfpjc";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/63ba2004d3db4c5a71676dca82ad880328cf6073/recipes/eldoc-eval";
@@ -24338,12 +24646,12 @@
       melpaBuild {
         pname = "elfeed";
         ename = "elfeed";
-        version = "20190407.1454";
+        version = "20190514.1025";
         src = fetchFromGitHub {
           owner = "skeeto";
           repo = "elfeed";
-          rev = "2f19e61a41fb732704366ca9d62aa9f0f090408a";
-          sha256 = "13mmgxi71afl7kvx8gs75smacad69ywivcp7gwjid7bpn6rd2myy";
+          rev = "fd539da2da94ab4794fd69247ce06deca7aa66bf";
+          sha256 = "1awm3n9qyyh0dacrix6rwy0a34llf0ac4v1kysydfh6l3ghbs99k";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/407ae027fcec444622c2a822074b95996df9e6af/recipes/elfeed";
@@ -24488,12 +24796,12 @@
       melpaBuild {
         pname = "elgrep";
         ename = "elgrep";
-        version = "20181126.59";
+        version = "20190518.839";
         src = fetchFromGitHub {
           owner = "TobiasZawada";
           repo = "elgrep";
-          rev = "73679c28737f8d6d34444df46bed5293d4845f82";
-          sha256 = "091ghc7grd6znsfxnwg30w9i32818j6arxgnz9fkkwizngw5v9hv";
+          rev = "c2c5858f335ac1d0013dc631e5bc2dc16d9b3198";
+          sha256 = "1rlj9cniwk8fzfn1i4apffrikv08r9c2dmwxhqc6nmrhfjr2rf1k";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/0d9ab623b2d634936a79ff6f4b98b31825d44b6d/recipes/elgrep";
@@ -24569,12 +24877,12 @@
       melpaBuild {
         pname = "elisp-demos";
         ename = "elisp-demos";
-        version = "20190314.929";
+        version = "20190604.2301";
         src = fetchFromGitHub {
           owner = "xuchunyang";
           repo = "elisp-demos";
-          rev = "8c3ee9e83f92876606432251569fd4ce62e7e764";
-          sha256 = "1z5x0rrn8486k1vm9v0g2wvjv8q7yr2n4jrb94ayp31z547yn0q9";
+          rev = "837769d9ab2075a4e1a45506bc2853a845b431c8";
+          sha256 = "0ir0ixwqb7i7apaspilf6kavgyvhkvcraa8m6wz16h1slg0j3w2l";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/e1bd1c7a4576d4874a8c5fc8ab2dbc65f0e5bc8c/recipes/elisp-demos";
@@ -24776,12 +25084,12 @@
       melpaBuild {
         pname = "elixir-mode";
         ename = "elixir-mode";
-        version = "20190319.1144";
+        version = "20190421.1855";
         src = fetchFromGitHub {
           owner = "elixir-editors";
           repo = "emacs-elixir";
-          rev = "b86aab218d67d041682e50b5c939308638bb0200";
-          sha256 = "0226ing29qqvnv9yr3bkyajimqw33ihfzcqj18nq83lfhwggbp19";
+          rev = "694d133e847e9a6db6abd1c19850cec6d867ccce";
+          sha256 = "0fl3i8cxnrn70l68328jyhabgccmqbislkgp4k4ih5yll3plz31n";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/3416586d4d782cdd61a56159c5f80a0ca9b3ddf4/recipes/elixir-mode";
@@ -25129,12 +25437,12 @@
       melpaBuild {
         pname = "elpa-mirror";
         ename = "elpa-mirror";
-        version = "20181012.1956";
+        version = "20190423.1418";
         src = fetchFromGitHub {
           owner = "redguardtoo";
           repo = "elpa-mirror";
-          rev = "7b881f881a0c8a8de14161cbd3869c2a7591706c";
-          sha256 = "1hrj6jkmk5b0q40nnpadn08b4cnals48rvlqrmfshjc7gz06kjcj";
+          rev = "50b92aae0b4cafc38de9767edad726c3c3915ffc";
+          sha256 = "0ryblixg3bv51wagjs67k4hwalfm19vccwqs7q14lwbhv96n99qd";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/d64ce7042c45f29fb394be25ce415912182bac8b/recipes/elpa-mirror";
@@ -25144,6 +25452,32 @@
         packageRequires = [ emacs ];
         meta = {
           homepage = "https://melpa.org/#/elpa-mirror";
+          license = lib.licenses.free;
+        };
+      }) {};
+    elpher = callPackage ({ emacs
+                          , fetchFromGitHub
+                          , fetchurl
+                          , lib
+                          , melpaBuild }:
+      melpaBuild {
+        pname = "elpher";
+        ename = "elpher";
+        version = "20190603.1031";
+        src = fetchFromGitHub {
+          owner = "tgvaughan";
+          repo = "elpher";
+          rev = "343d06a4080ca8fb67eaa3a0508aa7551b93a164";
+          sha256 = "0lbssaaj3fmmppv95gkwf65w5iq6vhqjb28xw854fg8i8maax21d";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/df2162816fed4d5da7ee5adafbf547eed8815418/recipes/elpher";
+          sha256 = "1csy26ra6kgm2rnf1s6bj254r18zkaf6y7kb3rrjm1msw3vjvvr2";
+          name = "recipe";
+        };
+        packageRequires = [ emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/elpher";
           license = lib.licenses.free;
         };
       }) {};
@@ -25161,12 +25495,12 @@
       melpaBuild {
         pname = "elpy";
         ename = "elpy";
-        version = "20190406.755";
+        version = "20190523.1546";
         src = fetchFromGitHub {
           owner = "jorgenschaefer";
           repo = "elpy";
-          rev = "2d4a968e8fe04e6ad099c526349633105a38f608";
-          sha256 = "13nbpd79vhfp7k9da59999l49hh0k1m8n9q9mdfrk4irrglzmm89";
+          rev = "ef274bbe1d4709d36951a0e5cc5b81bdb6a8be79";
+          sha256 = "1szqxs28941frkgqll6pa2fs70a4w6abxqhbh7lzb1qr4zi09fs6";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/1d8fcd8745bb15402c9f3b6f4573ea151415237a/recipes/elpy";
@@ -25730,12 +26064,12 @@
       melpaBuild {
         pname = "emacsql-sqlite";
         ename = "emacsql-sqlite";
-        version = "20190108.825";
+        version = "20190426.1229";
         src = fetchFromGitHub {
           owner = "skeeto";
           repo = "emacsql";
-          rev = "60b99760c59afa58dc0241e0468e6fc40b8f199b";
-          sha256 = "0l376j85q7fnlz35db22vrz618g2d94j0qa21kl3cna81n8wpr5z";
+          rev = "d5c37d905d133a3887bc582e4a0126671816beaa";
+          sha256 = "1v0ynzvzgy7l2dhiz940i6a71v93jfsn2b7k3lhzdrx5s4a56wi5";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/3cfa28c7314fa57fa9a3aaaadf9ef83f8ae541a9/recipes/emacsql-sqlite";
@@ -25755,12 +26089,12 @@
       melpaBuild {
         pname = "emacsshot";
         ename = "emacsshot";
-        version = "20161018.743";
+        version = "20190527.343";
         src = fetchFromGitHub {
           owner = "marcowahl";
           repo = "emacsshot";
-          rev = "752244330ff829d8dbea7fcf7065f5d4708038a6";
-          sha256 = "15y0vv8vm30yp3mn0x7lqq3vd7wb2qny424jx5f4m74hy2xi3svr";
+          rev = "64b7152e84a72b2ebcfd436a974135cf6978ef47";
+          sha256 = "1m80804d2ynwdjgxrpbi4y3p0r16a3ihnga8pxhlaxxqnxy7m8b8";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/efdd85accc6053f92efcbfdb7ddc37b23a07a3b0/recipes/emacsshot";
@@ -26019,11 +26353,11 @@
       melpaBuild {
         pname = "emms";
         ename = "emms";
-        version = "20190221.847";
+        version = "20190529.1011";
         src = fetchgit {
           url = "https://git.savannah.gnu.org/git/emms.git";
-          rev = "6013464eb7295fcd749b3146f758fc9295fbe11a";
-          sha256 = "0g7a31yn9p0iqr2im0l9d8fch58ffk5m7g3kfnn377pbyfh4hr11";
+          rev = "f7e27094f09432b40ced77c7163cd29f338b7db6";
+          sha256 = "009lba33xk86jpngmx63mgv9im28n1yfbjqzwd60f39hhvbl6mrd";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/caaa21f235c4864f6008fb454d0a970a2fd22a86/recipes/emms";
@@ -26365,12 +26699,12 @@
       melpaBuild {
         pname = "emojify";
         ename = "emojify";
-        version = "20190401.2053";
+        version = "20190521.124";
         src = fetchFromGitHub {
           owner = "iqbalansari";
           repo = "emacs-emojify";
-          rev = "4954a4f2cffe5c459727bee30cd221c59eacd839";
-          sha256 = "1y7swk97qllnk0lc3x8ya9lrd7d74ximjaa5pnj695knrf1ib0jn";
+          rev = "302d16e9bac72faf94984e0c48ecd0e4b8d66738";
+          sha256 = "1fqnj5x7ivjkm5y927dqqnm85q5hzczlb0hrfpjalrhasa6ijsrm";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/488d2751b5fd3bf00f5a6f0545530f44563b86d7/recipes/emojify";
@@ -26451,12 +26785,12 @@
       melpaBuild {
         pname = "emr";
         ename = "emr";
-        version = "20180921.1415";
+        version = "20190414.1325";
         src = fetchFromGitHub {
           owner = "Wilfred";
           repo = "emacs-refactor";
-          rev = "8856b2ed7e45dd33a5f81e1302a2fba736c64dd6";
-          sha256 = "1swsh3ld5vlp3fx9dynri6rphpsn9i7n3amzlbzh36w0jkkjcz0m";
+          rev = "73a7b2ea2db4ee6327e788f7462da9e107e5082f";
+          sha256 = "0habg2llm7k030bz9syf9b0ilgpk8r1svhbdl6957pdgj8zqj4pn";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/3416586d4d782cdd61a56159c5f80a0ca9b3ddf4/recipes/emr";
@@ -26565,12 +26899,12 @@
       melpaBuild {
         pname = "enh-ruby-mode";
         ename = "enh-ruby-mode";
-        version = "20190407.413";
+        version = "20190512.1954";
         src = fetchFromGitHub {
           owner = "zenspider";
           repo = "enhanced-ruby-mode";
-          rev = "249c98e1345f71b03260dc4af747be9a7f1a8a07";
-          sha256 = "18gq393ply76hxd1k5myavzg5aayhyng89392mrhbshq437491kx";
+          rev = "f334c42986e93c60fba144d732becfcbdb13bb7d";
+          sha256 = "0xfdiajm2blkddxillnvn0mnik2i1q5zwgb5zc60i7p5dg1fj176";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/cd1ac1ce69b77b11f34c4175611a852e7ec0806c/recipes/enh-ruby-mode";
@@ -26820,12 +27154,12 @@
       melpaBuild {
         pname = "epkg";
         ename = "epkg";
-        version = "20190314.1713";
+        version = "20190505.345";
         src = fetchFromGitHub {
           owner = "emacscollective";
           repo = "epkg";
-          rev = "408d46a9d041b516e9fda0414058a287dfef37fb";
-          sha256 = "1csvjirm3w40jzpd1nqlqwv8nx5cscmwpmb2rhijj59fw12jllnc";
+          rev = "1aaa64402bf91575ee81bf240c4c52320f68088d";
+          sha256 = "0ij44yp72y1flcjp2q6yfbrnr4bnzjflgcsksl3djr9nhb73cd5a";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/2df16abf56e53d4a1cc267a78797419520ff8a1c/recipes/epkg";
@@ -26873,12 +27207,12 @@
       melpaBuild {
         pname = "epm";
         ename = "epm";
-        version = "20161027.34";
+        version = "20190508.2143";
         src = fetchFromGitHub {
           owner = "xuchunyang";
           repo = "epm";
-          rev = "ab3d194fc4d11520d6b9bce4746d7242f3f1606a";
-          sha256 = "0a2197dyc4rgssqwi2bgd6cg1g23pirjpvyq9b77n1nl8jghp0sw";
+          rev = "6375ddbf93c5f25647f6ebb25b54045b3c93a5be";
+          sha256 = "1m0l0szrwljzsch4xj9a42nflpqfii68g8clizsjwv323h6xff4n";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/e12e8ae2e8e8aff7cbd75a951dd328cb9ccf58b0/recipes/epm";
@@ -26979,12 +27313,12 @@
       melpaBuild {
         pname = "equake";
         ename = "equake";
-        version = "20190403.1840";
+        version = "20190527.2131";
         src = fetchFromGitLab {
           owner = "emacsomancer";
           repo = "equake";
-          rev = "997ad912062cbdf8598d6f029319ee046649a26c";
-          sha256 = "04xzjsifam29y55wfhw29gviadp0f2pn4di6nnhrypxlir2mg3rz";
+          rev = "a03c7d942caa43d202bdf99a6845bee1d2d189a1";
+          sha256 = "1303nlpzyyy0cka3n546dgk29bxn493fx5hp94qi0rfz5lqnk1q7";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/2a4a0ec11a9c720d7ed90addcb31d0a9d5594f5b/recipes/equake";
@@ -27499,12 +27833,12 @@
       melpaBuild {
         pname = "ergoemacs-mode";
         ename = "ergoemacs-mode";
-        version = "20181127.1330";
+        version = "20190526.2048";
         src = fetchFromGitHub {
           owner = "ergoemacs";
           repo = "ergoemacs-mode";
-          rev = "cac7b5628d54fbce1b4e564fdfd36dc6b989c228";
-          sha256 = "0aimaq0crkbdpj7y01ydg052i5iqajf295nka099mi1yrbl2ppr3";
+          rev = "7d3656541a00cc04ba4cefa31c0d127adb5a260a";
+          sha256 = "1rw237xiw5nz736l5jdmlsa11l14qvzdac0wqymi80a0rfwqikga";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/02920517987c7fc698de9952cbb09dfd41517c40/recipes/ergoemacs-mode";
@@ -27797,12 +28131,12 @@
       melpaBuild {
         pname = "es-mode";
         ename = "es-mode";
-        version = "20181004.1517";
+        version = "20190512.516";
         src = fetchFromGitHub {
           owner = "dakrone";
           repo = "es-mode";
-          rev = "1b7aca9b4e9fcebf4a67682203035eaf75b692e2";
-          sha256 = "16vdy6kknwi1hxgkfrzc6jk9h41l6agyiw6k21j3dcz237ngrkhv";
+          rev = "8de1452e1b9181a4f6778c0aaefc011aef58b25d";
+          sha256 = "0p9k30a1ar9hpw63cxr46afk7l3b7j79jpgrjcpsicd17rhjbcs8";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/9912193f73c4beae03b295822bf41cb2298756e2/recipes/es-mode";
@@ -28129,6 +28463,33 @@
           license = lib.licenses.free;
         };
       }) {};
+    eshell-toggle = callPackage ({ dash
+                                 , emacs
+                                 , fetchFromGitHub
+                                 , fetchurl
+                                 , lib
+                                 , melpaBuild }:
+      melpaBuild {
+        pname = "eshell-toggle";
+        ename = "eshell-toggle";
+        version = "20190526.752";
+        src = fetchFromGitHub {
+          owner = "4DA";
+          repo = "eshell-toggle";
+          rev = "2eb91974047f5caf8df3bf3af5014be2cc95ddac";
+          sha256 = "1iblhp0jvki2lm1jg1g93r3zvxvpjv3pi0xssivypq3bpy22v6cr";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/b7a3cf4c5ed3bb0995eac9dcce939b518a0ef987/recipes/eshell-toggle";
+          sha256 = "06cxjh0cqcafb4skw317f8wria9gv77wbwpc62a276s3zrv961qf";
+          name = "recipe";
+        };
+        packageRequires = [ dash emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/eshell-toggle";
+          license = lib.licenses.free;
+        };
+      }) {};
     eshell-up = callPackage ({ emacs
                              , fetchFromGitHub
                              , fetchurl
@@ -28401,12 +28762,12 @@
       melpaBuild {
         pname = "ess";
         ename = "ess";
-        version = "20190407.721";
+        version = "20190530.747";
         src = fetchFromGitHub {
           owner = "emacs-ess";
           repo = "ESS";
-          rev = "1c2a5e9525d4bd66cf54aac087837a2f70d5bfd5";
-          sha256 = "11nkgxzykrw7cfcdb8mbrym92mna0y4lfv02fpy3l8zffcs71mcn";
+          rev = "a715cbbd998d645ec377dc99964cd2b0f14fc192";
+          sha256 = "060s331wmdzzvd183jcyzy4frc1jgsiqjz5bpgm8fx4kk42df2ww";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/156a6fa9e6ee16174d215c1dcd524aff847b3bf0/recipes/ess";
@@ -28643,12 +29004,12 @@
       melpaBuild {
         pname = "ethan-wspace";
         ename = "ethan-wspace";
-        version = "20170507.1330";
+        version = "20190522.748";
         src = fetchFromGitHub {
           owner = "glasserc";
           repo = "ethan-wspace";
-          rev = "14ae43130e019034367cd2b6e2bf9a067955dd33";
-          sha256 = "19i8y8ys58mvzmz0ijcdv9nnrs3b85zbgl087d68734vhp73iy78";
+          rev = "0f110fc26b829093c352e8dc9e50ba51a4e483ac";
+          sha256 = "1w26cczq58xyzgmpsks11dnl58kvzk0av2y4bg46cgma4fdg9pb1";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/9454f3a58e3416fa60d8411b0db19c408935408f/recipes/ethan-wspace";
@@ -29082,12 +29443,12 @@
       melpaBuild {
         pname = "evil-collection";
         ename = "evil-collection";
-        version = "20190327.1904";
+        version = "20190605.2304";
         src = fetchFromGitHub {
           owner = "emacs-evil";
           repo = "evil-collection";
-          rev = "28bf368cf14b87d1a96c71f8b2d422d7edf4c39b";
-          sha256 = "0r6p3pkrhrlbd77dn20n86rxkgpvrj62842s2nnmr9mk5bwd5fap";
+          rev = "218e6e2e222998b2cc84003f6b98f0a82595754b";
+          sha256 = "044q3gabjsxhplhrnwzmkml78vzwc16289zwg0xh713n2b80vdki";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/fbc35279115f6fdf1ce7d1ecef3b413c7ca9c4f1/recipes/evil-collection";
@@ -29350,12 +29711,12 @@
       melpaBuild {
         pname = "evil-expat";
         ename = "evil-expat";
-        version = "20190111.2140";
+        version = "20190521.14";
         src = fetchFromGitHub {
           owner = "edkolev";
           repo = "evil-expat";
-          rev = "4c344ea19b789002d759a202ffbf594730d2c59a";
-          sha256 = "16v7fnldxag6l1lsnrnhdjkga9qi78lbdfbb82k6pmv04991mbkr";
+          rev = "f4fcd0aa3edc359adb5c986b5dd9188d220d84e2";
+          sha256 = "0872ix682hkdz0k8pn6sb54rqkx00rz5fxpd5j2snx406yagpaxz";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/f08f6396e66479eb9510727968c5bb01ac239476/recipes/evil-expat";
@@ -29703,12 +30064,12 @@
       melpaBuild {
         pname = "evil-lispy";
         ename = "evil-lispy";
-        version = "20170304.259";
+        version = "20190502.39";
         src = fetchFromGitHub {
           owner = "sp3ctum";
           repo = "evil-lispy";
-          rev = "040a7ee130c2403a1d6dac591b94b202bb48e186";
-          sha256 = "008jar578yxa70nd69z4ldmknfmm1jar3wx71n3y2gnyghr759k1";
+          rev = "ed317f7fccbdbeea8aa04a91b1b1f48a0e2ddc4e";
+          sha256 = "0izgd9zwfwykmznv6wjrq9czmjqc1hkw41szrjmrcxy5kbz1p5c0";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/377d43f3717b8e17c3adce886aaf3e579383ec64/recipes/evil-lispy";
@@ -30136,12 +30497,12 @@
       melpaBuild {
         pname = "evil-rails";
         ename = "evil-rails";
-        version = "20160621.1558";
+        version = "20190512.817";
         src = fetchFromGitHub {
           owner = "antono";
           repo = "evil-rails";
-          rev = "8cbf97719fdef17e98c593966d4753962e350bac";
-          sha256 = "18m73hr0nqrf60vnrhbd4jjrfz8g6flzkdjixd8rzpxpmfx8vsv9";
+          rev = "b0f1c5de6720714febeb76c4b569b71bb891938c";
+          sha256 = "0mypsbf0mg2b4746r9b9ybj51qkrlxz48lf9g53kzbk3wdf6p5vi";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/ff526fe800b0535067431f1ae78c4a4b5594b23d/recipes/evil-rails";
@@ -30850,6 +31211,87 @@
           license = lib.licenses.free;
         };
       }) {};
+    ewal = callPackage ({ emacs
+                        , fetchFromGitLab
+                        , fetchurl
+                        , lib
+                        , melpaBuild }:
+      melpaBuild {
+        pname = "ewal";
+        ename = "ewal";
+        version = "20190517.2233";
+        src = fetchFromGitLab {
+          owner = "jjzmajic";
+          repo = "ewal";
+          rev = "31583d76bbc79bdf856b39510a175b52551b862f";
+          sha256 = "0by4cihbrcvp09gan15xs57pvra411n19b8gilqqh1i5fx9c3zq8";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/ee7f9833a1dda00e12bcf45c7194ebc38e26168b/recipes/ewal";
+          sha256 = "19z370w1lk8l26knj6ry3znxcimvkbwd8pm4cg16r9ib5c78zxiq";
+          name = "recipe";
+        };
+        packageRequires = [ emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/ewal";
+          license = lib.licenses.free;
+        };
+      }) {};
+    ewal-evil-cursors = callPackage ({ emacs
+                                     , ewal
+                                     , fetchFromGitLab
+                                     , fetchurl
+                                     , lib
+                                     , melpaBuild }:
+      melpaBuild {
+        pname = "ewal-evil-cursors";
+        ename = "ewal-evil-cursors";
+        version = "20190604.220";
+        src = fetchFromGitLab {
+          owner = "jjzmajic";
+          repo = "ewal";
+          rev = "81f0da12d0b2d2c27bce635590faa7d0492557ca";
+          sha256 = "1d20hvl2zf9r1hjk1sryb8ax0mnl935idqcfwxr75wzm6kgzly30";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/ee7f9833a1dda00e12bcf45c7194ebc38e26168b/recipes/ewal-evil-cursors";
+          sha256 = "177f5m1a3cvgjkgqz61w8gz3q272sk2cafq2z29rk88gcfbm2iqc";
+          name = "recipe";
+        };
+        packageRequires = [ emacs ewal ];
+        meta = {
+          homepage = "https://melpa.org/#/ewal-evil-cursors";
+          license = lib.licenses.free;
+        };
+      }) {};
+    ewal-spacemacs-themes = callPackage ({ emacs
+                                         , ewal
+                                         , fetchFromGitLab
+                                         , fetchurl
+                                         , lib
+                                         , melpaBuild
+                                         , spacemacs-theme }:
+      melpaBuild {
+        pname = "ewal-spacemacs-themes";
+        ename = "ewal-spacemacs-themes";
+        version = "20190517.2249";
+        src = fetchFromGitLab {
+          owner = "jjzmajic";
+          repo = "ewal";
+          rev = "0897907340d160212e295665eaf18866b9e2c113";
+          sha256 = "0h8g7mklfz9hgcwa7r72qzyw4il7dk36q87nynyx1nq9wafj14qy";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/5aebe80668479c02a694fef153cea0e9f9ca7eb0/recipes/ewal-spacemacs-themes";
+          sha256 = "0a0xpjlw3yfqfn2wcyqzpdisyr5pm1x35k8rpcjhwn5lhh7njlfc";
+          name = "recipe";
+        };
+        packageRequires = [ emacs ewal spacemacs-theme ];
+        meta = {
+          homepage = "https://melpa.org/#/ewal-spacemacs-themes";
+          license = lib.licenses.free;
+        };
+      }) {};
     ewmctrl = callPackage ({ fetchFromGitHub
                            , fetchurl
                            , lib
@@ -30934,12 +31376,12 @@
       melpaBuild {
         pname = "exec-path-from-shell";
         ename = "exec-path-from-shell";
-        version = "20190105.1907";
+        version = "20190426.1527";
         src = fetchFromGitHub {
           owner = "purcell";
           repo = "exec-path-from-shell";
-          rev = "76cd6e3fa8a7dac937af7e40507843dfae4f9184";
-          sha256 = "1ga8bpxngd3ph2hdiik92c612ki71qxw818i6rgx6f6a5r0sbf3p";
+          rev = "3cfedb8791397ed50ee66bc0a7cbee5b9d78245c";
+          sha256 = "1mrwsc12j44q9cv9sjz3hhr7pd4z4vj30ha320zlh7pcacs973js";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/855ea20024b606314f8590129259747cac0bcc97/recipes/exec-path-from-shell";
@@ -30960,11 +31402,11 @@
       melpaBuild {
         pname = "exiftool";
         ename = "exiftool";
-        version = "20190203.1206";
+        version = "20190520.406";
         src = fetchgit {
           url = "https://git.systemreboot.net/exiftool.el/";
-          rev = "4131fa38160dabd5d7143aad8aca5db575749292";
-          sha256 = "0lbsa8v39aih8mcvvdm0jang05gm5br5g2fay3lccf73c9aimrfh";
+          rev = "e043df1bcef40cd5934a74c210e1e35d5eb0e5a6";
+          sha256 = "0am4g25mlmm1iqcm2kxzskrzhrm1f09cdwcqmvk4lidid5xcb6xc";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/4835a76909d020781021e747fbc341111a94dbfa/recipes/exiftool";
@@ -31035,12 +31477,12 @@
       melpaBuild {
         pname = "expand-region";
         ename = "expand-region";
-        version = "20190327.528";
+        version = "20190415.2238";
         src = fetchFromGitHub {
           owner = "magnars";
           repo = "expand-region.el";
-          rev = "0ba6f41a7921ae24e8d3a2345dd5492052fe93f4";
-          sha256 = "0j92jj0ydqll3c4p14gwn6z0c3l44ali2yr3cnz3a96g00fd36y4";
+          rev = "1c31447730443d98f90f65dfcb752f347d46ad1b";
+          sha256 = "07jm8hm3zsm556l10gw83dw0mpm2d9d8x5blqbdmmp5zsf0y5kqb";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/cae2ac3513e371a256be0f1a7468e38e686c2487/recipes/expand-region";
@@ -31193,12 +31635,12 @@
       melpaBuild {
         pname = "exunit";
         ename = "exunit";
-        version = "20190215.1940";
+        version = "20190510.2314";
         src = fetchFromGitHub {
           owner = "ananthakumaran";
           repo = "exunit.el";
-          rev = "1b7763bc4822f3292a6b9b368693b0c271052eb8";
-          sha256 = "1g6w7gchw34acqwigsjhf93hx83w11wr6a2yv6p8ncw9r3vgbnh2";
+          rev = "7aa008cb54e7935183a19d6b81d218de7ec38ca4";
+          sha256 = "0zp0sdnrb5mm6k1z6zqs7s042f6n24sg1y0wx6bw35za6r5f36cr";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/94e4fd4cf58b280d08d22aff4dd9c47201a29e72/recipes/exunit";
@@ -31447,12 +31889,12 @@
       melpaBuild {
         pname = "eziam-theme";
         ename = "eziam-theme";
-        version = "20180414.329";
+        version = "20190425.351";
         src = fetchFromGitHub {
           owner = "thblt";
           repo = "eziam-theme-emacs";
-          rev = "96595833110cd64c391e0ccd5230782a8f0a4e08";
-          sha256 = "0nvwgxlrbfhchb7z2qnw1lj66xpzn2b6yb6mhx0k31xdfr173wch";
+          rev = "4402f58f6d619571c0960b2be5ce5b61962c1a67";
+          sha256 = "0a7jk5k8fhj9klsphyw22khrwb5ns3w85rbzyrdrshhcaqcr88j3";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/4e0411583bd4fdbe425eb07de98851136fa1eeb0/recipes/eziam-theme";
@@ -31552,12 +31994,12 @@
       melpaBuild {
         pname = "face-explorer";
         ename = "face-explorer";
-        version = "20170710.1201";
+        version = "20190517.1157";
         src = fetchFromGitHub {
           owner = "Lindydancer";
           repo = "face-explorer";
-          rev = "13bd4553bc4b09215a04d0267be1cb4ed834775c";
-          sha256 = "1zbm92imfbh1sm7j64vc1ig5yq6rdd8izkh80mci5k6nf1p3byk7";
+          rev = "ad1300e13e5643e4c246cabfd91f833d39113052";
+          sha256 = "0nq36h6kwyi2sv1fklm42spfkllm6jlz0alh2qlpgy4ixq5sp2pv";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/2370fdf6421dc518337e04bd2453a5f74e2df2b2/recipes/face-explorer";
@@ -31628,12 +32070,12 @@
       melpaBuild {
         pname = "faff-theme";
         ename = "faff-theme";
-        version = "20190115.1307";
+        version = "20190506.813";
         src = fetchFromGitHub {
           owner = "WJCFerguson";
           repo = "emacs-faff-theme";
-          rev = "cf76f8d700ae4e7c58b2ebb4bbe3b10a21a5658b";
-          sha256 = "1jap3fx29l542p4yjaimy1v0d2rnd5bprnz8clxhm80jn6km8v9d";
+          rev = "de12f6a11711955fbbcdf7c042459aa2206f8deb";
+          sha256 = "193d6s759kmkwfmwc9367grkgf46gm9ppczppcrk2h3alzr1hba6";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/0b35c169fe56a5612ff5a4242140f617fdcae14f/recipes/faff-theme";
@@ -32320,12 +32762,12 @@
       melpaBuild {
         pname = "find-file-in-project";
         ename = "find-file-in-project";
-        version = "20190330.1830";
+        version = "20190602.342";
         src = fetchFromGitHub {
           owner = "technomancy";
           repo = "find-file-in-project";
-          rev = "33fc401eeda51c11dfecd78d961538aaef23761b";
-          sha256 = "1vrw2c88lanb5r8gapf62blccb98s864b5bn3fc5hj27ybd441vd";
+          rev = "df9a69852c183bbcd5195b7802b4e527e97f4895";
+          sha256 = "1hlg5lkn1a81q9gqpv4894lyg45y9mc1ajiy1hlyvwxc9czffkmx";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/cae2ac3513e371a256be0f1a7468e38e686c2487/recipes/find-file-in-project";
@@ -32627,12 +33069,12 @@
       melpaBuild {
         pname = "fish-completion";
         ename = "fish-completion";
-        version = "20190207.1358";
+        version = "20190429.122";
         src = fetchFromGitLab {
           owner = "Ambrevar";
           repo = "emacs-fish-completion";
-          rev = "23aafb993f8f74dca6e2f299030ca5d3e1aee95b";
-          sha256 = "04dcqhdb544i7c6np4prbq13cwfxw37czmpnm3j36di6c1g9gkzb";
+          rev = "e5b9b65a077319dfdb2faca9ef847db3ef55d0db";
+          sha256 = "1pjqnbyjmj64q5nwq1mrdxcls4fp5y0b6zqs785i0s6wdvrm4021";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/6d17ca0213ba5ef9dce92002e281e6f08c3492be/recipes/fish-completion";
@@ -33050,12 +33492,12 @@
       melpaBuild {
         pname = "flim";
         ename = "flim";
-        version = "20180328.1624";
+        version = "20190526.334";
         src = fetchFromGitHub {
           owner = "wanderlust";
           repo = "flim";
-          rev = "faaa2b1f2bb8fcf835ddfb8981654e4d3b2bdbc6";
-          sha256 = "0hr4qi5vhq3ravgky95k2n7hin97jln7fmkgbx45fcyiz8jbpz2z";
+          rev = "e4bd54fd7d335215b54f7ef27ed974c8cd68d472";
+          sha256 = "0sl3skyqqzanjrp34hd1rh8wvdgsj2cm7k7hx5kc5ipggp77720r";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/94faf56ff9bf94f51ef5253e4c4244faec5eecfd/recipes/flim";
@@ -33144,6 +33586,34 @@
         packageRequires = [ highlight json ];
         meta = {
           homepage = "https://melpa.org/#/floobits";
+          license = lib.licenses.free;
+        };
+      }) {};
+    flow-js2-mode = callPackage ({ emacs
+                                 , fetchFromGitHub
+                                 , fetchurl
+                                 , flow-minor-mode
+                                 , js2-mode
+                                 , lib
+                                 , melpaBuild }:
+      melpaBuild {
+        pname = "flow-js2-mode";
+        ename = "flow-js2-mode";
+        version = "20190214.230";
+        src = fetchFromGitHub {
+          owner = "Fuco1";
+          repo = "flow-js2-mode";
+          rev = "ef0211c9b292915ba3773998ca99e25f627aa5af";
+          sha256 = "0i35mkc9g3v7cgh30izg9azcvskd4fqxhfblj7sh5br2p1yw8w0p";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/3487c252f013f6937c6731b57f2a9c1e5227a81d/recipes/flow-js2-mode";
+          sha256 = "05wx7z5f4mkiab8ahhhr3fi6awmsdl253fwapad5ag3kaimnmxv7";
+          name = "recipe";
+        };
+        packageRequires = [ emacs flow-minor-mode js2-mode ];
+        meta = {
+          homepage = "https://melpa.org/#/flow-js2-mode";
           license = lib.licenses.free;
         };
       }) {};
@@ -33372,12 +33842,12 @@
       melpaBuild {
         pname = "flycheck";
         ename = "flycheck";
-        version = "20190320.326";
+        version = "20190503.153";
         src = fetchFromGitHub {
           owner = "flycheck";
           repo = "flycheck";
-          rev = "c311febff8c9bf07d6c6d486c32a07340ba62727";
-          sha256 = "0kfd1a6na2h19ysdr0yziii79mbaqwgd3sjx4f0nvs4rs907a3iq";
+          rev = "47174a12fd84a685f36019632838c73b4813b66d";
+          sha256 = "15ng2pfkl826gfvsdnhapnnm24r8010sixw95ry3azrmjfd2z29b";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/649f9c3576e81409ae396606798035173cc6669f/recipes/flycheck";
@@ -33387,6 +33857,33 @@
         packageRequires = [ dash emacs let-alist pkg-info seq ];
         meta = {
           homepage = "https://melpa.org/#/flycheck";
+          license = lib.licenses.free;
+        };
+      }) {};
+    flycheck-ameba = callPackage ({ emacs
+                                  , fetchFromGitHub
+                                  , fetchurl
+                                  , flycheck
+                                  , lib
+                                  , melpaBuild }:
+      melpaBuild {
+        pname = "flycheck-ameba";
+        ename = "flycheck-ameba";
+        version = "20190512.1009";
+        src = fetchFromGitHub {
+          owner = "veelenga";
+          repo = "ameba.el";
+          rev = "b2c115905887ab6f12c08072e370e8ad2194e131";
+          sha256 = "0rrinj1w7z4r1zvq1nlnx3nhq3xd5pn06jd3hxrlyg7j11g8vla4";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/3d31485fd7de5ebb97daccf3e28d51f320d4f8cd/recipes/flycheck-ameba";
+          sha256 = "17jfqbzzb1xkz9yx5ww6pykjnixm5w8mvwva1kqbjs4f2bsqbc6p";
+          name = "recipe";
+        };
+        packageRequires = [ emacs flycheck ];
+        meta = {
+          homepage = "https://melpa.org/#/flycheck-ameba";
           license = lib.licenses.free;
         };
       }) {};
@@ -33633,6 +34130,32 @@
           license = lib.licenses.free;
         };
       }) {};
+    flycheck-clj-kondo = callPackage ({ fetchFromGitHub
+                                      , fetchurl
+                                      , flycheck
+                                      , lib
+                                      , melpaBuild }:
+      melpaBuild {
+        pname = "flycheck-clj-kondo";
+        ename = "flycheck-clj-kondo";
+        version = "20190410.815";
+        src = fetchFromGitHub {
+          owner = "borkdude";
+          repo = "flycheck-clj-kondo";
+          rev = "1402fb008f10198f09c55869cd713a99c3e72dff";
+          sha256 = "0ifkkw7mn83hw4yjx81h519fcabvdk73bavs3pbzck69v6li0mmy";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/20dca546bbad0fa7b713dc015d1b9a9b7caf5370/recipes/flycheck-clj-kondo";
+          sha256 = "0a61jq6g0arrsa97rl3frns8k9l9qxazb96ir99y9kskim4njl6r";
+          name = "recipe";
+        };
+        packageRequires = [ flycheck ];
+        meta = {
+          homepage = "https://melpa.org/#/flycheck-clj-kondo";
+          license = lib.licenses.free;
+        };
+      }) {};
     flycheck-clojure = callPackage ({ cider
                                     , emacs
                                     , fetchFromGitHub
@@ -33659,6 +34182,33 @@
         packageRequires = [ cider emacs flycheck let-alist ];
         meta = {
           homepage = "https://melpa.org/#/flycheck-clojure";
+          license = lib.licenses.free;
+        };
+      }) {};
+    flycheck-clolyze = callPackage ({ emacs
+                                    , fetchFromGitHub
+                                    , fetchurl
+                                    , flycheck
+                                    , lib
+                                    , melpaBuild }:
+      melpaBuild {
+        pname = "flycheck-clolyze";
+        ename = "flycheck-clolyze";
+        version = "20190422.1434";
+        src = fetchFromGitHub {
+          owner = "DLaps";
+          repo = "flycheck-clolyze";
+          rev = "9a3300eac22a7ff96accf37fa2d761c13cc38020";
+          sha256 = "1iphw65jn5yfkmxbjhc4igrqypsvfr7bxwxr41fdghsxldswqz9p";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/69fb1a2c590eb1a9a7cae09a7080b24185e49c74/recipes/flycheck-clolyze";
+          sha256 = "1181g7ni0xihq0mbk6g6h7wh31hrg9q2xxsyrg6gb1zf4qqp2zyv";
+          name = "recipe";
+        };
+        packageRequires = [ emacs flycheck ];
+        meta = {
+          homepage = "https://melpa.org/#/flycheck-clolyze";
           license = lib.licenses.free;
         };
       }) {};
@@ -34344,11 +34894,11 @@
       melpaBuild {
         pname = "flycheck-grammalecte";
         ename = "flycheck-grammalecte";
-        version = "20190212.805";
+        version = "20190517.944";
         src = fetchgit {
           url = "https://git.deparis.io/flycheck-grammalecte/";
-          rev = "2f4812eaa6e809051e23c34a085df2b704a15741";
-          sha256 = "0xzmr2c74f3375q4nx7zf2jpxawxdkid5mf5nw81wl2v55mv1k2q";
+          rev = "8ba9d41dad0c9c96760614ce7594ceb823f560de";
+          sha256 = "1l2n3vi7krd61bgwj7dg7qpkccimwfx3m0946fmxgrp0k6q41fn0";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/fdd82aa0568d998a3d176b5ee47b8a227438ea09/recipes/flycheck-grammalecte";
@@ -34722,12 +35272,12 @@
       melpaBuild {
         pname = "flycheck-mix";
         ename = "flycheck-mix";
-        version = "20170118.630";
+        version = "20190511.1457";
         src = fetchFromGitHub {
           owner = "tomekowal";
           repo = "flycheck-mix";
-          rev = "76684d4b5987925b98b254aab656f8bf8198ab88";
-          sha256 = "130ddx83h88krd64kss4z59lfrmdi3433r95939kqsqfmhzvgx0k";
+          rev = "0bc301cfb6627e51a83312052641df1844ebce0a";
+          sha256 = "1wvlnxr01i1kbvbwh8zi1m4vld2nlw1vnzia6kci425s0wj5w8i5";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/fd2a4d71b7f4c0082b687a23fd367d55186625a9/recipes/flycheck-mix";
@@ -34856,12 +35406,12 @@
       melpaBuild {
         pname = "flycheck-objc-clang";
         ename = "flycheck-objc-clang";
-        version = "20181116.401";
+        version = "20190421.349";
         src = fetchFromGitHub {
           owner = "GyazSquare";
           repo = "flycheck-objc-clang";
-          rev = "a3781e47f14068c811534a3348bf479eeb3f2041";
-          sha256 = "00a2wg6g74plbmva3bwms7brdlv9i28w51yxisiv04la126m69js";
+          rev = "b46ad43637cebf8467cf596d3e7b5f5d371789e9";
+          sha256 = "0qiva3sfxy0ilf062yd5kyirmimlc5nnl6954ijmf7r31z57n64z";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/4ff4412f507371b93cfb85fc744e54110cd87338/recipes/flycheck-objc-clang";
@@ -35213,12 +35763,12 @@
       melpaBuild {
         pname = "flycheck-pycheckers";
         ename = "flycheck-pycheckers";
-        version = "20190308.1115";
+        version = "20190523.1111";
         src = fetchFromGitHub {
           owner = "msherry";
           repo = "flycheck-pycheckers";
-          rev = "15951d3dfec4c63e4761af53a85f2ade6182bf82";
-          sha256 = "01lbh1g2ndgsk71qyskx9aii95bbw787mrf98zh7ihk2ak5nskaz";
+          rev = "7969168b1367da6c48bf79f59ea0db0240ed66d9";
+          sha256 = "0xy0y0ywxfc422k4cdv5phh70fi77f6rn9imdbdkkd64x4lfahqr";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/af36dca316b318d25d65c9e842f15f736e19ea63/recipes/flycheck-pycheckers";
@@ -35462,12 +36012,12 @@
       melpaBuild {
         pname = "flycheck-swift3";
         ename = "flycheck-swift3";
-        version = "20190125.2050";
+        version = "20190420.1810";
         src = fetchFromGitHub {
           owner = "GyazSquare";
           repo = "flycheck-swift3";
-          rev = "ba4e831ff04b180323435214dd4cca8184968ad1";
-          sha256 = "1ss2s3q2mv07ph87i2fki1nxq6b51xs4i1mll1faplj2nrr2hyzm";
+          rev = "811a765a0106bbdc8d6a721b22a2a97f3527df7c";
+          sha256 = "0gsiisshqml1s56p9k8lw5fd3mlnk2i9j886ybc7ahkkpq8sfdwz";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/f1fb8c731c118327dc0bbb726e046fec46bcfb82/recipes/flycheck-swift3";
@@ -35933,6 +36483,32 @@
         packageRequires = [];
         meta = {
           homepage = "https://melpa.org/#/flymake-elixir";
+          license = lib.licenses.free;
+        };
+      }) {};
+    flymake-eslint = callPackage ({ emacs
+                                  , fetchFromGitHub
+                                  , fetchurl
+                                  , lib
+                                  , melpaBuild }:
+      melpaBuild {
+        pname = "flymake-eslint";
+        ename = "flymake-eslint";
+        version = "20190520.2111";
+        src = fetchFromGitHub {
+          owner = "orzechowskid";
+          repo = "flymake-eslint";
+          rev = "d4be92ea779ea333b599fd125817f943a676a63a";
+          sha256 = "1x0ipsg0gd5lflx7kyyaz7zv6xnjzmhh1k32f01qr69zarf31nw0";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/1b607c3b859f4564e316532a256a299c73e5f6f0/recipes/flymake-eslint";
+          sha256 = "0avirxxgjk3k8hqpnhay83ij7s3xr4ha4wz5lji1zyx6f6im6gyb";
+          name = "recipe";
+        };
+        packageRequires = [ emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/flymake-eslint";
           license = lib.licenses.free;
         };
       }) {};
@@ -36720,12 +37296,12 @@
       melpaBuild {
         pname = "flyspell-correct";
         ename = "flyspell-correct";
-        version = "20181223.348";
+        version = "20190408.310";
         src = fetchFromGitHub {
           owner = "d12frosted";
           repo = "flyspell-correct";
-          rev = "cf492832a59d1b1112868fff430a6f74f9baf83a";
-          sha256 = "102nf4abm6kpk3mkf850hq55x61nvv919p66jdg9ry732682987b";
+          rev = "a443ba5f9037df1f1fef8a5fa721deafc2427b58";
+          sha256 = "1mvhlm0zrq0dxsgsapy0yc128yw2xbjb8lgsnyqhvagqm36rh5fd";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/fa06fbe3bc40ae5e3f6d10dee93a9d49e9288ba5/recipes/flyspell-correct";
@@ -37063,12 +37639,12 @@
       melpaBuild {
         pname = "fold-this";
         ename = "fold-this";
-        version = "20180828.636";
+        version = "20190605.1005";
         src = fetchFromGitHub {
           owner = "magnars";
           repo = "fold-this.el";
-          rev = "49bdb7fe6a8f207afb1f05382372674a7c876ba8";
-          sha256 = "1h9afb019y1c488c2s6w7nas32b89lngrl7f90rd8i9ynm5lbvr0";
+          rev = "59bbba129a5c3b2f179287af7296a20b30f3abfd";
+          sha256 = "0n33paj20361xdkpvwysp53bpixkwawiy5xy9fvfjslk5lk4pa61";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/9853fcb99bd8717c77fa2b3bafb6e85d0d5d491c/recipes/fold-this";
@@ -37088,12 +37664,12 @@
       melpaBuild {
         pname = "folding";
         ename = "folding";
-        version = "20170925.838";
+        version = "20190524.932";
         src = fetchFromGitHub {
           owner = "jaalto";
           repo = "project-emacs--folding-mode";
-          rev = "3bf134fd1ecfa8767ab7020c25281ea5ce9968a2";
-          sha256 = "0kcm4k71syz778cbwqf68a63k4vmhygaib3ylwxbm5dq1dmr7iry";
+          rev = "a1361aa154b27bd4db2e1cfe6c3b81b4fc1fdc9a";
+          sha256 = "0ghj0nw2zlrppsgl6x2nda9fj4w04rz6647v9823wxhfirrgnd5z";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/1912296b7879019bea5ba8353d511496e3a9ca2d/recipes/folding";
@@ -37351,7 +37927,6 @@
                          , fetchFromGitHub
                          , fetchurl
                          , ghub
-                         , graphql
                          , let-alist
                          , lib
                          , magit
@@ -37361,16 +37936,16 @@
       melpaBuild {
         pname = "forge";
         ename = "forge";
-        version = "20190407.915";
+        version = "20190529.113";
         src = fetchFromGitHub {
           owner = "magit";
           repo = "forge";
-          rev = "d803da1d817453684c644ef2822c7e29cee768e3";
-          sha256 = "1d10wb5j6lnc2r87qhwmfzbs9gav178g8vwsgx9cfhzzk9hyqd02";
+          rev = "0e1ffa3380b4cc0c04a46ab159b377a39eede2c7";
+          sha256 = "0hc460w00hp9ifdqka2399a55igx5nnhcdzsybh8jqwaz7vg4wwh";
         };
         recipe = fetchurl {
-          url = "https://raw.githubusercontent.com/milkypostman/melpa/23512cf8152161322960d72a5ec49a7595003477/recipes/forge";
-          sha256 = "0a1yvdxx43zq9ivwmg34wyybkw4vhgzd2c54cchsbrbr972x9522";
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/58c5ca46286712b2aa43e07bb5dcbc8b5eb321e8/recipes/forge";
+          sha256 = "1ykpjgbi2yak9ww54wnm1gxj9zff2ggldg9msg3219r8frzjcnjv";
           name = "recipe";
         };
         packageRequires = [
@@ -37379,7 +37954,6 @@
           emacs
           emacsql-sqlite
           ghub
-          graphql
           let-alist
           magit
           markdown-mode
@@ -37424,12 +37998,12 @@
       melpaBuild {
         pname = "format-all";
         ename = "format-all";
-        version = "20190330.1206";
+        version = "20190606.153";
         src = fetchFromGitHub {
           owner = "lassik";
           repo = "emacs-format-all-the-code";
-          rev = "7dd5c5e9f73ae36bb78567ee429ac88220938b6c";
-          sha256 = "0j20k0d7v5zjdr2hkn3r9vymw343qkp1j8gj6jylr3j51c4gd2x3";
+          rev = "f3ed09c430c80d17fcc34f130f32072177f4ef2b";
+          sha256 = "0sb3nlwrf8gzj1p7ld1ahsl83d614y4fwy808r1md230g9cmafsg";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/f53143ebd42ef5be793b86d50b23f0a57617d6cc/recipes/format-all";
@@ -37634,12 +38208,12 @@
       melpaBuild {
         pname = "frame-mode";
         ename = "frame-mode";
-        version = "20190306.1949";
+        version = "20190506.2200";
         src = fetchFromGitHub {
           owner = "IvanMalison";
           repo = "frame-mode";
-          rev = "4551bf43bc087448ce0edcd67c36f68649e95274";
-          sha256 = "0p3j6h8rcxwjmylg9rx86n6y6bysicif1hxan6xdwz3pskkhm3lj";
+          rev = "bec163a7aecae0847817fb0e36413b0ab1e47d1f";
+          sha256 = "06q0nc2wavmm9b1mnr4jl3lqia39l5x1hzzymja33rccnqzdmx8k";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/1e83da89eeee834cc14c0b128d55ef3634f76fd0/recipes/frame-mode";
@@ -37716,12 +38290,12 @@
       melpaBuild {
         pname = "frames-only-mode";
         ename = "frames-only-mode";
-        version = "20180114.1048";
+        version = "20190524.739";
         src = fetchFromGitHub {
           owner = "davidshepherd7";
           repo = "frames-only-mode";
-          rev = "9ebd895574bb0b3e4ef111d522b8039e274e8afc";
-          sha256 = "03fis931cb5k7a0jjjgkzmq30g43543kinr8hw6z8xkaivh2yixy";
+          rev = "ce55b3ad3b3cb4c4253a0172bb8e9461814b2d64";
+          sha256 = "1sw1s2k4wch32h5r0z6bfyiw4qcwjz93lq36ix17r968r505djc2";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/1e628416ad9420b3ac5bbfacf930a86d98958ac8/recipes/frames-only-mode";
@@ -37837,6 +38411,32 @@
         packageRequires = [ cl-lib ];
         meta = {
           homepage = "https://melpa.org/#/free-keys";
+          license = lib.licenses.free;
+        };
+      }) {};
+    freeradius-mode = callPackage ({ emacs
+                                   , fetchFromGitHub
+                                   , fetchurl
+                                   , lib
+                                   , melpaBuild }:
+      melpaBuild {
+        pname = "freeradius-mode";
+        ename = "freeradius-mode";
+        version = "20190401.1043";
+        src = fetchFromGitHub {
+          owner = "VersBinarii";
+          repo = "freeradius-mode";
+          rev = "cf8bf0359cf6c77848facbd24b764b3e111b4c2d";
+          sha256 = "0ggkflx4lhyxqr7sgf1f3z0i3glmqyvl4bn16clh9ybl14q22rli";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/a93de3f3933441b94303cd6dd25dabbade04dcc5/recipes/freeradius-mode";
+          sha256 = "1lk7px2v5rpfg7kakqcsg31pg69pk64x9j0j9bjwpkxc49bnk1w2";
+          name = "recipe";
+        };
+        packageRequires = [ emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/freeradius-mode";
           license = lib.licenses.free;
         };
       }) {};
@@ -37969,12 +38569,12 @@
       melpaBuild {
         pname = "fstar-mode";
         ename = "fstar-mode";
-        version = "20190319.1401";
+        version = "20190513.555";
         src = fetchFromGitHub {
           owner = "FStarLang";
           repo = "fstar-mode.el";
-          rev = "d63d1c48573c82317e5b5991486d1595094bcccd";
-          sha256 = "0zz4dv28lpycjryb2lswpjwh4lhf6hh73grisk0ql33hg4rmsqwx";
+          rev = "b2540d287f6ef8036c47cbc80d11a546eee8fc41";
+          sha256 = "0m5n55pmji2szq5jg5zrsn6k507w7jya8s0h2y0qiiwk4cgv7693";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/c58ace42342c3d3ff5a56d86a16206f2ecb45f77/recipes/fstar-mode";
@@ -38004,12 +38604,12 @@
       melpaBuild {
         pname = "fuel";
         ename = "fuel";
-        version = "20180224.1411";
+        version = "20190510.1541";
         src = fetchFromGitHub {
           owner = "factor";
           repo = "factor";
-          rev = "780bbd49cf82c9746ca5a3f42f4a4a27266ccee9";
-          sha256 = "1fs6200rsbnk2lagz8qj17iynaf4c1fvb6sm03i53shsbarak2c3";
+          rev = "82893dceeef53643e96b73d58d4800273b05da97";
+          sha256 = "16yc1p9pvz3x9vs7dyjvx53qq26lpklldfl048x4vzr4gmaj648n";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/1e2a0e4698d4e71ec28656594f6a83504a823490/recipes/fuel";
@@ -38185,12 +38785,12 @@
       melpaBuild {
         pname = "futhark-mode";
         ename = "futhark-mode";
-        version = "20190302.124";
+        version = "20190412.237";
         src = fetchFromGitHub {
           owner = "diku-dk";
           repo = "futhark-mode";
-          rev = "7140d0fcd509fac6deeda5b4065ede5ee5922466";
-          sha256 = "06dpspyyqqwb2vhdxmxgw0n8kpb2zw5qczp4bck9vkayqxqb8ahn";
+          rev = "f8e5a13b39517e62607647422914a63fe60547b2";
+          sha256 = "1jahfp38h51synr00iwzs29pxij95hskb3smbi0f0wh0hzrpr81x";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/97210774b450b7611d2bfdf36e04a425835d86b9/recipes/futhark-mode";
@@ -38483,6 +39083,32 @@
           license = lib.licenses.free;
         };
       }) {};
+    gcmh = callPackage ({ emacs
+                        , fetchFromGitLab
+                        , fetchurl
+                        , lib
+                        , melpaBuild }:
+      melpaBuild {
+        pname = "gcmh";
+        ename = "gcmh";
+        version = "20190421.2326";
+        src = fetchFromGitLab {
+          owner = "koral";
+          repo = "gcmh";
+          rev = "65787bce5e21ee4a376008a67095a395ac9d5fed";
+          sha256 = "0bwbgr3xianq4d4c2isqd0rzhsvpc9djzrnac7v6bim867aighz8";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/e478bee9aade9cdac22f9935b937978f3a3e1d3c/recipes/gcmh";
+          sha256 = "0h5l02k01dv74n04ybnm1416dfhr5sm3h3maq0pypxqdfz1anhsg";
+          name = "recipe";
+        };
+        packageRequires = [ emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/gcmh";
+          license = lib.licenses.free;
+        };
+      }) {};
     gdscript-mode = callPackage ({ emacs
                                  , fetchFromGitHub
                                  , fetchurl
@@ -38597,12 +39223,12 @@
       melpaBuild {
         pname = "geiser";
         ename = "geiser";
-        version = "20190224.1248";
+        version = "20190514.1743";
         src = fetchFromGitLab {
           owner = "jaor";
           repo = "geiser";
-          rev = "156970ff1402512b4bbf53a5e1c22156cb0e2f9c";
-          sha256 = "0n295p54zigbdiclfkacz3rqkxr6aib1npz0x8nkhnhv5avcwgyf";
+          rev = "e60e1c2b1baf8891e1af010af491faf422eacd43";
+          sha256 = "1xryyah24jz3fa5sajd0hfpb1sqhkv1ncrjhnkbizmi2lzzljqxz";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/67dc8d6e33f3522043f96761b23ea68c9c27084e/recipes/geiser";
@@ -38624,12 +39250,12 @@
       melpaBuild {
         pname = "general";
         ename = "general";
-        version = "20190308.1342";
+        version = "20190420.740";
         src = fetchFromGitHub {
           owner = "noctuid";
           repo = "general.el";
-          rev = "5f1ae7fcf24c0a9d9aec164944796783c8d77d09";
-          sha256 = "0xr4jbghr32q31hlsffslc43jj9qnn9pkz2v2pbl1ba4rh8dafjz";
+          rev = "356654668ee4f77aa330398c54b62fb33345fdff";
+          sha256 = "171g686ssslkn3yw9c2i4jimkn18qc722660fba4c45l520bv1h5";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/d86383b443622d78f6d8ff7b8ac74c8d72879d26/recipes/general";
@@ -39015,7 +39641,6 @@
                         , emacs
                         , fetchFromGitHub
                         , fetchurl
-                        , graphql
                         , let-alist
                         , lib
                         , melpaBuild
@@ -39023,19 +39648,19 @@
       melpaBuild {
         pname = "ghub";
         ename = "ghub";
-        version = "20190319.1643";
+        version = "20190529.338";
         src = fetchFromGitHub {
           owner = "magit";
           repo = "ghub";
-          rev = "c7ca6780bcd4d00d22e668e74b25f865ba892a45";
-          sha256 = "0icy333p2f9bsg552hjliqi6b9cmygf2ix10xgbam1zzh1b77clz";
+          rev = "7deb60c402dc2d77b44738417fe247cd4d01e040";
+          sha256 = "1ji0nqlvgz7vy488qaqpw3bxpcy0yi1x95jmymcaq7yw35l0dnbk";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/f403587f77380d1db214aa34933a9b5cce1ef2bd/recipes/ghub";
           sha256 = "15kjyi8ialpr1zjqvw68w9pa5sigcwy2szq21yvcy295z7ylzy4i";
           name = "recipe";
         };
-        packageRequires = [ dash emacs graphql let-alist treepy ];
+        packageRequires = [ dash emacs let-alist treepy ];
         meta = {
           homepage = "https://melpa.org/#/ghub";
           license = lib.licenses.free;
@@ -39340,12 +39965,12 @@
       melpaBuild {
         pname = "git-commit";
         ename = "git-commit";
-        version = "20190319.1652";
+        version = "20190501.1123";
         src = fetchFromGitHub {
           owner = "magit";
           repo = "magit";
-          rev = "24fd932a2344306be82efec599212b0535abf253";
-          sha256 = "14b1czjwjhi6xlnfg7vdjvp2fc927cpd8r1xp8kvnfjviwmav6gf";
+          rev = "65bae41baad0138fc8859742b1fd1899edc8468a";
+          sha256 = "086g5wxk5rriqyjhyyc385xmm5c2a9x0srxxixfrjh1jk7bxf2dg";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/cec5af50ae7634cc566adfbfdf0f95c3e2951c0c/recipes/git-commit";
@@ -39519,6 +40144,35 @@
         packageRequires = [ dash git-commit ];
         meta = {
           homepage = "https://melpa.org/#/git-gutter+";
+          license = lib.licenses.free;
+        };
+      }) {};
+    git-identity = callPackage ({ dash
+                                , emacs
+                                , f
+                                , fetchFromGitHub
+                                , fetchurl
+                                , hydra
+                                , lib
+                                , melpaBuild }:
+      melpaBuild {
+        pname = "git-identity";
+        ename = "git-identity";
+        version = "20190424.447";
+        src = fetchFromGitHub {
+          owner = "akirak";
+          repo = "git-identity.el";
+          rev = "d20f6178a8818dcd6c5911d9cbf98934823e619e";
+          sha256 = "0gaxm9l93vg4azj6sb650dq1l3nslnk62qvsgv0iw10k8azxy8d8";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/ebad3a7a81fbf0293ac04ba319929c8b24bb98f5/recipes/git-identity";
+          sha256 = "0kmpm5zp2x60r68in94x2bazq4wxx95n6zfc6mwiq8ln8m0164j0";
+          name = "recipe";
+        };
+        packageRequires = [ dash emacs f hydra ];
+        meta = {
+          homepage = "https://melpa.org/#/git-identity";
           license = lib.licenses.free;
         };
       }) {};
@@ -39915,6 +40569,33 @@
           license = lib.licenses.free;
         };
       }) {};
+    github-explorer = callPackage ({ emacs
+                                   , fetchFromGitHub
+                                   , fetchurl
+                                   , lib
+                                   , melpaBuild
+                                   , request }:
+      melpaBuild {
+        pname = "github-explorer";
+        ename = "github-explorer";
+        version = "20190420.2210";
+        src = fetchFromGitHub {
+          owner = "TxGVNN";
+          repo = "github-explorer";
+          rev = "3a67835b24366c64deb2aa33626330742895bb0c";
+          sha256 = "1yvdm7kiyiv79kysafjz8w2i66kqf1a98cwwyfykni4zj09hysi2";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/e224d2272892fb6751a093b0306f399057e6098a/recipes/github-explorer";
+          sha256 = "0s7k9wspdmvgmyd5sws3asp3kjp5a4nnzvbyn6jp8bcwd7girmr0";
+          name = "recipe";
+        };
+        packageRequires = [ emacs request ];
+        meta = {
+          homepage = "https://melpa.org/#/github-explorer";
+          license = lib.licenses.free;
+        };
+      }) {};
     github-issues = callPackage ({ emacs
                                  , fetchFromGitHub
                                  , fetchurl
@@ -40086,12 +40767,12 @@
       melpaBuild {
         pname = "github-stars";
         ename = "github-stars";
-        version = "20181117.2048";
+        version = "20190517.619";
         src = fetchFromGitHub {
           owner = "xuchunyang";
           repo = "github-stars.el";
-          rev = "807de6da3ab32d278d68a1b709c012f6bfa4d280";
-          sha256 = "152gqg2kvfnfflndx15zkyzapzfkv741rwd0g3m7dn37mblnhgvl";
+          rev = "bb79c80574cfff865342b6e262f2c9762edb4c15";
+          sha256 = "03lx8ndhikl2frdblbi3fsaz6xzfay6w2ngl1z0ib85wca55lzqp";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/58df7d536f9711e10ecaa6e0a37b9ad255e8fca5/recipes/github-stars";
@@ -40218,12 +40899,12 @@
       melpaBuild {
         pname = "gitlab-ci-mode";
         ename = "gitlab-ci-mode";
-        version = "20190323.952";
+        version = "20190425.1358";
         src = fetchFromGitLab {
           owner = "joewreschnig";
           repo = "gitlab-ci-mode";
-          rev = "cfd39298a87e989473278d819dc0498a43fce45d";
-          sha256 = "1naa7fngfzdj884kfriv777d99ksn36kxqv5rl5zv6h1sl25c6pr";
+          rev = "dac4e5125c78aa3ae12d2e35a66196d709676236";
+          sha256 = "1jkp9mnbiccqnha9zs646znqyqvy5jjb81kah7ghbkzdqqk2avm0";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/d7915ddcf21fdec539a86bb86c209cf0bbd378cb/recipes/gitlab-ci-mode";
@@ -40379,12 +41060,12 @@
       melpaBuild {
         pname = "glsl-mode";
         ename = "glsl-mode";
-        version = "20190326.1251";
+        version = "20190513.1845";
         src = fetchFromGitHub {
           owner = "jimhourihan";
           repo = "glsl-mode";
-          rev = "ee5d6aa5631e26792fa27c7e418224d514454591";
-          sha256 = "1acgx4k4cb6pgvwzdgck9v9gk3ffnmvl7ylsljbi7pjxsiqkzp45";
+          rev = "eaea63a45d0dcb04ddbf069b4bcfd99f10919e44";
+          sha256 = "0fb6as099y1k8inc39n8hkmb63j1l4sd5q9cbyqz4shfczma3546";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/c416822d54df436f29dcf9a5f26398685fdc17a2/recipes/glsl-mode";
@@ -40471,6 +41152,33 @@
         packageRequires = [ emacs ];
         meta = {
           homepage = "https://melpa.org/#/gmpl-mode";
+          license = lib.licenses.free;
+        };
+      }) {};
+    gn-mode = callPackage ({ cl-lib ? null
+                           , emacs
+                           , fetchFromGitHub
+                           , fetchurl
+                           , lib
+                           , melpaBuild }:
+      melpaBuild {
+        pname = "gn-mode";
+        ename = "gn-mode";
+        version = "20190428.1112";
+        src = fetchFromGitHub {
+          owner = "lashtear";
+          repo = "gn-mode";
+          rev = "fcf8e1e500d953364e97e7ebc5708a2c00fa3cd2";
+          sha256 = "0dz5kgzbgsssr38z2kg6m915cvfys42ag1k42bsra3la2pixywfx";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/f5c6c27bce3d0aaf7e3791299a527d5f1fd69653/recipes/gn-mode";
+          sha256 = "1rn4xa1am1yd9k2hpi5b0zhs3pgq4hnhgxdgs258cmhszm8c6ii2";
+          name = "recipe";
+        };
+        packageRequires = [ cl-lib emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/gn-mode";
           license = lib.licenses.free;
         };
       }) {};
@@ -40687,12 +41395,12 @@
       melpaBuild {
         pname = "gnus-recent";
         ename = "gnus-recent";
-        version = "20190115.951";
+        version = "20190423.446";
         src = fetchFromGitHub {
           owner = "unhammer";
           repo = "gnus-recent";
-          rev = "c6b287532fe82e95dce5a488f752c122567f9348";
-          sha256 = "1lpjs5qgvplbbm2waixiyj3mk4698h09150chm1mwxjc0np2acj1";
+          rev = "d9375cfad0054a05c910c1210f0f37aa601aebba";
+          sha256 = "19ggfisfxq2bk62axdi0nipwxymrvnnvmijcrwc9yglbnhiigdb5";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/0b80d94cf1a8b8e2d4da5d45f65231aa4884a3a0/recipes/gnus-recent";
@@ -40752,6 +41460,32 @@
         packageRequires = [];
         meta = {
           homepage = "https://melpa.org/#/gnus-summary-ext";
+          license = lib.licenses.free;
+        };
+      }) {};
+    gnus-summary-repo = callPackage ({ emacs
+                                     , fetchFromGitHub
+                                     , fetchurl
+                                     , lib
+                                     , melpaBuild }:
+      melpaBuild {
+        pname = "gnus-summary-repo";
+        ename = "gnus-summary-repo";
+        version = "20190510.1052";
+        src = fetchFromGitHub {
+          owner = "TxGVNN";
+          repo = "gnus-summary-repo";
+          rev = "4787825eec56c4e90a746e98ab38ba44b6e1b2e1";
+          sha256 = "1nx742xg0c6vwc7zgaqbhf2xajby0i3b2xq46ldw96bkvwizry4g";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/0decb1e7d7fd32dc4ed7e07c751621eea0af0ab5/recipes/gnus-summary-repo";
+          sha256 = "0lwdhymayqs1cx76lnral2cs5dhrxwzlpc1ivchbyr1pj9x2nj6w";
+          name = "recipe";
+        };
+        packageRequires = [ emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/gnus-summary-repo";
           license = lib.licenses.free;
         };
       }) {};
@@ -40870,12 +41604,12 @@
       melpaBuild {
         pname = "go-complete";
         ename = "go-complete";
-        version = "20151015.228";
+        version = "20190408.2216";
         src = fetchFromGitHub {
           owner = "vibhavp";
           repo = "go-complete";
-          rev = "e39efc356f6e19f17db3f3d2c81f28d38b31a55e";
-          sha256 = "0phy24cra8cza89xrqsx9xrwg98v9qwqx0fzgm1gwlf333zb3hha";
+          rev = "056294014f37a1004958ec17ebd6748deed63502";
+          sha256 = "021mc1lq4xvmj8dvnpr6hhfs08cd0r07d520h498b345y6a6ihdg";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/4df81abbf3b16f06fa327c1626bef1245ea77758/recipes/go-complete";
@@ -40923,12 +41657,12 @@
       melpaBuild {
         pname = "go-dlv";
         ename = "go-dlv";
-        version = "20160517.1346";
+        version = "20190413.923";
         src = fetchFromGitHub {
           owner = "benma";
           repo = "go-dlv.el";
-          rev = "45a9e8a047c9995eb7c802268d96b3e527569f41";
-          sha256 = "0pph99fl3bwws9vr1r8fs411frd04rfdhl87fy2a75cqcpxlhsj4";
+          rev = "df03ade331d8fb46acc57ef358e696bc36129e04";
+          sha256 = "0sfx84cbxn8d3gsjg0zjam4yc7pjlyp3g94xa3xv91k71ncnijs1";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/855ea20024b606314f8590129259747cac0bcc97/recipes/go-dlv";
@@ -41833,6 +42567,33 @@
           license = lib.licenses.free;
         };
       }) {};
+    gopher = callPackage ({ emacs
+                          , fetchFromGitHub
+                          , fetchurl
+                          , lib
+                          , melpaBuild
+                          , w3m }:
+      melpaBuild {
+        pname = "gopher";
+        ename = "gopher";
+        version = "20190512.651";
+        src = fetchFromGitHub {
+          owner = "msnyder-info";
+          repo = "gopher.el";
+          rev = "6f4accac226698b22e8388e41ad5723b12553dde";
+          sha256 = "02093q9dwbqjyq47j05cmxmw12690f4qqpwsj7qnqz15m9n4b6xc";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/8c01e1c5009e8a4fefe5169c8e97ead53f8f6621/recipes/gopher";
+          sha256 = "01b1mr8nn5yrq65y067slc7mvxigansbim0nha41ckyrkh8mw4fs";
+          name = "recipe";
+        };
+        packageRequires = [ emacs w3m ];
+        meta = {
+          homepage = "https://melpa.org/#/gopher";
+          license = lib.licenses.free;
+        };
+      }) {};
     gore-mode = callPackage ({ fetchFromGitHub
                              , fetchurl
                              , go-mode
@@ -41942,6 +42703,32 @@
           license = lib.licenses.free;
         };
       }) {};
+    goto-char-preview = callPackage ({ emacs
+                                     , fetchFromGitHub
+                                     , fetchurl
+                                     , lib
+                                     , melpaBuild }:
+      melpaBuild {
+        pname = "goto-char-preview";
+        ename = "goto-char-preview";
+        version = "20190418.129";
+        src = fetchFromGitHub {
+          owner = "elpa-host";
+          repo = "goto-char-preview";
+          rev = "5ff31c670fa050ad44dbf3f2edacc877ec9ba6f4";
+          sha256 = "12pixfgjyf7shl8mmcfyfq8ma292r3ajhicy2f54hdjjn017h8hj";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/b856d9304ba8814050634db54c8abb88e5dce772/recipes/goto-char-preview";
+          sha256 = "1h9lq9ka469day511nnv566kggja23pa8zhqxa805p6lp7132b4d";
+          name = "recipe";
+        };
+        packageRequires = [ emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/goto-char-preview";
+          license = lib.licenses.free;
+        };
+      }) {};
     goto-chg = callPackage ({ fetchFromGitHub
                             , fetchurl
                             , lib
@@ -42019,6 +42806,32 @@
           license = lib.licenses.free;
         };
       }) {};
+    goto-last-point = callPackage ({ emacs
+                                   , fetchFromGitHub
+                                   , fetchurl
+                                   , lib
+                                   , melpaBuild }:
+      melpaBuild {
+        pname = "goto-last-point";
+        ename = "goto-last-point";
+        version = "20190525.1155";
+        src = fetchFromGitHub {
+          owner = "manuel-uberti";
+          repo = "goto-last-point";
+          rev = "031570d2e778db46e5a2b7d440bcd15c8307eb69";
+          sha256 = "0v80fk7k1jl6388fidsnbi4c6yjapskv03pgd87j8dkxmdn19spa";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/20148869e301d236bbf335e8545131488ad57f27/recipes/goto-last-point";
+          sha256 = "0lns0w7zvi8afsr64kcyn68arrjf7bqmpadw12zj100nnnvs40lh";
+          name = "recipe";
+        };
+        packageRequires = [ emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/goto-last-point";
+          license = lib.licenses.free;
+        };
+      }) {};
     goto-line-preview = callPackage ({ emacs
                                      , fetchFromGitHub
                                      , fetchurl
@@ -42029,14 +42842,14 @@
         ename = "goto-line-preview";
         version = "20190307.2336";
         src = fetchFromGitHub {
-          owner = "jcs090218";
+          owner = "elpa-host";
           repo = "goto-line-preview";
           rev = "1e361d8c0b9596154db579e6ae5edbd51e12eedc";
           sha256 = "16zil8kjv7lfmy11g88p1cm24j9db319fgkwzsgf2vzp1m15l0pc";
         };
         recipe = fetchurl {
-          url = "https://raw.githubusercontent.com/milkypostman/melpa/231e0b056114a63aa472ccfc0cd24f2f12a31600/recipes/goto-line-preview";
-          sha256 = "1mbc9p96rrxpafdfx7wq50aj4fd3c47p7pqjwqqfdgk9dskmsjc2";
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/ec27ae185c0308c445e461dc84f398483ca08c5a/recipes/goto-line-preview";
+          sha256 = "1id3msndzav59ljwdp7xnh0glbzc8d12phpywlb89h5nclj0rzsl";
           name = "recipe";
         };
         packageRequires = [ emacs ];
@@ -42134,12 +42947,12 @@
       melpaBuild {
         pname = "grab-mac-link";
         ename = "grab-mac-link";
-        version = "20190302.646";
+        version = "20190419.607";
         src = fetchFromGitHub {
           owner = "xuchunyang";
           repo = "grab-mac-link.el";
-          rev = "94e6130d7542bafdf594e45606d1148b0a5687f7";
-          sha256 = "0p55gs2xkfw2lgzkaxjy869hqi1gqnxbxgndvkczzj3f0nzfsa0y";
+          rev = "b52d29cd78a60cfe874667a8987ed10e8eb0f172";
+          sha256 = "15qznll0358cgqb9m9hpr2if2rsskr29mpsg7h32xb6njqnn741m";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/e4cc8a72a9f161f024ed9415ad281dbea5f07a18/recipes/grab-mac-link";
@@ -42415,12 +43228,12 @@
       melpaBuild {
         pname = "graphql-mode";
         ename = "graphql-mode";
-        version = "20190320.57";
+        version = "20190503.422";
         src = fetchFromGitHub {
           owner = "davazp";
           repo = "graphql-mode";
-          rev = "ebd6502c0901dd2864a6ac893659a0cd74b6ba73";
-          sha256 = "169bp2ps0i931qlcn0nsngs8dycqzlr3dcb5smnlmbjylmqi9yjq";
+          rev = "74ee772a62103fe3ec4f291854a0604dd3f5bb9e";
+          sha256 = "050p8ig92sl82hrlwdiz91igzpd4bp793l942pr71vrr23fahra1";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/3850073e6706d4d8151bc6ab12963a19deae8be9/recipes/graphql-mode";
@@ -42907,12 +43720,12 @@
       melpaBuild {
         pname = "gruvbox-theme";
         ename = "gruvbox-theme";
-        version = "20190406.1946";
+        version = "20190424.2322";
         src = fetchFromGitHub {
           owner = "greduan";
           repo = "emacs-theme-gruvbox";
-          rev = "f05bfb9d8be4270dc919d14410f16f7da1fcd9e0";
-          sha256 = "126kqvgjy71rimr4f7sgnh2j73i3i0s650bx84jl8n4k48x0hwz5";
+          rev = "69a6ddf6c7e8c84174b94900ba71ddd08ec0237f";
+          sha256 = "00qq92gp1g55pzm97rh7k0dgxy44pxziridl8kqm4rbpi31r7k9p";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/35763febad20f29320d459394f810668db6c3353/recipes/gruvbox-theme";
@@ -42972,6 +43785,35 @@
         packageRequires = [];
         meta = {
           homepage = "https://melpa.org/#/gscholar-bibtex";
+          license = lib.licenses.free;
+        };
+      }) {};
+    gsettings = callPackage ({ dash
+                             , emacs
+                             , fetchFromGitHub
+                             , fetchurl
+                             , gvariant
+                             , lib
+                             , melpaBuild
+                             , s }:
+      melpaBuild {
+        pname = "gsettings";
+        ename = "gsettings";
+        version = "20190513.303";
+        src = fetchFromGitHub {
+          owner = "wbolster";
+          repo = "emacs-gsettings";
+          rev = "4d42b0d98ad9c62cec27cfdc662a93a0e84f4afb";
+          sha256 = "0kb68zij131696z53rmdlqmxic4cyipsb377l05sc8zx80z9pgqy";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/ebdd0285684c712748d6353bd2a4774bd97dd521/recipes/gsettings";
+          sha256 = "168zq3gp874k66jv8k78i6b1cb9042763aj9wpmcs9bz437hhw32";
+          name = "recipe";
+        };
+        packageRequires = [ dash emacs gvariant s ];
+        meta = {
+          homepage = "https://melpa.org/#/gsettings";
           license = lib.licenses.free;
         };
       }) {};
@@ -43095,12 +43937,12 @@
       melpaBuild {
         pname = "guix";
         ename = "guix";
-        version = "20190107.1126";
+        version = "20190507.1011";
         src = fetchFromGitHub {
           owner = "alezost";
           repo = "guix.el";
-          rev = "c4c96663fefe7e007c372e7d24d6e7016b70e4ee";
-          sha256 = "1730q2dm84f15ycjdf3dgl2j8770mhr6qnyzxgac3zzkjr8pyvq7";
+          rev = "11e0dbf6491300d250efb3dc09d634b01e86b35b";
+          sha256 = "0j60v0h850cwxik1mhlnmqms47dkkqcnfx53qs66hi1zyp7pax5z";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/b3d8c73e8a946b8265487a0825d615d80aa3337d/recipes/guix";
@@ -43160,6 +44002,33 @@
         packageRequires = [];
         meta = {
           homepage = "https://melpa.org/#/guru-mode";
+          license = lib.licenses.free;
+        };
+      }) {};
+    gvariant = callPackage ({ emacs
+                            , fetchFromGitHub
+                            , fetchurl
+                            , lib
+                            , melpaBuild
+                            , parsec }:
+      melpaBuild {
+        pname = "gvariant";
+        ename = "gvariant";
+        version = "20190513.305";
+        src = fetchFromGitHub {
+          owner = "wbolster";
+          repo = "emacs-gvariant";
+          rev = "824e162b9b4e5aefc38850fad6dfaf1b4527599b";
+          sha256 = "07mxqr5wsbkhprg38lvgzba7r96b315dvsnvv9hb8cnxy5b94d7y";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/7a616ac75f77b1e61e1386bd905b6bcf3d8aaa3f/recipes/gvariant";
+          sha256 = "1ycrnfq60z9fycgqmp1y8jna0l0c2b6mlg6ggimb0rml1ili6npm";
+          name = "recipe";
+        };
+        packageRequires = [ emacs parsec ];
+        meta = {
+          homepage = "https://melpa.org/#/gvariant";
           license = lib.licenses.free;
         };
       }) {};
@@ -43276,12 +44145,12 @@
       melpaBuild {
         pname = "hack-mode";
         ename = "hack-mode";
-        version = "20190407.1646";
+        version = "20190514.835";
         src = fetchFromGitHub {
           owner = "hhvm";
           repo = "hack-mode";
-          rev = "831bab05b283a719a4762fec0082cc599def93c7";
-          sha256 = "1nzlzldmnz9hc9i09lzs4wqqvwv0x5n69kv0lq9rs5cqjm7yyphq";
+          rev = "17be6b0e986f591eba1e2afee327b48ca9e62f95";
+          sha256 = "0ddfjd47irdn6j8aalh9avv7vvi0mi5c80gaxdhrzxb5v5zfjbaa";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/27e238e5d2aaca810fd3fb6836ca49c9fa07cc87/recipes/hack-mode";
@@ -43302,12 +44171,12 @@
       melpaBuild {
         pname = "hack-time-mode";
         ename = "hack-time-mode";
-        version = "20170527.910";
+        version = "20190529.155";
         src = fetchFromGitLab {
           owner = "marcowahl";
           repo = "hack-time-mode";
-          rev = "73d6fcf8b39283526e5d4e3919193611e25a0898";
-          sha256 = "1w0idf28fhyn0qmjk1zgh80gzcrkgx5bc8mb0xamc20i53wpr4xl";
+          rev = "df8e86ab04beb655bf5b3860f8bea41cf1fbc3eb";
+          sha256 = "1n4kirb65r4s8k2kiga857fk8zylk14ibq0k2vdx5b8axbz71ggh";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/6481dc9f487c5677f2baf1bffdf8f2297185345e/recipes/hack-time-mode";
@@ -43353,12 +44222,12 @@
       melpaBuild {
         pname = "hackernews";
         ename = "hackernews";
-        version = "20190211.1535";
+        version = "20190529.420";
         src = fetchFromGitHub {
           owner = "clarete";
           repo = "hackernews.el";
-          rev = "30798c7bc8cb7cd732d49a274d74057b4ce6cf74";
-          sha256 = "1iifzz2n8ca6275rwmd3xp9lv0jp3c8nzhmrw3aarsnwdmxr1hmh";
+          rev = "2362d7b00e59da7caddc8c0adc24dccb42fddef9";
+          sha256 = "1hcc5b173yzcvvd2ls3jxrmsw2w9bi21m9hcpcirkn0nh93ywadv";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/c43a342e47e5ede468bcf51a60d4dea3926f51bd/recipes/hackernews";
@@ -43769,12 +44638,12 @@
       melpaBuild {
         pname = "haskell-mode";
         ename = "haskell-mode";
-        version = "20181122.23";
+        version = "20190525.1919";
         src = fetchFromGitHub {
           owner = "haskell";
           repo = "haskell-mode";
-          rev = "4aa88752ab23bca3ded36a9c9fd9c34cffbb129b";
-          sha256 = "0697l2rpfacjapazvxhrnp0524zjgvw13c3168czljijknx3b54r";
+          rev = "aa382235ee3349e28fdb5096e462d394ef0cb00b";
+          sha256 = "0jra8gy7i5m9fnrl8jvmyswipmk3kkhzhf3nkqwkg04n6ykd64gj";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/7f18b4dcbad4192b0153a316cff6533272898f1a/recipes/haskell-mode";
@@ -44163,12 +45032,12 @@
       melpaBuild {
         pname = "helm";
         ename = "helm";
-        version = "20190407.1013";
+        version = "20190605.2306";
         src = fetchFromGitHub {
           owner = "emacs-helm";
           repo = "helm";
-          rev = "a52049cc51a7db2f2a98c93e0eef7a419271c7a7";
-          sha256 = "0yb1hjs79g5417cw3kihdk8hvjx3lllf63qn0mn59zk62s9cdw68";
+          rev = "03f56db7c60c312920ac02f2dfafc40f27b44d0e";
+          sha256 = "1ych6d54zafxffba61msyra3ffqwyzpfz31p57gqcqaxnq9d80hz";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/7e8bccffdf69479892d76b9336a4bec3f35e919d/recipes/helm";
@@ -44441,12 +45310,12 @@
       melpaBuild {
         pname = "helm-bibtex";
         ename = "helm-bibtex";
-        version = "20190214.809";
+        version = "20190430.1118";
         src = fetchFromGitHub {
           owner = "tmalsburg";
           repo = "helm-bibtex";
-          rev = "72cdad743706f4bed185f7be918f67a8c3dcb59f";
-          sha256 = "17f2gf4rsg3fqsj4kwiyi7cnr1q4xiam8b31kv2p1smh4qw8yfnh";
+          rev = "e1391a4be629b506f06d678bcdfd17d290904482";
+          sha256 = "11922djfvz32h6bv8gdzhpm7ddxw5gsdphjvjxa7cr2zj7x9nhx7";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/f4118a7721435240cf8489daa4dd39369208855b/recipes/helm-bibtex";
@@ -44512,6 +45381,33 @@
           license = lib.licenses.free;
         };
       }) {};
+    helm-bitbucket = callPackage ({ emacs
+                                  , fetchFromGitHub
+                                  , fetchurl
+                                  , helm-core
+                                  , lib
+                                  , melpaBuild }:
+      melpaBuild {
+        pname = "helm-bitbucket";
+        ename = "helm-bitbucket";
+        version = "20190422.402";
+        src = fetchFromGitHub {
+          owner = "dragonwasrobot";
+          repo = "helm-bitbucket";
+          rev = "632495036c4a6ac30e408fc74ee9f209fd5ac429";
+          sha256 = "0rbgk982jlbqh1rhns3zmndfr3lpw7m2j9z7qylghkll4k8fcjpl";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/8df73e21dee5144147f9432efe95ee576ac5f435/recipes/helm-bitbucket";
+          sha256 = "19bflbnavkwipf7mcrkg3i64iz50jmzm64nl7y1ka349mpy5sm04";
+          name = "recipe";
+        };
+        packageRequires = [ emacs helm-core ];
+        meta = {
+          homepage = "https://melpa.org/#/helm-bitbucket";
+          license = lib.licenses.free;
+        };
+      }) {};
     helm-bm = callPackage ({ bm
                            , cl-lib ? null
                            , fetchFromGitHub
@@ -44567,7 +45463,8 @@
           license = lib.licenses.free;
         };
       }) {};
-    helm-bundle-show = callPackage ({ fetchFromGitHub
+    helm-bundle-show = callPackage ({ emacs
+                                    , fetchFromGitHub
                                     , fetchurl
                                     , helm
                                     , lib
@@ -44575,19 +45472,19 @@
       melpaBuild {
         pname = "helm-bundle-show";
         ename = "helm-bundle-show";
-        version = "20151221.430";
+        version = "20190526.701";
         src = fetchFromGitHub {
           owner = "masutaka";
           repo = "emacs-helm-bundle-show";
-          rev = "b34523aa8a7f82ed9a1bf3643c35b65866a7877a";
-          sha256 = "1j9xmlidipsfbz0kfxwz0c6hi9xsbk36h6i30wqdd0ls0zw5xm30";
+          rev = "70f1ca7d1847c7d5cd5a3e488562cd4a295b809f";
+          sha256 = "12wz98fcs8v8w74ck4jqbh47pp5956xxh9ld5kpym9zrm39adpq2";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/2f10f7387cca102696c38af1d8dc0fe5da5e366f/recipes/helm-bundle-show";
           sha256 = "1af5g233kjf04m2fryizk51a1s2mcmj36zip5nyb8skcsfl4riq7";
           name = "recipe";
         };
-        packageRequires = [ helm ];
+        packageRequires = [ emacs helm ];
         meta = {
           homepage = "https://melpa.org/#/helm-bundle-show";
           license = lib.licenses.free;
@@ -44645,6 +45542,34 @@
         packageRequires = [ cl-lib helm yasnippet ];
         meta = {
           homepage = "https://melpa.org/#/helm-c-yasnippet";
+          license = lib.licenses.free;
+        };
+      }) {};
+    helm-catkin = callPackage ({ emacs
+                               , fetchFromGitHub
+                               , fetchurl
+                               , helm
+                               , lib
+                               , melpaBuild
+                               , xterm-color }:
+      melpaBuild {
+        pname = "helm-catkin";
+        ename = "helm-catkin";
+        version = "20190425.820";
+        src = fetchFromGitHub {
+          owner = "gollth";
+          repo = "helm-catkin";
+          rev = "a3422346eb46e66a947a75f9e1b9975a672036be";
+          sha256 = "0d6g1nkaly9ss1h3i7qq3igzsfllw0zwkz5374pvmq53p3nk20r8";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/c6e88d2a2fc07c8d25f4e1d973147805522a3261/recipes/helm-catkin";
+          sha256 = "1yr62riiva55c341s9x0fn9wdrv1j05s9a82xm2925jsyh5xzaxy";
+          name = "recipe";
+        };
+        packageRequires = [ emacs helm xterm-color ];
+        meta = {
+          homepage = "https://melpa.org/#/helm-catkin";
           license = lib.licenses.free;
         };
       }) {};
@@ -44879,12 +45804,12 @@
       melpaBuild {
         pname = "helm-codesearch";
         ename = "helm-codesearch";
-        version = "20190405.411";
+        version = "20190412.453";
         src = fetchFromGitHub {
           owner = "youngker";
           repo = "helm-codesearch.el";
-          rev = "1dd925cdc7527f4e1cfb433d823d1be805455df3";
-          sha256 = "1dpym7bwaavw9ggdhvma32f3kd0psrb4s2pcgni0j53hmawl7szr";
+          rev = "72f1d1de746115ab7e861178b49fa3c0b6b58d90";
+          sha256 = "1qxpx8jmkvg59k4rx99bn9asnh4nl5rwkjvbhprdlqaicglm153q";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/0a992824e46a4170e2f0915f7a507fcb8a9ef0a6/recipes/helm-codesearch";
@@ -44935,12 +45860,12 @@
       melpaBuild {
         pname = "helm-company";
         ename = "helm-company";
-        version = "20180828.912";
+        version = "20190522.2018";
         src = fetchFromGitHub {
           owner = "Sodel-the-Vociferous";
           repo = "helm-company";
-          rev = "d3fc093a0e833b4dee6561c00d6df3d62aa50f3f";
-          sha256 = "1ciirsanhajdqm5iwl8k9ywf4jha1wdv4sc4d9kslyrfr9zn4q6k";
+          rev = "6995b79bdfce73e398d0185eba135f1e74cf37c2";
+          sha256 = "09jg4b7bbz5y7nrqlka3vb58s4rszl0ih4x61j724ksl637xrw66";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/8acf7420f2ac8a36474594bc34316f187b43d771/recipes/helm-company";
@@ -44962,12 +45887,12 @@
       melpaBuild {
         pname = "helm-core";
         ename = "helm-core";
-        version = "20190407.1014";
+        version = "20190601.2326";
         src = fetchFromGitHub {
           owner = "emacs-helm";
           repo = "helm";
-          rev = "a1791980f9ddca1989c65a67e6997bdde481dc27";
-          sha256 = "1g6gj6wq3yiazyf73zk8hqc3nv52fg42g5gv5n8v766a3fb7bisq";
+          rev = "a70de280eb6ea870697f6686f79a27872a8b5483";
+          sha256 = "04v9sv8c79vr4fqg9r66wy8ifdri33j0bs6z5s7kmgq02ygfiwm4";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/ef7a700c5665e6d72cb4cecf7fb5a2dd43ef9bf7/recipes/helm-core";
@@ -44991,12 +45916,12 @@
       melpaBuild {
         pname = "helm-cscope";
         ename = "helm-cscope";
-        version = "20190406.151";
+        version = "20190510.1751";
         src = fetchFromGitHub {
           owner = "alpha22jp";
           repo = "helm-cscope.el";
-          rev = "e4698933e26524c025533cbb8fd1e1ab61e1d940";
-          sha256 = "0lq0qhgacafz56kblkghs6pgh4linw3s2646zcamy0psksmxjcli";
+          rev = "e91171032d7f0744dd210f69008b08024a7e5b1a";
+          sha256 = "0k6xb6vs90nirphfjw5gfhr718cgg4nnzz3h1iqzd40606qcdpf4";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/3d2e3460df1ec750053bc8402ad6eb822c10c697/recipes/helm-cscope";
@@ -45065,6 +45990,8 @@
         };
       }) {};
     helm-dash = callPackage ({ cl-lib ? null
+                             , dash-docs
+                             , emacs
                              , fetchFromGitHub
                              , fetchurl
                              , helm
@@ -45073,19 +46000,19 @@
       melpaBuild {
         pname = "helm-dash";
         ename = "helm-dash";
-        version = "20190316.1309";
+        version = "20190527.418";
         src = fetchFromGitHub {
           owner = "areina";
           repo = "helm-dash";
-          rev = "192b862185df661439a06de644791171e899348a";
-          sha256 = "06am5vnr4hsxkvh2b8q8kb80y5x1h3qyv7gwggswwhfa7w2vba3w";
+          rev = "6c76c794fec95586028633f24773451812af5df4";
+          sha256 = "0ajkflf6fzpxxgv2nzpxnc1d2rp32ba1lz9x4s2bini71krai88s";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/855ea20024b606314f8590129259747cac0bcc97/recipes/helm-dash";
           sha256 = "032hwwq4r72grzls5ww7bjyj39c82wkcgf3k7myfcrqd3lgblrwb";
           name = "recipe";
         };
-        packageRequires = [ cl-lib helm ];
+        packageRequires = [ cl-lib dash-docs emacs helm ];
         meta = {
           homepage = "https://melpa.org/#/helm-dash";
           license = lib.licenses.free;
@@ -45099,12 +46026,12 @@
       melpaBuild {
         pname = "helm-descbinds";
         ename = "helm-descbinds";
-        version = "20180429.756";
+        version = "20190501.235";
         src = fetchFromGitHub {
           owner = "emacs-helm";
           repo = "helm-descbinds";
-          rev = "033be73f21778633813264ce1634a6e1ad873d8e";
-          sha256 = "1n89p56qwa243w1c85i5awnaf7piwjsvfi7nmnsrwm33hix5dknk";
+          rev = "b72515982396b6e336ad7beb6767e95a80fca192";
+          sha256 = "1bp2n32lvb1fhnwzk8s782i928m8mklv77jz5rq0ag1q7y740r31";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/447610a05422cd2f35399e43d98bf46410ff0408/recipes/helm-descbinds";
@@ -45347,12 +46274,12 @@
       melpaBuild {
         pname = "helm-emms";
         ename = "helm-emms";
-        version = "20190304.232";
+        version = "20190422.822";
         src = fetchFromGitHub {
           owner = "emacs-helm";
           repo = "helm-emms";
-          rev = "b785cb845a98a643eba9d5d53c9c0b4e6810a3cd";
-          sha256 = "1595r09y3rmwd46nnhvjja3hb8j2ila295ijxv61cg52ws4wginh";
+          rev = "89ec04e6548f16c5848cc49ad506e0561cea87ab";
+          sha256 = "0cn1amwgf5nm73yjxnhjsl6dvfcvh8qb2j2rhsyd6i8kzzkyplf2";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/db836b671705607f6cd9bce8229884b1f29b4a76/recipes/helm-emms";
@@ -45746,7 +46673,8 @@
           license = lib.licenses.free;
         };
       }) {};
-    helm-ghq = callPackage ({ fetchFromGitHub
+    helm-ghq = callPackage ({ emacs
+                            , fetchFromGitHub
                             , fetchurl
                             , helm
                             , lib
@@ -45754,19 +46682,19 @@
       melpaBuild {
         pname = "helm-ghq";
         ename = "helm-ghq";
-        version = "20161015.117";
+        version = "20190526.709";
         src = fetchFromGitHub {
           owner = "masutaka";
           repo = "emacs-helm-ghq";
-          rev = "21ccdb537a3be3d9351e01c6365df8e804e8bc56";
-          sha256 = "1v3h6dszj223yvlkrjj6r4jwiyaj3iswbcl5d4ffwgaf72cxm4gn";
+          rev = "d0d6aa0f407388e7012f0443df8ae657ece01779";
+          sha256 = "08884pk0d6xplsn1z9slaf4b9mmam6s9dg4dcxi1na1inpi6y082";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/e94eec646def7c77b15f6a6ac1841200848e62c7/recipes/helm-ghq";
           sha256 = "14f3cbsj7jhlhrp561d8pasllnx1cmi7jk6v2fja7ghzj76dnvq6";
           name = "recipe";
         };
-        packageRequires = [ helm ];
+        packageRequires = [ emacs helm ];
         meta = {
           homepage = "https://melpa.org/#/helm-ghq";
           license = lib.licenses.free;
@@ -45885,12 +46813,12 @@
       melpaBuild {
         pname = "helm-github-stars";
         ename = "helm-github-stars";
-        version = "20190326.924";
+        version = "20190428.347";
         src = fetchFromGitHub {
           owner = "Sliim";
           repo = "helm-github-stars";
-          rev = "8cea100f788832ad28c2a61b8fc805298383e263";
-          sha256 = "0ml324fi7bqh32d2vg41y13zqj4yx0hsqp5nmb6sw74qics7g9ma";
+          rev = "c891690218b0d8b957ea6cb45b1b6cffd15a6950";
+          sha256 = "0050i3apv72klqi3s0zw5sv4r4sizx4vlw07l52i39ij7bzjhkzz";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/2e77f4a75504ca3e1091cdc757e91fb1ae361fa7/recipes/helm-github-stars";
@@ -46095,7 +47023,8 @@
           license = lib.licenses.free;
         };
       }) {};
-    helm-hatena-bookmark = callPackage ({ fetchFromGitHub
+    helm-hatena-bookmark = callPackage ({ emacs
+                                        , fetchFromGitHub
                                         , fetchurl
                                         , helm
                                         , lib
@@ -46103,19 +47032,19 @@
       melpaBuild {
         pname = "helm-hatena-bookmark";
         ename = "helm-hatena-bookmark";
-        version = "20180803.2246";
+        version = "20190526.712";
         src = fetchFromGitHub {
           owner = "masutaka";
           repo = "emacs-helm-hatena-bookmark";
-          rev = "274e18182fe20c11e96009387a8e38e8cd2a1d7e";
-          sha256 = "13s36gyb37asgrc9qca9d196i5bnxqy4acmda5cas08b48wp4lxk";
+          rev = "70b08add4f42ad430441399d266f47773f18835a";
+          sha256 = "007ghf8ac104ifm4idc60zy2rn310kncbcv0qg4wr9djl65n2m95";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/3e9335ad16d4151dd4970c4a3ad1fee9a84404fa/recipes/helm-hatena-bookmark";
           sha256 = "14091zrp4vj7752rb5s3pkyvrrsdl7iaj3q9ys8rjmbsjwcv30id";
           name = "recipe";
         };
-        packageRequires = [ helm ];
+        packageRequires = [ emacs helm ];
         meta = {
           homepage = "https://melpa.org/#/helm-hatena-bookmark";
           license = lib.licenses.free;
@@ -46729,12 +47658,12 @@
       melpaBuild {
         pname = "helm-lsp";
         ename = "helm-lsp";
-        version = "20190104.1334";
+        version = "20190422.2248";
         src = fetchFromGitHub {
           owner = "emacs-lsp";
           repo = "helm-lsp";
-          rev = "78e2d936589f60f61ebed21c896416a59375aa46";
-          sha256 = "1cmcvzffqrmnbyrzi7brh118236ycb5bmr6np6c3h6janmhmml8n";
+          rev = "3a58ca4cfd94b9ab1e15e819d3b16ef568e8889b";
+          sha256 = "0wh5zai3s17ss2q8wcdd6d87hv1h3nbyrxxs4js9cas8m6y2ssjv";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/67942b34975015dd6f2b5f6b43829cc13b1832c6/recipes/helm-lsp";
@@ -46783,12 +47712,12 @@
       melpaBuild {
         pname = "helm-make";
         ename = "helm-make";
-        version = "20190403.624";
+        version = "20190518.1246";
         src = fetchFromGitHub {
           owner = "abo-abo";
           repo = "helm-make";
-          rev = "12c94f765401157d9ae0ba701636b50c9e313486";
-          sha256 = "1qanvb2wggmznxvyx8cpfs0ah6ysk0sqp2ccki8c20835l0awnyv";
+          rev = "8eabcaf29102f5ab07543f627af5d75178c86d10";
+          sha256 = "0akyr99fkp3j2yipxik9fdsycd35jd6xb7q716k6ngwaa5gf2qka";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/0f25f066c60d4caff1fbf885bc944cac47515ec8/recipes/helm-make";
@@ -46893,12 +47822,12 @@
       melpaBuild {
         pname = "helm-mu";
         ename = "helm-mu";
-        version = "20180513.221";
+        version = "20190410.1018";
         src = fetchFromGitHub {
           owner = "emacs-helm";
           repo = "helm-mu";
-          rev = "77e6fea24e01481418738421dbcfe28ef1bd63cf";
-          sha256 = "1lh0ahxdc5b2z18m9p30gwg8sbg33sjwkjr38p7h5xsm5fm7i0fz";
+          rev = "7793d96694505380c470cb7b31b4bd8a2781e529";
+          sha256 = "01410wi46ljpy1040wk9dp2k21nyhc3k6kwxpy35874bqhqn5r3i";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/63ee2e2aa622c96993c1b705d0fd223d6b36fd0f/recipes/helm-mu";
@@ -47308,12 +48237,12 @@
       melpaBuild {
         pname = "helm-projectile";
         ename = "helm-projectile";
-        version = "20180815.814";
+        version = "20190408.808";
         src = fetchFromGitHub {
           owner = "bbatsov";
           repo = "helm-projectile";
-          rev = "8a2dbc973548fac89356c11d70f7f474ea1367a5";
-          sha256 = "1lyka93dw4ndpw1qr1ixrng5lfdbz84yha5zl37imvkg68v6zi1x";
+          rev = "38d72b6b661234088bae9f3c2b3c18228a3c0564";
+          sha256 = "1n6x0is8nlf9ikgabz7889q5g7rikqs5292lvb1kvkb2rvbaa65g";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/8bc4e3a5af7ba86d277c73a1966a91c87d3d855a/recipes/helm-projectile";
@@ -47434,7 +48363,8 @@
           license = lib.licenses.free;
         };
       }) {};
-    helm-qiita = callPackage ({ fetchFromGitHub
+    helm-qiita = callPackage ({ emacs
+                              , fetchFromGitHub
                               , fetchurl
                               , helm
                               , lib
@@ -47442,19 +48372,19 @@
       melpaBuild {
         pname = "helm-qiita";
         ename = "helm-qiita";
-        version = "20180301.635";
+        version = "20190526.659";
         src = fetchFromGitHub {
           owner = "masutaka";
           repo = "emacs-helm-qiita";
-          rev = "3ccb85640bf54491ed3c3c8110d454ae181650dc";
-          sha256 = "03km0hm3jy6qcs8szqsmzpdmhfmyh121i5f68cf60am8y616f0kp";
+          rev = "5f82010c595f8e122aa3f68148ba8d8ccb1333d8";
+          sha256 = "1vkm2h0ia0gqqjw6cnbyik0fv37zzjwwdzk1cnh7a3s5hsg60i68";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/37331f6cc8a95fd2b2ed5b20be0bcb604ea66dee/recipes/helm-qiita";
           sha256 = "1iz2w1901zz3zk9zazikmnkzng5klnvqn4ph1id7liksrcdpdmpm";
           name = "recipe";
         };
-        packageRequires = [ helm ];
+        packageRequires = [ emacs helm ];
         meta = {
           homepage = "https://melpa.org/#/helm-qiita";
           license = lib.licenses.free;
@@ -48234,12 +49164,12 @@
       melpaBuild {
         pname = "helm-tramp";
         ename = "helm-tramp";
-        version = "20190124.2047";
+        version = "20190524.149";
         src = fetchFromGitHub {
           owner = "masasam";
           repo = "emacs-helm-tramp";
-          rev = "a7456cee86a83d68c966475fab90ab94006fd23c";
-          sha256 = "1yrwv3xzbqndns9lda70vpv75vipgjd5j9s1dx1ggfhx21kbnf9w";
+          rev = "af5bd50b955e385bc447080e720ffc85ed0b286b";
+          sha256 = "0s6zasnk9kwpiw3446n0jn7xi5v6w7asdpzx5aqh85karrb7bbq6";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/855ea20024b606314f8590129259747cac0bcc97/recipes/helm-tramp";
@@ -48400,12 +49330,12 @@
       melpaBuild {
         pname = "helm-xref";
         ename = "helm-xref";
-        version = "20190212.2259";
+        version = "20190524.243";
         src = fetchFromGitHub {
           owner = "brotzeit";
           repo = "helm-xref";
-          rev = "c258209ee6c21774ba3df89d3c6bd7afbb86af9f";
-          sha256 = "1mznr67ivddms0vhaj4aglfkhfzssifrrv65pfm8ny76gwlvx73z";
+          rev = "d2744e6626fa40c9ef3c8537f858995e00f74e45";
+          sha256 = "1nfir7b7zqf0bprlap03iy68dzcfzs8b5p1f6sywf6az3l1h3swc";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/6d1796688ed0d6957557d960ca28e450f9bcb6cf/recipes/helm-xref";
@@ -48535,24 +49465,23 @@
                            , fetchurl
                            , lib
                            , melpaBuild
-                           , s
-                           , shut-up }:
+                           , s }:
       melpaBuild {
         pname = "helpful";
         ename = "helpful";
-        version = "20190407.1536";
+        version = "20190528.1416";
         src = fetchFromGitHub {
           owner = "Wilfred";
           repo = "helpful";
-          rev = "53ae44bd2384de5e2513496ccf6ca2fce6767299";
-          sha256 = "1fpqnimqbrwhpv714iw46i0dyb4gxdvh08640xbwbqpm9p546lm7";
+          rev = "897feba75ded5c93dcfc3d950319cf19c03252db";
+          sha256 = "1l5hgl7b3c23kwxd1b99wn8b545l3szjc0c72643wnd86i91m557";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/889d34b654de13bd413d46071a5ff191cbf3d157/recipes/helpful";
           sha256 = "17w9j5v1r2c8ka1fpzbr295cgnsbiw8fxlslh4zbjqzaazamchn2";
           name = "recipe";
         };
-        packageRequires = [ dash dash-functional elisp-refs emacs f s shut-up ];
+        packageRequires = [ dash dash-functional elisp-refs emacs f s ];
         meta = {
           homepage = "https://melpa.org/#/helpful";
           license = lib.licenses.free;
@@ -48869,12 +49798,12 @@
       melpaBuild {
         pname = "hierarchy";
         ename = "hierarchy";
-        version = "20171221.351";
+        version = "20190425.142";
         src = fetchFromGitHub {
           owner = "DamienCassou";
           repo = "hierarchy";
-          rev = "06f21d3fc16c44c1fa45dc9c91d10100b4db9355";
-          sha256 = "1sp59nc82qb40n8p08hr0j4ig7ypc2icvgz74057vs1q042asqqw";
+          rev = "a5bc6bf2e1bbd48cc17c508043134f24abb41944";
+          sha256 = "18y5xj8j07hca7qk5ygxqpiybv58qf4c85hqw52a59fkn0vvdbhg";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/7aea238a2d14e9f58c0474251984b6c617b6854d/recipes/hierarchy";
@@ -49650,6 +50579,32 @@
           license = lib.licenses.free;
         };
       }) {};
+    hl-block-mode = callPackage ({ emacs
+                                 , fetchFromGitHub
+                                 , fetchurl
+                                 , lib
+                                 , melpaBuild }:
+      melpaBuild {
+        pname = "hl-block-mode";
+        ename = "hl-block-mode";
+        version = "20190519.1730";
+        src = fetchFromGitHub {
+          owner = "ideasman42";
+          repo = "emacs-hl-block-mode";
+          rev = "3bd2b55a629cb687def06f950639382b2d960ce0";
+          sha256 = "0pjhf4kzhf639pbm0fpf4sa1jsgd8sk1d4kwylnbvc82n1v03y3f";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/d2fbba8cc73a5d567b525ce2c0a15f35379f29e8/recipes/hl-block-mode";
+          sha256 = "16z49k1rn8n1f64fidff0jyhn3h4pmklys9plr96nbd4lvm80msj";
+          name = "recipe";
+        };
+        packageRequires = [ emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/hl-block-mode";
+          license = lib.licenses.free;
+        };
+      }) {};
     hl-fill-column = callPackage ({ emacs
                                   , fetchFromGitHub
                                   , fetchurl
@@ -49659,12 +50614,12 @@
       melpaBuild {
         pname = "hl-fill-column";
         ename = "hl-fill-column";
-        version = "20181210.404";
+        version = "20190605.721";
         src = fetchFromGitHub {
           owner = "laishulu";
           repo = "hl-fill-column";
-          rev = "d6d121a71458052df5371ca2e2d867632d0b2eba";
-          sha256 = "122i9f6sl8jhpdy6fwfr287lg66rcynknaq3qhf760wmdx1lpij9";
+          rev = "c96eb14298afa85e9eca84b9c148c3d0c2b270f0";
+          sha256 = "1cs3ibsn77xwyj53rwpg3vyc7c5h76jfy4j1cbjq6iczzh8kndmi";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/68c40d7b6af664e01083b78c60b6a8e66b278a4e/recipes/hl-fill-column";
@@ -49729,26 +50684,27 @@
           license = lib.licenses.free;
         };
       }) {};
-    hl-todo = callPackage ({ fetchFromGitHub
+    hl-todo = callPackage ({ emacs
+                           , fetchFromGitHub
                            , fetchurl
                            , lib
                            , melpaBuild }:
       melpaBuild {
         pname = "hl-todo";
         ename = "hl-todo";
-        version = "20190404.1434";
+        version = "20190415.1600";
         src = fetchFromGitHub {
           owner = "tarsius";
           repo = "hl-todo";
-          rev = "f7d97056d17ef7fc04f4fa0b65a703d1d1a5a6b8";
-          sha256 = "07aj9zkr1142xdwmlrccpxpgyrzj9n2rdk74zcmn0jiryg8k8lnc";
+          rev = "487d349b7b8d6738223d5dd10957dd10b45eb9f3";
+          sha256 = "07xcc04ivpl5sbgb55qz84mz6wa500h0awzw1zq1ba5mfjjq8hls";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/7c262f6a1a10e8b3cc30151cad2e34ceb66c6ed7/recipes/hl-todo";
           sha256 = "1iyh68xwldj1r02blar5zi01wnb90dkbmi67vd6h78ksghl3z9j4";
           name = "recipe";
         };
-        packageRequires = [];
+        packageRequires = [ emacs ];
         meta = {
           homepage = "https://melpa.org/#/hl-todo";
           license = lib.licenses.free;
@@ -50365,16 +51321,16 @@
       melpaBuild {
         pname = "htmltagwrap";
         ename = "htmltagwrap";
-        version = "20181211.606";
+        version = "20190516.2211";
         src = fetchFromGitHub {
-          owner = "jcs090218";
+          owner = "elpa-host";
           repo = "htmltagwrap";
-          rev = "c9722bcaf449ca3e52628827d063233f4c8a7d1f";
-          sha256 = "0xd9841b9jfxsnmv5083yhh8d9fskyy7d0h0fhk922qcvhx0swhq";
+          rev = "3260d9267b51019328c30a6317f28e4a2dd7d522";
+          sha256 = "15rfg4z8lhwadgnr58r3skmzmkxs5phnqr1ap4bjd9pq618amdbn";
         };
         recipe = fetchurl {
-          url = "https://raw.githubusercontent.com/milkypostman/melpa/3ab8c9de8a9a1d0f8a7dd70d2cb191fec8714592/recipes/htmltagwrap";
-          sha256 = "1084vq3qpyjakph5yb95r0f7a4bjqfnhj5pnpv7qk39xnr640mxb";
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/ec27ae185c0308c445e461dc84f398483ca08c5a/recipes/htmltagwrap";
+          sha256 = "19vav9mpqfg6x017b2f4fkhixfw9fslhs03n780qq2n79abp77n9";
           name = "recipe";
         };
         packageRequires = [ emacs ];
@@ -50603,12 +51559,12 @@
       melpaBuild {
         pname = "hy-mode";
         ename = "hy-mode";
-        version = "20190310.1021";
+        version = "20190605.1426";
         src = fetchFromGitHub {
           owner = "hylang";
           repo = "hy-mode";
-          rev = "d7b4609a0c2ecc2a64f4328e63cf0899d72d930e";
-          sha256 = "0gh81qk4yhgq46fm9a1cjs26d5vj3ip03i474b7v4aa7bc327jp7";
+          rev = "b8e67643b209661f82e1f8aa0dc24d8d486f3d5c";
+          sha256 = "0qn51lqv91rld0gzfrhimfqvb751gf7mnbd026c14cfjg7gmal5i";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/fc9ab5cf16b61bb27559cd8ec5cf665a5aab2154/recipes/hy-mode";
@@ -50707,12 +51663,12 @@
       melpaBuild {
         pname = "hydra";
         ename = "hydra";
-        version = "20190405.315";
+        version = "20190525.117";
         src = fetchFromGitHub {
           owner = "abo-abo";
           repo = "hydra";
-          rev = "480ae6313763a6af6dab85ed629aff2e2037bef0";
-          sha256 = "0zs9nc0mix3cqgcn5p5my5nk3826ly4ydrpx1qjgc7m2aj2smxgv";
+          rev = "a2bb124a3f2e57c032fc264bcd08219fa3d513d9";
+          sha256 = "0wshlb3cz2l8idjwz881mvq96yik64gsxn87msayxb32xblvlcpf";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/82d9e1bfd501ed2d1cd11319c5e1eb17482e8922/recipes/hydra";
@@ -50734,12 +51690,12 @@
       melpaBuild {
         pname = "hyperspace";
         ename = "hyperspace";
-        version = "20190216.2236";
+        version = "20190601.1258";
         src = fetchFromGitHub {
           owner = "ieure";
           repo = "hyperspace-el";
-          rev = "b059349eb9af5756e590cf2e5baf9432b6a9b96d";
-          sha256 = "0c49n8y7y5wg6zpzzr1hqzv6w8nbiywmalmnd3z22qzwb0qc0cbh";
+          rev = "685c799abe28583769f59d3fd730da883107c5f8";
+          sha256 = "0iyy6lxf94w0w63yl2wzwxfvk9jqlh5gygadi9lf7nj3paqdp0x4";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/0696a12acba676015640de63fc6e011128bca71c/recipes/hyperspace";
@@ -51298,12 +52254,12 @@
       melpaBuild {
         pname = "ido-completing-read-plus";
         ename = "ido-completing-read+";
-        version = "20190308.836";
+        version = "20190502.1420";
         src = fetchFromGitHub {
           owner = "DarwinAwardWinner";
           repo = "ido-completing-read-plus";
-          rev = "d56125deac540a2ab396d6d71f7c1eeae7f37588";
-          sha256 = "11wn2xf7dbgfhwdrjazshf4c5im1yxnqpyvq8633fjc1cn9s7vxw";
+          rev = "0e58f9271e7785d88ed90ca3ea0d7634abf4fb14";
+          sha256 = "0qpidk9l2bf34vxai2iwsafx8y1crcg1675mhn159z3dpgaz53wf";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/6104efc035bcf469d133ab9a2caf42c9d4482334/recipes/ido-completing-read+";
@@ -51378,12 +52334,12 @@
       melpaBuild {
         pname = "ido-flex-with-migemo";
         ename = "ido-flex-with-migemo";
-        version = "20190124.1937";
+        version = "20190407.2050";
         src = fetchFromGitHub {
           owner = "ROCKTAKEY";
           repo = "ido-flex-with-migemo";
-          rev = "676742cda0b7bb8a0bf6aa06f345cdc43c30cefa";
-          sha256 = "0y54mf45540p4w021wgmym9gzm8i4hfx1a3bc94mafs6zw68vxqm";
+          rev = "aa93aa05947eb6c106bb9523ff3163b8574c4eac";
+          sha256 = "0k6zidi0ch4z9fg74k968pz7r0hzj56kccbf48k0is0fnzl4isxq";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/1647d1ae7400ddbc8367c355ade16b5c360b42fc/recipes/ido-flex-with-migemo";
@@ -51767,12 +52723,12 @@
       melpaBuild {
         pname = "idris-mode";
         ename = "idris-mode";
-        version = "20190228.1943";
+        version = "20190427.839";
         src = fetchFromGitHub {
           owner = "idris-hackers";
           repo = "idris-mode";
-          rev = "cb6aa30e76b6fdb7138db6d9673d5e8dc074177f";
-          sha256 = "1b1aspkl442li8a6ahl8267wv4y8kdl42fi3w67ra0gpzj4788s8";
+          rev = "acc8835449475d7cd205aba213fdd3d41c38ba40";
+          sha256 = "0n9xbknc68id0mf8hbfmawi8qpvrs47ix807sk9ffv2g3ik32kk6";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/17a86efca3bdebef7c92ba6ece2de214d283c627/recipes/idris-mode";
@@ -51818,12 +52774,12 @@
       melpaBuild {
         pname = "iedit";
         ename = "iedit";
-        version = "20181114.150";
+        version = "20190419.103";
         src = fetchFromGitHub {
           owner = "victorhge";
           repo = "iedit";
-          rev = "35505ad860be27feaee71e8caf646706bf8ee31d";
-          sha256 = "154d0zxn4vn4y2xglccpxkzlmg9k1g58hldgimv67x9cphsc0mpi";
+          rev = "e2c100cdd67b7d82835d281ac2cd1bf4f374bc8f";
+          sha256 = "0wr3w2id95wx2rma8n1ifjrv9rx37ly26ijc5zi58id0yrip3hnc";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/855ea20024b606314f8590129259747cac0bcc97/recipes/iedit";
@@ -51843,12 +52799,12 @@
       melpaBuild {
         pname = "ietf-docs";
         ename = "ietf-docs";
-        version = "20150928.257";
+        version = "20190420.151";
         src = fetchFromGitHub {
           owner = "choppsv1";
           repo = "ietf-docs";
-          rev = "ede30d6d26044069e1731fd20c0ab2324552c0b4";
-          sha256 = "0b86x675g95yrlc0alffx0z9fmficlwv3gpy5cy86z1xvvyh3nzw";
+          rev = "ae157549eae5ec78dcbf215c2f48cb662b73abd0";
+          sha256 = "050c6fpf41xzx5kdpqcpa2rb0fk1a3h3009fdz77v0dp3bxv3a5d";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/cedfdfe2c282d0484ea8239726f46a4861ef07ea/recipes/ietf-docs";
@@ -51868,12 +52824,12 @@
       melpaBuild {
         pname = "iflipb";
         ename = "iflipb";
-        version = "20190312.1242";
+        version = "20190427.1109";
         src = fetchFromGitHub {
           owner = "jrosdahl";
           repo = "iflipb";
-          rev = "50b39e0bca46da43f60d69e6066ddff910bdb144";
-          sha256 = "0xxs7b0k51kjy4za7cz7bnl5s3crn1h5kxd03zhir3gy2d5cpwrw";
+          rev = "47d310a4576ae2195777d755cf86d5ea7525ef74";
+          sha256 = "0s35iiki06302q7bn2p5gdfv03y7w3d8rkk84hxr5azwhw1v2hcg";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/fad6fc8bc3c0be0d5789a0d7626ebc3f298b4318/recipes/iflipb";
@@ -52091,6 +53047,7 @@
         };
       }) {};
     imenu-anywhere = callPackage ({ cl-lib ? null
+                                  , emacs
                                   , fetchFromGitHub
                                   , fetchurl
                                   , lib
@@ -52098,19 +53055,19 @@
       melpaBuild {
         pname = "imenu-anywhere";
         ename = "imenu-anywhere";
-        version = "20170805.1155";
+        version = "20190512.1239";
         src = fetchFromGitHub {
           owner = "vspinu";
           repo = "imenu-anywhere";
-          rev = "fc7f0fd2f19e5ebee70156a99bf87393123893e3";
-          sha256 = "0g2gb7jrys81kphmhlvhvzwl8l75j36y6pqjawh9wmzzwad876q5";
+          rev = "88b0e120284058b32252e4b0ed1a07c9fe44092f";
+          sha256 = "1w0n4hx29zc6n06qfq3ryc4dcfmk7wx3lw083yv7fi12hjj255vm";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/7fabdb05de9b8ec18a3a566f99688b50443b6b44/recipes/imenu-anywhere";
           sha256 = "1ylqzdnd3nzcpyyd6rh6i5q9mvf8c99rvpk51fzfm3yq2kyw4dbq";
           name = "recipe";
         };
-        packageRequires = [ cl-lib ];
+        packageRequires = [ cl-lib emacs ];
         meta = {
           homepage = "https://melpa.org/#/imenu-anywhere";
           license = lib.licenses.free;
@@ -52203,12 +53160,12 @@
       melpaBuild {
         pname = "immaterial-theme";
         ename = "immaterial-theme";
-        version = "20190301.2259";
+        version = "20190412.415";
         src = fetchFromGitHub {
           owner = "petergardfjall";
           repo = "emacs-immaterial-theme";
-          rev = "b7ad831e49f5f4512f216f1f99b2d0eba3cc0815";
-          sha256 = "0p363khj7mz9dq0dm12ksd6aamrkmm5a7vcsp0j8cmbc6r6a060c";
+          rev = "176178a57c5b342b04bebd3107c29c6d12086cf5";
+          sha256 = "0bsx0dh802x58vza9whgkkj6j16c6pcz7gdpvan50dmzs0h0pfz6";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/9a95d88bb00b1313da82929bc2733d726d2041d7/recipes/immaterial-theme";
@@ -52458,6 +53415,32 @@
           license = lib.licenses.free;
         };
       }) {};
+    indian-ext = callPackage ({ emacs
+                              , fetchFromGitHub
+                              , fetchurl
+                              , lib
+                              , melpaBuild }:
+      melpaBuild {
+        pname = "indian-ext";
+        ename = "indian-ext";
+        version = "20190424.847";
+        src = fetchFromGitHub {
+          owner = "paddymcall";
+          repo = "indian-ext";
+          rev = "a5450fe467393194bc2458c0d5e0a06c91bf117a";
+          sha256 = "0phbs9cx73vg9k9gp60vhlrn065skpva6gx0abp0g6rbzys2qx0b";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/04e29d1a745d46ff32ccd9ee787ce1fe92786ec6/recipes/indian-ext";
+          sha256 = "07mny5rd2bmj1v260zfs4imp795lw4gnwr06pcx0s1ml2km1a2k2";
+          name = "recipe";
+        };
+        packageRequires = [ emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/indian-ext";
+          license = lib.licenses.free;
+        };
+      }) {};
     indicators = callPackage ({ cl-lib ? null
                               , dash
                               , fetchFromGitHub
@@ -52497,12 +53480,12 @@
       melpaBuild {
         pname = "indium";
         ename = "indium";
-        version = "20190305.1308";
+        version = "20190517.26";
         src = fetchFromGitHub {
           owner = "NicolasPetton";
           repo = "Indium";
-          rev = "09a97c0aabb9d972e86cd7453e3f9663ba896447";
-          sha256 = "1zzc02k6745y32mbvca4nbl55gbshvrd6ya0i04v2q1vvlx30mi3";
+          rev = "3ab9cd7d841ab3722bb041109064d2f85b2bb7bd";
+          sha256 = "1w9h20rnfysc2caz9cy3s7q38x6b8lgag5r9wc03h0rn0qz7fq7q";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/4292058cc6e31cabc0de575134427bce7fcef541/recipes/indium";
@@ -52549,12 +53532,12 @@
       melpaBuild {
         pname = "inf-clojure";
         ename = "inf-clojure";
-        version = "20190327.908";
+        version = "20190531.811";
         src = fetchFromGitHub {
           owner = "clojure-emacs";
           repo = "inf-clojure";
-          rev = "16455abd28933af7c7d6f22dd41414a3c3c66d63";
-          sha256 = "0qdrp48i6kn0fa1qjy8gf1c3asgl5dj012dhl1xd4vp3qmgshgrw";
+          rev = "0fc23509a1e66bcc3e694066f5067fdbd7b7961d";
+          sha256 = "0w42ms5p5f1f7ir745srj73pj9jy1rfkbh3nf85ms05jgrs10fw9";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/5d6112e06d1efcb7cb5652b0bec8d282d7f67bd9/recipes/inf-clojure";
@@ -53189,12 +54172,12 @@
       melpaBuild {
         pname = "intero";
         ename = "intero";
-        version = "20190308.834";
+        version = "20190530.608";
         src = fetchFromGitHub {
           owner = "commercialhaskell";
           repo = "intero";
-          rev = "8da81244783fbf03afb49660423c875f2e874fba";
-          sha256 = "17vibxapzp4wf0dfc56x98wsf3wy98ghj5h10nyf7xcfwy6k0rja";
+          rev = "188211d1238a108ea47ab93216d0ae9c4a426dee";
+          sha256 = "0y00iwd7vv14jzlfq733gld22rbz8xqzcgrzj21np6nhkrfxyjlx";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/1b56ca344ad944e03b669a9974e9b734b5b445bb/recipes/intero";
@@ -53575,12 +54558,12 @@
       melpaBuild {
         pname = "irony";
         ename = "irony";
-        version = "20190125.434";
+        version = "20190516.1648";
         src = fetchFromGitHub {
           owner = "Sarcasm";
           repo = "irony-mode";
-          rev = "93b91d746a5ae3ec99f9c7614522de08edc1426c";
-          sha256 = "0pgdg13prr4j4dv7s7wfgrnn6h2z61aggqvlsqvid1vfr3xbg5wb";
+          rev = "c3ae899b61124a747ebafc705086345e460ac08e";
+          sha256 = "06ld83vzyklfmrfi6pp893mvlnhacv9if75c9pbipjvy6nwfb63r";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/d2b6a8d57b192325dcd30fddc9ff8dd1516ad680/recipes/irony";
@@ -53644,6 +54627,33 @@
         packageRequires = [ cl-lib ];
         meta = {
           homepage = "https://melpa.org/#/isearch-dabbrev";
+          license = lib.licenses.free;
+        };
+      }) {};
+    isearch-project = callPackage ({ cl-lib ? null
+                                   , emacs
+                                   , fetchFromGitHub
+                                   , fetchurl
+                                   , lib
+                                   , melpaBuild }:
+      melpaBuild {
+        pname = "isearch-project";
+        ename = "isearch-project";
+        version = "20190505.119";
+        src = fetchFromGitHub {
+          owner = "elpa-host";
+          repo = "isearch-project";
+          rev = "462b8100451b947367aed2970c2669ea6d15edbd";
+          sha256 = "0b8ncpi6kps7fx3fmgfwd2czaal52laf2k6pn46yh110sz6dl30m";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/5c4f0a2f3080e9f4db82fb2bb9279418e4b9a7e2/recipes/isearch-project";
+          sha256 = "0f6f3lm5p4h8z9bnhbl27pzgwdjj58pp8lsvc5dic0yzykx7j2y8";
+          name = "recipe";
+        };
+        packageRequires = [ cl-lib emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/isearch-project";
           license = lib.licenses.free;
         };
       }) {};
@@ -53967,12 +54977,12 @@
       melpaBuild {
         pname = "ivy";
         ename = "ivy";
-        version = "20190407.1029";
+        version = "20190605.537";
         src = fetchFromGitHub {
           owner = "abo-abo";
           repo = "swiper";
-          rev = "11b00073cb348aedf1d648a991bab71e20178268";
-          sha256 = "1pylfgjrgcapya3dmivcaq5vnqx6h8lrq3xnx7sq11sw5fn6sw0n";
+          rev = "ef6d3dbe0fbc797e622fb7b5dd5f290ed3cc5ca7";
+          sha256 = "1r4j9xvm1gdqbnylpgjl7bx1ssnhjpxkljia4av24qm9rf7ki0vf";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/06c24112a5e17c423a4d92607356b25eb90a9a7b/recipes/ivy";
@@ -53999,12 +55009,12 @@
       melpaBuild {
         pname = "ivy-bibtex";
         ename = "ivy-bibtex";
-        version = "20190214.809";
+        version = "20190430.1118";
         src = fetchFromGitHub {
           owner = "tmalsburg";
           repo = "helm-bibtex";
-          rev = "72cdad743706f4bed185f7be918f67a8c3dcb59f";
-          sha256 = "17f2gf4rsg3fqsj4kwiyi7cnr1q4xiam8b31kv2p1smh4qw8yfnh";
+          rev = "e1391a4be629b506f06d678bcdfd17d290904482";
+          sha256 = "11922djfvz32h6bv8gdzhpm7ddxw5gsdphjvjxa7cr2zj7x9nhx7";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/c23c09225c57a9b9abe0a0a770a9184ae2e58f7c/recipes/ivy-bibtex";
@@ -54251,12 +55261,12 @@
       melpaBuild {
         pname = "ivy-mpdel";
         ename = "ivy-mpdel";
-        version = "20180502.1148";
+        version = "20190428.220";
         src = fetchFromGitHub {
           owner = "mpdel";
           repo = "ivy-mpdel";
-          rev = "16c0e67e4411c4da158a708edf427505ebbf8845";
-          sha256 = "0ddvp8d5vxab40rmk7zj5r8hwgszrl18p0mj8fal7yp1f8la550d";
+          rev = "a42dcc943914c71975c115195d38c739f25e475c";
+          sha256 = "0zf007j3i9prlsqjaf0xw7ylaim463f867nfc63fpsr508xsn5rd";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/bb25443752e18e47afc63d5497cc5052c388a607/recipes/ivy-mpdel";
@@ -54279,12 +55289,12 @@
       melpaBuild {
         pname = "ivy-omni-org";
         ename = "ivy-omni-org";
-        version = "20190308.1936";
+        version = "20190420.538";
         src = fetchFromGitHub {
           owner = "akirak";
           repo = "ivy-omni-org";
-          rev = "ab18ca56759aa3428ca017da223dd2eb17feb078";
-          sha256 = "1c5mk3dbbjan3fh5sy03dhhdmjawbrnqdf6m1sdkpv379hf9py2f";
+          rev = "7e51f8a1643d44eb930e1a04f11eb381ac6b8d92";
+          sha256 = "06jfg12afcn3kpd7l0ymp72pbpc5059rvqbpmzpjbr0yswxwzmq4";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/4eaad7323462d6c7fd343ede0d2df8c67885e542/recipes/ivy-omni-org";
@@ -54390,12 +55400,12 @@
       melpaBuild {
         pname = "ivy-posframe";
         ename = "ivy-posframe";
-        version = "20190407.544";
+        version = "20190605.1738";
         src = fetchFromGitHub {
           owner = "tumashu";
           repo = "ivy-posframe";
-          rev = "3aabf14e24c407c39ee5af85e18cb26f1f157af5";
-          sha256 = "04pv0mcl69cys7lcsyr1ms45wjq5xcq9q23d5r351h8qn3q4bcwf";
+          rev = "f5da408348f577c4828f61ccc7e02c123fd4a1df";
+          sha256 = "13yn9xdv638xlfv2wxnmslc7x6k6082ibaa3vrwdf0c0jx9qv7yd";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/9e7c6f7ca439683abf11dcaa38672ac139c0da4f/recipes/ivy-posframe";
@@ -54418,12 +55428,12 @@
       melpaBuild {
         pname = "ivy-prescient";
         ename = "ivy-prescient";
-        version = "20190313.2133";
+        version = "20190523.1034";
         src = fetchFromGitHub {
           owner = "raxod502";
           repo = "prescient.el";
-          rev = "6a729df6e97af2bbbdce4a4536a237e47e51555d";
-          sha256 = "0j55qbwmqn89q8ngzaq6pryp9xxdag99ggvs24n0yw6qwpw7v2h5";
+          rev = "ae414dde56f3430867faf41c04e4c3df75f9c960";
+          sha256 = "1cdjvlwlvxxazz7hlxgvdp0pznvj1gzqa2r6k4im0cpdrnnng6j6";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/a92495d09689932ab9f0b716078ceeeb9cc154e0/recipes/ivy-prescient";
@@ -54473,12 +55483,12 @@
       melpaBuild {
         pname = "ivy-rich";
         ename = "ivy-rich";
-        version = "20190316.2315";
+        version = "20190603.1719";
         src = fetchFromGitHub {
           owner = "Yevgnen";
           repo = "ivy-rich";
-          rev = "16af79860493f924319ccb6c3588a61aded94948";
-          sha256 = "0c9jqppmywijyjh0b5fv5p1jricj6vrvkrnfm7na02zh26rjx1qj";
+          rev = "f6bfa293c6df0b43cc411876b665816ec3f03d08";
+          sha256 = "1s8nwwb1z6lkc58g02pi8w99qms948k8d02lw8k8cq47dw87i219";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/35763febad20f29320d459394f810668db6c3353/recipes/ivy-rich";
@@ -54889,6 +55899,32 @@
           license = lib.licenses.free;
         };
       }) {};
+    janet-mode = callPackage ({ emacs
+                              , fetchFromGitHub
+                              , fetchurl
+                              , lib
+                              , melpaBuild }:
+      melpaBuild {
+        pname = "janet-mode";
+        ename = "janet-mode";
+        version = "20190604.2143";
+        src = fetchFromGitHub {
+          owner = "ALSchwalm";
+          repo = "janet-mode";
+          rev = "d5555cc83c1893a1c0ea04d48857d5e71b138c06";
+          sha256 = "1lzs5zh4ipvyxi5vzbcpxrdjrrb0vddbcajzcbsi0784cs3ndzkk";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/c94abb076bf1f3fd6654cc1857b7b3cfe5bf5e58/recipes/janet-mode";
+          sha256 = "1kr5ldrgqrl0hfpkf6x5a0kr0l4psykw771n5dx6ably6mnlpphh";
+          name = "recipe";
+        };
+        packageRequires = [ emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/janet-mode";
+          license = lib.licenses.free;
+        };
+      }) {};
     japanese-holidays = callPackage ({ cl-lib ? null
                                      , fetchFromGitHub
                                      , fetchurl
@@ -55262,12 +56298,12 @@
       melpaBuild {
         pname = "jdee";
         ename = "jdee";
-        version = "20190217.229";
+        version = "20190418.926";
         src = fetchFromGitHub {
           owner = "jdee-emacs";
           repo = "jdee";
-          rev = "1b1bdf01864d38173c9972234b02f81b47781757";
-          sha256 = "08nspkv8gxhiqyqyjlv0gf59ccfrkddxd0664dzygnz9dzannhrs";
+          rev = "b9ce633d68ece00dac03d3eeddc4477de53e5e38";
+          sha256 = "0gwcl9c0y2s9xyrajwrwiaklfd8as9hmmq0lbrd7fy4q0l0vpr98";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/a6d2c98f3bf2075e33d95c7befe205df802e798d/recipes/jdee";
@@ -55426,12 +56462,12 @@
       melpaBuild {
         pname = "jenkins";
         ename = "jenkins";
-        version = "20170721.236";
+        version = "20190520.2100";
         src = fetchFromGitHub {
           owner = "rmuslimov";
           repo = "jenkins.el";
-          rev = "1ec967973db685c9d84133ec6a5e06489ce06b62";
-          sha256 = "1ai5adv46van2g029x9idj394ycczfacyhyv291sasf8mv9i7j4b";
+          rev = "9c7b9d4cb39eff7d6ac4d0cbd5ebc103dc86cac2";
+          sha256 = "1s49xmpc975q1ffb5c7cjrcwpa4a7kcakri26f5vqy3hn1h0c2v7";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/2ed2da33db5eaea1a37f86057da174a45cd37ea5/recipes/jenkins";
@@ -55728,6 +56764,33 @@
           license = lib.licenses.free;
         };
       }) {};
+    jq-format = callPackage ({ emacs
+                             , fetchFromGitHub
+                             , fetchurl
+                             , lib
+                             , melpaBuild
+                             , reformatter }:
+      melpaBuild {
+        pname = "jq-format";
+        ename = "jq-format";
+        version = "20190428.734";
+        src = fetchFromGitHub {
+          owner = "wbolster";
+          repo = "emacs-jq-format";
+          rev = "47e1c5adb89b37b4d53fe01302d8c675913c20e7";
+          sha256 = "1g9chp1b3lkrg46b39swrkvp5willi0ay3i177jdp6knbzhj4mq3";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/ce800af0c5dd7f1e4ab7ade92a863ce500c12fce/recipes/jq-format";
+          sha256 = "1ljbpgcs1s1if9s5c10k12f23rad7172k7y3s38ipn7vl7wmarw0";
+          name = "recipe";
+        };
+        packageRequires = [ emacs reformatter ];
+        meta = {
+          homepage = "https://melpa.org/#/jq-format";
+          license = lib.licenses.free;
+        };
+      }) {};
     jq-mode = callPackage ({ emacs
                            , fetchFromGitHub
                            , fetchurl
@@ -55866,12 +56929,12 @@
       melpaBuild {
         pname = "js-comint";
         ename = "js-comint";
-        version = "20181106.1438";
+        version = "20190605.1706";
         src = fetchFromGitHub {
           owner = "redguardtoo";
           repo = "js-comint";
-          rev = "01be9d821269c513665d00416f6dac5c77808801";
-          sha256 = "17933bxyq6jff2ibaxj2w4d9i9a5hbcfv5kh84m2vqgxcilvlx2a";
+          rev = "ab8953bdf0176b1fadd7a3bb621f848ec5dc1f0c";
+          sha256 = "0li5za8zamwpr6cdz4b171wa0njana0ddmclrkbw1imkarb4yhp5";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/bc9d20b95e369e5a73c85a4a9385d3a8f9edd4ca/recipes/js-comint";
@@ -56027,12 +57090,12 @@
       melpaBuild {
         pname = "js2-mode";
         ename = "js2-mode";
-        version = "20190307.849";
+        version = "20190420.1544";
         src = fetchFromGitHub {
           owner = "mooz";
           repo = "js2-mode";
-          rev = "7db4871cf50fab1a1086680ead2c70d1e454be6a";
-          sha256 = "1rg263ry06wny5lcmmlzaafq5bqy9llik8ymhbak7gmjypb699fq";
+          rev = "ae9fea81cf9ed80f403c161fde4d8aff1ceb3769";
+          sha256 = "0fwkn7dki487c2qbj022p4pqa2xlqjkj8jz1hf7wjzii0x33qrs1";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/cae2ac3513e371a256be0f1a7468e38e686c2487/recipes/js2-mode";
@@ -56450,12 +57513,12 @@
       melpaBuild {
         pname = "julia-repl";
         ename = "julia-repl";
-        version = "20190124.259";
+        version = "20190420.755";
         src = fetchFromGitHub {
           owner = "tpapp";
           repo = "julia-repl";
-          rev = "54b4aa31d96e6945d07304dcb189289e2f8be1b4";
-          sha256 = "1jjygzz3v9iw7ixvfqvy0faa4nkg2dl5qp8jd3yxbawyx6g304n9";
+          rev = "6eb58ef8b2e922e042fb0aee399547291fce06a4";
+          sha256 = "05siwlyafga6ihksmd4v7dlhn1c3f6vg4ns255apm7vnmfryzvkf";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/9a2a494969a9caf2f4513b12504379c9685047dc/recipes/julia-repl";
@@ -56662,12 +57725,12 @@
       melpaBuild {
         pname = "jupyter";
         ename = "jupyter";
-        version = "20190406.1040";
+        version = "20190601.2319";
         src = fetchFromGitHub {
           owner = "dzop";
           repo = "emacs-jupyter";
-          rev = "53c2ffdd513206cbe45f44b848dc053de2c17db1";
-          sha256 = "1fwq8zvsjc8y4jvqnq5aa03an2pffayaiq92h39bbmf8hv59b6xd";
+          rev = "932baad3792b5ba5d701974ae008d5d8d6e22726";
+          sha256 = "0a4lxwiaybq89zg7np5x364wbvxwhyvmwjbbang4sgs403in8734";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/a63a933e193a52e60950331ec982c5f5cdfaa5d9/recipes/jupyter";
@@ -56839,6 +57902,35 @@
           license = lib.licenses.free;
         };
       }) {};
+    kakoune = callPackage ({ emacs
+                           , expand-region
+                           , fetchFromGitHub
+                           , fetchurl
+                           , lib
+                           , melpaBuild
+                           , multiple-cursors
+                           , ryo-modal }:
+      melpaBuild {
+        pname = "kakoune";
+        ename = "kakoune";
+        version = "20190601.1638";
+        src = fetchFromGitHub {
+          owner = "jmorag";
+          repo = "kakoune.el";
+          rev = "50488df2eeb6e8bfe72cfad4de24060819b148eb";
+          sha256 = "0ym3hbiwjraqsk3clcrkllr7jlj5zqsbxqq94ds2vj0x3f9i81fq";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/f7e554f20c378aabd9736fdd606e513d2cbf951f/recipes/kakoune";
+          sha256 = "0ps904m3vb2v5jykc6mk9cb974imiac0pw6b7q1p9x5swk8h4jh5";
+          name = "recipe";
+        };
+        packageRequires = [ emacs expand-region multiple-cursors ryo-modal ];
+        meta = {
+          homepage = "https://melpa.org/#/kakoune";
+          license = lib.licenses.free;
+        };
+      }) {};
     kaleidoscope = callPackage ({ fetchFromGitHub
                                 , fetchurl
                                 , lib
@@ -56952,12 +58044,12 @@
       melpaBuild {
         pname = "kaolin-themes";
         ename = "kaolin-themes";
-        version = "20190405.39";
+        version = "20190605.851";
         src = fetchFromGitHub {
           owner = "ogdenwebb";
           repo = "emacs-kaolin-themes";
-          rev = "dcaf5b5d7f2bbfe0ac8d224b4dbb24a68775314b";
-          sha256 = "06qnpnm67d89jkl504kyqd724pab6jlha9zkd1b95rj17b54ng8l";
+          rev = "2008e48bd5c31bae55fc03556768d19dd6dc159f";
+          sha256 = "1h92s4dd64plg0i2qg5pvdilwxik5anhn6lmy2jvjf2vx8p35zr5";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/043a4e3bd5301ef8f4df2cbda0b3f4111eb399e4/recipes/kaolin-themes";
@@ -57007,12 +58099,12 @@
       melpaBuild {
         pname = "kapacitor";
         ename = "kapacitor";
-        version = "20180909.2142";
+        version = "20190414.1208";
         src = fetchFromGitHub {
           owner = "Manoj321";
           repo = "kapacitor-el";
-          rev = "b0e95f98b965f215be6ead14779949d5cf358ea5";
-          sha256 = "0ahi9ar32kwf7cinxp29c3yhjfibg509pvxv5s0gn31szdqq216p";
+          rev = "e3300d8b4017a2f66b0d929cb85bcc7ee2612072";
+          sha256 = "05vrfii2n2g2q60dzgw23ck6gxxm3d7fsabi4z0g3k9gc6wrsl5l";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/db1f8cfcda2fa2b9be74a6cd9f95608e8b3f50bb/recipes/kapacitor";
@@ -57200,6 +58292,32 @@
         packageRequires = [ emacs ];
         meta = {
           homepage = "https://melpa.org/#/key-leap";
+          license = lib.licenses.free;
+        };
+      }) {};
+    key-quiz = callPackage ({ emacs
+                            , fetchFromGitHub
+                            , fetchurl
+                            , lib
+                            , melpaBuild }:
+      melpaBuild {
+        pname = "key-quiz";
+        ename = "key-quiz";
+        version = "20190604.2138";
+        src = fetchFromGitHub {
+          owner = "federicotdn";
+          repo = "key-quiz";
+          rev = "8cab861e28dd2c956acdba2632f78a58a85b7c70";
+          sha256 = "01f0jyz2v1aiy79jhdnaw3n1a0dmj8p9z6zgz28xbap44zyh3v1b";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/e87df606bf768e3a731234c444077a11601ecc4a/recipes/key-quiz";
+          sha256 = "0zcs4nm9jis60ghm0xi84yc945xm45n0q1xp8ic1ix48wf7jq7a0";
+          name = "recipe";
+        };
+        packageRequires = [ emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/key-quiz";
           license = lib.licenses.free;
         };
       }) {};
@@ -57421,12 +58539,12 @@
       melpaBuild {
         pname = "keystore-mode";
         ename = "keystore-mode";
-        version = "20190316.700";
+        version = "20190409.1246";
         src = fetchFromGitHub {
           owner = "peterpaul";
           repo = "keystore-mode";
-          rev = "65ffee8834cb171c53e917ae8c183db6f646f471";
-          sha256 = "1lzjqzbaq0wd9gims4mj8rga8wmj4kvig63cvnygd93f0sbbirkk";
+          rev = "43bd5926348298d077c7221f37902c990df3f951";
+          sha256 = "06cznkqkm04zz5lqfb514aqvsr2p13arzysixv0ss0bqpvdq7cv7";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/7870d808fc19096ed6ecde5e9297b28254466210/recipes/keystore-mode";
@@ -58011,6 +59129,7 @@
         };
       }) {};
     ksp-cfg-mode = callPackage ({ cl-lib ? null
+                                , emacs
                                 , fetchFromGitHub
                                 , fetchurl
                                 , lib
@@ -58018,19 +59137,19 @@
       melpaBuild {
         pname = "ksp-cfg-mode";
         ename = "ksp-cfg-mode";
-        version = "20180608.2247";
+        version = "20190414.1648";
         src = fetchFromGitHub {
           owner = "lashtear";
           repo = "ksp-cfg-mode";
-          rev = "fda64705f605fb8fccee53a5040fe4865ca17d44";
-          sha256 = "19brscxk85cky2kzwyyljz6xqrfvyyyg7dqmadlnlrf8kw9wnb2x";
+          rev = "faec8bd8456c67276d065eb68c88a30efcef59ef";
+          sha256 = "192s6hz71i0d8bwxn2pdl9yggs2l5fd6jxlxmry8fpk04qg3lqrg";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/d49db5938fa4e3ab1176a955a4788b15c63d9e69/recipes/ksp-cfg-mode";
           sha256 = "0azcn4qvziacbw1qy33fwdaldw7xpzr672vzjsqhr0b2vg9m2ipi";
           name = "recipe";
         };
-        packageRequires = [ cl-lib ];
+        packageRequires = [ cl-lib emacs ];
         meta = {
           homepage = "https://melpa.org/#/ksp-cfg-mode";
           license = lib.licenses.free;
@@ -58074,12 +59193,12 @@
       melpaBuild {
         pname = "kubernetes";
         ename = "kubernetes";
-        version = "20190327.1744";
+        version = "20190604.1834";
         src = fetchFromGitHub {
           owner = "chrisbarrett";
           repo = "kubernetes-el";
-          rev = "5839c89b7187573346813bc3dd6b43b5acdda7cb";
-          sha256 = "0wmadjlrcnjv10cmxkmb02n3fvns7hghlk0zcpxjis2gfmng9px7";
+          rev = "95d5c934f2955388bdd2f568b8e5c706ce15c21b";
+          sha256 = "1kahnk2cy96zpxb35vj7f9zanb1nm79p3wxgq4cwgmi6h6gj0arq";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/16850227ea48f6f38102b9cdf80e0758766a24d2/recipes/kubernetes";
@@ -58866,12 +59985,12 @@
       melpaBuild {
         pname = "ledger-import";
         ename = "ledger-import";
-        version = "20190131.1205";
+        version = "20190501.2156";
         src = fetchFromGitHub {
           owner = "DamienCassou";
           repo = "ledger-import";
-          rev = "2c199fcc8671c2ec82e62cea7716289426b7407c";
-          sha256 = "0szi5k05qja28nx0rnl3amh3qf2f470sycdjgmpazgqh4zpkngsp";
+          rev = "6911708e373e2cbdb3868df7711ef07925ed36bf";
+          sha256 = "15vz5fy5yr4m3b77nikqln3y5bihjdmrzgxbp56hz83dqkkcnc4l";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/4a1e2a9546b8b40f5f880197cb8166a6a715451f/recipes/ledger-import";
@@ -58892,12 +60011,12 @@
       melpaBuild {
         pname = "ledger-mode";
         ename = "ledger-mode";
-        version = "20190317.912";
+        version = "20190605.1535";
         src = fetchFromGitHub {
           owner = "ledger";
           repo = "ledger-mode";
-          rev = "c59bbfcc3274d113dec68121786546979f33dad0";
-          sha256 = "0p7dp31jlia1qdz15lqqzaf8laa847qcsgn5p79nl82kbzkxvq13";
+          rev = "3fe6662d562c70e8440ba108b18b95b0e84928be";
+          sha256 = "0ah89dbssgp53y9sm9iwkwbdwh5kma3pazq2hz6f35hqmxfw3v3r";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/1549048b6f57fbe9d1f7fcda74b78a7294327b7b/recipes/ledger-mode";
@@ -58932,6 +60051,36 @@
         packageRequires = [];
         meta = {
           homepage = "https://melpa.org/#/leerzeichen";
+          license = lib.licenses.free;
+        };
+      }) {};
+    leetcode = callPackage ({ dash
+                            , emacs
+                            , fetchFromGitHub
+                            , fetchurl
+                            , graphql
+                            , lib
+                            , melpaBuild
+                            , request-deferred
+                            , spinner }:
+      melpaBuild {
+        pname = "leetcode";
+        ename = "leetcode";
+        version = "20190505.914";
+        src = fetchFromGitHub {
+          owner = "kaiwk";
+          repo = "leetcode.el";
+          rev = "7bfa00954a5fcaf05b753c656c0b4c35ed73daf2";
+          sha256 = "1z7k2sbx8lpwj61wqlj0037h457fgfbg697zfyakvbkvlw4aqlr6";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/f1f35b9b63f3f04dfca7c5fe62d3530b47006d8f/recipes/leetcode";
+          sha256 = "094klmrh2adj9fcpykswdbbxm714cfws1lqgz64b7gdf82m5nm8x";
+          name = "recipe";
+        };
+        packageRequires = [ dash emacs graphql request-deferred spinner ];
+        meta = {
+          homepage = "https://melpa.org/#/leetcode";
           license = lib.licenses.free;
         };
       }) {};
@@ -59279,12 +60428,12 @@
       melpaBuild {
         pname = "libgit";
         ename = "libgit";
-        version = "20190323.1055";
+        version = "20190419.523";
         src = fetchFromGitHub {
           owner = "magit";
           repo = "libegit2";
-          rev = "f80d380156a1ba2a9caf7e964cb96acccde8b514";
-          sha256 = "0azq7ni5z2fpl43s63zalnf2n3y55dsq4dp1v2yhq9j6sm5ds1di";
+          rev = "d506a754e26ca42c028bf33315a4e227bbcba148";
+          sha256 = "0ajw02213a88gkcqafy8v8872q9b6g920dbjgfm4knndw4ywsrp6";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/993a5abe3a9e8b160f0d68283eeca6af033abc79/recipes/libgit";
@@ -59330,12 +60479,12 @@
       melpaBuild {
         pname = "libmpdel";
         ename = "libmpdel";
-        version = "20190124.614";
+        version = "20190426.2228";
         src = fetchFromGitHub {
           owner = "mpdel";
           repo = "libmpdel";
-          rev = "a0100e020347ccc319ec18c687353dc521c64328";
-          sha256 = "0vm4j5n2h74c0kyn61lx9fbxj39gvd22yh7a3grbcp1i94wkjm8x";
+          rev = "38633ef7a1a40740d1a9528c4f0f0d40d489d9fe";
+          sha256 = "1fk4irsx916q81qpy6d6iarg8q30r1xm9syz63i8pfdf08l6wphj";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/bb25443752e18e47afc63d5497cc5052c388a607/recipes/libmpdel";
@@ -59408,16 +60557,16 @@
       melpaBuild {
         pname = "line-reminder";
         ename = "line-reminder";
-        version = "20190407.809";
+        version = "20190516.2225";
         src = fetchFromGitHub {
-          owner = "jcs090218";
+          owner = "elpa-host";
           repo = "line-reminder";
-          rev = "9de2c301f433453dc0ff06e7c78f580dd6f5314f";
-          sha256 = "1cza4bi1plw3r4j2bxkm4w57db9nxvcf3p8xfvicipsv556k934r";
+          rev = "9ba13659dd831e7c62230baadb079ecc370a8aa9";
+          sha256 = "0vibay4ia6jxjas7a2if20w72dpmb3k3pr4n6msxy3fzl8dz2qxx";
         };
         recipe = fetchurl {
-          url = "https://raw.githubusercontent.com/milkypostman/melpa/456f760f7f7d4151e18f08b2f1154c5880423b21/recipes/line-reminder";
-          sha256 = "0kvqilg5fnr3qb7nwjf4j5ydm1lp4m06ss81i0bq2c6bv74zfcf1";
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/ec27ae185c0308c445e461dc84f398483ca08c5a/recipes/line-reminder";
+          sha256 = "0cm9cv7ak1ibm68d2xrz26smh80g79dxjlwxj5qd9zc3yjyksdvi";
           name = "recipe";
         };
         packageRequires = [ cl-lib emacs ];
@@ -59783,12 +60932,12 @@
       melpaBuild {
         pname = "lispy";
         ename = "lispy";
-        version = "20190404.822";
+        version = "20190528.206";
         src = fetchFromGitHub {
           owner = "abo-abo";
           repo = "lispy";
-          rev = "18557185e2ed71502fd96ee7a176ddec7df2e626";
-          sha256 = "13vnaqv4r50bjlyppxapg8pp6mc4ql0c5g2xkmmfklqagy2lja65";
+          rev = "73fd06518e6a023c9d58562f3d8016f8862bb161";
+          sha256 = "0maxwmp3kxx9wlc9h4c1gl862q1a5vi284xddb7kdl74mjk2kdmr";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/e23c062ff32d7aeae486c01e29c56a74727dcf1d/recipes/lispy";
@@ -60170,6 +61319,32 @@
           license = lib.licenses.free;
         };
       }) {};
+    live-preview = callPackage ({ emacs
+                                , fetchFromGitHub
+                                , fetchurl
+                                , lib
+                                , melpaBuild }:
+      melpaBuild {
+        pname = "live-preview";
+        ename = "live-preview";
+        version = "20190415.1514";
+        src = fetchFromGitHub {
+          owner = "lassik";
+          repo = "emacs-live-preview";
+          rev = "0229cc4b352204d9e24a0f5a062f0212b5344c58";
+          sha256 = "13rhi83ahqklsr2jnmfdvs3rzrizgbw8hs2i6rf2wfq90srd1m39";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/d4f928dd7c043fba36a48f0bb31693f0ec67d3ec/recipes/live-preview";
+          sha256 = "17sayv5l3ihhs370c1qg6377rkph0ailkh1ara1xpj40ljjf158j";
+          name = "recipe";
+        };
+        packageRequires = [ emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/live-preview";
+          license = lib.licenses.free;
+        };
+      }) {};
     live-py-mode = callPackage ({ emacs
                                 , fetchFromGitHub
                                 , fetchurl
@@ -60178,12 +61353,12 @@
       melpaBuild {
         pname = "live-py-mode";
         ename = "live-py-mode";
-        version = "20190330.1041";
+        version = "20190601.1757";
         src = fetchFromGitHub {
           owner = "donkirkby";
           repo = "live-py-plugin";
-          rev = "63140187ba2b68c2c55d91aa7a07b5c5d15422d9";
-          sha256 = "0arhhl684p0nhxhc53sbhcc1rmv3v107s5j0ymwnfa4rnyahz2ii";
+          rev = "cc7ca67d2d87dc14edcb624a4872188b333ed84c";
+          sha256 = "11mmq49l7a0538f5wxvx3phhq3glig4wz4ag3zicjc56sghsx8l8";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/c7615237e80b46b5c50cb51a3ed5b07d92566fb7/recipes/live-py-mode";
@@ -60385,12 +61560,12 @@
       melpaBuild {
         pname = "load-relative";
         ename = "load-relative";
-        version = "20170526.310";
+        version = "20190601.521";
         src = fetchFromGitHub {
           owner = "rocky";
           repo = "emacs-load-relative";
-          rev = "738896e3da491b35399178ed2c6bc92cc728d119";
-          sha256 = "1rpy5mfncncl6gqgg53d3g25g1700g4b9bivd4c0cfcv5dbxhp73";
+          rev = "dbcd7cbcca6503ef93f4b8d19bf7a9efd7f6bf9b";
+          sha256 = "010f2mhvlzkxarw298850khqc6srzb01l2vay0jsp46dh3jfmdhf";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/f052f201f7c308325c27cc2423e85cf6b9b67b4e/recipes/load-relative";
@@ -60734,6 +61909,32 @@
           license = lib.licenses.free;
         };
       }) {};
+    lolcat = callPackage ({ emacs
+                          , fetchFromGitHub
+                          , fetchurl
+                          , lib
+                          , melpaBuild }:
+      melpaBuild {
+        pname = "lolcat";
+        ename = "lolcat";
+        version = "20190527.445";
+        src = fetchFromGitHub {
+          owner = "xuchunyang";
+          repo = "lolcat.el";
+          rev = "4855e587a3b9681c077dac4b9f166dd860f439a4";
+          sha256 = "0nbrc3wjmmy70ggwmzagkh5j1my7x6y67fyqgddkdrbnw543gly0";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/38e720f524b23b5742764186a695d143f983e179/recipes/lolcat";
+          sha256 = "044y0s1wiwjwfw58nhx5zvrli527nim3d81dix2h60d8qwx0566a";
+          name = "recipe";
+        };
+        packageRequires = [ emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/lolcat";
+          license = lib.licenses.free;
+        };
+      }) {};
     lolcode-mode = callPackage ({ fetchFromGitHub
                                 , fetchurl
                                 , lib
@@ -60922,12 +62123,12 @@
       melpaBuild {
         pname = "lsp-haskell";
         ename = "lsp-haskell";
-        version = "20190328.2248";
+        version = "20190602.125";
         src = fetchFromGitHub {
           owner = "emacs-lsp";
           repo = "lsp-haskell";
-          rev = "33e3ac438338b0a78971cd26aa919482d290c51b";
-          sha256 = "1ihc6djxsdrd0q9f79bs0qwxxhw3bnw1kxw2rq92drfnypqbiqcq";
+          rev = "8f2dbb6e827b1adce6360c56f795f29ecff1d7f6";
+          sha256 = "00j6d5rpsi7h5jz54zpjmbpg38fda4xy67xc4x67r834493ldzlq";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/1a7b69312e688211089a23b75910c05efb507e35/recipes/lsp-haskell";
@@ -60982,12 +62183,12 @@
       melpaBuild {
         pname = "lsp-java";
         ename = "lsp-java";
-        version = "20190405.1133";
+        version = "20190604.902";
         src = fetchFromGitHub {
           owner = "emacs-lsp";
           repo = "lsp-java";
-          rev = "311a0747e6d54acf1b9b14d5c1f967e6fcbb97c5";
-          sha256 = "0p0j2rb44f4v3mnhs3633xwprxa3ya6i7bzdvrz8r89ccrv3zmig";
+          rev = "15024929dd2ea6aa6d302eaf5e5b31cb4b7b0458";
+          sha256 = "0ps8hvjy7kv1bbnpbmymn4aid27965jjl5s324vi5qav08qidpq5";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/c03cb07862c5f35487fb4fb3cc44623774724717/recipes/lsp-java";
@@ -61045,26 +62246,62 @@
                             , fetchurl
                             , ht
                             , lib
+                            , markdown-mode
                             , melpaBuild
                             , spinner }:
       melpaBuild {
         pname = "lsp-mode";
         ename = "lsp-mode";
-        version = "20190407.1213";
+        version = "20190606.48";
         src = fetchFromGitHub {
           owner = "emacs-lsp";
           repo = "lsp-mode";
-          rev = "ab418329df23590212ecfee313791c6c551223e1";
-          sha256 = "0pwfpcdn2ijvpsm3i2kgk6r8m9f297xsvlz5x1fa57b4002j8vzl";
+          rev = "25ef48875326c073e2d46d0a4b38617331fc3898";
+          sha256 = "1rx10z3id8ln8jmq2akp0jwjbzijf94qkwwwz1ga7mp5p2cz5xar";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/1a7b69312e688211089a23b75910c05efb507e35/recipes/lsp-mode";
           sha256 = "0cklwllqxzsvs4wvvvsc1pqpmp9w99m8wimpby6v6wlijfg6y1m9";
           name = "recipe";
         };
-        packageRequires = [ dash dash-functional emacs f ht spinner ];
+        packageRequires = [
+          dash
+          dash-functional
+          emacs
+          f
+          ht
+          markdown-mode
+          spinner
+        ];
         meta = {
           homepage = "https://melpa.org/#/lsp-mode";
+          license = lib.licenses.free;
+        };
+      }) {};
+    lsp-origami = callPackage ({ fetchFromGitHub
+                               , fetchurl
+                               , lib
+                               , lsp-mode
+                               , melpaBuild
+                               , origami }:
+      melpaBuild {
+        pname = "lsp-origami";
+        ename = "lsp-origami";
+        version = "20190331.1023";
+        src = fetchFromGitHub {
+          owner = "emacs-lsp";
+          repo = "lsp-origami";
+          rev = "a7fb34006bb857577d0ded48a961a86a0d71b3b5";
+          sha256 = "1pgzvqwfygh6rb0i2q743bd1hjsc0g2fmm3i6w0nswhxxav59ak3";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/68b7cf8ce2eb256db9affb2126e895aa5ad1db15/recipes/lsp-origami";
+          sha256 = "0pzccbglwwv73x3iyfidiwhwfs1dd9krvyjyqkbl5w734z3aaqqk";
+          name = "recipe";
+        };
+        packageRequires = [ lsp-mode origami ];
+        meta = {
+          homepage = "https://melpa.org/#/lsp-origami";
           license = lib.licenses.free;
         };
       }) {};
@@ -61094,6 +62331,62 @@
           license = lib.licenses.free;
         };
       }) {};
+    lsp-pyre = callPackage ({ fetchFromGitHub
+                            , fetchurl
+                            , lib
+                            , lsp-mode
+                            , melpaBuild }:
+      melpaBuild {
+        pname = "lsp-pyre";
+        ename = "lsp-pyre";
+        version = "20190405.2035";
+        src = fetchFromGitHub {
+          owner = "jra3";
+          repo = "lsp-pyre";
+          rev = "e177b8f5efd1a955b5753aeb5d1894e6d21be35a";
+          sha256 = "0g9vijpq7n38b7rvgbshh4s46m1387d7k2lcvy4md17sak5ivxrg";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/5b243c6ab0a441531e02dc8fdd88c023ba505d25/recipes/lsp-pyre";
+          sha256 = "1v8yx062cv5wmpg3lalah5cy8hvhslvyrd4f3185gmc0ynz71fpi";
+          name = "recipe";
+        };
+        packageRequires = [ lsp-mode ];
+        meta = {
+          homepage = "https://melpa.org/#/lsp-pyre";
+          license = lib.licenses.free;
+        };
+      }) {};
+    lsp-python-ms = callPackage ({ cl-lib ? null
+                                 , emacs
+                                 , fetchFromGitHub
+                                 , fetchurl
+                                 , json ? null
+                                 , lib
+                                 , lsp-mode
+                                 , melpaBuild
+                                 , python ? null }:
+      melpaBuild {
+        pname = "lsp-python-ms";
+        ename = "lsp-python-ms";
+        version = "20190421.1632";
+        src = fetchFromGitHub {
+          owner = "emacs-lsp";
+          repo = "lsp-python-ms";
+          rev = "427891baef868c22ae1c5702c657c41d23655e91";
+          sha256 = "1mx913q5mgrfifd6bskjg5a66mn9474fwbf73d95db1s3ydfpimy";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/dd67aefa5a6df2d1388a7516e529e388615c8fe0/recipes/lsp-python-ms";
+          sha256 = "1aifydzz7jv3bf9qfxj37isq40wirfgvd9h40cb5c9wq4v44j8ps";
+          name = "recipe";
+        };
+        packageRequires = [ cl-lib emacs json lsp-mode python ];
+        meta = {
+          homepage = "https://melpa.org/#/lsp-python-ms";
+          license = lib.licenses.free;
+        };
+      }) {};
     lsp-scala = callPackage ({ emacs
                              , fetchFromGitHub
                              , fetchurl
@@ -61104,12 +62397,12 @@
       melpaBuild {
         pname = "lsp-scala";
         ename = "lsp-scala";
-        version = "20190116.1332";
+        version = "20190604.537";
         src = fetchFromGitHub {
           owner = "rossabaker";
           repo = "lsp-scala";
-          rev = "b68820cc7aaa9c4f818c4f7999188c20655c3be3";
-          sha256 = "1zq2kjsdf88wi4i2my14hw8am9q5dpyfryak1mvp2hpy661hmy7k";
+          rev = "6d15f76f8f5267cbed6d64d583a9fc551d889f64";
+          sha256 = "115amdnvq0righ0ifqr64hxac05jhgpy31cx0bdmd2za9s5qpgg0";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/fd494da0c0c2e2e58afc26d8e79aeeea41c6ee09/recipes/lsp-scala";
@@ -61163,12 +62456,12 @@
       melpaBuild {
         pname = "lsp-treemacs";
         ename = "lsp-treemacs";
-        version = "20190328.2351";
+        version = "20190529.1226";
         src = fetchFromGitHub {
           owner = "emacs-lsp";
           repo = "lsp-treemacs";
-          rev = "5b3f0d3242b272cc31b7620766ff7a7a3d997f20";
-          sha256 = "1q7qn1m4qy70qghiq3ac3ri69hq3g0kfxp4sf3bzssh9v2yvxwcl";
+          rev = "1eb072aef80de74063e8da513e4a09abc304476c";
+          sha256 = "0c6xik4ywybg6vkhbhhwkh332wml400w581cg432ba3vlrk9rlhs";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/b9996b16461fe7c16b315ef30aa6b75c724f8fef/recipes/lsp-treemacs";
@@ -61193,12 +62486,12 @@
       melpaBuild {
         pname = "lsp-ui";
         ename = "lsp-ui";
-        version = "20190328.2057";
+        version = "20190523.821";
         src = fetchFromGitHub {
           owner = "emacs-lsp";
           repo = "lsp-ui";
-          rev = "d4088c7471bdb3ba95f2fb0b60277ad95b34a25f";
-          sha256 = "0xmfxv68s0m0pwlbs05vx3y94pdwfyswqpzzji714nqzx1ixfqyb";
+          rev = "3ccc3e3386732c3ee22c151e6b5215a0e4c99173";
+          sha256 = "1k51lwrd3qy1d0afszg1i041cm8a3pz4qqdj7561sncy8m0szrwk";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/b7c78c9b07ede9949d14df74b188d4c1a3365196/recipes/lsp-ui";
@@ -61689,12 +62982,12 @@
       melpaBuild {
         pname = "magik-mode";
         ename = "magik-mode";
-        version = "20190305.1229";
+        version = "20190527.656";
         src = fetchFromGitHub {
           owner = "roadrunner1776";
           repo = "magik";
-          rev = "743c5160ff2993534014862538961515047ed357";
-          sha256 = "0sggdkp01ryknmfv828lqc5lkpks2vlqrqc0hblynyxs8w0azmf8";
+          rev = "cbe399fb9df03f93e9c426dcbd5de4f10c0694b4";
+          sha256 = "1lv7v3ahqb9flb8kwn09z6gl6fjn4gikcn5bjkd94p15kbdl5lc0";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/291cce8e8e3475348b446ba38833eb1e37d4db65/recipes/magik-mode";
@@ -61720,16 +63013,16 @@
       melpaBuild {
         pname = "magit";
         ename = "magit";
-        version = "20190405.1004";
+        version = "20190605.717";
         src = fetchFromGitHub {
           owner = "magit";
           repo = "magit";
-          rev = "e19833d9d639221ed78f310b800b464db5600a3f";
-          sha256 = "05fmzpqzsfa22ghmbgkirii64i5473463nniik5ck51j5w3z1vd7";
+          rev = "0fb3f3e74d331e29ce272586a61042744fabfe1f";
+          sha256 = "1xgndzw46ya5kan08fasqf0zanc7dax5mm03946hc7pypibp5a8z";
         };
         recipe = fetchurl {
-          url = "https://raw.githubusercontent.com/milkypostman/melpa/ac8feccfa0f4eb5bda2ef561a6be66ba145c00e0/recipes/magit";
-          sha256 = "03iv74rgng5fcy3qfr76hiy0hj6x2z0pis1yj8wm1naq5rc55hjn";
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/9f963950d69a944443d9b6a1658799f7860d0f93/recipes/magit";
+          sha256 = "13fipghvlzbx2d4dwxmm1hhnnd28davdp8rjqhq8g4g0lcn3h8b1";
           name = "recipe";
         };
         packageRequires = [ async dash emacs git-commit transient with-editor ];
@@ -61747,12 +63040,12 @@
       melpaBuild {
         pname = "magit-annex";
         ename = "magit-annex";
-        version = "20190217.2127";
+        version = "20190420.1941";
         src = fetchFromGitHub {
           owner = "magit";
           repo = "magit-annex";
-          rev = "2b6b51c2f295ffc724bac8e8fde9b161972f9cfe";
-          sha256 = "0v5saypcc5s6z1sa6hc3hmigzh7bnmp3247n2a9g259w21f7bcwa";
+          rev = "c8648ebe70898cd3d62599643ad191c3a9b9831a";
+          sha256 = "1kjxsmkhvwjcqbbmw9128qhnrnvvl8q0nfys5n358ckzyxf6a5ph";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/cec5af50ae7634cc566adfbfdf0f95c3e2951c0c/recipes/magit-annex";
@@ -61762,6 +63055,35 @@
         packageRequires = [ cl-lib magit ];
         meta = {
           homepage = "https://melpa.org/#/magit-annex";
+          license = lib.licenses.free;
+        };
+      }) {};
+    magit-diff-flycheck = callPackage ({ emacs
+                                       , fetchFromGitHub
+                                       , fetchurl
+                                       , flycheck
+                                       , lib
+                                       , magit
+                                       , melpaBuild
+                                       , seq }:
+      melpaBuild {
+        pname = "magit-diff-flycheck";
+        ename = "magit-diff-flycheck";
+        version = "20190523.2251";
+        src = fetchFromGitHub {
+          owner = "ragone";
+          repo = "magit-diff-flycheck";
+          rev = "ad58efa312d708f25661dfcc2a7f83a833cca328";
+          sha256 = "0h0bg8vm8rf4rppx2gpxjcklnjfnbxv0c5n8fia2a3f9qaz4m0as";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/a5d28982425519157a6116c077fbc4be7cfa53be/recipes/magit-diff-flycheck";
+          sha256 = "1gnjvhxy48ah84cglq6653wgb07g0gry0672334ad3cwc5b45kdk";
+          name = "recipe";
+        };
+        packageRequires = [ emacs flycheck magit seq ];
+        meta = {
+          homepage = "https://melpa.org/#/magit-diff-flycheck";
           license = lib.licenses.free;
         };
       }) {};
@@ -61939,12 +63261,12 @@
       melpaBuild {
         pname = "magit-lfs";
         ename = "magit-lfs";
-        version = "20170312.1524";
+        version = "20190504.1209";
         src = fetchFromGitHub {
           owner = "Ailrun";
           repo = "magit-lfs";
-          rev = "9897c59109ce34755cbd35eff689680351c45fba";
-          sha256 = "05cy0pw5lcyzcqxycvwbw39l88405lc92x0w1lvhlbwwylpbhw2s";
+          rev = "eb5042d1c484acaae5d0787b29da5e010473bc5a";
+          sha256 = "1hpbnd0w05s0ihzpn37swhb1465h3lz3vnzzqy4w1gya5v94mcn7";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/35763febad20f29320d459394f810668db6c3353/recipes/magit-lfs";
@@ -61954,6 +63276,34 @@
         packageRequires = [ dash emacs magit ];
         meta = {
           homepage = "https://melpa.org/#/magit-lfs";
+          license = lib.licenses.free;
+        };
+      }) {};
+    magit-libgit = callPackage ({ emacs
+                                , fetchFromGitHub
+                                , fetchurl
+                                , lib
+                                , libgit
+                                , magit
+                                , melpaBuild }:
+      melpaBuild {
+        pname = "magit-libgit";
+        ename = "magit-libgit";
+        version = "20190419.845";
+        src = fetchFromGitHub {
+          owner = "magit";
+          repo = "magit";
+          rev = "68840e6da97fd35ac41c6f007c1c22dde62a7a6a";
+          sha256 = "17wx7bd6hvdi4pwpv9pzixffcyidyw3s0b9wpg3ipl3lkwyzngya";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/0580362be495894c61b99b7efb4cfa435cc0dd72/recipes/magit-libgit";
+          sha256 = "0fi3w2f79qn3hf5rw5jp8128xbk5r0xwwwb56zcjn2na02dynfb1";
+          name = "recipe";
+        };
+        packageRequires = [ emacs libgit magit ];
+        meta = {
+          homepage = "https://melpa.org/#/magit-libgit";
           license = lib.licenses.free;
         };
       }) {};
@@ -62158,12 +63508,12 @@
       melpaBuild {
         pname = "magit-tbdiff";
         ename = "magit-tbdiff";
-        version = "20190219.2015";
+        version = "20190506.1936";
         src = fetchFromGitHub {
           owner = "magit";
           repo = "magit-tbdiff";
-          rev = "48075990d10f7947191c24050e7012d99759f191";
-          sha256 = "10nbkc49d15z9xzlskbc8fv4zckscini4favj8m2ikgfxdyd35h1";
+          rev = "fcde2e718974acb2b8905b623e0eca74c58b6b0f";
+          sha256 = "0ks2fyiwxg4zqhplbysb9wv82nrd72ihqi911hf7m48a72w7assx";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/ad97eea866c8732e3adc17551d37a6d1ae511e6c/recipes/magit-tbdiff";
@@ -62191,12 +63541,12 @@
       melpaBuild {
         pname = "magit-todos";
         ename = "magit-todos";
-        version = "20190114.650";
+        version = "20190508.57";
         src = fetchFromGitHub {
           owner = "alphapapa";
           repo = "magit-todos";
-          rev = "14e5347c98f42166ad7061b8663d368bb0d4fba4";
-          sha256 = "1czaf38w0z1pkjwmlhxrln9nmd3zp1j7gmhaf82bw15d8xcl4kbh";
+          rev = "6d590872dab914908b539c54da2c68dc75491e93";
+          sha256 = "01z90l079j6pxnxsr4kwf0wr7hw4ssnrngxndv7lg2ra8i5a1qpv";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/b4544ab55d2c8b8c3b7eb739b9fb90ebb246d68b/recipes/magit-todos";
@@ -62249,12 +63599,12 @@
       melpaBuild {
         pname = "magithub";
         ename = "magithub";
-        version = "20190118.1347";
+        version = "20190512.1616";
         src = fetchFromGitHub {
           owner = "vermiculus";
           repo = "magithub";
-          rev = "18e66c284af911f3e3178550384d050536db42ac";
-          sha256 = "00r2fp6zbs7321ixdbrh8fj3s6b1bg85hcc2jim6k8pdvssavz1x";
+          rev = "9fb9c653d0dad3da7ccff3ae321fa6e54c08f41b";
+          sha256 = "047dyiysdhf81qfcmmaxzixgxy35fjm9wyhwwv9630s5b83fh094";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/e555b46f5de7591aa8e10a7cf67421e26a676db8/recipes/magithub";
@@ -63277,12 +64627,12 @@
       melpaBuild {
         pname = "math-symbol-lists";
         ename = "math-symbol-lists";
-        version = "20190102.1031";
+        version = "20190605.1358";
         src = fetchFromGitHub {
           owner = "vspinu";
           repo = "math-symbol-lists";
-          rev = "e15ec26a010b4f38111bc150c51ecb1a319f6bdb";
-          sha256 = "11jk0xdlc8zk2way1d85n2khmydzzvpjhh8bbjbdsv8d1z3j9yfh";
+          rev = "dc7531cff0c845d5470a50c24d5d7309b2ced7eb";
+          sha256 = "094m21i9rns6m59cmhxcivxxafbg52w8f8na4y3v47aq67zmhhqm";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/fadff01600d57f5b9ea9c0c47ed109e058114998/recipes/math-symbol-lists";
@@ -63645,12 +64995,12 @@
       melpaBuild {
         pname = "meghanada";
         ename = "meghanada";
-        version = "20190225.625";
+        version = "20190525.2248";
         src = fetchFromGitHub {
           owner = "mopemope";
           repo = "meghanada-emacs";
-          rev = "7ea4885b79224c024f5cde4bb7d6b98c77b84eda";
-          sha256 = "0zigc6f02qdv8fj5wfpw56dw1glk3q204qxyipazsv6pm62v0y01";
+          rev = "24813cf364f1c857c2ee412d0a088f0ceff53842";
+          sha256 = "1ripap7is2amk3i2mavwiiv5mfsx9k3gxpy9nyaz58pzgvyjqplc";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/4c75c69b2f00be9a93144f632738272c1e375785/recipes/meghanada";
@@ -63670,12 +65020,12 @@
       melpaBuild {
         pname = "melancholy-theme";
         ename = "melancholy-theme";
-        version = "20190406.1618";
+        version = "20190503.1920";
         src = fetchFromGitHub {
           owner = "techquila";
           repo = "melancholy-theme";
-          rev = "a5fb97b52c56c612474fec4ec45472fe13bd4c20";
-          sha256 = "0syx0h8930j58bky14wnrba8iafzi3hdsb11kvsb48vdqv2minrq";
+          rev = "37e7f9a83995d9a53cd4343843139660fa0ca59d";
+          sha256 = "0yjfmb1wcg2dvr76r58fg2a1s2g2zw3ijkjjaa6mpf0h4ymyx2s3";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/8b8f708d1300d401697c099709718fcb70d5db1f/recipes/melancholy-theme";
@@ -63803,12 +65153,12 @@
       melpaBuild {
         pname = "mentor";
         ename = "mentor";
-        version = "20190407.1142";
+        version = "20190511.938";
         src = fetchFromGitHub {
           owner = "skangas";
           repo = "mentor";
-          rev = "467c531f0c40ca924b3bb971e264727f7332e681";
-          sha256 = "1hjfw59wlkkqff2r7m81hcin6px6sdw8bfh2mnz0cbfs1gw2y15i";
+          rev = "b5e441b7dc077d5532a3818b5441e52baefad839";
+          sha256 = "1xrhg1jwmzlcqdk2w92s7ghbma1pfzjc48akl3d2cixxz3ha2ca2";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/083de4bd25b6b013a31b9d5ecdffad139a4ba91e/recipes/mentor";
@@ -63828,12 +65178,12 @@
       melpaBuild {
         pname = "merlin";
         ename = "merlin";
-        version = "20190323.230";
+        version = "20190531.249";
         src = fetchFromGitHub {
           owner = "ocaml";
           repo = "merlin";
-          rev = "1ab2b90f4508855ac0caab51a6a5dad3e48cdb00";
-          sha256 = "0cn46b2im7k2j3p8r34pmqmdrxxwls14l21mjjfll2fc329s3shr";
+          rev = "800c793870c7ff3b00a6817ab16b03628c6495eb";
+          sha256 = "0yx92lybw685ay5qd8jpdxwfdjmhhbrpkpi94gysq9bmh0kqhixr";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/9338298a79b7f2d654df90b0f553aeed1428de13/recipes/merlin";
@@ -63870,6 +65220,33 @@
         packageRequires = [ emacs merlin ];
         meta = {
           homepage = "https://melpa.org/#/merlin-eldoc";
+          license = lib.licenses.free;
+        };
+      }) {};
+    mermaid-mode = callPackage ({ emacs
+                                , f
+                                , fetchFromGitHub
+                                , fetchurl
+                                , lib
+                                , melpaBuild }:
+      melpaBuild {
+        pname = "mermaid-mode";
+        ename = "mermaid-mode";
+        version = "20190503.1026";
+        src = fetchFromGitHub {
+          owner = "abrochard";
+          repo = "mermaid-mode";
+          rev = "70545a46f114c4d2295ef86c5f5983bb8b2ae177";
+          sha256 = "1hc7ryz9jzpny6lr40fdpxj88ai5833ifsca3xzqh0agifv394xp";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/8729575400003db47638b4c45c425608e15c333d/recipes/mermaid-mode";
+          sha256 = "1r9dv10p2bahygz1f151bp481289b184d80jbh575pdmlxkqd79f";
+          name = "recipe";
+        };
+        packageRequires = [ emacs f ];
+        meta = {
+          homepage = "https://melpa.org/#/mermaid-mode";
           license = lib.licenses.free;
         };
       }) {};
@@ -63931,12 +65308,12 @@
       melpaBuild {
         pname = "meta-presenter";
         ename = "meta-presenter";
-        version = "20190318.859";
+        version = "20190414.1020";
         src = fetchFromGitHub {
           owner = "myTerminal";
           repo = "meta-presenter";
-          rev = "3d8c762a7dd7ac39032a3601bd6a717f206e670d";
-          sha256 = "0r9zzmglmkkmxcqh0pdlg279mpd524k2rwn56kyvj5i3i8zw9rpl";
+          rev = "704a2e0f2a3e6bb72578e00eccb772dfcf0670fc";
+          sha256 = "1hka4c87zdgqjawlmsfd7wi6rbc03qfp996ydrj84kz8saq7gf89";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/b73e9424515b3ddea220b786e91c57ee22bed87f/recipes/meta-presenter";
@@ -64060,12 +65437,12 @@
       melpaBuild {
         pname = "mew";
         ename = "mew";
-        version = "20190307.1729";
+        version = "20190414.2038";
         src = fetchFromGitHub {
           owner = "kazu-yamamoto";
           repo = "Mew";
-          rev = "0dacffb71bd0c8aa7e104658833c1d50776eb3a4";
-          sha256 = "00qq5aysjxv3a1b0x6k5idxvam9g5jzbrmiy25x32wih6a6abg33";
+          rev = "70d6da044a4f6ac8e40e489d4963b8a3d530b8a9";
+          sha256 = "0j569nski5f3z26qa1scpzbsx3xdvmw9sxhm1m9wj3ac5kvgk9hn";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/362dfc4d0fdb3e5cb39564160de62c3440ce182e/recipes/mew";
@@ -64085,12 +65462,12 @@
       melpaBuild {
         pname = "mexican-holidays";
         ename = "mexican-holidays";
-        version = "20160109.1342";
+        version = "20190505.1945";
         src = fetchFromGitHub {
           owner = "sggutier";
           repo = "mexican-holidays";
-          rev = "43ced1f9e40a04be6927d1a1be64060f9be4f5c5";
-          sha256 = "0bhllmyk1r9y63jw5gx10v09791w33lc54qs31gcxbnss094l6py";
+          rev = "663633be1d693f6081d7d000e05d15ddbf71aa10";
+          sha256 = "09b0292d87xm5mrhfhv7j11ljl4j9hv8h5dibzrrlh1b3vsg2xkj";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/6440f81aed1fcddcaf7afeedb74520e605211986/recipes/mexican-holidays";
@@ -64137,12 +65514,12 @@
       melpaBuild {
         pname = "mhc";
         ename = "mhc";
-        version = "20190116.2146";
+        version = "20190505.2333";
         src = fetchFromGitHub {
           owner = "yoshinari-nomura";
           repo = "mhc";
-          rev = "a0a7e01587c47b11f4aa87ac977ca43298a75570";
-          sha256 = "1wxyp4snkarbbrqb1a28hdf286cwf08v0fbi9pl9mw4q7sn598s2";
+          rev = "88b5f938e57c28e9e2db202770f952fc0ecba945";
+          sha256 = "13d31wz7wyh777isimxlkdimj3vbl54bh0f00p15a8xlrs2pn7f3";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/d8d3efa0fcd6cd4af94bc99b35614ef6402cbdba/recipes/mhc";
@@ -64907,12 +66284,12 @@
       melpaBuild {
         pname = "mocha-snippets";
         ename = "mocha-snippets";
-        version = "20170103.2127";
+        version = "20190417.1231";
         src = fetchFromGitHub {
           owner = "cowboyd";
           repo = "mocha-snippets.el";
-          rev = "e054137bd78f0d236e983874da1f345d30a71816";
-          sha256 = "0lxc5zhb03jpy48ql4mn2l35qhsdwav4dkxyqim72b7c75cy1cml";
+          rev = "361a3809f755577406e109b9e44d473dfa7c08e0";
+          sha256 = "0xcybq0cwd0c33bi1jf7h098a4anc4gkj3m1c97gc8mz9x4fjksy";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/93c472e3d7f318373342907ca7253253ef12dab8/recipes/mocha-snippets";
@@ -64987,12 +66364,12 @@
       melpaBuild {
         pname = "mode-icons";
         ename = "mode-icons";
-        version = "20180910.804";
+        version = "20190520.2247";
         src = fetchFromGitHub {
           owner = "ryuslash";
           repo = "mode-icons";
-          rev = "26138d825cba7e6bd882707a909505d5536acb9b";
-          sha256 = "1z62g5dhv36x5an89za8h5vdab0ss7af13p42kjnjrs54f50pv9f";
+          rev = "33aad72386952308c69bb98956b6735b23628501";
+          sha256 = "17xbqwdk5kl3z9yr684xmq3d7gapwpzlia4yxcx1d3dz80wprmhm";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/0fda2b54a0ff0b6fc3bd6d20cfcbbf63cae5380f/recipes/mode-icons";
@@ -65238,12 +66615,12 @@
       melpaBuild {
         pname = "monky";
         ename = "monky";
-        version = "20190402.825";
+        version = "20190502.717";
         src = fetchFromGitHub {
           owner = "ananthakumaran";
           repo = "monky";
-          rev = "bb2fbb43c9b1894160ca47560338a0be30cc0233";
-          sha256 = "0ai8gcrd66jrhxmmwysfaqxpl0347qd9xdqys82284528hd89ms9";
+          rev = "df63632ad58704f6ee85dfcb275bbcc5e1edfbae";
+          sha256 = "09fi8fxyl50fr8wdd61wacfn3xishcrsff3dag99qdbvbxakp46m";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/9b33d35e3004f3cc8a5c17aa1ee07dd21d2d46dc/recipes/monky";
@@ -65304,6 +66681,31 @@
         packageRequires = [ emacs ];
         meta = {
           homepage = "https://melpa.org/#/monokai-alt-theme";
+          license = lib.licenses.free;
+        };
+      }) {};
+    monokai-pro-theme = callPackage ({ fetchFromGitHub
+                                     , fetchurl
+                                     , lib
+                                     , melpaBuild }:
+      melpaBuild {
+        pname = "monokai-pro-theme";
+        ename = "monokai-pro-theme";
+        version = "20190425.1603";
+        src = fetchFromGitHub {
+          owner = "belak";
+          repo = "emacs-monokai-pro-theme";
+          rev = "747556c0cb38993c83ea8b6665869f42249d885a";
+          sha256 = "1xfc3v1bwxpn3j42h6b1vy6knjrlmskq95c9vgdlia9ffz5pg7r3";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/0d5fbd76a40d84dd2d91a1022f59c15e6db6b90a/recipes/monokai-pro-theme";
+          sha256 = "05ya47cmry2fprssjx3adwij9zd218rcnikpw9hximwlklmzjvb3";
+          name = "recipe";
+        };
+        packageRequires = [];
+        meta = {
+          homepage = "https://melpa.org/#/monokai-pro-theme";
           license = lib.licenses.free;
         };
       }) {};
@@ -65380,6 +66782,58 @@
         packageRequires = [];
         meta = {
           homepage = "https://melpa.org/#/monroe";
+          license = lib.licenses.free;
+        };
+      }) {};
+    mood-line = callPackage ({ emacs
+                             , fetchFromGitLab
+                             , fetchurl
+                             , lib
+                             , melpaBuild }:
+      melpaBuild {
+        pname = "mood-line";
+        ename = "mood-line";
+        version = "20190606.247";
+        src = fetchFromGitLab {
+          owner = "jessieh";
+          repo = "mood-line";
+          rev = "670f2c0c39e72fed57be2bd65325a65bca166396";
+          sha256 = "18jwca84c72jahmx7lwilnihrlw6s6ni5d7qkj8n6q7ibka3cffv";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/b10524f105943648ecf52f007f363b7b5534865e/recipes/mood-line";
+          sha256 = "0wj8rdgsqsdd2ps3w7sj8a7yhhz0iczwgnalalzws42x8s9yn4j0";
+          name = "recipe";
+        };
+        packageRequires = [ emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/mood-line";
+          license = lib.licenses.free;
+        };
+      }) {};
+    mood-one-theme = callPackage ({ emacs
+                                  , fetchFromGitLab
+                                  , fetchurl
+                                  , lib
+                                  , melpaBuild }:
+      melpaBuild {
+        pname = "mood-one-theme";
+        ename = "mood-one-theme";
+        version = "20190422.1424";
+        src = fetchFromGitLab {
+          owner = "jessieh";
+          repo = "mood-one-theme";
+          rev = "bd41e991e2280102d538eccc508d6a4bb6a651ca";
+          sha256 = "0h90z0l9968mpi7qbwjjp5jq41kxjfjcr2ydfadsry5zj1pzk95i";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/44fbe8c54e4052e6c38849a12425db8f7c04fcc1/recipes/mood-one-theme";
+          sha256 = "1ar3vsc0d838m2k54f4v8a4mc0g21qa9rmgr2wb763vb7vpcznmi";
+          name = "recipe";
+        };
+        packageRequires = [ emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/mood-one-theme";
           license = lib.licenses.free;
         };
       }) {};
@@ -65626,12 +67080,12 @@
       melpaBuild {
         pname = "move-dup";
         ename = "move-dup";
-        version = "20180531.537";
+        version = "20190408.546";
         src = fetchFromGitHub {
           owner = "wyuenho";
           repo = "move-dup";
-          rev = "24e5b6d7222cbe2437c602f1af37d5807569961a";
-          sha256 = "0i78cv3xdchzak8xxm7xm1fw4z6ww3v402cl2rwyg4363fx00f7y";
+          rev = "19f1c075d939084279b190c38412b4cfda96840d";
+          sha256 = "0rb9x00dygf0v5xk6gljdn0lvkgzyl129b5i4jpxz0ylccckd0xn";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/3ea1f7f015a366192492981ff75672fc363c6c18/recipes/move-dup";
@@ -65885,12 +67339,12 @@
       melpaBuild {
         pname = "mpdel";
         ename = "mpdel";
-        version = "20190124.621";
+        version = "20190428.218";
         src = fetchFromGitHub {
           owner = "mpdel";
           repo = "mpdel";
-          rev = "ad63914b95b5655b873341a778b98896d8de5ad8";
-          sha256 = "1znv7mbdjhz6vggzyj7ys0014gsvqd16b0hgvngbhjdrk8cm5a5q";
+          rev = "a2da2f2fe2357641909514da788f7c6cbe5801f4";
+          sha256 = "0pyyvbzskr44dxbmlp3y0r6s459fd51cvwjmnjaqxfxflr5v891g";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/bb25443752e18e47afc63d5497cc5052c388a607/recipes/mpdel";
@@ -66021,12 +67475,12 @@
       melpaBuild {
         pname = "ms-python";
         ename = "ms-python";
-        version = "20190318.1929";
+        version = "20190412.2216";
         src = fetchFromGitHub {
           owner = "xhcoding";
           repo = "ms-python";
-          rev = "5412bb664b5c8d7fca1a98ccb50ffc5a2592a75c";
-          sha256 = "1wp1vhll9wsr5wpq6d2gjzc9nwvn6n61x80kmprr7m1mr6zav9bk";
+          rev = "d95ac8f1633764cdb4bb43bf44c2eb6b225f9f93";
+          sha256 = "0z1i556y51fhy2c6n6zdmwzbl7czp99v1szaxhb53z96s0d4nqmc";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/6373142d80e84db8dec47abd0cdc562352b16681/recipes/ms-python";
@@ -66050,12 +67504,12 @@
       melpaBuild {
         pname = "msvc";
         ename = "msvc";
-        version = "20171225.738";
+        version = "20190426.345";
         src = fetchFromGitHub {
           owner = "yaruopooner";
           repo = "msvc";
-          rev = "dfc529aa6da8b46b0a0c7db9a0e5e9bc33ab1fb3";
-          sha256 = "19n9an0nznwqw3ml022i6vidqbrgxf4yff0nbvvcb91ppc1saf40";
+          rev = "c3b86fb517e95c9ae4d6b851984f4f4ed1864c06";
+          sha256 = "0mn12za94ciqfagia3ga7azl86abxa41191vlczh8kwspwci4x1h";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/69939b85353a23f374cab996ede879ab315a323b/recipes/msvc";
@@ -66120,6 +67574,31 @@
           license = lib.licenses.free;
         };
       }) {};
+    mu2tex = callPackage ({ fetchFromGitHub
+                          , fetchurl
+                          , lib
+                          , melpaBuild }:
+      melpaBuild {
+        pname = "mu2tex";
+        ename = "mu2tex";
+        version = "20190519.2203";
+        src = fetchFromGitHub {
+          owner = "cdominik";
+          repo = "mu2tex";
+          rev = "bfd1d72d52139e58d8a74a72a680773f3403bfd1";
+          sha256 = "1f1yqlg9iynkq4mmwgr87fv02d5bcza3nhdbid4w6jlgqyxzwvi6";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/e55964077f23a9d3ec4b53cb5add6d7166f385e0/recipes/mu2tex";
+          sha256 = "1h146xscvlkjgp4wqw11cb1z6gjr1s0ysamcz4ii5gfv82rrjgyc";
+          name = "recipe";
+        };
+        packageRequires = [];
+        meta = {
+          homepage = "https://melpa.org/#/mu2tex";
+          license = lib.licenses.free;
+        };
+      }) {};
     mu4e-alert = callPackage ({ alert
                               , emacs
                               , fetchFromGitHub
@@ -66131,12 +67610,12 @@
       melpaBuild {
         pname = "mu4e-alert";
         ename = "mu4e-alert";
-        version = "20180304.2246";
+        version = "20190417.2258";
         src = fetchFromGitHub {
           owner = "iqbalansari";
           repo = "mu4e-alert";
-          rev = "96a293b28646f4620e257f24748becc4a06843cd";
-          sha256 = "01rgsd958shph01ialk0lp3snxqydvjkiik170jshfls1jric1di";
+          rev = "91f0657c5b245a9de57aa38391221fb5d141d9bd";
+          sha256 = "0qr5ww2xj8dibglh175qcq4bdgzs8lylv28hkbijykjshr3pkzn9";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/855ea20024b606314f8590129259747cac0bcc97/recipes/mu4e-alert";
@@ -66184,12 +67663,12 @@
       melpaBuild {
         pname = "mu4e-jump-to-list";
         ename = "mu4e-jump-to-list";
-        version = "20190129.1548";
+        version = "20190419.742";
         src = fetchFromGitLab {
           owner = "wavexx";
           repo = "mu4e-jump-to-list.el";
-          rev = "b63360eab8975acce04e803a5919abbe2daf863c";
-          sha256 = "1f7vxkv60smi2zjcg3bl8l7wjhrc35980wprmiy8568lvin6afbh";
+          rev = "358bba003543b49ffa266e503e54aebd0ebe614b";
+          sha256 = "00y9nap61q1z2cdql4k9g7fgi2gdgd9iy5s5lzrd9a4agbx6r7sv";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/c1cf98dff029d494007fe25d29bd8bcfecc5b8e6/recipes/mu4e-jump-to-list";
@@ -66225,6 +67704,32 @@
         packageRequires = [ dash ];
         meta = {
           homepage = "https://melpa.org/#/mu4e-maildirs-extension";
+          license = lib.licenses.free;
+        };
+      }) {};
+    mu4e-overview = callPackage ({ emacs
+                                 , fetchFromGitHub
+                                 , fetchurl
+                                 , lib
+                                 , melpaBuild }:
+      melpaBuild {
+        pname = "mu4e-overview";
+        ename = "mu4e-overview";
+        version = "20190420.2312";
+        src = fetchFromGitHub {
+          owner = "mkcms";
+          repo = "mu4e-overview";
+          rev = "eb2d1e39c77c4725a8ee36dc68917aaf7b717b46";
+          sha256 = "08mchv8q8q3mnpm69vc888jlv4iik4vlkxqpmkrsgimq1gyb80pj";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/ec240f0f9bc43c5abca557607b0b89a24696744e/recipes/mu4e-overview";
+          sha256 = "076lpfj6zrg2ivgbslg9whm4mci278kg45a3km7iadilwipiaxsk";
+          name = "recipe";
+        };
+        packageRequires = [ emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/mu4e-overview";
           license = lib.licenses.free;
         };
       }) {};
@@ -66397,12 +67902,12 @@
       melpaBuild {
         pname = "multi-run";
         ename = "multi-run";
-        version = "20190401.1458";
+        version = "20190507.1649";
         src = fetchFromGitHub {
           owner = "sagarjha";
           repo = "multi-run";
-          rev = "74905979f35e06fff4046cd26542bcb1e4f08cb1";
-          sha256 = "16ifp19qh5jy6vvqw2cyyym9sd810n2gdhpjl8vws2svnxrh1mba";
+          rev = "c6256b0cc2876c29faf381d8324b31b911045a27";
+          sha256 = "07nd7lwrnz9j54hq33c8ii1pipd472qfsdifg6fid7kca0rychif";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/e05ad99477bb97343232ded7083fddb810ae1781/recipes/multi-run";
@@ -66957,8 +68462,7 @@
           license = lib.licenses.free;
         };
       }) {};
-    myterminal-controls = callPackage ({ cl-lib ? null
-                                       , emacs
+    myterminal-controls = callPackage ({ emacs
                                        , fetchFromGitHub
                                        , fetchurl
                                        , lib
@@ -66966,19 +68470,19 @@
       melpaBuild {
         pname = "myterminal-controls";
         ename = "myterminal-controls";
-        version = "20190331.2104";
+        version = "20190425.2121";
         src = fetchFromGitHub {
           owner = "myTerminal";
           repo = "myterminal-controls";
-          rev = "df144b269bc274162602e50c692be20ac9b90547";
-          sha256 = "02bd47rx2ykz5hhrf1szcqz7s9r5fxz7n3hnwlqap2r6xcv6cpvk";
+          rev = "733cdd7ab4f172b6dca09720fc5ae7dbc248c822";
+          sha256 = "1z89d3dx77c4v1zz4ngn689ay6m2x04jznnbc6bdqsaanz9znwlz";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/4a82a45d9fcafea0795f832bce1bdd7bc83667e2/recipes/myterminal-controls";
           sha256 = "0ipk5s2whf3l68q0dydm1j6rcb6jhk61hgjwxygdphifvih7c5y2";
           name = "recipe";
         };
-        packageRequires = [ cl-lib emacs ];
+        packageRequires = [ emacs ];
         meta = {
           homepage = "https://melpa.org/#/myterminal-controls";
           license = lib.licenses.free;
@@ -67152,12 +68656,12 @@
       melpaBuild {
         pname = "nameless";
         ename = "nameless";
-        version = "20180215.1421";
+        version = "20190429.502";
         src = fetchFromGitHub {
           owner = "Malabarba";
           repo = "Nameless";
-          rev = "79d7ba8e9b8f3093e93172bdb4c5a4d31b0fa3e0";
-          sha256 = "11xghz03csj5w3qfbjyr48liaxr08gl6gy73hmmrq2bl57six5n0";
+          rev = "a3a1ce3ec0c5724bcbfe553d831bd4f6b3fe863a";
+          sha256 = "0pxfn81bc8smik0qksfjbrdjkzy0cbjzbc3ik47zl2i9blmx5krv";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/8e4ee4dae5f32a8d445dc0cc2455c1f7075c9b3d/recipes/nameless";
@@ -67409,12 +68913,12 @@
       melpaBuild {
         pname = "nasm-mode";
         ename = "nasm-mode";
-        version = "20180711.1209";
+        version = "20190409.2042";
         src = fetchFromGitHub {
           owner = "skeeto";
           repo = "nasm-mode";
-          rev = "1d4871ef184fc5da792bccbae1ea189f876706fc";
-          sha256 = "1pyawg7axx6rzcal3v0cya2jpdnsndd4af8vy60kjpwxa1sq7h2m";
+          rev = "65ca6546fc395711fac5b3b4299e76c2303d43a8";
+          sha256 = "00rv6m004hcsn71hv3p3rxmrpwajdy02qpi2ymhxx2w3r49ba562";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/a1a832b3bd7c2f2d3cee8bcfb5421d22acf5523e/recipes/nasm-mode";
@@ -67925,12 +69429,12 @@
       melpaBuild {
         pname = "ng2-mode";
         ename = "ng2-mode";
-        version = "20181211.1610";
+        version = "20190524.1212";
         src = fetchFromGitHub {
           owner = "AdamNiederer";
           repo = "ng2-mode";
-          rev = "aea614669669b40b67484d1c7dc50bd0a3efc011";
-          sha256 = "19cmv9lxkmjfi6qiblwmy4r144hfk668l4pgbcvgs72lmrg26ik4";
+          rev = "52fdfe27247548b46f6171eebaf887a90dd67463";
+          sha256 = "1g8za385clky1waba4ggi5bl2q4h26gz00lkzghn3zvxg5nbh47d";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/a856ecd8aca2d9232bb20fa7019de9e1dbbb19f4/recipes/ng2-mode";
@@ -68085,12 +69589,12 @@
       melpaBuild {
         pname = "nim-mode";
         ename = "nim-mode";
-        version = "20181219.923";
+        version = "20190503.327";
         src = fetchFromGitHub {
           owner = "nim-lang";
           repo = "nim-mode";
-          rev = "a508b4b22497194bc36ffff3744c49977ecd96dc";
-          sha256 = "1p7q3vw8xhqgy6d5nnn23kjc66r53z7hxlbz35nr0jcz5ysnrk65";
+          rev = "f5143f7861c686b8ae13371084eef2d3be3d687e";
+          sha256 = "0ndb9i6h425bniy8fynisdzvp4bjw61kxv9hlffck1hkb1sc94rm";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/dc2ccb5f24b9d55c77eaa7952a9e6a2e0ed7be24/recipes/nim-mode";
@@ -68111,12 +69615,12 @@
       melpaBuild {
         pname = "nimbus-theme";
         ename = "nimbus-theme";
-        version = "20190405.1111";
+        version = "20190513.356";
         src = fetchFromGitHub {
           owner = "m-cat";
           repo = "nimbus-theme";
-          rev = "5d957b3e8939cebd008b113c8c4d581a66aba36c";
-          sha256 = "0msdb2pyr51430crcnjvsfajd9j4cbk1l09f5r8z3nqadp5df6cj";
+          rev = "ebf4b464912093f6554ab47d9e99b5f1bd537e2f";
+          sha256 = "1al9l85mn0jz1l1sp4ws1xgmmzml8yfr60na3azss6fhhgrvc9dg";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/fc0e6b456b76e2379c64a86ad844362c58146dc6/recipes/nimbus-theme";
@@ -68179,6 +69683,34 @@
         packageRequires = [ emacs f ];
         meta = {
           homepage = "https://melpa.org/#/nix-buffer";
+          license = lib.licenses.free;
+        };
+      }) {};
+    nix-haskell-mode = callPackage ({ emacs
+                                    , fetchFromGitHub
+                                    , fetchurl
+                                    , haskell-mode
+                                    , lib
+                                    , melpaBuild
+                                    , nix-mode }:
+      melpaBuild {
+        pname = "nix-haskell-mode";
+        ename = "nix-haskell-mode";
+        version = "20190525.1350";
+        src = fetchFromGitHub {
+          owner = "matthewbauer";
+          repo = "nix-haskell-mode";
+          rev = "bb132b3c83552370e52bae57a126427cbc53cd09";
+          sha256 = "0fiqs2hix38g2cr3rrzqj37x1qp4pw85lyqqrl9775iliyr1np2d";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/aeb879e2e8b017d3e1ccdc8d19f17d09b2ad5f1b/recipes/nix-haskell-mode";
+          sha256 = "1rygqmq01p27gbda6hgnzisng7xqf63x462a3x31ym67ivxsyqz3";
+          name = "recipe";
+        };
+        packageRequires = [ emacs haskell-mode nix-mode ];
+        meta = {
+          homepage = "https://melpa.org/#/nix-haskell-mode";
           license = lib.licenses.free;
         };
       }) {};
@@ -68430,12 +69962,12 @@
       melpaBuild {
         pname = "no-littering";
         ename = "no-littering";
-        version = "20190224.1309";
+        version = "20190409.454";
         src = fetchFromGitHub {
           owner = "emacscollective";
           repo = "no-littering";
-          rev = "974f105ea17729aa77a5bf1b4d70cb6e09b4cd6a";
-          sha256 = "08bgcj8n72zcyzx1qlg4pksnp6ppnzw51a57fw677bri4awny6pi";
+          rev = "99ae007ead688689b5b25a9482f98ec67663bb61";
+          sha256 = "0sg4qh9a6k1m24qamsf7ldpghjcawbdgh114gy08jnw478nf05kv";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/57a2fb9524df3fdfdc54c403112e12bd70888b23/recipes/no-littering";
@@ -68715,12 +70247,12 @@
       melpaBuild {
         pname = "nord-theme";
         ename = "nord-theme";
-        version = "20180913.1049";
+        version = "20190508.2352";
         src = fetchFromGitHub {
           owner = "arcticicestudio";
           repo = "nord-emacs";
-          rev = "c4e0b5548e2f3a149658617b33813cb115bdecfe";
-          sha256 = "0am2gpk63b4cjlpdy1z2mrhq09q1hi54jqpmh2rvdvijsvp6335q";
+          rev = "9ed7b9c2d1bb68ae86d06f97d215d2883e4ff0d2";
+          sha256 = "1i5z50xdn1qbfvy394j35d5bahsay56ngj2nxl4vlf88pdh0w0a8";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/31cb60069825abe3998c8b43bc9177b39a7f3659/recipes/nord-theme";
@@ -68815,11 +70347,11 @@
       melpaBuild {
         pname = "notmuch";
         ename = "notmuch";
-        version = "20190331.920";
+        version = "20190525.902";
         src = fetchgit {
           url = "https://git.notmuchmail.org/git/notmuch";
-          rev = "8e584392dce53d322b9403306991944c5578b1f0";
-          sha256 = "1yi7f2fz3bl9x2n05iv6vsdvahyyxn6520wp7hs73cq75wqc174r";
+          rev = "9300defd64acf68b8e6fa6fbd89b8050168bb63d";
+          sha256 = "09myljmmrcr4f6a93zwi8k39nndw2fmpj3g2jk2bl3ddql8x0gvl";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/d05fbde3aabfec4efdd19a33fd2b1297905acb5a/recipes/notmuch";
@@ -68894,12 +70426,12 @@
       melpaBuild {
         pname = "nova-theme";
         ename = "nova-theme";
-        version = "20190220.1638";
+        version = "20190520.932";
         src = fetchFromGitHub {
           owner = "muirmanders";
           repo = "emacs-nova-theme";
-          rev = "b37c4cf078a811f40e30dbb790fe26845d601cd9";
-          sha256 = "1wxl6b14429kqvrm6mb2zmcxixcz7l4k8p5y408jr0yjdw3rlpki";
+          rev = "7f7d6568f9d0d49600b03b74ad0f8ae3121fab8c";
+          sha256 = "1jvrcdknirr4f85r75waajkp00bm51573a3vbydsvlkjm27698hk";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/16457166c17fb1cc074a34c61e52ebc285c0eacc/recipes/nova-theme";
@@ -69295,12 +70827,12 @@
       melpaBuild {
         pname = "nvm";
         ename = "nvm";
-        version = "20171217.836";
+        version = "20190601.113";
         src = fetchFromGitHub {
           owner = "rejeep";
           repo = "nvm.el";
-          rev = "bc0a33257ec16e9f575bb6914b5949199897ada9";
-          sha256 = "07fb6xxnij3nyhvf1yfv58zglawijfr0apmgx22qgaray53rp3nw";
+          rev = "4aeb672d543ce2372dcca289719092aa4c38a6cd";
+          sha256 = "0phillz5dxpvhsi9rlah4988ksx2rcgagfw5iqf5lmfn7kp4604p";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/855ea20024b606314f8590129259747cac0bcc97/recipes/nvm";
@@ -69371,12 +70903,12 @@
       melpaBuild {
         pname = "nz-holidays";
         ename = "nz-holidays";
-        version = "20190307.1437";
+        version = "20190415.3";
         src = fetchFromGitHub {
           owner = "techquila";
           repo = "nz-holidays";
-          rev = "b609dbb02e6824600b43d3976c8a428347c7df93";
-          sha256 = "10z563jmgwz22jv720rssc3irbl9624icfp059pp0qirnlg2ibx0";
+          rev = "afc875cf40789fa45a4a811685b0a7c4f239392f";
+          sha256 = "1bk00pv7ylbrmf42papp6z2bhnp5fbnd4wy3gdzd18j7f2g0196v";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/4dfbe628247fc73d9a0963b7e9b92b07854817c9/recipes/nz-holidays";
@@ -69449,12 +70981,12 @@
       melpaBuild {
         pname = "ob-ammonite";
         ename = "ob-ammonite";
-        version = "20190218.2351";
+        version = "20190604.651";
         src = fetchFromGitHub {
           owner = "zwild";
           repo = "ob-ammonite";
-          rev = "c9832401f0f782aa5ca73c289c5aaa93076d77a6";
-          sha256 = "1igy3c239gaxcby6ap2hhfk0kdh3g1mkfx8hh5f2c46ncv4zrhf0";
+          rev = "e9d431acc014fb064d77fab0201c626126e7922c";
+          sha256 = "1cmpczl9p8ig1ql85kqhshzd64rc8xjpq0qgx0jq9yk4syaayk4h";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/508358506a6994baf120be2acba86762f5727c6c/recipes/ob-ammonite";
@@ -69605,12 +71137,12 @@
       melpaBuild {
         pname = "ob-cfengine3";
         ename = "ob-cfengine3";
-        version = "20190329.1503";
+        version = "20190520.1229";
         src = fetchFromGitHub {
           owner = "nickanderson";
           repo = "ob-cfengine3";
-          rev = "96e74940351894512dca89cff473c46e74458587";
-          sha256 = "04kdg0dwbzdr4pr7y55iiax9ba0y0is8prgn98y9gj9d383r2mif";
+          rev = "e95f01b34011ff0ab94dedae2fb68efef236985b";
+          sha256 = "0c7ylvisizafza118dswvwyzmr85r0q9lsf1skvhsgvc53gvjf1b";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/d068233c438e76cbcc6e9a97cbec9b2550a18ed6/recipes/ob-cfengine3";
@@ -70131,12 +71663,12 @@
       melpaBuild {
         pname = "ob-ml-marklogic";
         ename = "ob-ml-marklogic";
-        version = "20190311.2023";
+        version = "20190312.614";
         src = fetchFromGitHub {
           owner = "ndw";
           repo = "ob-ml-marklogic";
-          rev = "adc16f6e4d056245fc8dc680383297e1c11d1e78";
-          sha256 = "1kwazr0kixr64jggrh7gs172qcprz7ifg1zdm4cf0947nsspjnc1";
+          rev = "d5660ad14f29e17cd26ae92eeb585b24030e9570";
+          sha256 = "1aqllsn965km3796q92w3a3z92hkpm5i0l6p4fm3va9xq7j79cyc";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/edce412552d4798450493e0a3dbe768f38f77cc7/recipes/ob-ml-marklogic";
@@ -70208,12 +71740,12 @@
       melpaBuild {
         pname = "ob-prolog";
         ename = "ob-prolog";
-        version = "20180720.344";
+        version = "20190410.1430";
         src = fetchFromGitHub {
           owner = "ljos";
           repo = "ob-prolog";
-          rev = "85ada8fc1f523167f137746c82d823a194160141";
-          sha256 = "1fa3hn9l9av7z6g4az8cfr2157g5cdryzp8nrmjr8w9386p13m4l";
+          rev = "149abd3832fc5a6a1cb01a586a1622a8f25887dc";
+          sha256 = "033pqfm3hj2585ibmqjhf7s1imckf615s6zg38jsq21wxv5fx8nc";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/fb87868cd74325f0a4a38c5542c264501000951d/recipes/ob-prolog";
@@ -70234,12 +71766,12 @@
       melpaBuild {
         pname = "ob-restclient";
         ename = "ob-restclient";
-        version = "20180904.9";
+        version = "20190519.445";
         src = fetchFromGitHub {
           owner = "alf";
           repo = "ob-restclient.el";
-          rev = "00b2c5a6637ab6e504708612357ffb29b5416e4b";
-          sha256 = "03jsdczywys5df1ac7bmli31wkxvbsymd5k0s6iaz62kc454l3wj";
+          rev = "fab4559d07993ce554ab6b06b50f4b445b36716c";
+          sha256 = "11mr4dkh3v8ynr3k83ms61cyw9bqqcj5j4yi37q9qgaidc3dg2sp";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/28c1d3af3f8b2f598b80b03b64de5d15cbb3f13d/recipes/ob-restclient";
@@ -70339,12 +71871,12 @@
       melpaBuild {
         pname = "ob-sql-mode";
         ename = "ob-sql-mode";
-        version = "20190212.1255";
+        version = "20190421.839";
         src = fetchFromGitHub {
           owner = "nikclayton";
           repo = "ob-sql-mode";
-          rev = "49dac3b64f9eaebe9d406e398f95a40b2993e6d0";
-          sha256 = "0js5ygc43qi83jzfcri2nv71ii4q7a9yc1m4q34iyn0zli70r4gh";
+          rev = "b31a016585324ad91f1742ff6205bcb76f3ece6e";
+          sha256 = "1k2cfxaq38wv8s2x1c52v0bw55c12n399614l0dx1aqy2wh1afgi";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/855ea20024b606314f8590129259747cac0bcc97/recipes/ob-sql-mode";
@@ -70575,12 +72107,12 @@
       melpaBuild {
         pname = "objed";
         ename = "objed";
-        version = "20190407.1014";
+        version = "20190530.736";
         src = fetchFromGitHub {
           owner = "clemera";
           repo = "objed";
-          rev = "5aa473d7c276f1ed5956e51b7f7df4e35d0ec895";
-          sha256 = "00gmssf91gp76b5rl0glggfwpilld7hg7w2fy6binvgjbn8ncr46";
+          rev = "70cf23ee694651e9b6feada6e380318e519b649b";
+          sha256 = "080nlv4hdhmk791g6r15p04prgmhqyzdrphaiz5mj1zdws2yjhmb";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/4abc6d927a2bf238d23256adcc9f09a751c90374/recipes/objed";
@@ -70855,12 +72387,12 @@
       melpaBuild {
         pname = "oer-reveal";
         ename = "oer-reveal";
-        version = "20190407.1005";
+        version = "20190525.911";
         src = fetchFromGitLab {
           owner = "oer";
           repo = "oer-reveal";
-          rev = "a42da802360d3dd90711e353ea83ac4c74f8bbc7";
-          sha256 = "0yw9dnz33p8v6084fa2w3cvlcjpi5gi86aphpzfza42cxbc3wwss";
+          rev = "061ca951e33513da88ad9e99c56e1c99999bbcfd";
+          sha256 = "04bns9jqw4pjc6xf3rg7yl8ifi1ra4r9qdpg96fglaslhva5ib4j";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/5982e377cd4cc2e72bfe4650c473c9f6b71085e3/recipes/oer-reveal";
@@ -70947,32 +72479,6 @@
         packageRequires = [ emacs ];
         meta = {
           homepage = "https://melpa.org/#/oldlace-theme";
-          license = lib.licenses.free;
-        };
-      }) {};
-    olivetti = callPackage ({ emacs
-                            , fetchFromGitHub
-                            , fetchurl
-                            , lib
-                            , melpaBuild }:
-      melpaBuild {
-        pname = "olivetti";
-        ename = "olivetti";
-        version = "20190330.933";
-        src = fetchFromGitHub {
-          owner = "rnkn";
-          repo = "olivetti";
-          rev = "cb22f8ab14b7a7ad3b3650b0e36a1b61d1253950";
-          sha256 = "149zf7cbd8jzj4a4rpi2vbg0z90zqsdiizb1yy579phg3v2s4b69";
-        };
-        recipe = fetchurl {
-          url = "https://raw.githubusercontent.com/milkypostman/melpa/697334ca3cdb9630572ae267811bd5c2a67d2a95/recipes/olivetti";
-          sha256 = "0fkvw2y8r4ww2ar9505xls44j0rcrxc884p5srf1q47011v69mhd";
-          name = "recipe";
-        };
-        packageRequires = [ emacs ];
-        meta = {
-          homepage = "https://melpa.org/#/olivetti";
           license = lib.licenses.free;
         };
       }) {};
@@ -71181,12 +72687,12 @@
       melpaBuild {
         pname = "omnisharp";
         ename = "omnisharp";
-        version = "20190227.2222";
+        version = "20190526.531";
         src = fetchFromGitHub {
           owner = "OmniSharp";
           repo = "omnisharp-emacs";
-          rev = "be97227714bc14b625c5cbf6eaa9a2a74c940631";
-          sha256 = "1b3zpckbhpada02yq6lzag8b1ayaw4py4i3rvq2lz5qbjpchhv5k";
+          rev = "9c0bc9de44e71184e3b23cce62d70db43cf616e7";
+          sha256 = "1wx6k30f10hqbfzl31gi28w4j1mgviwl23ny6dq8mnh4pcgjijyq";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/e327c483be04de32638b420c5b4e043d12a2cd01/recipes/omnisharp";
@@ -71297,12 +72803,12 @@
       melpaBuild {
         pname = "one-themes";
         ename = "one-themes";
-        version = "20181030.442";
+        version = "20190424.40";
         src = fetchFromGitHub {
           owner = "balajisivaraman";
           repo = "emacs-one-themes";
-          rev = "1b50f2f88fe5e207cbe6d68db710361e3bc4a9ce";
-          sha256 = "1jap6i7kavvwv7bis4x8s7a3ww4srsm3qb05r2vbchfgk7adw92m";
+          rev = "e62e4ebef7ef8ccb1e90781d613638d30cf24d7a";
+          sha256 = "13vjlgac3ikd5xr6cjqb3aaj8qr201lc3ndvwhj3k617474312jh";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/504fb2fa2fe17eb008f7e9b8f7fb394f4a3ebd28/recipes/one-themes";
@@ -71898,12 +73404,12 @@
       melpaBuild {
         pname = "org-brain";
         ename = "org-brain";
-        version = "20190305.616";
+        version = "20190604.1318";
         src = fetchFromGitHub {
           owner = "Kungsgeten";
           repo = "org-brain";
-          rev = "62cf65d3586cfeecb6339adcacc0515a36bbcc63";
-          sha256 = "0vjq1nnk5qq0362ccp367sxj1qwz0ahmb4qkfcz92fkpzhxch2v9";
+          rev = "20720b84395d396ee466aaa7e338fda510cf0783";
+          sha256 = "0sgd6ghsdch7zxlgck5a8008420fa42x4dszxlhlq65gaw9jdn4z";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/47480fbae06e4110d50bc89db7df05fa80afc7d3/recipes/org-brain";
@@ -72029,12 +73535,12 @@
       melpaBuild {
         pname = "org-chef";
         ename = "org-chef";
-        version = "20190320.1617";
+        version = "20190528.510";
         src = fetchFromGitHub {
           owner = "Chobbes";
           repo = "org-chef";
-          rev = "22fc63ca946a3e684c4298e0482cec9acb1af0fb";
-          sha256 = "1fnlazvj2fhhiv33b5f43d5h32c4n1sz7kav6g5gnb90sb6qnzly";
+          rev = "e1ccda68d146349fae1a2072c932a4ff5078f495";
+          sha256 = "0qirp3pbp7knrv9m7g7z7qgpqx4pgfyd1b58gv4xjmqjw6p5kmi8";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/23b9e64887a290fca7c7ab2718f627f8d728575f/recipes/org-chef";
@@ -72055,12 +73561,12 @@
       melpaBuild {
         pname = "org-cliplink";
         ename = "org-cliplink";
-        version = "20181022.539";
+        version = "20190518.712";
         src = fetchFromGitHub {
           owner = "rexim";
           repo = "org-cliplink";
-          rev = "7ab98f2b17a627e907b50c27737ec1a8ae8b0f3d";
-          sha256 = "0rwh5602d6hd0nvr3j50m2xz48a2kwknnn0f4aabshhb5x0ry5g8";
+          rev = "e03aa07fef350cfeb6374c669d1cd80eeb1a0f26";
+          sha256 = "05yrvz25c6d6j2631yc8rdw0vl247mbdj2jcl4z8imy9mj5bklx9";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/7ddb13c59441fdf4eb1ba3816e147279dea7d429/recipes/org-cliplink";
@@ -72110,12 +73616,12 @@
       melpaBuild {
         pname = "org-clock-csv";
         ename = "org-clock-csv";
-        version = "20180313.1957";
+        version = "20190418.805";
         src = fetchFromGitHub {
           owner = "atheriel";
           repo = "org-clock-csv";
-          rev = "4a6e9e4895799afa0b994f4a908c1e3c2043451f";
-          sha256 = "1f7xvarimv82xwiw5cavnak7av0yi4afn94nhhp60pyfh8azls50";
+          rev = "e2fbaa1ad1a1be40fceecde603a600b292b76acc";
+          sha256 = "1fpjga40v2wlkvq4ap75hd844m47gm55dkraznqz078k5f8fx8kk";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/e023cb898699f76f6c3d9ffe8162aacfc6a8c34f/recipes/org-clock-csv";
@@ -72269,11 +73775,11 @@
       melpaBuild {
         pname = "org-d20";
         ename = "org-d20";
-        version = "20190120.1417";
+        version = "20190415.1310";
         src = fetchgit {
           url = "https://git.spwhitton.name/org-d20";
-          rev = "0154efc1f20fca5c1c0bedd59920512d0f72b7a1";
-          sha256 = "0rapd9rwazpb1fpzp93b0may9qyhf6drx9vqqb1pvigav3j892hi";
+          rev = "e0fb2c04a55c55cbf59a85a0b2e23ef18370ca61";
+          sha256 = "1q5s2gj1968z23qf7ds2ychvvnzmlayh1v16krf0lf3zj7a3k20s";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/98bf91038196dfb59c491c9ed96c6b6a0cb311a9/recipes/org-d20";
@@ -72372,12 +73878,12 @@
       melpaBuild {
         pname = "org-download";
         ename = "org-download";
-        version = "20190404.605";
+        version = "20190604.640";
         src = fetchFromGitHub {
           owner = "abo-abo";
           repo = "org-download";
-          rev = "055c92e56ac156dddd3185fd7d088d8b5a27e7d2";
-          sha256 = "1xfl6jyrw023filx0xj8gdmfkz7fx3r51l4gpxw9ca8b88yljxlf";
+          rev = "ac72bf8fce3e855da60687027b6b8601cf1de480";
+          sha256 = "0ax5wd44765wnwabkam1g2r62gq8crx2qq733s2mg1z72cfvwxqb";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/edab283bc9ca736499207518b4c9f5e71e822bd9/recipes/org-download";
@@ -72836,12 +74342,12 @@
       melpaBuild {
         pname = "org-jira";
         ename = "org-jira";
-        version = "20181223.2159";
+        version = "20190502.637";
         src = fetchFromGitHub {
           owner = "ahungry";
           repo = "org-jira";
-          rev = "4b67f6cc2460f64df7b50983d018f9e29db48b1a";
-          sha256 = "13hwyz5l9d07w0wyjym9vd9x2ndn906r6c5ir2qkji9rvlp6drnl";
+          rev = "883501bf57ee99d9add9c6eac47c79d372c0f61e";
+          sha256 = "0vfkr9cppagqvacl8cwpkzp62igf9rwzs5nwc2rk3g014wylp6s6";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/e0a2fae6eecb6b4b36fe97ad99691e2c5456586f/recipes/org-jira";
@@ -72862,12 +74368,12 @@
       melpaBuild {
         pname = "org-journal";
         ename = "org-journal";
-        version = "20190329.1315";
+        version = "20190517.743";
         src = fetchFromGitHub {
           owner = "bastibe";
           repo = "org-journal";
-          rev = "bca2c39c692f7c58dbbe03698748187f87822043";
-          sha256 = "1zlbi1d4kny0sf9g4drqk1q4zdm91l2xmlvzz360nwm8ha88nx29";
+          rev = "529993646e2c399dd169ce11c0e37f35d2c7e39d";
+          sha256 = "0bzbhsicfgnfn1kzaqpwhby6yvayr253n5gx2z8ccc8v6qqdvxdh";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/7fabdb05de9b8ec18a3a566f99688b50443b6b44/recipes/org-journal";
@@ -72917,12 +74423,12 @@
       melpaBuild {
         pname = "org-kanban";
         ename = "org-kanban";
-        version = "20190323.944";
+        version = "20190527.2207";
         src = fetchFromGitHub {
           owner = "gizmomogwai";
           repo = "org-kanban";
-          rev = "03387a779167c4acbc04d4970cd33c52a2ca0bcd";
-          sha256 = "0arjx1a7skdlmagyy0bbxwc134dn951y99yv4jg6l64j1f31y0yg";
+          rev = "dcf5e8c0a2d82bc4101c03ba21a2d38b406ea00b";
+          sha256 = "02n5753kqvb6ankqrynrlalik5r9g367rg4yzmf8mhx52x1h5va4";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/a9f3a10c126fa43a6fa60ee7f8e50c7a9661dbc1/recipes/org-kanban";
@@ -73108,12 +74614,12 @@
       melpaBuild {
         pname = "org-mime";
         ename = "org-mime";
-        version = "20190402.321";
+        version = "20190513.637";
         src = fetchFromGitHub {
           owner = "org-mime";
           repo = "org-mime";
-          rev = "0db41d5b4e9ef9df640e7212a22708ce636b3986";
-          sha256 = "0lcn69vzx5987yz4byxvnk8z7nc2bbww7my6v0hxqkra9xh0iqlm";
+          rev = "f8eac8ccdec2ebf1dec87d4f5f01b4b53f86c67c";
+          sha256 = "0gjdhhri2fm93phvv3fnw6iz5agpafryacj521j80jf1dmj2bj5h";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/521678fa13884dae69c2b4b7a2af718b2eea4b28/recipes/org-mime";
@@ -73188,12 +74694,12 @@
       melpaBuild {
         pname = "org-mru-clock";
         ename = "org-mru-clock";
-        version = "20180419.606";
+        version = "20190602.1108";
         src = fetchFromGitHub {
           owner = "unhammer";
           repo = "org-mru-clock";
-          rev = "0e2dcb7799fb82bbe55c8aa9930192871e8b6109";
-          sha256 = "08z6jc7qhj7zmzf1sag1n4nqh77k1dis2ijc6s2pzqlaxm3rhxyw";
+          rev = "a816e173ee22ff96f0fef6c54316e2583192af32";
+          sha256 = "09zcnvz4mgw1lak5vnpa9b4r4gpskviyl2jwpjqmwqgvjhw31g0v";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/b36bf1c1faa4d7e38254416a293e56af96214136/recipes/org-mru-clock";
@@ -73299,12 +74805,12 @@
       melpaBuild {
         pname = "org-noter";
         ename = "org-noter";
-        version = "20190307.926";
+        version = "20190502.725";
         src = fetchFromGitHub {
           owner = "weirdNox";
           repo = "org-noter";
-          rev = "f6f7a8d3af1c3e7e26173b245ba4a95e3cf03074";
-          sha256 = "092d8icw5pny685yqkm0c5bx6d7axgh6rcvnc3yri84dlbdzpfbv";
+          rev = "920798e2a977ca74b77cf728ee40bb48450f941b";
+          sha256 = "1sx4pf5hwbq7r967zigzq3jhhisd3x9pf3nmp7iickyd1jcg3qbv";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/4a2bc0d95dc2744277d6acbba1f7483b4c14d75c/recipes/org-noter";
@@ -73589,12 +75095,12 @@
       melpaBuild {
         pname = "org-pomodoro";
         ename = "org-pomodoro";
-        version = "20171108.1314";
+        version = "20190530.745";
         src = fetchFromGitHub {
           owner = "lolownia";
           repo = "org-pomodoro";
-          rev = "3deed1c26dcbda4d5231b9085ddf68e302b0f9dc";
-          sha256 = "0mpcqqrz8mrqn1gbvffyw5d0qgpg3cpljxqk028s9snj4vy6xpz5";
+          rev = "aa07c11318f91219336197e62c47bc7a3d090479";
+          sha256 = "0nbprh2nhnmb7ngp9ndr6zr37ashcsvpi5slv7a37x1dl7j6w1k4";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/e54e77c5619b56e9b488b3fe8761188b6b3b4198/recipes/org-pomodoro";
@@ -73669,12 +75175,12 @@
       melpaBuild {
         pname = "org-pretty-tags";
         ename = "org-pretty-tags";
-        version = "20190327.1447";
+        version = "20190527.155";
         src = fetchFromGitLab {
           owner = "marcowahl";
           repo = "org-pretty-tags";
-          rev = "6ac9c35e489dbe3a2e9c3101b49d8b0ea77cad23";
-          sha256 = "0scar1938xlr8c3zsbfw5z8mzrrr3255qisl9rjyh4kw80vai8bs";
+          rev = "9cc14f19bffd6efc733f6b1ab43198659c61a7ef";
+          sha256 = "1dxf3kgcbysb150j0jpsbs94vb8qy34pmdpd5ds2wgsjpvzxqy28";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/9ad60399420764d4ef5d6acddae9241205937e78/recipes/org-pretty-tags";
@@ -73890,12 +75396,12 @@
       melpaBuild {
         pname = "org-re-reveal";
         ename = "org-re-reveal";
-        version = "20190405.959";
+        version = "20190518.0";
         src = fetchFromGitLab {
           owner = "oer";
           repo = "org-re-reveal";
-          rev = "871b37110dfc806b9183ec9c9550942bba190d0f";
-          sha256 = "1f1n2lbql1ik69b4bqwm0y9hpgf4glbk6k7jcd0xd62fq8x1yigc";
+          rev = "9d4a1bee112db8007c0e0a1fcb6be725f787a79a";
+          sha256 = "1pq3ynp441j1vhac0cz98r2riqw2187vdwc33hz92924kly66m9h";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/c3e6c90a6b9004fbf0fbc08556f8effbcde8b468/recipes/org-re-reveal";
@@ -73936,42 +75442,6 @@
           license = lib.licenses.free;
         };
       }) {};
-    org-readme = callPackage ({ cl-lib ? null
-                              , fetchFromGitHub
-                              , fetchurl
-                              , header2
-                              , http-post-simple
-                              , lib
-                              , lib-requires
-                              , melpaBuild
-                              , yaoddmuse }:
-      melpaBuild {
-        pname = "org-readme";
-        ename = "org-readme";
-        version = "20151204.417";
-        src = fetchFromGitHub {
-          owner = "mattfidler";
-          repo = "org-readme";
-          rev = "4cb9f768d282a2835b4510b6504ff9ede487007d";
-          sha256 = "1q3s12s0ll7jhrnd3adkaxv7ff69ppprv0pyl5f6gy8y51y63k8d";
-        };
-        recipe = fetchurl {
-          url = "https://raw.githubusercontent.com/milkypostman/melpa/317318e6071b174e0ec6302ea4f526976d837db4/recipes/org-readme";
-          sha256 = "1qqbsgspd006gy0kc614w7bg6na0ygmflvqkmw47899pbgj81hxh";
-          name = "recipe";
-        };
-        packageRequires = [
-          cl-lib
-          header2
-          http-post-simple
-          lib-requires
-          yaoddmuse
-        ];
-        meta = {
-          homepage = "https://melpa.org/#/org-readme";
-          license = lib.licenses.free;
-        };
-      }) {};
     org-recent-headings = callPackage ({ dash
                                        , emacs
                                        , fetchFromGitHub
@@ -73983,12 +75453,12 @@
       melpaBuild {
         pname = "org-recent-headings";
         ename = "org-recent-headings";
-        version = "20170907.2129";
+        version = "20190115.740";
         src = fetchFromGitHub {
           owner = "alphapapa";
           repo = "org-recent-headings";
-          rev = "a09c2670c400c7a4fbbf0ac05d2d9226aa10e8f4";
-          sha256 = "1m0v94zaz30c5p4k1s213dpg0kjs6nd92bph2zlbm37wq8znizmn";
+          rev = "01633b51ac3958b41cc6c79e6d3714047a91c1e9";
+          sha256 = "0gsrzmg3mssh9s28yjm9m866fnhm1pcligssz1q6brga6dm6f2yy";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/668b79c179cbdb77c4049e7c620433255f63d808/recipes/org-recent-headings";
@@ -74071,12 +75541,12 @@
       melpaBuild {
         pname = "org-ref";
         ename = "org-ref";
-        version = "20190318.858";
+        version = "20190604.848";
         src = fetchFromGitHub {
           owner = "jkitchin";
           repo = "org-ref";
-          rev = "e73bcc5bc07555f5eed4b63d14e4f209bb877c20";
-          sha256 = "17ijwzmzclp0gfscy42ir2j997l34smf868j1f6kr00snyagzjxk";
+          rev = "e95f3434a5c5a298321d2c6898a72337a8079781";
+          sha256 = "1l5zvys4i91jl5z46b11j3xc9015d1cj57ilzxa693pbckln173f";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/550e4dcef2f74fbd96474561c1cb6c4fd80091fe/recipes/org-ref";
@@ -74135,12 +75605,12 @@
       melpaBuild {
         pname = "org-reverse-datetree";
         ename = "org-reverse-datetree";
-        version = "20190404.2002";
+        version = "20190527.740";
         src = fetchFromGitHub {
           owner = "akirak";
           repo = "org-reverse-datetree";
-          rev = "99e7ae3d0860dfe0f4d647ceb045f8b00bf1fe77";
-          sha256 = "1ji8c2480ib48n1lq4ypgq524slgzfszpxwsv1q2wyqnjzbc2csv";
+          rev = "4ad43bb2895c2ec99e6b2338aceb4c18387f03b4";
+          sha256 = "0ga0bggn1552qnj7vrhxr6q6lma725cbb4mh9rn1nj2xn0yn2qal";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/a08612af18bb620955f7b5450eba3f44cdb60673/recipes/org-reverse-datetree";
@@ -74292,12 +75762,12 @@
       melpaBuild {
         pname = "org-sql";
         ename = "org-sql";
-        version = "20190402.2035";
+        version = "20190529.1959";
         src = fetchFromGitHub {
           owner = "ndwarshuis";
           repo = "org-sql";
-          rev = "3793b270d5cd5ec047d7a32f2b34033592ffddf9";
-          sha256 = "0hlp4qdpdh5a1jnj8mas8vnmfd5j7g6vkyczblgi2f5vvfvls0v6";
+          rev = "1fc730deb82471b4235f931e808d8610a18be2dd";
+          sha256 = "1nwlxh6c8gds2alclmlbsx834qmw4chgjlwqmmrwxaxpwapr0s8a";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/012573a35a302e9bb6f127cf28ac04f93796400e/recipes/org-sql";
@@ -74320,12 +75790,12 @@
       melpaBuild {
         pname = "org-starter";
         ename = "org-starter";
-        version = "20190406.314";
+        version = "20190604.507";
         src = fetchFromGitHub {
           owner = "akirak";
           repo = "org-starter";
-          rev = "4fa28564cab2acfde56ca815882caa9e715c848a";
-          sha256 = "1vjv2y3g02v5sg88z0kqig3jn0ryvck9s2syzdjpfsxp2jwbsw7a";
+          rev = "726e402fcf3357ee6ae077dc5507c7b71a872f24";
+          sha256 = "0s8nv6qjd9vmxp8qsvsl3bsd2ppjs9mg8acqnv27zra1algzfg0n";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/7bdd9c835184ef1a6fabfaf7adb56a51514b75ea/recipes/org-starter";
@@ -74346,12 +75816,12 @@
       melpaBuild {
         pname = "org-static-blog";
         ename = "org-static-blog";
-        version = "20190403.526";
+        version = "20190527.2157";
         src = fetchFromGitHub {
           owner = "bastibe";
           repo = "org-static-blog";
-          rev = "0269bbaa6de78a3fce8d926f54bb6e7b975f9c3a";
-          sha256 = "1f1v73x58fd80hwm0pfmjp4fijcx2y6zvcpas1ys3sjl2230z8s5";
+          rev = "53d53b6d02c2369654196c230056630cb21bd8d8";
+          sha256 = "06zdyinl00xy59khab0r7454bmlchyc755k953lxv1sfhqmnb2r8";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/e0768d41a3de625c04ac8644ef2e05f17ee99908/recipes/org-static-blog";
@@ -74782,12 +76252,12 @@
       melpaBuild {
         pname = "org-variable-pitch";
         ename = "org-variable-pitch";
-        version = "20190128.1251";
+        version = "20190409.1115";
         src = fetchFromGitHub {
           owner = "cadadr";
           repo = "elisp";
-          rev = "05bd1d5db68df144bc7552a460371d94a2cb5b3c";
-          sha256 = "0v3swpbhi27nlwcav3iwanckqzirjvz6gl49if8kskmp8pdvy5fs";
+          rev = "a2bf11f6dd8c990c50929759c7b6ccdb4af78cd4";
+          sha256 = "1qqr2vd4yz413cvqfb4sk6rv8990nhcz5cr59va8zcz5d7gdzv2w";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/9632b7e98772b584d6420f8d0f9652d67118e05e/recipes/org-variable-pitch";
@@ -75036,12 +76506,12 @@
       melpaBuild {
         pname = "org2issue";
         ename = "org2issue";
-        version = "20160426.1818";
+        version = "20190531.241";
         src = fetchFromGitHub {
           owner = "lujun9972";
           repo = "org2issue";
-          rev = "0f7f13463e389f2d8d7d830a928042d0cf1c71eb";
-          sha256 = "1lvwkvzqgy9nlz7zmqfl9j8cairjfv3vknpzcqp6rzp6hkq04zk5";
+          rev = "910b98c858762fd14b11d261626c5e979dde0833";
+          sha256 = "0xgrrbkfqkhj15n7mbmh61g8i535ykhxh5y71054p3kikgnrh290";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/ad1759854c3bd302aa353dea92cf462e981aff2f/recipes/org2issue";
@@ -75161,16 +76631,16 @@
       melpaBuild {
         pname = "organize-imports-java";
         ename = "organize-imports-java";
-        version = "20190304.1047";
+        version = "20190516.2126";
         src = fetchFromGitHub {
-          owner = "jcs090218";
+          owner = "elpa-host";
           repo = "organize-imports-java";
-          rev = "e201750cee13876dbea2fba8508ade1b9f76b29a";
-          sha256 = "0lnsxa3aiyaww62z4y07ciwak2gxv881qraz6sl5csfjdmbycii1";
+          rev = "92989a7bf02340f8c65e1e69263c9c8ffc5afbeb";
+          sha256 = "1pr4zbv2k0rjljppv0kiq37h0s62pzyvqypxagmjdfkhkn7jssvr";
         };
         recipe = fetchurl {
-          url = "https://raw.githubusercontent.com/milkypostman/melpa/ad0242f941ff44b4897c94d336bc0af498582dd7/recipes/organize-imports-java";
-          sha256 = "1k8s7pm268w42fm0lqlqg77mib8mbccw11ppf99r574510a1bni3";
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/ec27ae185c0308c445e461dc84f398483ca08c5a/recipes/organize-imports-java";
+          sha256 = "1n91qd9il2sq5wkcc2ag8mvgr1jkgwygrw9kpq7j16qch420i3fj";
           name = "recipe";
         };
         packageRequires = [ cl-lib emacs f s ];
@@ -75217,12 +76687,12 @@
       melpaBuild {
         pname = "orgit";
         ename = "orgit";
-        version = "20190304.1007";
+        version = "20190417.1024";
         src = fetchFromGitHub {
           owner = "magit";
           repo = "orgit";
-          rev = "2456436a7e64d26bcf455b3890a586acaa3e7f93";
-          sha256 = "1i52dq2ynddb1irgigr5mdwfbfd3bvm1f29jnzd7nlc0nk186nvh";
+          rev = "a2d39370409b70dfe543329befbc876dd24832bd";
+          sha256 = "0lxp74ncl75czmgy09lirng96ai1ykpw22q61wc655nsr5qqxrba";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/73b5f7c44c90540e4cbdc003d9881f0ac22cc7bc/recipes/orgit";
@@ -75993,6 +77463,33 @@
           license = lib.licenses.free;
         };
       }) {};
+    ovpn-mode = callPackage ({ cl-lib ? null
+                             , emacs
+                             , fetchFromGitHub
+                             , fetchurl
+                             , lib
+                             , melpaBuild }:
+      melpaBuild {
+        pname = "ovpn-mode";
+        ename = "ovpn-mode";
+        version = "20190421.2048";
+        src = fetchFromGitHub {
+          owner = "anticomputer";
+          repo = "ovpn-mode";
+          rev = "8d26902ea61c59e716147a7113493f110abdf635";
+          sha256 = "04935x2acqh75snfcr0gz3k654qw619x7i89gqzs22liabll81s7";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/16430ce0597c18925d7fdf83acfca996e8ad6457/recipes/ovpn-mode";
+          sha256 = "1p0gk3yiq7srpjcqhy0h2402m9ijb3nl9yz2lhnxvc41n9fj65gd";
+          name = "recipe";
+        };
+        packageRequires = [ cl-lib emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/ovpn-mode";
+          license = lib.licenses.free;
+        };
+      }) {};
     owdriver = callPackage ({ fetchFromGitHub
                             , fetchurl
                             , lib
@@ -76187,12 +77684,12 @@
       melpaBuild {
         pname = "ox-hugo";
         ename = "ox-hugo";
-        version = "20190317.2148";
+        version = "20190602.1941";
         src = fetchFromGitHub {
           owner = "kaushalmodi";
           repo = "ox-hugo";
-          rev = "86a6196a431df4a9f81dbd00657e20a03c622c03";
-          sha256 = "098gwyrzkr8fj54jfdirc1m9rbcr2rsmi1klm0fv6hzfh8di1j93";
+          rev = "5be9bae6fe0d6aa7cd6c8e158c34e4a90d6e6e36";
+          sha256 = "155a6wady9gq36hm62ximj2fw1bx7m8k68aim1w9kbf7da80qwaa";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/1e1240bb7b5bb8773f804b987901566a20e3e8a9/recipes/ox-hugo";
@@ -76510,16 +78007,16 @@
       melpaBuild {
         pname = "ox-reveal";
         ename = "ox-reveal";
-        version = "20161027.226";
+        version = "20180721.2003";
         src = fetchFromGitHub {
           owner = "yjwen";
           repo = "org-reveal";
-          rev = "d7ffc3fd1b095ed81e0af005ecbb0b42427d13b0";
-          sha256 = "0y8cnpm7hw8s3d09j8imdpaddqq914nfy3skjm7i10g9xacrp294";
+          rev = "1cdd088ec5fab631c564dca7f9f74fd3e9b7d4d4";
+          sha256 = "1vjxjadq2i74p96y9jxnqj1yb86fsgxzmn7bjgnb88ay6nvc1l72";
         };
         recipe = fetchurl {
-          url = "https://raw.githubusercontent.com/milkypostman/melpa/8bb4024eef5dc4cc3674bbbed9d92f074d533f35/recipes/ox-reveal";
-          sha256 = "092swxkkisvj2y18ynal8dn7wcfi7h4y6n0dlzqq28bfflarbwik";
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/8c2f267bb13a2fe5e1af49fd70d831a07d83b7d5/recipes/ox-reveal";
+          sha256 = "1lsq9xx95nhz1914wx7781fajfs84m27iwv980hqq29lyn2lzbl6";
           name = "recipe";
         };
         packageRequires = [ org ];
@@ -76537,12 +78034,12 @@
       melpaBuild {
         pname = "ox-rfc";
         ename = "ox-rfc";
-        version = "20190310.2321";
+        version = "20190429.433";
         src = fetchFromGitHub {
           owner = "choppsv1";
           repo = "org-rfc-export";
-          rev = "b0345990036a2322609a6fa360deba079d7001fe";
-          sha256 = "05962hwww6wkbd9p4svnc5ynbsgnnfryf900nr65qap41bzxfa3y";
+          rev = "4cac33c387bc10e32f18940298aa5095d060ed3e";
+          sha256 = "0y442swdsh8fl3471bz9276r2srv6dp7j12y09s82xx5nm668nmb";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/d3f49159d6a379bf435e2af8920176fd84693a60/recipes/ox-rfc";
@@ -76829,12 +78326,12 @@
       melpaBuild {
         pname = "ox-wk";
         ename = "ox-wk";
-        version = "20181111.134";
+        version = "20190526.324";
         src = fetchFromGitHub {
           owner = "w-vi";
           repo = "ox-wk.el";
-          rev = "9fc37e7e2f789b0ba07cb117ea1e1dcd14a2fd83";
-          sha256 = "00wsx21nmnvci2wfvxaci1kdxplavi2a4dw8ahvl7ncr3b60219f";
+          rev = "3da2213be1874d9d3e8a9337b09003d9c102b943";
+          sha256 = "0aw6ykcgyn6p7hhggyd7jfyx9b25pr0vgnlfvcwhjc3w0lm94yi1";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/0947993df2d9bee493c2c25760f1ac5bcc1136ac/recipes/ox-wk";
@@ -77011,12 +78508,12 @@
       melpaBuild {
         pname = "package-lint";
         ename = "package-lint";
-        version = "20190307.1612";
+        version = "20190519.352";
         src = fetchFromGitHub {
           owner = "purcell";
           repo = "package-lint";
-          rev = "e494a1a9027e73fa07fc42236b953792ce0a32bf";
-          sha256 = "0vwr1v491a0hp6dx5ipsf5zd3zmi7igd1j59wzl6njmq9miarzy1";
+          rev = "152492f8325451f002c5090b837f7abcf5861e8b";
+          sha256 = "02lmc1np5vs4rdsazbazxry2ighhww7w5r0k60jxbwd2yar6hibp";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/dbfb0250a58b2e31c32ff1496ed66a3c5439bd67/recipes/package-lint";
@@ -77250,12 +78747,12 @@
       melpaBuild {
         pname = "page-break-lines";
         ename = "page-break-lines";
-        version = "20181221.1508";
+        version = "20190519.1538";
         src = fetchFromGitHub {
           owner = "purcell";
           repo = "page-break-lines";
-          rev = "87e801efb816b24e83ebf84c052001e178e180bc";
-          sha256 = "0y2ag7gfspcndjmap87n8mxn5kglb80fzpdmramzjjsrcx7dwdix";
+          rev = "6f19d894bda6a981c10a58df5e23419f4d2ba353";
+          sha256 = "0b9jlqf5hk5m5zywwfcgxjb88aqhij73fxwkp16psfm4bv0zy78p";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/855ea20024b606314f8590129259747cac0bcc97/recipes/page-break-lines";
@@ -77410,12 +78907,12 @@
       melpaBuild {
         pname = "panda";
         ename = "panda";
-        version = "20190401.2306";
+        version = "20190604.1507";
         src = fetchFromGitHub {
           owner = "sebasmonia";
           repo = "panda";
-          rev = "a7f2045cc568a5ec8b97734abdbb8618990748ca";
-          sha256 = "0a6ravwfjaf70mkkpd174y6w1hp2q18wjl5mmpa9gzyfa0c27v1q";
+          rev = "85a8552e1131442afdf6354e67d79bf5bdb3a469";
+          sha256 = "1yxdij2iaxzwbvrj7x0kxyxh3md99d8mb5mb9w7rxk7bfsx4cnn1";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/69800de45dda180450ed9d47a24181b659d9d1ae/recipes/panda";
@@ -77514,12 +79011,12 @@
       melpaBuild {
         pname = "pangu-spacing";
         ename = "pangu-spacing";
-        version = "20170317.157";
+        version = "20190421.2214";
         src = fetchFromGitHub {
           owner = "coldnew";
           repo = "pangu-spacing";
-          rev = "a4463dbb74abdeddb6c1c132a1f8fcf67ed87498";
-          sha256 = "143ywxgaf5y52ynd4wcqp40c5pgy61ng431y77l46iix10vasslq";
+          rev = "3a741c1b669c7194fb766b784c10d52a8de9b87f";
+          sha256 = "12980pwsk4pvvya2x9nbwzkyxy75qfqzs0jxl4jdblgrhh104bs0";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/c0b00eda1d20ff2cbffe3ac606e5fd60d915a5d6/recipes/pangu-spacing";
@@ -77599,12 +79096,12 @@
       melpaBuild {
         pname = "paradox";
         ename = "paradox";
-        version = "20190406.1609";
+        version = "20190429.457";
         src = fetchFromGitHub {
           owner = "Malabarba";
           repo = "paradox";
-          rev = "7ccf2403b5d056bd6cbf75c110420e3f5f0e8c0b";
-          sha256 = "1vq1qj8gif2215z4zqxlkqqn9qcb1v5rpzphhrcn6lwvl20qfja0";
+          rev = "906cf2a944c3ef0cd7bf08dc76ec5049e461f5d6";
+          sha256 = "0rx9xys7xk769p1sn1h37lyn09jflgffnh9p7n9flky17vdr70mk";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/1e6aed365c42987d64d0cd9a8a6178339b1b39e8/recipes/paradox";
@@ -77614,6 +79111,32 @@
         packageRequires = [ emacs hydra let-alist seq spinner ];
         meta = {
           homepage = "https://melpa.org/#/paradox";
+          license = lib.licenses.free;
+        };
+      }) {};
+    parchment-theme = callPackage ({ emacs
+                                   , fetchFromGitHub
+                                   , fetchurl
+                                   , lib
+                                   , melpaBuild }:
+      melpaBuild {
+        pname = "parchment-theme";
+        ename = "parchment-theme";
+        version = "20190603.1212";
+        src = fetchFromGitHub {
+          owner = "ajgrf";
+          repo = "parchment";
+          rev = "d3cbff72e39d0351e6f701b1b5cae7e79da853a5";
+          sha256 = "1z5iqc10p24qglrzqy1qmsrnbbzd4zdz64jr1vk5zin9248ql1ry";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/f2302f512053b22e5abbd6a654cf94e4d5c7f5ca/recipes/parchment-theme";
+          sha256 = "1dkl1f0zmnkw8xd89m5kd42rk4pg6a6wnm52g4p1b4yqqq27h6zm";
+          name = "recipe";
+        };
+        packageRequires = [ emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/parchment-theme";
           license = lib.licenses.free;
         };
       }) {};
@@ -77909,12 +79432,12 @@
       melpaBuild {
         pname = "parseclj";
         ename = "parseclj";
-        version = "20190327.151";
+        version = "20190531.11";
         src = fetchFromGitHub {
           owner = "clojure-emacs";
           repo = "parseclj";
-          rev = "dec638c5ca02deac7b83718828279c5d0b49725f";
-          sha256 = "15ylphnmk4dyrympi143g08jan8na31ncdzsifjhh68kisw7xzl4";
+          rev = "b34d3e13a249d4b92f1a008cdc1df20a92f866c5";
+          sha256 = "1bnlqkmpqpnmmsyhx49mryhkrkaq6v68x7a4kg2pn19ycf9xz6ds";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/e2a977779a7ee49f57b849b14e581210a7f47d61/recipes/parseclj";
@@ -78124,12 +79647,12 @@
       melpaBuild {
         pname = "password-store";
         ename = "password-store";
-        version = "20190405.1930";
+        version = "20190425.1942";
         src = fetchFromGitHub {
           owner = "zx2c4";
           repo = "password-store";
-          rev = "5c9f614cc43c963a49b695abef8cb9be3f146e85";
-          sha256 = "00sllhdr9xcb30x93aqh0j8pp7gqcn57yawkkx7jb8bbdmqkimcg";
+          rev = "0ee5ab3c5267faeafe6f95271ad7d5c59e15c90f";
+          sha256 = "1hs714w1sscxg6l6rrm0syjxb7bmcbij2p16j08hhcxvk4vy6rhk";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/207f8ec84572176749d328cb2bbc4e87c36f202c/recipes/password-store";
@@ -78749,12 +80272,12 @@
       melpaBuild {
         pname = "pdf-tools";
         ename = "pdf-tools";
-        version = "20190308.2344";
+        version = "20190413.1318";
         src = fetchFromGitHub {
           owner = "politza";
           repo = "pdf-tools";
-          rev = "9a63f3909e5a331b6974deb03abd2c4bad42c2d9";
-          sha256 = "11i4kbwclwyvznyd9q69fq36fjasvs72ziz0555hl3fjbbq0n71q";
+          rev = "d780b82a5ea5eb64140a3a68fa278f877771a1fc";
+          sha256 = "1kv8lvwwjkgglb6qx1xvxq5xk95wl44x3sw84jpqjya3p0xx75yc";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/8e3d53913f4e8a618e125fa9c1efb3787fbf002d/recipes/pdf-tools";
@@ -78764,6 +80287,33 @@
         packageRequires = [ emacs let-alist tablist ];
         meta = {
           homepage = "https://melpa.org/#/pdf-tools";
+          license = lib.licenses.free;
+        };
+      }) {};
+    pdf-view-restore = callPackage ({ emacs
+                                    , fetchFromGitHub
+                                    , fetchurl
+                                    , lib
+                                    , melpaBuild
+                                    , pdf-tools }:
+      melpaBuild {
+        pname = "pdf-view-restore";
+        ename = "pdf-view-restore";
+        version = "20190423.925";
+        src = fetchFromGitHub {
+          owner = "007kevin";
+          repo = "pdf-view-restore";
+          rev = "12d9734d2133dead548497193016c86ab28e9477";
+          sha256 = "1z5483jclfn1xrcdrvrw2c94fpnb1skv6c2ppi3w5nj4myny6nsv";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/66f0d3e9c7eea64f23191a3f7ac05158e3ae68bc/recipes/pdf-view-restore";
+          sha256 = "1n3l7iyv5w937n0ihng8mzkaz09ngwclg5fv2s576d36b6jwm2k8";
+          name = "recipe";
+        };
+        packageRequires = [ emacs pdf-tools ];
+        meta = {
+          homepage = "https://melpa.org/#/pdf-view-restore";
           license = lib.licenses.free;
         };
       }) {};
@@ -78920,6 +80470,33 @@
           license = lib.licenses.free;
         };
       }) {};
+    pepita = callPackage ({ csv
+                          , emacs
+                          , fetchFromGitHub
+                          , fetchurl
+                          , lib
+                          , melpaBuild }:
+      melpaBuild {
+        pname = "pepita";
+        ename = "pepita";
+        version = "20190604.1025";
+        src = fetchFromGitHub {
+          owner = "sebasmonia";
+          repo = "pepita";
+          rev = "3378b4557a3b359fb1cc7eeff97cf94f352ae1cf";
+          sha256 = "1m8n491hdzz4y0b5iv8n374gn0i9x6jsix5il4962q8bajjl3slv";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/e9a393b11eaa29dbd0bf966fa0ab290b08ac7f39/recipes/pepita";
+          sha256 = "0xyy137hl8g74grhj8ipij4c80xrga1afjvzz5hf8hpx4zqbljpx";
+          name = "recipe";
+        };
+        packageRequires = [ csv emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/pepita";
+          license = lib.licenses.free;
+        };
+      }) {};
     per-buffer-theme = callPackage ({ cl-lib ? null
                                     , fetchhg
                                     , fetchurl
@@ -78942,6 +80519,33 @@
         packageRequires = [ cl-lib ];
         meta = {
           homepage = "https://melpa.org/#/per-buffer-theme";
+          license = lib.licenses.free;
+        };
+      }) {};
+    perfect-margin = callPackage ({ cl-lib ? null
+                                  , emacs
+                                  , fetchFromGitHub
+                                  , fetchurl
+                                  , lib
+                                  , melpaBuild }:
+      melpaBuild {
+        pname = "perfect-margin";
+        ename = "perfect-margin";
+        version = "20190425.1945";
+        src = fetchFromGitHub {
+          owner = "mpwang";
+          repo = "perfect-margin";
+          rev = "a64336810929ecf801a4b65bb722e401e2cccf09";
+          sha256 = "13bl84g66hd1x6d3dhbzl4jd6hk1srxmzm4z34w75q00ap7qhyzb";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/8b8cd6a81d46da6beff2754f69b1d74ff9cc1d49/recipes/perfect-margin";
+          sha256 = "0bn9bjz1bbl07z3wzhjplp0n5zla3yqc8phr3maap6mch3q0jc1y";
+          name = "recipe";
+        };
+        packageRequires = [ cl-lib emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/perfect-margin";
           license = lib.licenses.free;
         };
       }) {};
@@ -79110,12 +80714,12 @@
       melpaBuild {
         pname = "persp-mode";
         ename = "persp-mode";
-        version = "20180930.1020";
+        version = "20190511.702";
         src = fetchFromGitHub {
           owner = "Bad-ptr";
           repo = "persp-mode.el";
-          rev = "689f63e7370cd9424d84b9f7b2eb3d1955443313";
-          sha256 = "141yakk7xfs0b58far1zqmwimim139bbzk0ymyzgghf5vyb5lxin";
+          rev = "e330e6240bbb82589077f30472b05b95d1ff430d";
+          sha256 = "0gy0h9mrgig0d2gjs2z949ld1ccgfhmp0dfd8g33g2kxgzp7wnv2";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/caad63d14f770f07d09b6174b7b40c5ab06a1083/recipes/persp-mode";
@@ -79245,12 +80849,12 @@
       melpaBuild {
         pname = "pfuture";
         ename = "pfuture";
-        version = "20190322.52";
+        version = "20190505.306";
         src = fetchFromGitHub {
           owner = "Alexander-Miller";
           repo = "pfuture";
-          rev = "766cfb7d2df8ebc6144fb644d4d858f66657f60d";
-          sha256 = "1zjkpanfxhdfq75dy5x2m541qxpcnh67d7aiijdgkb0g5v3yb61d";
+          rev = "263227534e8bb98aedce18698c34db9fd4d6500b";
+          sha256 = "13r1f741rk5k35s413iyh1kng20zmp29qr4bzlxg8wjl7d8q6da2";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/5fb70c9f56a58b5c7a2e8b69b191aa2fc7c9bcc8/recipes/pfuture";
@@ -79379,12 +80983,12 @@
       melpaBuild {
         pname = "phan";
         ename = "phan";
-        version = "20180527.2039";
+        version = "20190520.1903";
         src = fetchFromGitHub {
           owner = "emacs-php";
           repo = "phan.el";
-          rev = "6b077b3421a0b2c0b98a6906b8ab0d14d9d7bf50";
-          sha256 = "1af4pam149dgxqzwqkjklxxqq2n8fg3l1b9w6bmaw24lx1pdxcyv";
+          rev = "82c2d962cd5cab647e8f2f5636bc83511ea40cb4";
+          sha256 = "1bypr6d85xr623bqq9j4hl2q4jiw8hyjhx1mp7q4jcm7pibkbjci";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/eb13cb0dba1696cc51132cd1ff723fa17f892a7c/recipes/phan";
@@ -79767,12 +81371,12 @@
       melpaBuild {
         pname = "php-mode";
         ename = "php-mode";
-        version = "20190401.1042";
+        version = "20190530.1210";
         src = fetchFromGitHub {
           owner = "emacs-php";
           repo = "php-mode";
-          rev = "bcde734c37ca36e6c2a925038760247b09ca8825";
-          sha256 = "0shrssfjbqykpyz8kmchizgcl2m29bxp1n1331csi0lnqkb9v540";
+          rev = "c53e0c1ec154fcfe6e5db56d1513d503a62e0355";
+          sha256 = "1gg156pj51wp61y42844667xy75ds3wh6qjasj55b9wci5l1hv04";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/2e41dc09413eaa93704e7d9f55bd2bd01f658806/recipes/php-mode";
@@ -79879,12 +81483,12 @@
       melpaBuild {
         pname = "phpactor";
         ename = "phpactor";
-        version = "20190402.1916";
+        version = "20190531.800";
         src = fetchFromGitHub {
           owner = "emacs-php";
           repo = "phpactor.el";
-          rev = "5dc331636786bdcee9ce2868d4d313c40aca1303";
-          sha256 = "0qwklrsd8hxjvcddjj4ks3p24nyc3rcsxs9hyn3jphxww2igjbiv";
+          rev = "f5df770f70a509f1ec2861512c38845ec1490277";
+          sha256 = "0y1f8c6wnqci9vi85q4c7nzkmmfsd46fbwq7dl88ymw3fz03pnzj";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/d67b98ecd541c227c011615f67d7a0890f5e1af3/recipes/phpactor";
@@ -79939,13 +81543,41 @@
           sha256 = "0wb9pshgcrq2w9d9fpkywz299ihcb9fffh3fdk8rm1r8irylrjkh";
         };
         recipe = fetchurl {
-          url = "https://raw.githubusercontent.com/milkypostman/melpa/5a2b6cc39957e6d7185bd2bdfa3755e5b1f474a6/recipes/phpstan";
-          sha256 = "0j3xb3h6fqgk0nv5mlfz7lgfkcy0z04an9qy8nq5y473hdj87qzm";
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/43808f57146a395b92ed498803fa948a33e5f3c2/recipes/phpstan";
+          sha256 = "1nx9d4mhxhvbgrxawkpkw03b75bg1xpli1x83g2bhs8ar8lypjik";
           name = "recipe";
         };
         packageRequires = [ emacs ];
         meta = {
           homepage = "https://melpa.org/#/phpstan";
+          license = lib.licenses.free;
+        };
+      }) {};
+    phpt-mode = callPackage ({ emacs
+                             , fetchFromGitHub
+                             , fetchurl
+                             , lib
+                             , melpaBuild
+                             , php-mode
+                             , polymode }:
+      melpaBuild {
+        pname = "phpt-mode";
+        ename = "phpt-mode";
+        version = "20190512.1109";
+        src = fetchFromGitHub {
+          owner = "emacs-php";
+          repo = "phpt-mode";
+          rev = "deb386f1a81003074c476f15e1975d445ff6df01";
+          sha256 = "0wv1q44f5hmpsrjvjb5y8c1gnjkazdghmgbzw6l30i3j3z36fy60";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/59a0e7aabf45c98b1ecf9db49f6420a6e051733b/recipes/phpt-mode";
+          sha256 = "1isq3l6qhya5vafmcqbda7r0irdmgvmlmdg98n7h8yck5imi78yf";
+          name = "recipe";
+        };
+        packageRequires = [ emacs php-mode polymode ];
+        meta = {
+          homepage = "https://melpa.org/#/phpt-mode";
           license = lib.licenses.free;
         };
       }) {};
@@ -80376,12 +82008,12 @@
       melpaBuild {
         pname = "pipenv";
         ename = "pipenv";
-        version = "20190307.355";
+        version = "20190522.103";
         src = fetchFromGitHub {
           owner = "pwalsh";
           repo = "pipenv.el";
-          rev = "189cf5a4d425b6bdcd26742a460cf12cc540f524";
-          sha256 = "0dcd7gmjs5s17h55nnpyppxg3zf96p3w8bsb9sk2wy1jwxn566cm";
+          rev = "03edaaa44a5a4212d2e5a14e3ae6303189d76703";
+          sha256 = "04y6p8gd20xhn7qkz2gp94yxizwl67yhi7qs0x6c8nrxpqd1y5y9";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/d46738976f5dfaf899ee778b1ba6dcee455fd271/recipes/pipenv";
@@ -80628,7 +82260,8 @@
           license = lib.licenses.free;
         };
       }) {};
-    plantuml-mode = callPackage ({ emacs
+    plantuml-mode = callPackage ({ dash
+                                 , emacs
                                  , fetchFromGitHub
                                  , fetchurl
                                  , lib
@@ -80636,19 +82269,19 @@
       melpaBuild {
         pname = "plantuml-mode";
         ename = "plantuml-mode";
-        version = "20190316.458";
+        version = "20190531.153";
         src = fetchFromGitHub {
           owner = "skuro";
           repo = "plantuml-mode";
-          rev = "2b84a2df523904c180a3556c851f59beb0e070d7";
-          sha256 = "0l4nxda55ipbrzy0nj59d1vf97m2h9ydviq9r7hiw4mjfq31lzsv";
+          rev = "27d48942a6bde22386694d87ec1b263a9f210d3a";
+          sha256 = "1nv1bjqdcqhpx37l3ir28n7iqn97papxr9719l849cnxq81g1v2w";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/38e74bb9923044323f34473a5b13867fe39bed25/recipes/plantuml-mode";
           sha256 = "03srbg34512vxcqn95q4r7h2aqbqq0sd5c9ffnbx2a75vsblqc6h";
           name = "recipe";
         };
-        packageRequires = [ emacs ];
+        packageRequires = [ dash emacs ];
         meta = {
           homepage = "https://melpa.org/#/plantuml-mode";
           license = lib.licenses.free;
@@ -80967,22 +82600,23 @@
           license = lib.licenses.free;
         };
       }) {};
-    po-mode = callPackage ({ fetchgit
+    po-mode = callPackage ({ fetchFromGitHub
                            , fetchurl
                            , lib
                            , melpaBuild }:
       melpaBuild {
         pname = "po-mode";
         ename = "po-mode";
-        version = "20180505.415";
-        src = fetchgit {
-          url = "https://git.savannah.gnu.org/git/gettext.git";
-          rev = "a57ffdb2f17d040a737e84114544fcd748fa87fa";
-          sha256 = "19qg3l6w2lapjv73yvjiy5mj6j8kv7ch1gjpx2b86y2y5mqrqii7";
+        version = "20190511.842";
+        src = fetchFromGitHub {
+          owner = "emacsmirror";
+          repo = "po-mode";
+          rev = "1916142f6a817c733d5ec37e3b4fbae3da67e499";
+          sha256 = "0nvpr5ry86by1dm7mp2w5p534qg4c9dpdich3x13gbbp9vazc7h6";
         };
         recipe = fetchurl {
-          url = "https://raw.githubusercontent.com/milkypostman/melpa/caaa21f235c4864f6008fb454d0a970a2fd22a86/recipes/po-mode";
-          sha256 = "0km19n87iqd6m6n23h46b6225zyvava9jbx6b8frna3sjwb4ls7w";
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/38e855cde9264bff67016d23e7e5e00f113c55bf/recipes/po-mode";
+          sha256 = "1w06i709bb04pziygdn7y47gcci7gybg0p7ncdsm07d0w7q14v2z";
           name = "recipe";
         };
         packageRequires = [];
@@ -81142,6 +82776,32 @@
         packageRequires = [ cl-lib ];
         meta = {
           homepage = "https://melpa.org/#/podcaster";
+          license = lib.licenses.free;
+        };
+      }) {};
+    poe-lootfilter-mode = callPackage ({ emacs
+                                       , fetchFromGitHub
+                                       , fetchurl
+                                       , lib
+                                       , melpaBuild }:
+      melpaBuild {
+        pname = "poe-lootfilter-mode";
+        ename = "poe-lootfilter-mode";
+        version = "20190330.417";
+        src = fetchFromGitHub {
+          owner = "jdodds";
+          repo = "poe-lootfilter-mode";
+          rev = "5ef06684cb2b17b090ee1f303c2b789fa71bc106";
+          sha256 = "1lxfbsixvr0rjcck4h4v000yb0iscvk9fwyw322y2cv2hvgwvkdw";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/006f39eaf8a87822fe8becab1da2822ff6fc2beb/recipes/poe-lootfilter-mode";
+          sha256 = "0iw3a2lf0mnv3lamphy458nfyjjm1yvln1syfad49av3karca05z";
+          name = "recipe";
+        };
+        packageRequires = [ emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/poe-lootfilter-mode";
           license = lib.licenses.free;
         };
       }) {};
@@ -81310,12 +82970,12 @@
       melpaBuild {
         pname = "poly-R";
         ename = "poly-R";
-        version = "20190323.1424";
+        version = "20190605.1403";
         src = fetchFromGitHub {
           owner = "polymode";
           repo = "poly-R";
-          rev = "3d90219d7e099ba65449681700ffc62cf88d9cc4";
-          sha256 = "1327rqdhc0xaad2k5rjwma6wwky72a8bfqmw1wqy0d4wzbn2wbrf";
+          rev = "0443c89b4d2bc2ed235a0c017109c2dbd342aa02";
+          sha256 = "1v5djxwgqksf84pxfpgbm7qaz3yq5ha7cac0792p62pj1ydzvghi";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/3058351c4500fdcbe7f40b4c96ac8d6de9bbeb1d/recipes/poly-R";
@@ -81373,12 +83033,12 @@
       melpaBuild {
         pname = "poly-erb";
         ename = "poly-erb";
-        version = "20190317.723";
+        version = "20190605.1402";
         src = fetchFromGitHub {
           owner = "polymode";
           repo = "poly-erb";
-          rev = "5339b0ba665cbf62dc09571e9fbc5e824c5bf5e4";
-          sha256 = "13bvgh0y4nlwxyxph7xs1m9akwb9cln2s5bnnn6fhwhgamsbqcvi";
+          rev = "304204f415b9e46ee36b64531b7d170540828335";
+          sha256 = "0v13ssv9fjardg5as832hkhlx7yhjcdkm3bdcdj0qy31cmvk6dzb";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/3058351c4500fdcbe7f40b4c96ac8d6de9bbeb1d/recipes/poly-erb";
@@ -81401,12 +83061,12 @@
       melpaBuild {
         pname = "poly-markdown";
         ename = "poly-markdown";
-        version = "20190317.652";
+        version = "20190605.1402";
         src = fetchFromGitHub {
           owner = "polymode";
           repo = "poly-markdown";
-          rev = "852755d339197ea5b2197b64a97d0b9c03b94e9c";
-          sha256 = "00y510ky587frzpzbyi82rqngi8ifnfzd5r15lh9w34v3dxjif6f";
+          rev = "b0de1a9f3e4d7191b1b23b65ebf03dd0ac007afc";
+          sha256 = "0b6wlmhrpcw9g8rbw7q7k5fr2lgcp1rpy7d9p9f0gzn52yvcr4dr";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/3058351c4500fdcbe7f40b4c96ac8d6de9bbeb1d/recipes/poly-markdown";
@@ -81428,12 +83088,12 @@
       melpaBuild {
         pname = "poly-noweb";
         ename = "poly-noweb";
-        version = "20190317.652";
+        version = "20190605.1402";
         src = fetchFromGitHub {
           owner = "polymode";
           repo = "poly-noweb";
-          rev = "1ce8d4f5c69376255e7be03fd03aa3b3bc00cfb5";
-          sha256 = "00n86lyrgffznspryc5h9bgqz5m0c0zwsxf9mlli62jf6c3wsd1q";
+          rev = "4e65cb22d6bca901021205257f867f868989c665";
+          sha256 = "1pnjg615i5p9h5fppvn36vq2naz4r1mziwqjwwxka6kic5ng81h8";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/3058351c4500fdcbe7f40b4c96ac8d6de9bbeb1d/recipes/poly-noweb";
@@ -81455,12 +83115,12 @@
       melpaBuild {
         pname = "poly-org";
         ename = "poly-org";
-        version = "20190320.1337";
+        version = "20190605.1403";
         src = fetchFromGitHub {
           owner = "polymode";
           repo = "poly-org";
-          rev = "28421de2993de4da1e1db3b34a1215ce3ccc1d8b";
-          sha256 = "14f2752j55gj9is4prcx601km716vsq1fg25157bniiwd42vinqs";
+          rev = "8b0de75b1f9b65c22f7e3fbc205c9408214c8a1f";
+          sha256 = "04x6apjad4kg30456z1j4ipp64yjgkcaim6hqr6bb0rmrianqhck";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/3058351c4500fdcbe7f40b4c96ac8d6de9bbeb1d/recipes/poly-org";
@@ -81482,12 +83142,12 @@
       melpaBuild {
         pname = "poly-rst";
         ename = "poly-rst";
-        version = "20190317.735";
+        version = "20190605.1403";
         src = fetchFromGitHub {
           owner = "polymode";
           repo = "poly-rst";
-          rev = "62a5cb9403f48f5c060244903ba0d14cb6822f6c";
-          sha256 = "1m2w9rlgpvdki083vyl9916fjb7dl7rd418kha3la46wks7z8ca5";
+          rev = "1a7d38e1c1d35cf64e4dad408db486a8e1931e61";
+          sha256 = "1xzbznm43hsvmg2ibqa6a1rymfy85nagjsxadn5mj9r04ivhf2fd";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/d3fb89f58903245a8df75060ddd695a05cedb322/recipes/poly-rst";
@@ -81537,12 +83197,12 @@
       melpaBuild {
         pname = "poly-slim";
         ename = "poly-slim";
-        version = "20190320.1342";
+        version = "20190605.1403";
         src = fetchFromGitHub {
           owner = "polymode";
           repo = "poly-slim";
-          rev = "1b9fe0fc9fb7f65975be22322d17dc49bdac7c4a";
-          sha256 = "1czjanp9h4l7jry2gkb7596zhdmh3m29931npfdk1fb0lafrqhik";
+          rev = "a4fb8166d110b82eb3f1d0b4fc87045c3308bd7d";
+          sha256 = "06kwhmw5r5h4bsaqscr7dl3rfsa6wp642597zcmzdly94h26iwy9";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/3058351c4500fdcbe7f40b4c96ac8d6de9bbeb1d/recipes/poly-slim";
@@ -81563,12 +83223,12 @@
       melpaBuild {
         pname = "polymode";
         ename = "polymode";
-        version = "20190406.303";
+        version = "20190605.1359";
         src = fetchFromGitHub {
           owner = "polymode";
           repo = "polymode";
-          rev = "0327dcac0f25e175e26f3774c24683d6bd6fc7a0";
-          sha256 = "0g0mkvk0ky8akm7bpf78n2zm4a52m89aiq0bfc2y87dgpbnvjyp4";
+          rev = "82a0c3d71cc02e32a347033b3f42afeac4e43f66";
+          sha256 = "04v0gnzfsjb50bgly6kvpryx8cyzwjaq2llw4qv9ijw1l6ixmq3b";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/3058351c4500fdcbe7f40b4c96ac8d6de9bbeb1d/recipes/polymode";
@@ -81590,12 +83250,12 @@
       melpaBuild {
         pname = "pomidor";
         ename = "pomidor";
-        version = "20180614.128";
+        version = "20190523.714";
         src = fetchFromGitHub {
           owner = "TatriX";
           repo = "pomidor";
-          rev = "8859aecdb48b76a36c5e251793da0f108b2dfeb4";
-          sha256 = "07amyi7i6jb8byv4gmyhadiyyqwpd9d64aayr826x7pnzx5gcg5s";
+          rev = "590e64d316d9210bd00cb4eb39d2f07ddc16809a";
+          sha256 = "0001k4p09il5f20s0jgyi96wzslfcgv3y35wfxj771gixlacnrhi";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/4e0d4f313081594df23f357c40feb456847d8bd0/recipes/pomidor";
@@ -82007,12 +83667,12 @@
       melpaBuild {
         pname = "posframe";
         ename = "posframe";
-        version = "20190407.549";
+        version = "20190605.2006";
         src = fetchFromGitHub {
           owner = "tumashu";
           repo = "posframe";
-          rev = "11c2fa2d6e0236f20c83da86c37b005c64b8c5cb";
-          sha256 = "1m1vgv3ps99xdrvya7w7jlfm068ik3wswpl2hnr858vmyjp4ggi6";
+          rev = "e9547ab066da28a89daa3efe3301a36f3faaf6fc";
+          sha256 = "0w2vavml94gyrp10j6i44fgp1a59wnx6zhkp8cyfxyw0vjv44vcz";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/fa3488f2ede1201faf4a147313456ed90271f050/recipes/posframe";
@@ -82138,16 +83798,16 @@
       melpaBuild {
         pname = "powerline-evil";
         ename = "powerline-evil";
-        version = "20151112.710";
+        version = "20190602.2040";
         src = fetchFromGitHub {
-          owner = "raugturi";
+          owner = "johnson-christopher";
           repo = "powerline-evil";
-          rev = "98b3a102b6dba6632aa0755a7257300c9b164309";
-          sha256 = "1c8y4r7zdr6764kzs5bc64idv2pfjvi78lg2f1d2hp1595ia8y5r";
+          rev = "b77e2cf571e9990734f2b30d826f3a362b559fd1";
+          sha256 = "1hs9jvl5lmfwr9k6qcnxjhd61zsmzq53ania1w5616gqa4qnjzhn";
         };
         recipe = fetchurl {
-          url = "https://raw.githubusercontent.com/milkypostman/melpa/a44108579409ab2aab3e75ccabffb207843ec1ee/recipes/powerline-evil";
-          sha256 = "0cdnmq9f06lzkj0hs948a7j5sgg6fl5f36bfnyaxgss23akbfjhr";
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/c1a92c8b5b92269773d314aa6cec4f0057291a68/recipes/powerline-evil";
+          sha256 = "1x5hvnjdrpn3c8z6m7xfk30qd5y58p3jcyqr48qx91d0109gk342";
           name = "recipe";
         };
         packageRequires = [ evil powerline ];
@@ -82164,12 +83824,12 @@
       melpaBuild {
         pname = "powershell";
         ename = "powershell";
-        version = "20190113.45";
+        version = "20190421.1338";
         src = fetchFromGitHub {
           owner = "jschaf";
           repo = "powershell.el";
-          rev = "87cba2c5e0510bda3915b8324ae67ac52adcae31";
-          sha256 = "1dlyl8h539y75av144869ckz7difgmc1y2a2ngym7i6id22j1plp";
+          rev = "87826777bd3ebd53740be99b4546bfc11ccc625d";
+          sha256 = "038pcb7hv05yja9fvrmps6vh096a5rrdmyx9l8nisxqnsqf97ghv";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/7002c50f2734675134791916aa9d8b82b4582fcb/recipes/powershell";
@@ -82296,12 +83956,12 @@
       melpaBuild {
         pname = "prescient";
         ename = "prescient";
-        version = "20190227.1043";
+        version = "20190529.913";
         src = fetchFromGitHub {
           owner = "raxod502";
           repo = "prescient.el";
-          rev = "9d15739133bac00ae222c98211a6735f41d88f86";
-          sha256 = "17ci1kdrw5j0h284i7akmjqnw465fawz5n2bqwqlpvzd6ghc2z8b";
+          rev = "1964f605f1f1e50c64a33aa3910cde7a23b45afc";
+          sha256 = "02q57qvw29ckrc53g5s9jicgxj87my30pk2iv8a865rvwbqqzs45";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/ec02349e31531c347e4a43fbde56ae4386898cc6/recipes/prescient";
@@ -82428,12 +84088,12 @@
       melpaBuild {
         pname = "pretty-hydra";
         ename = "pretty-hydra";
-        version = "20190226.1946";
+        version = "20190530.1353";
         src = fetchFromGitHub {
           owner = "jerrypnz";
           repo = "major-mode-hydra.el";
-          rev = "2142be970874c679300e539a1d9d0f048eb72a7f";
-          sha256 = "00hxv2nlzz4kgyzrldhqfnvnrhdcb82lm90xdbvn059f1v1zihn3";
+          rev = "a93eb369e0ffd553f1fe9da2cdb7cee2edd02206";
+          sha256 = "1sr4zhsjz83qq0cvzawhfpl5jgg4x1jxhhn01inz3v2030raf9gp";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/865917fcc75c4118afc89b8bcc20ebdb6302f15d/recipes/pretty-hydra";
@@ -82788,16 +84448,16 @@
       melpaBuild {
         pname = "project-abbrev";
         ename = "project-abbrev";
-        version = "20181206.902";
+        version = "20190516.2221";
         src = fetchFromGitHub {
-          owner = "jcs090218";
+          owner = "elpa-host";
           repo = "project-abbrev";
-          rev = "21572d56a70fc95ef2d3782310e634f1a2623bc5";
-          sha256 = "0f8vd0yqa7k27jl9hxfqdfk6qs9q8p11j2iabdxi0v3wddhq3s2v";
+          rev = "b94f829bb24570782b9f6bbcfdec4b391091b778";
+          sha256 = "0lkliz9hycag1gf5hxvh7mrgl5my2vbkn52g4pkh2x7hsdkxhxjy";
         };
         recipe = fetchurl {
-          url = "https://raw.githubusercontent.com/milkypostman/melpa/11580720cfbbbaeed9d914abb8a48705c195b159/recipes/project-abbrev";
-          sha256 = "0771r4a652r3sqb601q5j6348kx1741s7svzxyfr2a4lspfffvqb";
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/ec27ae185c0308c445e461dc84f398483ca08c5a/recipes/project-abbrev";
+          sha256 = "12d0w3b9fh7hdi1qwm13s535k574xfh3ck48zpsv3jlxr59q5bqw";
           name = "recipe";
         };
         packageRequires = [ emacs ];
@@ -82946,12 +84606,12 @@
       melpaBuild {
         pname = "projectile";
         ename = "projectile";
-        version = "20190402.2319";
+        version = "20190603.2330";
         src = fetchFromGitHub {
           owner = "bbatsov";
           repo = "projectile";
-          rev = "5bd9db6f4b0a9e1c27136561b134a4d119552cdb";
-          sha256 = "1k9r5ssm4wavypd8m5mb64fgia68jzpkk1p0p598qcywvbxlbw35";
+          rev = "fd85829ef2bdb8b2c183ea1b3ccfd50925824d78";
+          sha256 = "0kf5izn62c647y9axhchjcc1s40h0khk5ry0jpb3p32lv71b4xvf";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/ca7bf43ef8893bf04e9658390e306ef69e80a156/recipes/projectile";
@@ -83021,6 +84681,7 @@
         };
       }) {};
     projectile-git-autofetch = callPackage ({ alert
+                                            , emacs
                                             , fetchFromGitHub
                                             , fetchurl
                                             , lib
@@ -83029,19 +84690,19 @@
       melpaBuild {
         pname = "projectile-git-autofetch";
         ename = "projectile-git-autofetch";
-        version = "20190103.1235";
+        version = "20190417.1259";
         src = fetchFromGitHub {
           owner = "andrmuel";
           repo = "projectile-git-autofetch";
-          rev = "c6b4b99046122bc965e25cd20c737483d84fa8cc";
-          sha256 = "08hs4pbx0bw9lsfkc9za66am9ayyshlys5jrdh2aln1rfxrrr6hj";
+          rev = "8d8d090fdff42671e9926f095deb3448d24730b1";
+          sha256 = "1x1x1hn8k6hpj1vljbgmgznvgnky75xg4scy5y57k937pvkmyg6j";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/7fdfdeb69fd78fc1bb2c62392f860a8c434f1762/recipes/projectile-git-autofetch";
           sha256 = "0m0raddsw5yvjrw2v6bdaswffmva8y9hxksdgf9axpvrd3rzlk9n";
           name = "recipe";
         };
-        packageRequires = [ alert projectile ];
+        packageRequires = [ alert emacs projectile ];
         meta = {
           homepage = "https://melpa.org/#/projectile-git-autofetch";
           license = lib.licenses.free;
@@ -83089,12 +84750,12 @@
       melpaBuild {
         pname = "projectile-rails";
         ename = "projectile-rails";
-        version = "20190110.208";
+        version = "20190421.1201";
         src = fetchFromGitHub {
           owner = "asok";
           repo = "projectile-rails";
-          rev = "78f5cbe2c212ce19d4732212c46472d1c412659f";
-          sha256 = "09aby7yxk28rqz0vaps889idl5n41wj72pa0dr7bqmidq8i5jv4h";
+          rev = "3f8226c1136bd91bc919dce27cf952742aa254d0";
+          sha256 = "14cr1sgl2ln7xq25740fmggdiza2i791v9yafrdf2m6rhx50zksr";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/b16532bb8d08f7385bca4b83ab4e030d7b453524/recipes/projectile-rails";
@@ -83336,12 +84997,12 @@
       melpaBuild {
         pname = "promise";
         ename = "promise";
-        version = "20190405.105";
+        version = "20190414.2350";
         src = fetchFromGitHub {
           owner = "chuntaro";
           repo = "emacs-promise";
-          rev = "f237a52200b514d642a5e89f1437b0245f063e5d";
-          sha256 = "0k8bdz5lnipyj1bnyf3vwaqyd1y7wc6mxavqigv435r04520fmx7";
+          rev = "7ac038c9ef96f07b14919dd2ae648dce82324510";
+          sha256 = "0vj4ykfs4xd9711gsslplxk93iq0nw2w5kx27prqdlf5vx8jv3mh";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/3eaf5ac668008759677b9cc6f11406abd573012a/recipes/promise";
@@ -83361,12 +85022,12 @@
       melpaBuild {
         pname = "prompt-text";
         ename = "prompt-text";
-        version = "20160106.609";
+        version = "20190407.2010";
         src = fetchFromGitHub {
           owner = "10sr";
           repo = "prompt-text-el";
-          rev = "3cc486c070b7a7c806c8d6002f9ba4979f56107d";
-          sha256 = "1hv4p1x5sli5lplm8hl6frxmwvbc1vmamgj9m2ryk17ykqmr05r5";
+          rev = "b842bf13c53d0a2bd2bc7a00d37cc713d69fa9e9";
+          sha256 = "016gs6llc5p0p0sxn0syyq9ra8bkhvfx5x37a1fy0nkhv8jg33dv";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/17d2bc3e53865fe8c98aabb6ef0ad1d10fcb1061/recipes/prompt-text";
@@ -83413,12 +85074,12 @@
       melpaBuild {
         pname = "proof-general";
         ename = "proof-general";
-        version = "20190212.633";
+        version = "20190531.1518";
         src = fetchFromGitHub {
           owner = "ProofGeneral";
           repo = "PG";
-          rev = "8f90ac961c22099a615c03ed07576aaef820e06d";
-          sha256 = "07rwy1q0pii1k7z18hpfs768w07n7qg0wrvcqkrjfii3hx19vbwf";
+          rev = "9ebfbb6abbd5480b434ceadebec824d7c8804e73";
+          sha256 = "1p7i3ms6lny3yr7wrdpazchxryai329vx43qgvbqdrh51kdxyfvv";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/135c8f2a04739145b500b8742a697907e398d270/recipes/proof-general";
@@ -83694,12 +85355,12 @@
       melpaBuild {
         pname = "psession";
         ename = "psession";
-        version = "20181214.2338";
+        version = "20190502.1138";
         src = fetchFromGitHub {
           owner = "thierryvolpiatto";
           repo = "psession";
-          rev = "983830eabdbea2bdd72fcdf2f05ca5c271fd4122";
-          sha256 = "09vw3wn69y712b9vpcr8m95if7xn63k3hsc6w9jwkz3xnlrz66q4";
+          rev = "2557ca67a7a81f5270fb98a0b0a92838d09343b8";
+          sha256 = "0wspxsis3p2zm1f0wfxmi4dpyswcip6jzx2jcan7j2mqiwld6l33";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/669342d2b3e6cb622f196571d776a98ec8f3b1d3/recipes/psession";
@@ -83776,12 +85437,12 @@
       melpaBuild {
         pname = "pubmed";
         ename = "pubmed";
-        version = "20190316.1651";
+        version = "20190502.1421";
         src = fetchFromGitLab {
           owner = "fvdbeek";
           repo = "emacs-pubmed";
-          rev = "195e5f6e0cb7b5c20723c2b6adc3ac19543cfcdc";
-          sha256 = "0c37kk8lzhlywlg7gagk62c7k21zy6cg9lhz0jy5sab1icrdzps5";
+          rev = "67fbb6e8834feda85e8301adc5c17d9e38395d6a";
+          sha256 = "15bwjxc7g43m5pi8z17anaqqkvi209r7kk1chmf175477gvrv7c0";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/ee84560c15e7389e902fb4a4c548c08be231de82/recipes/pubmed";
@@ -83828,12 +85489,12 @@
       melpaBuild {
         pname = "pulseaudio-control";
         ename = "pulseaudio-control";
-        version = "20190331.18";
+        version = "20190419.2241";
         src = fetchFromGitHub {
           owner = "flexibeast";
           repo = "pulseaudio-control";
-          rev = "638a02b0b59cd9662abbbb9dc947d0fed115b72d";
-          sha256 = "0kiqm9vcp2gi4a4c7isgffppx4bchf03vwlx8h70yhfycns2v0bk";
+          rev = "552206807c9af6ec150540bbdda5d08393196e0a";
+          sha256 = "1bb14xcglvamvlqsx3dz75zq5ws17774g32484x5ksfpajpibwas";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/7964f226e12c3a27ff856e28f4b030ebf304aea2/recipes/pulseaudio-control";
@@ -83951,6 +85612,7 @@
         };
       }) {};
     purescript-mode = callPackage ({ cl-lib ? null
+                                   , emacs
                                    , fetchFromGitHub
                                    , fetchurl
                                    , lib
@@ -83958,19 +85620,19 @@
       melpaBuild {
         pname = "purescript-mode";
         ename = "purescript-mode";
-        version = "20190227.1345";
+        version = "20190522.1530";
         src = fetchFromGitHub {
           owner = "purescript-emacs";
           repo = "purescript-mode";
-          rev = "43d8d205506d10ef829e77079fc4b8c569998f44";
-          sha256 = "0xbqy408532gnknfj78cnp9raqcmfk4scaxym7nzb8ffh2bd721n";
+          rev = "8db1d0243c03da31adac4d7c5287407a4df6aff2";
+          sha256 = "07z5m8h5a1dhqlzf8wqyxqw2mz3kxzjfpb0p7az3bhs3xsxq6q1q";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/55462ed7e9bf353f26c5315015436b2a1b37f9bc/recipes/purescript-mode";
           sha256 = "1g30xbv3xvv52r873465a2lp6fnws9q8dz277697qm0mgxkpimbp";
           name = "recipe";
         };
-        packageRequires = [ cl-lib ];
+        packageRequires = [ cl-lib emacs ];
         meta = {
           homepage = "https://melpa.org/#/purescript-mode";
           license = lib.licenses.free;
@@ -84528,12 +86190,12 @@
       melpaBuild {
         pname = "pyim";
         ename = "pyim";
-        version = "20190405.2125";
+        version = "20190530.1831";
         src = fetchFromGitHub {
           owner = "tumashu";
           repo = "pyim";
-          rev = "a80a203b7149d927a92d9bc27278117df44f05f2";
-          sha256 = "1z6yinn5azn4g1g6y4p55a579xm3rhhn9sxbmjlpd2ff66ahi8z3";
+          rev = "50e2b0d825dde89639fe1257fad8c9bf450b2c7f";
+          sha256 = "1gf0cix5gc20ab9rsvj13rdnvcsqsjkbaql7xbv5lyl555dlbpn7";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/151a0af91a58e27f724854d85d5dd9668229fe8d/recipes/pyim";
@@ -84944,12 +86606,12 @@
       melpaBuild {
         pname = "python-mode";
         ename = "python-mode";
-        version = "20190313.409";
+        version = "20190503.938";
         src = fetchFromGitLab {
           owner = "python-mode-devs";
           repo = "python-mode";
-          rev = "e916afc06f2a9bc1f02d93081ee0ee1ec2e8740b";
-          sha256 = "03vc619iq7hd5q7m5rlxlq7h1irc288x2hr6gnm58b711gyax5fk";
+          rev = "9ba43eaac8200e73fbd4cf938ecece4b8bfadaa0";
+          sha256 = "0rdv5zs15rl7d6lla3k1wh4c1icxrbn6pbd9jqrrm96a5q8hm8v9";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/82861e1ab114451af5e1106d53195afd3605448a/recipes/python-mode";
@@ -85580,12 +87242,12 @@
       melpaBuild {
         pname = "quiz";
         ename = "quiz";
-        version = "20170818.415";
+        version = "20190525.506";
         src = fetchFromGitHub {
           owner = "davep";
           repo = "quiz.el";
-          rev = "b7c8fc14ebad50ca170c40e4ecb07b7f49f054ba";
-          sha256 = "1kxivd572ww5c6m7d3183ikiyrgvmvhbs8kkyhpc9y3y8ziaid1x";
+          rev = "570bf53926d89282cdb9653bd5aa8fe968f92bbd";
+          sha256 = "1f752fsrk7z8q2dd40r46hzhhf1kyj0vid9g0vv5dkkzmabms59q";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/23d547c0d69d8f5d1e9983e3669a63dffaede2b3/recipes/quiz";
@@ -85638,12 +87300,12 @@
       melpaBuild {
         pname = "racer";
         ename = "racer";
-        version = "20190319.1756";
+        version = "20190524.1950";
         src = fetchFromGitHub {
           owner = "racer-rust";
           repo = "emacs-racer";
-          rev = "9d8984ef384932e0e7647ecb057db7ad1e9833f1";
-          sha256 = "10q26bkv26fgdcvs6cn2vb2i4359yn7a4n3r7vs8qfpnck7i0j8x";
+          rev = "f9fc3e9847210867f4a621ceeddcb1724cc0001b";
+          sha256 = "1basr4b7nv525yiq1hrncxiglhzbcxhgq5pnq53d23fv63cn994p";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/97b97037c19655a3ddffee9a86359961f26c155c/recipes/racer";
@@ -85661,24 +87323,23 @@
                                , fetchFromGitHub
                                , fetchurl
                                , lib
-                               , melpaBuild
-                               , s }:
+                               , melpaBuild }:
       melpaBuild {
         pname = "racket-mode";
         ename = "racket-mode";
-        version = "20190405.745";
+        version = "20190603.1849";
         src = fetchFromGitHub {
           owner = "greghendershott";
           repo = "racket-mode";
-          rev = "b2681c50afd180ed3a89345e015926eb31dba30d";
-          sha256 = "038f03y8nmzfjdbxcyfg6sd6y9zimlc9yvcs9lggvps1ni2y4j58";
+          rev = "efba679bdb9d024c36024945da4518663f6f8f15";
+          sha256 = "0h4g45ixdl0x1izpac99amz63c9sb4i45k7qwr0m4kk6jly0c5hd";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/9af8dea03aba378f21c6109faf48278b4d2bf59f/recipes/racket-mode";
           sha256 = "0cmlz314w5227br0vns5d7jhpspv1byzalgzv8f9v2qjyvk6jvsn";
           name = "recipe";
         };
-        packageRequires = [ emacs faceup s ];
+        packageRequires = [ emacs faceup ];
         meta = {
           homepage = "https://melpa.org/#/racket-mode";
           license = lib.licenses.free;
@@ -85948,12 +87609,12 @@
       melpaBuild {
         pname = "ranger";
         ename = "ranger";
-        version = "20170817.857";
+        version = "20190411.2324";
         src = fetchFromGitHub {
           owner = "ralesi";
           repo = "ranger.el";
-          rev = "6bbff5df2e55f56047fca5058d9ca93ba4963aef";
-          sha256 = "000dqqy5fbic8rwyndchj5pjmzad2yfa7z3xzi84dla6vhv15q6p";
+          rev = "53096cd1296aaae4308e62b52de01d487a353271";
+          sha256 = "1s8inrf9vjf7550jhn03zha85pmn46mvdxz3dmx2vfb184hv46cx";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/0207e754f424823fb48e9c065c3ed9112a0c445b/recipes/ranger";
@@ -86230,12 +87891,12 @@
       melpaBuild {
         pname = "rdf-prefix";
         ename = "rdf-prefix";
-        version = "20180127.1006";
+        version = "20190511.512";
         src = fetchFromGitHub {
           owner = "simenheg";
           repo = "rdf-prefix";
-          rev = "164136d05505275d42d1ca3a390f55fcc89694b8";
-          sha256 = "18jp3yynnk2248mzwf8h62awfw8fh25m5ah5di0dg62xw56l9nig";
+          rev = "6daf675d96aa4a0bc78adc93560b791a77651b22";
+          sha256 = "0mxzpbmaw8qz6ykyhdhq0jvxsnbgsb98psjy0w99jpxkg09fas17";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/a5f083bd629697038ea6391c7a4eeedc909a5231/recipes/rdf-prefix";
@@ -86428,8 +88089,7 @@
           license = lib.licenses.free;
         };
       }) {};
-    realgud = callPackage ({ cl-lib ? null
-                           , emacs
+    realgud = callPackage ({ emacs
                            , fetchFromGitHub
                            , fetchurl
                            , lib
@@ -86440,25 +88100,19 @@
       melpaBuild {
         pname = "realgud";
         ename = "realgud";
-        version = "20190121.1643";
+        version = "20190603.1457";
         src = fetchFromGitHub {
           owner = "realgud";
           repo = "realgud";
-          rev = "1da5f2b5161bd5d5671b38ab182084e2d89e7c45";
-          sha256 = "19ijc3v1wz01631hyc3x1bgx9kczhdzc99jlxxfq9y5yr8p1s2qa";
+          rev = "593ccf1347f823559011112ace1f5c4e2a11ce65";
+          sha256 = "1b4x7ymnsv39isn5j8gw8xvcdr75amg66s8iyirlcwgbyzil3y8f";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/7a21be3673962d5706f12efa5179a5426bdce82b/recipes/realgud";
           sha256 = "14n6d3jfhpa29nf4ywdg3aw4i51lfkr99b4z8q4833pmpz1jbq2c";
           name = "recipe";
         };
-        packageRequires = [
-          cl-lib
-          emacs
-          load-relative
-          loc-changes
-          test-simple
-        ];
+        packageRequires = [ emacs load-relative loc-changes test-simple ];
         meta = {
           homepage = "https://melpa.org/#/realgud";
           license = lib.licenses.free;
@@ -86469,26 +88123,170 @@
                                   , fetchFromGitHub
                                   , fetchurl
                                   , lib
+                                  , load-relative
                                   , melpaBuild
                                   , realgud }:
       melpaBuild {
         pname = "realgud-byebug";
         ename = "realgud-byebug";
-        version = "20180308.1923";
+        version = "20190520.440";
         src = fetchFromGitHub {
           owner = "realgud";
           repo = "realgud-byebug";
-          rev = "de603d58aa9ef72a2619247a0234fccf6bc2cc9a";
-          sha256 = "1hk2z7axy1v5yvx4xgkisfk00varq5rf8j88f0l63ywylyw1fwhl";
+          rev = "f8f20b92c6b13f75cc9797921c0e28d3def48b1c";
+          sha256 = "1f6g5ajimha2n45dykc2vrpdd25ylwrn98fijj3i9m8n0f7jyjrn";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/6440f81aed1fcddcaf7afeedb74520e605211986/recipes/realgud-byebug";
           sha256 = "1akv9raa6yb5h4lsvz7mxlnd9l7adg2rpgw7ski6036n6facn18a";
           name = "recipe";
         };
-        packageRequires = [ cl-lib emacs realgud ];
+        packageRequires = [ cl-lib emacs load-relative realgud ];
         meta = {
           homepage = "https://melpa.org/#/realgud-byebug";
+          license = lib.licenses.free;
+        };
+      }) {};
+    realgud-ipdb = callPackage ({ emacs
+                                , fetchFromGitHub
+                                , fetchurl
+                                , lib
+                                , load-relative
+                                , melpaBuild
+                                , realgud }:
+      melpaBuild {
+        pname = "realgud-ipdb";
+        ename = "realgud-ipdb";
+        version = "20190603.1909";
+        src = fetchFromGitHub {
+          owner = "realgud";
+          repo = "realgud-ipdb";
+          rev = "3642767a286e0542bf03cbb240cf47b2a89ad3f5";
+          sha256 = "1lgqh80w4ksa4a3zyxdz812jn0yg5xn1z5z0c23sf5vqzzxkzx7h";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/c8182de5fceca3fc517a21abdb8d6e9c860e041b/recipes/realgud-ipdb";
+          sha256 = "134b1n2fci0z85cyvqjq3i5wb3pm110src87la6kq2pin1nrdkcm";
+          name = "recipe";
+        };
+        packageRequires = [ emacs load-relative realgud ];
+        meta = {
+          homepage = "https://melpa.org/#/realgud-ipdb";
+          license = lib.licenses.free;
+        };
+      }) {};
+    realgud-jdb = callPackage ({ cl-lib ? null
+                               , emacs
+                               , fetchFromGitHub
+                               , fetchurl
+                               , lib
+                               , load-relative
+                               , melpaBuild
+                               , realgud }:
+      melpaBuild {
+        pname = "realgud-jdb";
+        ename = "realgud-jdb";
+        version = "20190524.2057";
+        src = fetchFromGitHub {
+          owner = "realgud";
+          repo = "realgud-jdb";
+          rev = "5e3211a17a8282d2d0027e73149e01034082bc41";
+          sha256 = "0d2qkzm09dxv9969xc74b5vvygn2kn0qxwl2y4pjjwhn4mw6gc37";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/4f03a731e4fbf2099b1ba0902ef514fd8c930d30/recipes/realgud-jdb";
+          sha256 = "02vlzv8lvm4vcw5c3ajn8lb499jdsrlg92kwib1hjwb2smjkb6ba";
+          name = "recipe";
+        };
+        packageRequires = [ cl-lib emacs load-relative realgud ];
+        meta = {
+          homepage = "https://melpa.org/#/realgud-jdb";
+          license = lib.licenses.free;
+        };
+      }) {};
+    realgud-lldb = callPackage ({ emacs
+                                , fetchFromGitHub
+                                , fetchurl
+                                , lib
+                                , load-relative
+                                , melpaBuild
+                                , realgud }:
+      melpaBuild {
+        pname = "realgud-lldb";
+        ename = "realgud-lldb";
+        version = "20190604.2";
+        src = fetchFromGitHub {
+          owner = "realgud";
+          repo = "realgud-lldb";
+          rev = "f2f77d6ddfa42430ead400eaf81c605c3a04dead";
+          sha256 = "0n8nagjhgyg2l0qymx4rjzigxnhhks86s8flpndsfyhzh98b8qbm";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/e7e40b575cc22fa7b4773cf617862495e93565e4/recipes/realgud-lldb";
+          sha256 = "1l43h14a42cpgjcmbhk9vkk87z4ap9rdz7jrz8id666qxbza5xzg";
+          name = "recipe";
+        };
+        packageRequires = [ emacs load-relative realgud ];
+        meta = {
+          homepage = "https://melpa.org/#/realgud-lldb";
+          license = lib.licenses.free;
+        };
+      }) {};
+    realgud-node-debug = callPackage ({ cl-lib ? null
+                                      , emacs
+                                      , fetchFromGitHub
+                                      , fetchurl
+                                      , lib
+                                      , load-relative
+                                      , melpaBuild
+                                      , realgud }:
+      melpaBuild {
+        pname = "realgud-node-debug";
+        ename = "realgud-node-debug";
+        version = "20190525.934";
+        src = fetchFromGitHub {
+          owner = "realgud";
+          repo = "realgud-node-debug";
+          rev = "72e786359ce9dace1796b0d81a00e9340e9c90ad";
+          sha256 = "1zn465bikzv1aizjjcnzsx105pdwwarqmd1fij82rhrspc8p8zis";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/50a3644b62f61622169c1aa109db80b1f53d3d8a/recipes/realgud-node-debug";
+          sha256 = "0mw2sl9g8j08v40g5x2ai52i5ljvbxvcq37jwaz7vwdkafpnfyis";
+          name = "recipe";
+        };
+        packageRequires = [ cl-lib emacs load-relative realgud ];
+        meta = {
+          homepage = "https://melpa.org/#/realgud-node-debug";
+          license = lib.licenses.free;
+        };
+      }) {};
+    realgud-node-inspect = callPackage ({ cl-lib ? null
+                                        , emacs
+                                        , fetchFromGitHub
+                                        , fetchurl
+                                        , lib
+                                        , load-relative
+                                        , melpaBuild
+                                        , realgud }:
+      melpaBuild {
+        pname = "realgud-node-inspect";
+        ename = "realgud-node-inspect";
+        version = "20190523.551";
+        src = fetchFromGitHub {
+          owner = "realgud";
+          repo = "realgud-node-inspect";
+          rev = "e0f18442d759b8ce4479c01e090975b62270257d";
+          sha256 = "1w4jxz2lc2ia9zy9cx1kwvjsn5z53wnkybn9j80ijly431m4hlxg";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/88388c61c0402534ccf9751b3cec318b62d72655/recipes/realgud-node-inspect";
+          sha256 = "1mfhvhww0w7mksfmgfjd2s8wa10k7q2sqm6s55nm71jyx5h48k07";
+          name = "recipe";
+        };
+        packageRequires = [ cl-lib emacs load-relative realgud ];
+        meta = {
+          homepage = "https://melpa.org/#/realgud-node-inspect";
           license = lib.licenses.free;
         };
       }) {};
@@ -86497,24 +88295,25 @@
                                          , fetchFromGitHub
                                          , fetchurl
                                          , lib
+                                         , load-relative
                                          , melpaBuild
                                          , realgud }:
       melpaBuild {
         pname = "realgud-old-debuggers";
         ename = "realgud-old-debuggers";
-        version = "20170316.31";
+        version = "20190520.450";
         src = fetchFromGitHub {
           owner = "realgud";
           repo = "realgud-old-debuggers";
-          rev = "1e1d573a6ba731afbe68c1309a316457ca3fbb94";
-          sha256 = "1gk8k9lqbvqq4ngw0ffp3sqhkaj23n54m3ndh2ba9gvlmx7mxm7g";
+          rev = "0fad38283e885c452160232e01adf3f6ae51983b";
+          sha256 = "01x819j80yc5ybwaz5xglibv88r2aah5gqxwi1q9azd6f70zanvi";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/6440f81aed1fcddcaf7afeedb74520e605211986/recipes/realgud-old-debuggers";
           sha256 = "14kig9yxss9nfc0cc54ph80pbdrmh1mdazypiwxbnj2nk1dk3qsv";
           name = "recipe";
         };
-        packageRequires = [ cl-lib emacs realgud ];
+        packageRequires = [ cl-lib emacs load-relative realgud ];
         meta = {
           homepage = "https://melpa.org/#/realgud-old-debuggers";
           license = lib.licenses.free;
@@ -86525,52 +88324,84 @@
                                , fetchFromGitHub
                                , fetchurl
                                , lib
+                               , load-relative
                                , melpaBuild
                                , realgud }:
       melpaBuild {
         pname = "realgud-pry";
         ename = "realgud-pry";
-        version = "20160805.745";
+        version = "20190520.439";
         src = fetchFromGitHub {
           owner = "realgud";
           repo = "realgud-pry";
-          rev = "fca36075a223f6a4a643764199babe3d1dfde2ac";
-          sha256 = "08jnav5v5q1mwgk9x100magm3jcprzfhmx8z6x8vcmp7xf79n1pp";
+          rev = "9f6151bde12d9b3a5d3f3ff18368c2ba4b2c44d3";
+          sha256 = "0spy9j93j8gf5qpc3l2r934nsgqzwgzsswb2zr2z0f3l06yxbqs6";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/6440f81aed1fcddcaf7afeedb74520e605211986/recipes/realgud-pry";
           sha256 = "1f8qap30r26gg33i76474zk6fs3r9qjf7jrxpm4xwpbjraggqy3z";
           name = "recipe";
         };
-        packageRequires = [ cl-lib emacs realgud ];
+        packageRequires = [ cl-lib emacs load-relative realgud ];
         meta = {
           homepage = "https://melpa.org/#/realgud-pry";
           license = lib.licenses.free;
         };
       }) {};
-    realgud-rdb2 = callPackage ({ fetchFromGitHub
+    realgud-rdb2 = callPackage ({ cl-lib ? null
+                                , emacs
+                                , fetchFromGitHub
                                 , fetchurl
                                 , lib
+                                , load-relative
                                 , melpaBuild
                                 , realgud }:
       melpaBuild {
         pname = "realgud-rdb2";
         ename = "realgud-rdb2";
-        version = "20160303.43";
+        version = "20190520.446";
         src = fetchFromGitHub {
           owner = "realgud";
           repo = "realgud-ruby-debugger2";
-          rev = "e63eeed131517a9e8225f972c9f6c975c8121e41";
-          sha256 = "0skaw5fzvqk56mfk3ciy9n85vznq1sxv6w575v3jd80w2dns4yay";
+          rev = "3594aa74f7afda3c3251bb2af7fe0e8ec6d621ae";
+          sha256 = "1nalr0yd1wvqdf81nidxmh9fr3ncqdjb706p6832fsmbpk7r9haw";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/6440f81aed1fcddcaf7afeedb74520e605211986/recipes/realgud-rdb2";
           sha256 = "16pk034g26xnbsz0w9z8p76jiaraz8lvbf5hf0mmg1f5f4xlinz7";
           name = "recipe";
         };
-        packageRequires = [ realgud ];
+        packageRequires = [ cl-lib emacs load-relative realgud ];
         meta = {
           homepage = "https://melpa.org/#/realgud-rdb2";
+          license = lib.licenses.free;
+        };
+      }) {};
+    realgud-trepan-ni = callPackage ({ emacs
+                                     , fetchFromGitHub
+                                     , fetchurl
+                                     , lib
+                                     , load-relative
+                                     , melpaBuild
+                                     , realgud }:
+      melpaBuild {
+        pname = "realgud-trepan-ni";
+        ename = "realgud-trepan-ni";
+        version = "20190528.1511";
+        src = fetchFromGitHub {
+          owner = "realgud";
+          repo = "realgud-trepan-ni";
+          rev = "4cd936edcc89324a819b21aa1afd331c02e6bd3e";
+          sha256 = "0h0d8566km6v7rgiqx54lwazwwl929npxicg8dx8qw12q13vkk31";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/2464e03d11cd660c3c9c760e16b90911151cf184/recipes/realgud-trepan-ni";
+          sha256 = "1p7sn1swmdyyzaaa5xza70md4pl2p15swyh7y3fbmpp35nabv9zi";
+          name = "recipe";
+        };
+        packageRequires = [ emacs load-relative realgud ];
+        meta = {
+          homepage = "https://melpa.org/#/realgud-trepan-ni";
           license = lib.licenses.free;
         };
       }) {};
@@ -86841,12 +88672,12 @@
       melpaBuild {
         pname = "rectangle-utils";
         ename = "rectangle-utils";
-        version = "20160914.2108";
+        version = "20190411.1057";
         src = fetchFromGitHub {
           owner = "thierryvolpiatto";
           repo = "rectangle-utils";
-          rev = "6fe38fdd48ef5305a908b94a043a966ac3f2053a";
-          sha256 = "08n3ah40gfgkbriwj2z3y0751vpvgz86qjdn6dxs4mghjrwr2545";
+          rev = "46f7e73340fee40c1ab9a4e766a08ae3fce83ebe";
+          sha256 = "0dcga10lg2bl1p259s78jib7pd03v183hima8aksfr0c84s438yq";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/1852b75c82822e97c39b7c7caeb2a32246171be4/recipes/rectangle-utils";
@@ -87081,12 +88912,12 @@
       melpaBuild {
         pname = "reformatter";
         ename = "reformatter";
-        version = "20190209.2001";
+        version = "20190529.1538";
         src = fetchFromGitHub {
           owner = "purcell";
           repo = "reformatter.el";
-          rev = "00413b21ec418f92f3c7d8235a809cf50a10f288";
-          sha256 = "0hmi6c3kf7plg3pdcyiiwhl5ckdr5p43d9y9172kw89y6ivf4635";
+          rev = "b29fdd346d0d06bef4cafc75adbde51a46392e90";
+          sha256 = "0ahi9z3qpbg9zcb1fzbxqd6gb8ip44zdf9assimch7yklg5ph2ca";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/58de8cf8864867f7b3969f3a048a4844837078b4/recipes/reformatter";
@@ -87390,12 +89221,12 @@
       melpaBuild {
         pname = "renpy";
         ename = "renpy";
-        version = "20180907.1234";
+        version = "20190419.1049";
         src = fetchFromGitHub {
           owner = "billywade";
           repo = "renpy-mode";
-          rev = "cf9c9ead6084210a4c0290a0d999a099b8d00a81";
-          sha256 = "1blv8f1qr0nd7j7ciyba05n5a4jijffqmchxjhl7nxljlghwiy27";
+          rev = "943e1af71d23128ff100d41d178ccffe28f97944";
+          sha256 = "1l2dglkbpb3d6c6cnifhngcjc4yy726mq6yic8x9409c6r0apn2n";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/cc928aed12275dc3780d7d8acc6ceca0f69ef63f/recipes/renpy";
@@ -87468,12 +89299,12 @@
       melpaBuild {
         pname = "repl-toggle";
         ename = "repl-toggle";
-        version = "20180501.328";
+        version = "20190430.13";
         src = fetchFromGitHub {
           owner = "tomterl";
           repo = "repl-toggle";
-          rev = "934f59478a5c5577795f9507e945d564be368510";
-          sha256 = "13pgfqijfp0ad9h1rpcf0blppq3jv31wdgvpjndgi213vwrkk79j";
+          rev = "a36caac7649fbffbe30f7b06541c9efd723563fc";
+          sha256 = "12h3xxja3isnhvrqx7m2g7a5d8h68cc85pbqyhiipfxyafyl1yxd";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/855ea20024b606314f8590129259747cac0bcc97/recipes/repl-toggle";
@@ -87812,12 +89643,12 @@
       melpaBuild {
         pname = "restclient";
         ename = "restclient";
-        version = "20190405.1308";
+        version = "20190502.1514";
         src = fetchFromGitHub {
           owner = "pashky";
           repo = "restclient.el";
-          rev = "236810ad1d4b13f27e85931c0d8bb3549a35e865";
-          sha256 = "0f0hn91k6s4vkqzac3x9sma4sx78m4b6h7fpkc4jslv2v0b0dplv";
+          rev = "422ee8d8b077dffe65706a0f027ed700b84746bc";
+          sha256 = "067nin7vxkdpffxa0q61ybv7szihhvpdinivmci9qkbb86rs9kkz";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/59303304fe1f724596245556dd90f6afffba425d/recipes/restclient";
@@ -87917,12 +89748,12 @@
       melpaBuild {
         pname = "reverse-im";
         ename = "reverse-im";
-        version = "20180213.525";
+        version = "20190428.1011";
         src = fetchFromGitHub {
           owner = "a13";
           repo = "reverse-im.el";
-          rev = "16931909115a922b1cf3846b1f60509b6590001f";
-          sha256 = "0ccpnd1n9z18wpf8m9xyx5gps2xh5kxv8s1q2zan2zs9f46sz9pc";
+          rev = "e30815653aa81eac097f27be14886806d9df4ea4";
+          sha256 = "0i34q5bj5y0xnvc8d82w5vpfscl1nvqv584sd9kqpi81gy3qphrw";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/f282ebbed8ad01b63b0e708ab273db51bf65fdbb/recipes/reverse-im";
@@ -88008,6 +89839,33 @@
         packageRequires = [ emacs ];
         meta = {
           homepage = "https://melpa.org/#/reykjavik-theme";
+          license = lib.licenses.free;
+        };
+      }) {};
+    rfc-mode = callPackage ({ emacs
+                            , fetchFromGitHub
+                            , fetchurl
+                            , helm
+                            , lib
+                            , melpaBuild }:
+      melpaBuild {
+        pname = "rfc-mode";
+        ename = "rfc-mode";
+        version = "20190525.1210";
+        src = fetchFromGitHub {
+          owner = "galdor";
+          repo = "rfc-mode";
+          rev = "5cdf7172e307c0e23bb5342c61263d4439292ede";
+          sha256 = "091yqk257z19rs9mcy6b52ll87s85s7fbsd235kzqmacfcqyjsmi";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/3a61d769cf7c61619a594337fe8a12ccc6a6fd6e/recipes/rfc-mode";
+          sha256 = "0z7krcfdyr8hblz8dc7apqlpn6sj2zwrjw4wh86js8vf7fiv8svy";
+          name = "recipe";
+        };
+        packageRequires = [ emacs helm ];
+        meta = {
+          homepage = "https://melpa.org/#/rfc-mode";
           license = lib.licenses.free;
         };
       }) {};
@@ -88099,12 +89957,12 @@
       melpaBuild {
         pname = "rich-minority";
         ename = "rich-minority";
-        version = "20190321.658";
+        version = "20190419.436";
         src = fetchFromGitHub {
           owner = "Malabarba";
           repo = "rich-minority";
-          rev = "04bc21b109c4507e16747b709d55f9be9553779c";
-          sha256 = "15m39qqllkj1a328dyl23a830ix6m1f9sfmj19nwrsysxqik7vg6";
+          rev = "a03e693f6f9232cf75363aaaf1cb041f21675c19";
+          sha256 = "0nr5lazllp5qphllnmwrwiywkc5zd3a51ciwb8k0h8zw5axhp0v7";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/1e6aed365c42987d64d0cd9a8a6178339b1b39e8/recipes/rich-minority";
@@ -88123,23 +89981,24 @@
                                        , fetchurl
                                        , lib
                                        , melpaBuild
+                                       , ordinal
                                        , popup }:
       melpaBuild {
         pname = "right-click-context";
         ename = "right-click-context";
-        version = "20181220.2128";
+        version = "20190528.1132";
         src = fetchFromGitHub {
           owner = "zonuexe";
           repo = "right-click-context";
-          rev = "173c86b4b3fc187d54bcd85b4d7df27a5ee24965";
-          sha256 = "1paljjwr6sfl835m24vj2j4x3zdh3whwayj6dvyfarbhhcwbwphj";
+          rev = "4b1a2cd2b3eaea2393d3696a36da8f42e386c23d";
+          sha256 = "1y0sa1k8pc8g6mzsqv3n34v2ziyvlr6l74409kh8673lp5r7cx1f";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/f6963fc11d697b95ebbdaf7fe27c91a6229d08b6/recipes/right-click-context";
           sha256 = "189nkxkc7lr2fm5qgmylmz6xv6mpphslj4fgpmr8ynnx9z3nxms2";
           name = "recipe";
         };
-        packageRequires = [ cl-lib emacs popup ];
+        packageRequires = [ cl-lib emacs ordinal popup ];
         meta = {
           homepage = "https://melpa.org/#/right-click-context";
           license = lib.licenses.free;
@@ -88337,12 +90196,12 @@
       melpaBuild {
         pname = "rmsbolt";
         ename = "rmsbolt";
-        version = "20181227.655";
+        version = "20190507.2309";
         src = fetchFromGitLab {
           owner = "jgkamat";
           repo = "rmsbolt";
-          rev = "246377bbff99734f30daedf2c47c03283c97e7c5";
-          sha256 = "05v16g2drc57cjcdjqy9rk5m4i74v8raspgfsc62qbapy4kqvn78";
+          rev = "fcefc0509dd0a4ec2e02020c83e1c4a1101ef903";
+          sha256 = "1zbpp4ilf9kvjnxc0cgs90l02lmpp6pa905cahi441l2pn71kbld";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/798e7978f3ee32b3667956da8dc2dc7f005b6996/recipes/rmsbolt";
@@ -88364,12 +90223,12 @@
       melpaBuild {
         pname = "robe";
         ename = "robe";
-        version = "20190305.1346";
+        version = "20190520.1758";
         src = fetchFromGitHub {
           owner = "dgutov";
           repo = "robe";
-          rev = "69abadccf36220167f5d158dbdd3a801b3b89eff";
-          sha256 = "087jl5b220i6g7shfbfxvxvv6zdlgagvrhwf4axllybif1p47nd3";
+          rev = "8190cb7c7beb8385dd3abf6ea357f33d8981ae8a";
+          sha256 = "1lqckmfxm2csh0as22bwf4rvbn5rwqry18xx9m5nfhfl57360q75";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/673f920d02fe761bc080b73db7d37dbf5b6d86d8/recipes/robe";
@@ -88440,12 +90299,12 @@
       melpaBuild {
         pname = "rope-read-mode";
         ename = "rope-read-mode";
-        version = "20190315.907";
+        version = "20190527.327";
         src = fetchFromGitHub {
           owner = "marcowahl";
           repo = "rope-read-mode";
-          rev = "3542bf0199d242729e198beac3305cc88497dc89";
-          sha256 = "0l6r2g3i475nlzrwra38f6w5izl3ajd4dilf4yvcs66ah9bzhh2r";
+          rev = "ba7cb7e046a2353ae43c2c69fbe7dd2e703e0a20";
+          sha256 = "0vf6w4g1mcv4wf53zfmgcaaz0im09pa2pl8jmkf7dj34djlk4iw9";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/14a674559aa485e92357a8b941304ae8167b9c3e/recipes/rope-read-mode";
@@ -88455,6 +90314,32 @@
         packageRequires = [];
         meta = {
           homepage = "https://melpa.org/#/rope-read-mode";
+          license = lib.licenses.free;
+        };
+      }) {};
+    ros = callPackage ({ emacs
+                       , fetchFromGitHub
+                       , fetchurl
+                       , lib
+                       , melpaBuild }:
+      melpaBuild {
+        pname = "ros";
+        ename = "ros";
+        version = "20190602.809";
+        src = fetchFromGitHub {
+          owner = "DerBeutlin";
+          repo = "ros.el";
+          rev = "b5deea437bf8999907e381d3b16f8b0ec0185045";
+          sha256 = "0clvj1n9ib50spfbz6ph59kznz665vwv6h1dniisfp2fdw3l8i3f";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/7df44ae0ba89a2c4089a39b212784a6a359f1521/recipes/ros";
+          sha256 = "1frlg1zn9ip2s3ija20rkmf880smk01jz6jclqkygx6kd4fsbi9m";
+          name = "recipe";
+        };
+        packageRequires = [ emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/ros";
           license = lib.licenses.free;
         };
       }) {};
@@ -88618,12 +90503,12 @@
       melpaBuild {
         pname = "rtags";
         ename = "rtags";
-        version = "20190320.817";
+        version = "20190410.915";
         src = fetchFromGitHub {
           owner = "Andersbakken";
           repo = "rtags";
-          rev = "3232afea229ee090df61bc58786a1de65894f413";
-          sha256 = "0z3xj5s1p14sk8na7xhx4kxc2kz3sg7z58iz5mlaf6mdna85cy3x";
+          rev = "de17d52cb18ca2228d04a9dc8b1c0ed04009d9e7";
+          sha256 = "0z42fm77135vsjszmvr0f3fq0gnvb17cnwafaz8cyqbz6ya0770c";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/3dea16daf0d72188c8b4043534f0833fe9b04e07/recipes/rtags";
@@ -88980,12 +90865,12 @@
       melpaBuild {
         pname = "ruby-test-mode";
         ename = "ruby-test-mode";
-        version = "20190313.805";
+        version = "20190412.209";
         src = fetchFromGitHub {
           owner = "ruby-test-mode";
           repo = "ruby-test-mode";
-          rev = "aa11267824561eb2b6a40b3dc5e2ad1cfb800f84";
-          sha256 = "1k2mv2zgjsq8sn6lr5ad1xicb786xkvj8v588xavn1m50brn1gc9";
+          rev = "a7e2d912756269d7d88896a9fe0306475cd2b085";
+          sha256 = "0zlpvqpi2rq5ggrifmbp0hpjfaz8aplw0lkfy2d37rla8vsl9m0y";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/f781a76a519afc0222cdf7255822a23e33745deb/recipes/ruby-test-mode";
@@ -89209,12 +91094,12 @@
       melpaBuild {
         pname = "rust-mode";
         ename = "rust-mode";
-        version = "20190304.536";
+        version = "20190517.1337";
         src = fetchFromGitHub {
           owner = "rust-lang";
           repo = "rust-mode";
-          rev = "a871d108c745276e93ff1dec7c65e2e5a57e6d8c";
-          sha256 = "12yyc9d1b5jj2mqxdgjn95ah9dnxbl8jkq2mrxyrr9y34c6fycr6";
+          rev = "c62185ae1c6edf0335261f169241eb8ee9713ad5";
+          sha256 = "0jq8hb8j484vqnd743d2azw4zg1gn2j0l6h60bd0vcqd2hgag1nw";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/8f6e5d990d699d571dccbdeb13327b33389bb113/recipes/rust-mode";
@@ -89271,12 +91156,12 @@
       melpaBuild {
         pname = "rustic";
         ename = "rustic";
-        version = "20190318.1112";
+        version = "20190413.906";
         src = fetchFromGitHub {
           owner = "brotzeit";
           repo = "rustic";
-          rev = "e73f29bd273670a1193e595ff13641ec0675cfb4";
-          sha256 = "1jfvvq4yz3ypw32q10g926ys1y4j1dyskpbl25qgqnw5dwjy7vsk";
+          rev = "4ab8f78167c81b040ca87caac5290ac69df8a2ff";
+          sha256 = "0rm62n5ad3caanxglmk2d2glgq2470c1yd4h7yzci3ay74p7szz8";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/716c14a2ed8f5817c09c1ff530a4980c17b44bb3/recipes/rustic";
@@ -89627,12 +91512,12 @@
       melpaBuild {
         pname = "sass-mode";
         ename = "sass-mode";
-        version = "20161006.2326";
+        version = "20190501.1753";
         src = fetchFromGitHub {
           owner = "nex3";
           repo = "sass-mode";
-          rev = "37105f46f6ea3592039f2ea7d0463ae7f042616e";
-          sha256 = "0gd0n5mh2f1gr2aq65d94zmvc2d04z2yb1baw24m0c11fai4y710";
+          rev = "247a0d4b509f10b28e4687cd8763492bca03599b";
+          sha256 = "1nhk12lhvkwdk8s8fx33p6rssi0gcfx2zkanq23rz6k28v5zi5yp";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/cae2ac3513e371a256be0f1a7468e38e686c2487/recipes/sass-mode";
@@ -89702,12 +91587,12 @@
       melpaBuild {
         pname = "save-visited-files";
         ename = "save-visited-files";
-        version = "20170228.2250";
+        version = "20190430.808";
         src = fetchFromGitHub {
           owner = "nflath";
           repo = "save-visited-files";
-          rev = "33e8d223f622001f5792c52d8b36661e46b5834c";
-          sha256 = "1lf03fhmgjz1pixfahdm3cbqs5vbp6bk4qgm2xkm51vzmp39hfim";
+          rev = "7eb71a6c4f9cb770b387fcef80231d9a9f648188";
+          sha256 = "01ampk085k0rb0bw85imwbs44p4wp20giiwwpbrv6f97bh1065m2";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/3f5979e2c2dbfc4e8e3b4d2881cf860c26f63db5/recipes/save-visited-files";
@@ -89829,12 +91714,12 @@
       melpaBuild {
         pname = "scad-mode";
         ename = "scad-mode";
-        version = "20180108.1809";
+        version = "20190413.546";
         src = fetchFromGitHub {
           owner = "openscad";
           repo = "openscad";
-          rev = "2de6815c7c2ade42e53e86751b9584ac4a5e1ef9";
-          sha256 = "188wbnhdgk0820izing6hb7fca1d42hw9bnn405kms157kvcgqsi";
+          rev = "abf18ce66f6d6318c1e8ac8c1e2be7a172f5759e";
+          sha256 = "0ng5snm3l3psbbaf4lm1dlvwackx12hkix5lc1xfgfrandkrggnm";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/2d27782b9ac8474fbd4f51535351207c9c84984c/recipes/scad-mode";
@@ -90770,12 +92655,12 @@
       melpaBuild {
         pname = "semi";
         ename = "semi";
-        version = "20190405.739";
+        version = "20190517.1523";
         src = fetchFromGitHub {
           owner = "wanderlust";
           repo = "semi";
-          rev = "13bb56eb978439957964032cc3118a8bea43d7f4";
-          sha256 = "0328yis2hwzsgdi6rkrj5yhl5qlz48grnqkp3y56xyb6wf25cn96";
+          rev = "4cf114c95fb49ad75eb6916f678b45b04bad8122";
+          sha256 = "0gx9y5q1xb9d30yf1dcvmh9ixynr5cr5qk25pjnrhmblkhl5b2nz";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/e78849c2d1df187b7f0ef4c34985a341e640ad3e/recipes/semi";
@@ -90785,6 +92670,35 @@
         packageRequires = [ flim ];
         meta = {
           homepage = "https://melpa.org/#/semi";
+          license = lib.licenses.free;
+        };
+      }) {};
+    seml-mode = callPackage ({ emacs
+                             , fetchFromGitHub
+                             , fetchurl
+                             , htmlize
+                             , lib
+                             , melpaBuild
+                             , simple-httpd
+                             , web-mode }:
+      melpaBuild {
+        pname = "seml-mode";
+        ename = "seml-mode";
+        version = "20190530.2242";
+        src = fetchFromGitHub {
+          owner = "conao3";
+          repo = "seml-mode.el";
+          rev = "58eea4c2009b3e747d8e68a38417fcbf8a243c4b";
+          sha256 = "0q2anb8f43wsp1n021wx700f52w682av6zql9ivs4k7bsf9ldwz2";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/01f8b8d877ba3164bf20f7f0e56ea564b88f493e/recipes/seml-mode";
+          sha256 = "0fmfnglxm57mhynzdsgs14qaxsw3nf83qbz3adknv63qymbfhgbw";
+          name = "recipe";
+        };
+        packageRequires = [ emacs htmlize simple-httpd web-mode ];
+        meta = {
+          homepage = "https://melpa.org/#/seml-mode";
           license = lib.licenses.free;
         };
       }) {};
@@ -91627,12 +93541,12 @@
       melpaBuild {
         pname = "shimbun";
         ename = "shimbun";
-        version = "20190404.1600";
+        version = "20190516.2216";
         src = fetchFromGitHub {
           owner = "emacs-w3m";
           repo = "emacs-w3m";
-          rev = "28f7af52ec09f7c6feb608431f0afae59c69d4fa";
-          sha256 = "0njaf3pwilcxac1hd1w7ilrcmjv2iaxb4zzkwjnk73f1smgcxy2m";
+          rev = "0cabba57549069a1dbd8207f97d439414da1dd51";
+          sha256 = "16ixcr3jknfqpkim00hiv5pnybldcc23379gbbjl6va0fmh2qgfw";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/c5a423647410357f0e63afba5b52bbe880fce969/recipes/shimbun";
@@ -91723,29 +93637,29 @@
           license = lib.licenses.free;
         };
       }) {};
-    show-marks = callPackage ({ fetchFromGitHub
-                              , fetchurl
-                              , fm
-                              , lib
-                              , melpaBuild }:
+    show-eol = callPackage ({ emacs
+                            , fetchFromGitHub
+                            , fetchurl
+                            , lib
+                            , melpaBuild }:
       melpaBuild {
-        pname = "show-marks";
-        ename = "show-marks";
-        version = "20130805.749";
+        pname = "show-eol";
+        ename = "show-eol";
+        version = "20190516.1957";
         src = fetchFromGitHub {
-          owner = "vapniks";
-          repo = "show-marks";
-          rev = "97609566582e65eed0d0a854efa5c312f209115d";
-          sha256 = "15vkk7lnnfwgzkiwpqz1l1qpnz2d10l82m10m0prbw03k1zx22c7";
+          owner = "elpa-host";
+          repo = "show-eol";
+          rev = "9342099be0e79d80a808c13fb1b438cc11598dcf";
+          sha256 = "1d5xb2b9ci1i0jv3vhad922zvvbixnybnhqhxr5vyj8gcnwn01rs";
         };
         recipe = fetchurl {
-          url = "https://raw.githubusercontent.com/milkypostman/melpa/f2007ab49d123e324c8d7c09bca9de33468d98ab/recipes/show-marks";
-          sha256 = "1jgxdclj88ca106vcvf1k8zbf7iwamy80c2ad8b3myz0f4zscjzb";
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/1ae308e8c251b7a6942f7d9f739830986f7315ea/recipes/show-eol";
+          sha256 = "1k0ihimb4acc30qfmjj3hfpxknif3gzj0iikz23gizrsks7n5p1g";
           name = "recipe";
         };
-        packageRequires = [ fm ];
+        packageRequires = [ emacs ];
         meta = {
-          homepage = "https://melpa.org/#/show-marks";
+          homepage = "https://melpa.org/#/show-eol";
           license = lib.licenses.free;
         };
       }) {};
@@ -91880,6 +93794,37 @@
           license = lib.licenses.free;
         };
       }) {};
+    shroud = callPackage ({ bui
+                          , dash
+                          , dash-functional
+                          , emacs
+                          , epg ? null
+                          , fetchFromGitHub
+                          , fetchurl
+                          , lib
+                          , melpaBuild
+                          , s }:
+      melpaBuild {
+        pname = "shroud";
+        ename = "shroud";
+        version = "20190524.204";
+        src = fetchFromGitHub {
+          owner = "o-nly";
+          repo = "emacs-shroud";
+          rev = "a7706ee48ef8dc67e6240377c61946c73a7fae3a";
+          sha256 = "0wvm4lxqcc1p8v7rpqal3bnqgnpk1gs7v18i83f6cvi5d88jkgdg";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/2e4334a47a173e9cfb1e803d5781317da27702d7/recipes/shroud";
+          sha256 = "0s7gap41y2ncnlbj2cc6b2l7q7qc8psxpbznkc71y53ch1mc9isg";
+          name = "recipe";
+        };
+        packageRequires = [ bui dash dash-functional emacs epg s ];
+        meta = {
+          homepage = "https://melpa.org/#/shroud";
+          license = lib.licenses.free;
+        };
+      }) {};
     shut-up = callPackage ({ cl-lib ? null
                            , emacs
                            , fetchFromGitHub
@@ -91915,12 +93860,12 @@
       melpaBuild {
         pname = "shx";
         ename = "shx";
-        version = "20190309.1056";
+        version = "20190602.1425";
         src = fetchFromGitHub {
           owner = "riscy";
           repo = "shx-for-emacs";
-          rev = "a70f0cdc3c80b7b5b15d287d9b03e49f943bad57";
-          sha256 = "0ihwiw9dxr6vln4dmg5dp75353ip9nc80hjfl1w3j0g3m8vhjbs2";
+          rev = "6b53896ad2d80f22454ae8b09dbaa7c352e4e37f";
+          sha256 = "1ps4by78ly7incc4s8767wbmcqfw9him3xdaif5akzg4qqymcayb";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/7a2ff78ae3c4289ebf9e06cdfd8f8082c395a16f/recipes/shx";
@@ -91984,23 +93929,22 @@
         };
       }) {};
     side-notes = callPackage ({ emacs
-                              , fetchFromGitHub
+                              , fetchgit
                               , fetchurl
                               , lib
                               , melpaBuild }:
       melpaBuild {
         pname = "side-notes";
         ename = "side-notes";
-        version = "20190403.137";
-        src = fetchFromGitHub {
-          owner = "rnkn";
-          repo = "side-notes";
-          rev = "2319ee180a4a67175b9e95322cd30b3ac70a9bdf";
-          sha256 = "05xaj5lhxaf07frzcayx5ybz778sgx8bplg5i75x24b7miqdcjl2";
+        version = "20190523.2132";
+        src = fetchgit {
+          url = "https://git.sr.ht/~pwr/side-notes";
+          rev = "6f14e0bc13f586ebfb4c801285aec0d5aac60ac9";
+          sha256 = "1s2yh4n9ik03gca1gp1fqdjax9wj8v5xjsj9kysns99nkg8mxy97";
         };
         recipe = fetchurl {
-          url = "https://raw.githubusercontent.com/milkypostman/melpa/24a71c493adfb79bcd5172d65aa0751e9a6ab556/recipes/side-notes";
-          sha256 = "07hrrplgvp3fvl10fsmxifnim8wz34w7fhzzzkxpdj1zlwls6h83";
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/9829ece8343a2a4309b5f7f5e324f0a1145e1e83/recipes/side-notes";
+          sha256 = "1adan5v04awjxahmn2ndqj8fns5hkk4am5jnhic9y036qdcpd9mv";
           name = "recipe";
         };
         packageRequires = [ emacs ];
@@ -92016,12 +93960,12 @@
       melpaBuild {
         pname = "sift";
         ename = "sift";
-        version = "20190104.917";
+        version = "20190521.123";
         src = fetchFromGitHub {
           owner = "nlamirault";
           repo = "sift.el";
-          rev = "16bdffd2edf9300db50a81dc0b456da7ad6da86c";
-          sha256 = "0wg7dnn721ff3h22s8bs2g4alrixzrry1m509md20qdklz9d6iwy";
+          rev = "33b2c9ff964fe53bb55b37429faaa4e903bead7a";
+          sha256 = "0cb8rcxl0jwpbgz9kk136l2ranficv8lk85fhvly1lpslbjljds9";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/855ea20024b606314f8590129259747cac0bcc97/recipes/sift";
@@ -92251,12 +94195,12 @@
       melpaBuild {
         pname = "simple-paren";
         ename = "simple-paren";
-        version = "20190315.1156";
+        version = "20190603.1136";
         src = fetchFromGitHub {
           owner = "andreas-roehler";
           repo = "simple-paren";
-          rev = "2530d5419301c80bc584ee4888ce2d048fba8add";
-          sha256 = "0zcak1x2b7y0g29c0njblspawxjxkbkgyn3100wawfcswyav3nri";
+          rev = "8b03b71303070b05d5def3c8a2564e4b5e67098a";
+          sha256 = "1g508x8hf8zlvi6kz9r8jxavl11y47y2gjldjnc6z6ijiqisy3dm";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/5e8886feb4a034fddd40d7381508b09db79f608f/recipes/simple-paren";
@@ -92601,12 +94545,12 @@
       melpaBuild {
         pname = "slack";
         ename = "slack";
-        version = "20190402.2337";
+        version = "20190519.16";
         src = fetchFromGitHub {
           owner = "yuya373";
           repo = "emacs-slack";
-          rev = "53816e274ce1c65fdfbd93fe0076fdaf79bbfbf2";
-          sha256 = "0z9cbajam923v07fji0zmn240z3dgqv77csn9aanv5qpi6xkm1sp";
+          rev = "9ffc865097f5e4d779e2dace43b00a4a10305719";
+          sha256 = "1aagdhc68dcx8jnv7vbrl0vrz4dm28r0w5ml3z3bdvx0ng7ffir2";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/f0258cc41de809b67811a5dde3d475c429df0695/recipes/slack";
@@ -92679,12 +94623,12 @@
       melpaBuild {
         pname = "slime";
         ename = "slime";
-        version = "20190319.230";
+        version = "20190531.834";
         src = fetchFromGitHub {
           owner = "slime";
           repo = "slime";
-          rev = "6945edd4a6532e84caca53fbb44b09ca14cd50cc";
-          sha256 = "1g6pq3xri7r54whradbrc1kbsj96x65x3nqcpy2a05h4wqbn8psk";
+          rev = "01531b09debe1199d9726ed91c4672cd9587fb58";
+          sha256 = "12gi3zfn688k61szjyq2czhppwydlxbghpdzsjkcm9c8yyn4md7y";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/47609a81b81330820f6ddf717400dc7fa06aaabf/recipes/slime";
@@ -92736,12 +94680,12 @@
       melpaBuild {
         pname = "slime-docker";
         ename = "slime-docker";
-        version = "20181126.624";
+        version = "20190429.1857";
         src = fetchFromGitHub {
           owner = "daewok";
           repo = "slime-docker";
-          rev = "8b511c8c922f6944867f3cfaa7268988384064f1";
-          sha256 = "0k7rvvyrrbbg9z46bxvzc4z4lnn9hjmv23m47ag191cqgag6r4fq";
+          rev = "151cec4a11965cdc00d231900a50f2c9f455fce2";
+          sha256 = "1sp6qi2i1cl41ga9y6fwf7q855y0b59fcbxdiggdhigwd5zslzcv";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/15ec3f7208287161571c8fc3b29369ceabb44e5f/recipes/slime-docker";
@@ -92751,6 +94695,33 @@
         packageRequires = [ cl-lib docker-tramp emacs slime ];
         meta = {
           homepage = "https://melpa.org/#/slime-docker";
+          license = lib.licenses.free;
+        };
+      }) {};
+    slime-repl-ansi-color = callPackage ({ emacs
+                                         , fetchFromGitLab
+                                         , fetchurl
+                                         , lib
+                                         , melpaBuild
+                                         , slime }:
+      melpaBuild {
+        pname = "slime-repl-ansi-color";
+        ename = "slime-repl-ansi-color";
+        version = "20190426.714";
+        src = fetchFromGitLab {
+          owner = "augfab";
+          repo = "slime-repl-ansi-color";
+          rev = "fdd0c7a75a217abca2ff16ab9281d55f392bd841";
+          sha256 = "0d3q9js5vybddniyirvvabljmxasgdqimjdpy7pn48hh4rd875di";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/07fd791e2674ce3c773e2c213e045d6c7d12d848/recipes/slime-repl-ansi-color";
+          sha256 = "187xs5gfwjpkg31zhrrivjkp0j8wrr2xbjszr1hayzx5c8d7yz39";
+          name = "recipe";
+        };
+        packageRequires = [ emacs slime ];
+        meta = {
+          homepage = "https://melpa.org/#/slime-repl-ansi-color";
           license = lib.licenses.free;
         };
       }) {};
@@ -92917,12 +94888,12 @@
       melpaBuild {
         pname = "sly";
         ename = "sly";
-        version = "20190315.1523";
+        version = "20190523.1101";
         src = fetchFromGitHub {
           owner = "joaotavora";
           repo = "sly";
-          rev = "0a622da46251e620433d76f5ed98e40ef375ee01";
-          sha256 = "0zzda1fjskgkr162j3zi7y23zi3k4kg1hbcpcb1jyyp0bq8vwla5";
+          rev = "ff9741599ab32b2182402307ad79049330669bf9";
+          sha256 = "098sc5h1ajqp68y0sfs2lf9a5jlr9s8v0mh2cvk87nyl77ld9crz";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/974d8812a4c5e45221ce3c32ae72c15ed29665c3/recipes/sly";
@@ -92932,6 +94903,33 @@
         packageRequires = [ emacs ];
         meta = {
           homepage = "https://melpa.org/#/sly";
+          license = lib.licenses.free;
+        };
+      }) {};
+    sly-asdf = callPackage ({ emacs
+                            , fetchFromGitHub
+                            , fetchurl
+                            , lib
+                            , melpaBuild
+                            , sly }:
+      melpaBuild {
+        pname = "sly-asdf";
+        ename = "sly-asdf";
+        version = "20190428.1547";
+        src = fetchFromGitHub {
+          owner = "mmgeorge";
+          repo = "sly-asdf";
+          rev = "f6e434fad349ca54b151fd46db87423219d2b40c";
+          sha256 = "09giv87ys3gcmvnp8f60gg96v6ibcqwj3ysavr1jjh7nh047pjyi";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/09e59410bebffb8ab7e3236ee97f692665833f31/recipes/sly-asdf";
+          sha256 = "1fn1gm439x1axmslgcxinj8lx2vh7jq2qjbxpyjgv5lj9wia0bzi";
+          name = "recipe";
+        };
+        packageRequires = [ emacs sly ];
+        meta = {
+          homepage = "https://melpa.org/#/sly-asdf";
           license = lib.licenses.free;
         };
       }) {};
@@ -93124,12 +95122,12 @@
       melpaBuild {
         pname = "smart-compile";
         ename = "smart-compile";
-        version = "20180315.2030";
+        version = "20190522.425";
         src = fetchFromGitHub {
           owner = "zenitani";
           repo = "elisp";
-          rev = "16ebc3c570f1949b8198fcc8663d6d26df32717a";
-          sha256 = "0i5g7inbr90l3n1rsf4152ax4wkbw2q41ks9j3x6a956zxn8q92w";
+          rev = "366a4cdab1ad20105910bc24c4f3e4f8734e4eae";
+          sha256 = "1kk7ya14p4vpw31rzcgwq0pmay0wm3pg2j70fv5mms9ala1jyhsy";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/93562afd7b62d7535b8010179ba6ac7e8e6280d0/recipes/smart-compile";
@@ -93277,12 +95275,12 @@
       melpaBuild {
         pname = "smart-jump";
         ename = "smart-jump";
-        version = "20190216.1206";
+        version = "20190422.1858";
         src = fetchFromGitHub {
           owner = "jojojames";
           repo = "smart-jump";
-          rev = "f8f98f1c032352f5d8d465a45b3b5b49cd9247d6";
-          sha256 = "00v6a04ywxvikfwwgf85hr4p77xlm7shyai558ww3vf2gyhw1ily";
+          rev = "7df77da872dc836dbf032388fc6de82dbc9fa22c";
+          sha256 = "0w8jfsm6k2ayk0hg0imsm2vv8y5im5crlij9zi18iwa1mrqkmhsp";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/52f29e14e61b28cd1637ca5d6bd878d91a71251f/recipes/smart-jump";
@@ -93329,12 +95327,12 @@
       melpaBuild {
         pname = "smart-mode-line";
         ename = "smart-mode-line";
-        version = "20190327.1241";
+        version = "20190527.456";
         src = fetchFromGitHub {
           owner = "Malabarba";
           repo = "smart-mode-line";
-          rev = "268319aafee710ce8916c8612a5a8dcdce55fc1b";
-          sha256 = "0j1m5xms3jgkd19baqnsyx2dzrc85c17nx49d1wklicn17kkawyb";
+          rev = "999be065b195f2eddb4e1b629f99038d832d44b7";
+          sha256 = "0jyvyn7pkqvyyv1rga3i10f4cwfbb0miacbib8lsrrhayrnal186";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/1e6aed365c42987d64d0cd9a8a6178339b1b39e8/recipes/smart-mode-line";
@@ -93592,12 +95590,12 @@
       melpaBuild {
         pname = "smartparens";
         ename = "smartparens";
-        version = "20190128.947";
+        version = "20190522.1534";
         src = fetchFromGitHub {
           owner = "Fuco1";
           repo = "smartparens";
-          rev = "4d1571019080fec63b11474db32380b5fa4eb418";
-          sha256 = "0r9lf7vsaw8z1dydi850azha1ig1ldid8yn6zx1da2fvfpgyly7v";
+          rev = "d3184b789177da42e2664c79d6c777c1ad69cdfd";
+          sha256 = "029amkz34ma3hdji4d1cm29b893x43vxdrsymys7h38nj86fmgpa";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/bd98f85461ef7134502d4f2aa8ce1bc764f3bda3/recipes/smartparens";
@@ -93998,12 +95996,12 @@
       melpaBuild {
         pname = "snakemake-mode";
         ename = "snakemake-mode";
-        version = "20181007.1950";
+        version = "20190411.1928";
         src = fetchFromGitHub {
           owner = "kyleam";
           repo = "snakemake-mode";
-          rev = "0cadd2bbd20aae1555561e81ed72fec43ec7296e";
-          sha256 = "1i4cwdyhfyawfx07i63iqdx524mlphgbrl44wqqnnxrbdqm0h534";
+          rev = "d49c6580e5e01a5e80198f4026caf1d5a717f8a0";
+          sha256 = "0lxxd0a735sy4igncf6f0ljk2wy38x2pm1yq90gxymwi26j75ram";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/c3a5b51fee1c9e6ce7e21555faa355d118d34b8d/recipes/snakemake-mode";
@@ -94148,6 +96146,31 @@
           license = lib.licenses.free;
         };
       }) {};
+    soar-mode = callPackage ({ fetchFromGitHub
+                             , fetchurl
+                             , lib
+                             , melpaBuild }:
+      melpaBuild {
+        pname = "soar-mode";
+        ename = "soar-mode";
+        version = "20190503.1143";
+        src = fetchFromGitHub {
+          owner = "adeschamps";
+          repo = "soar-mode";
+          rev = "ebb79789cd35530aea2c6d0eb4f4b280e97107d4";
+          sha256 = "1hy77nb1mv6np9424z8ri0rxjzh0pjizyx7vajxwd6m1zcv9xixq";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/818113ef6f93cc86fd30441d508012e5baa71893/recipes/soar-mode";
+          sha256 = "0jm4vllbppzs2vvkky96hwdv581142dxdfssrp6wsd56j38nr9sd";
+          name = "recipe";
+        };
+        packageRequires = [];
+        meta = {
+          homepage = "https://melpa.org/#/soar-mode";
+          license = lib.licenses.free;
+        };
+      }) {};
     socyl = callPackage ({ cl-lib ? null
                          , dash
                          , fetchFromGitHub
@@ -94262,12 +96285,12 @@
       melpaBuild {
         pname = "solaire-mode";
         ename = "solaire-mode";
-        version = "20190312.2257";
+        version = "20190424.1742";
         src = fetchFromGitHub {
           owner = "hlissner";
           repo = "emacs-solaire-mode";
-          rev = "d648ad7c06554c14077335b631410df989536e97";
-          sha256 = "0ajwf4ymqpskxjmd2fnr5g66wdncq1rsiv50yk3z0zxls6jap7d6";
+          rev = "77b12d27ae733adc6e8762b9e276e40c94d31f92";
+          sha256 = "1nz381ka62885sq81qzh2gnm1qbd6d13z6pksqnhivjs7qn0nnlq";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/52c69070eef3003eb53e1436c538779c74670ce6/recipes/solaire-mode";
@@ -94290,12 +96313,12 @@
       melpaBuild {
         pname = "solarized-theme";
         ename = "solarized-theme";
-        version = "20190219.1751";
+        version = "20190513.5";
         src = fetchFromGitHub {
           owner = "bbatsov";
           repo = "solarized-emacs";
-          rev = "74c6b5acd6892faeafd08029898663d81ab0a4d5";
-          sha256 = "03pkc5bads459sx5a562ikpf5a6py0iqv7lihva7rqa8dj43jx0h";
+          rev = "c42a932e5c467c1ce12c42276d35bfb8f666e96d";
+          sha256 = "1m6grd8ym4azxi09ya236vil9ylqalli99p9fafd5zmzq647l840";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/cae2ac3513e371a256be0f1a7468e38e686c2487/recipes/solarized-theme";
@@ -94817,12 +96840,12 @@
       melpaBuild {
         pname = "spacemacs-theme";
         ename = "spacemacs-theme";
-        version = "20190116.1307";
+        version = "20190527.1809";
         src = fetchFromGitHub {
           owner = "nashamri";
           repo = "spacemacs-theme";
-          rev = "3eae3726faf39aa2a9e4c919a657f335282fefb7";
-          sha256 = "0csj0mygv3mlvlxi600i5pkxjirqg58fa7rsh205733iyqxpff93";
+          rev = "89f8c9e20e4554ede5599d36e81496256708d88c";
+          sha256 = "15w2gzhhwqgyqd7nrbjgibw6cfn79453kialgs71wbydiv8q3aqf";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/6c8ac39214856c1598beca0bd609e011b562346f/recipes/spacemacs-theme";
@@ -94999,12 +97022,12 @@
       melpaBuild {
         pname = "speed-type";
         ename = "speed-type";
-        version = "20190227.2200";
+        version = "20190526.253";
         src = fetchFromGitHub {
           owner = "parkouss";
           repo = "speed-type";
-          rev = "d905b79ba3c80c556562ce18a96760202826eedc";
-          sha256 = "1pwi9f7iv604cv91j05r77bac2g17daya621g11lmfk1w09k35d5";
+          rev = "c98f9ebd4abf96db967f9c0dff9ccfa4b7f4035b";
+          sha256 = "1hjpxr5nb08g5vz7wmlf3zxazvj419528rfwdpkpbmdsjmy67fbf";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/d6c33b5bd15875baea0fd2f24ee8ec9414a6f7aa/recipes/speed-type";
@@ -95527,12 +97550,12 @@
       melpaBuild {
         pname = "sqlformat";
         ename = "sqlformat";
-        version = "20190113.1750";
+        version = "20190420.1556";
         src = fetchFromGitHub {
           owner = "purcell";
           repo = "sqlformat";
-          rev = "e9f5446f5a11304cfd1315d499838016752410c5";
-          sha256 = "1wj9ls0858wxc9vrkzgs46j45gm0s7f4yhsaki64dm44l02l5xsy";
+          rev = "f7f46be6f06b83642c312151f3b5276f8830d9d7";
+          sha256 = "00z60y08likwqfd27ibvzhy62qs29i4d4y4vq3p3slx43rfdgvxs";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/6bdaa1ccae12f2ea779ac6989607d8027feac2c9/recipes/sqlformat";
@@ -95628,12 +97651,12 @@
       melpaBuild {
         pname = "srcery-theme";
         ename = "srcery-theme";
-        version = "20181231.503";
+        version = "20190526.527";
         src = fetchFromGitHub {
           owner = "srcery-colors";
           repo = "srcery-emacs";
-          rev = "561d83d5bbd4c1c939ad9f52863e75b969af320d";
-          sha256 = "19zxc4f559s6x0qlkb181h1wpyd0mrdl08dc3fhn9h1hg1lmn11p";
+          rev = "a47a40c7c5d39d251bf15e45f184565c5240b33e";
+          sha256 = "1i3c7y0a7dzvb3c8pk69gvh33945bhm00j0fwl49yh7hg2d9w118";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/2654fc05f55c7fab7d550b7db1d187edc9ff0f42/recipes/srcery-theme";
@@ -95706,12 +97729,12 @@
       melpaBuild {
         pname = "ssass-mode";
         ename = "ssass-mode";
-        version = "20180428.1339";
+        version = "20190520.1949";
         src = fetchFromGitHub {
           owner = "AdamNiederer";
           repo = "ssass-mode";
-          rev = "5f36a169a1ad497f1d7a465be386ffb5e1f80bcf";
-          sha256 = "1n1q26p52i6c6i8svkr0bn91hliqm540y1fcz3jci8w2ws0s5x11";
+          rev = "c2c610abd85fecd171466bf5a9a4943bd62ffda5";
+          sha256 = "0vbh0nqbc7j2xjksk0xdfsrqfxd64fcqyladgk2v3jw0qply6ydw";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/3137f98aaa871a52f477b63d9c3b7b63f7271344/recipes/ssass-mode";
@@ -95809,12 +97832,12 @@
       melpaBuild {
         pname = "ssh-deploy";
         ename = "ssh-deploy";
-        version = "20190208.54";
+        version = "20190502.2208";
         src = fetchFromGitHub {
           owner = "cjohansson";
           repo = "emacs-ssh-deploy";
-          rev = "a57ae0c5906277e3a293ff1396325e26345bc475";
-          sha256 = "0434c0r8ar8g4qn7isql6qivy1lf7jjdzr49gabxh8v8m1ysxy18";
+          rev = "009e9f81c8fc199e77815928bc8915643b019b32";
+          sha256 = "0y3jwn3qkmibrhgcbq6xcbfsgqjng6xi7fx1iimldhv14gg83gzq";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/855ea20024b606314f8590129259747cac0bcc97/recipes/ssh-deploy";
@@ -96960,6 +98983,31 @@
           license = lib.licenses.free;
         };
       }) {};
+    sv-kalender-namnsdagar = callPackage ({ fetchFromGitHub
+                                          , fetchurl
+                                          , lib
+                                          , melpaBuild }:
+      melpaBuild {
+        pname = "sv-kalender-namnsdagar";
+        ename = "sv-kalender-namnsdagar";
+        version = "20190421.821";
+        src = fetchFromGitHub {
+          owner = "matsl";
+          repo = "sv-kalender-namnsdagar";
+          rev = "fff970f49c77abfc69e37817f25a939818420971";
+          sha256 = "0c6xjw1wh94llwh8qkf3bfzx05ksk0lsdrqdfqn3qkjnf3bkbbh2";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/f9327ea6ae9f4eaeeb6c0fb40bad77e403b4f55c/recipes/sv-kalender-namnsdagar";
+          sha256 = "1l89y6bjkw8px89qaw1ldfp6qmbm5nq09i6pr32n0k553670v4sr";
+          name = "recipe";
+        };
+        packageRequires = [];
+        meta = {
+          homepage = "https://melpa.org/#/sv-kalender-namnsdagar";
+          license = lib.licenses.free;
+        };
+      }) {};
     svg-mode-line-themes = callPackage ({ fetchFromGitHub
                                         , fetchurl
                                         , lib
@@ -97129,12 +99177,12 @@
       melpaBuild {
         pname = "swift-mode";
         ename = "swift-mode";
-        version = "20190205.32";
+        version = "20190524.2316";
         src = fetchFromGitHub {
           owner = "swift-emacs";
           repo = "swift-mode";
-          rev = "13628495bdb2dcf30eea04412e1d3e3c80b8e999";
-          sha256 = "1rl2rh1mzy7ig5wsd63lk3plrw7ivf2gir6w0ls2k0n2qxav3qb1";
+          rev = "3b6bdad3870ecb87190cfec993bdae0545a8dbaa";
+          sha256 = "1x68fli13nd8mwjzc5d7sk2kkjrw22z9xl3srvzh7qqfm8pwcd2r";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/6440f81aed1fcddcaf7afeedb74520e605211986/recipes/swift-mode";
@@ -97182,12 +99230,12 @@
       melpaBuild {
         pname = "swiper";
         ename = "swiper";
-        version = "20190407.1029";
+        version = "20190604.308";
         src = fetchFromGitHub {
           owner = "abo-abo";
           repo = "swiper";
-          rev = "11b00073cb348aedf1d648a991bab71e20178268";
-          sha256 = "1pylfgjrgcapya3dmivcaq5vnqx6h8lrq3xnx7sq11sw5fn6sw0n";
+          rev = "c11797a32f5456f23663d3b725d1fe8315867000";
+          sha256 = "0wnmya8cj7zy5kr8cw5yjddmshcvwc2dz8qnzkkxx9hxk5312h63";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/e64cad81615ef3ec34fab1f438b0c55134833c97/recipes/swiper";
@@ -97371,12 +99419,12 @@
       melpaBuild {
         pname = "symbol-overlay";
         ename = "symbol-overlay";
-        version = "20190305.843";
+        version = "20190525.1925";
         src = fetchFromGitHub {
           owner = "wolray";
           repo = "symbol-overlay";
-          rev = "88c3ed02a06bea87ab7e41918b39e07bb3fc255b";
-          sha256 = "0yr2n6vld3shlcsmfvwgkrnw0zxry0bfkzd8y1ylfr826qll2cmv";
+          rev = "ff16ccf472507ef4a4d8303e79bb12bf25345714";
+          sha256 = "1fik6k1fil2rl4z3dasm4c0jxjpc5f1nqqvmm1hn3il4263p0qsc";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/c2a468ebe1a3e5a35ef40c59a62befbf8960bd7b/recipes/symbol-overlay";
@@ -97609,12 +99657,12 @@
       melpaBuild {
         pname = "syntactic-close";
         ename = "syntactic-close";
-        version = "20181026.931";
+        version = "20190513.247";
         src = fetchFromGitHub {
           owner = "emacs-berlin";
           repo = "syntactic-close";
-          rev = "426975d73c474eb4e6a0af20f34455aac6e89610";
-          sha256 = "1gyhz4mzd5gcfy9mx65aym8abz4wfdgy229aj1ng1c0j32fjk9rm";
+          rev = "2bd46845b664ae828c8b973839ef454cde501028";
+          sha256 = "1r1ia1yw43vvyk62d6r1k55zcz185777s10ix9bg3fllczdbyzcz";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/f2c15c0c8ee37a1de042a974c6daddbfa7f33f1d/recipes/syntactic-close";
@@ -97919,12 +99967,12 @@
       melpaBuild {
         pname = "tablist";
         ename = "tablist";
-        version = "20190129.1013";
+        version = "20190413.2343";
         src = fetchFromGitHub {
           owner = "politza";
           repo = "tablist";
-          rev = "af8703139d80be54b6c3077dd3e54ca7f3087043";
-          sha256 = "15gnwainawzaidhclfqa2pyp6hgh172xxx127hvq6fabc1zm4ykg";
+          rev = "8079801527da1f596bc942162026328d7bdf6ad9";
+          sha256 = "11bm7z4kdxrq6pv93zwrmg729mnvqvhgmna9r2wqx2wyf87vdh00";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/5fc0c6c02d609fb22710560337bd577f4b1e0c8f/recipes/tablist";
@@ -98123,12 +100171,12 @@
       melpaBuild {
         pname = "taskpaper-mode";
         ename = "taskpaper-mode";
-        version = "20190225.703";
+        version = "20190516.812";
         src = fetchFromGitHub {
           owner = "saf-dmitry";
           repo = "taskpaper-mode";
-          rev = "4b15b0f473a42ff40742cd790d06a08452276bef";
-          sha256 = "1visq29mg5a0czx4bgq7jzqk4xbqbdhsxv85n4cji8h8rzagn21c";
+          rev = "0f31dca5dc87b5848736fb5ad574947940fd7a03";
+          sha256 = "05mv8aii1d0r1ayhj4wfbkrj0yd31jc88cv4d8rk9jc7f1zg73fd";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/f969b1cd58dfd22041a8a2b116db0f48e321e546/recipes/taskpaper-mode";
@@ -98389,12 +100437,12 @@
       melpaBuild {
         pname = "telephone-line";
         ename = "telephone-line";
-        version = "20190127.723";
+        version = "20190424.1234";
         src = fetchFromGitHub {
           owner = "dbordak";
           repo = "telephone-line";
-          rev = "17901f39119702cb6754ae6907549c7b795fe747";
-          sha256 = "05mys10x3cn39b5ddn6ic2x9kh74gwm3g478bc3gbia5x5acl11c";
+          rev = "408e05e105e8e521735221f4c98fc358e007df3b";
+          sha256 = "123fxr4pjm7z3pidrwgcalb99s0vq3d6imkwgla6fyqyyn9wvag2";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/9c998b70365fb0a210c3b9639db84034c7d45097/recipes/telephone-line";
@@ -98689,12 +100737,12 @@
       melpaBuild {
         pname = "term-run";
         ename = "term-run";
-        version = "20190317.2055";
+        version = "20190529.43";
         src = fetchFromGitHub {
           owner = "10sr";
           repo = "term-run-el";
-          rev = "72db83728c22314522bdba692b145f48711052a0";
-          sha256 = "149vska920b4c18gij7jgwyr8flzlym719jxpjch8m2bvwiya0dk";
+          rev = "fe8bf58814b167f887aaef98a148b8d5d8a11d3f";
+          sha256 = "0jzk0b07rj5a7va6nc93sjd4zii228gg63v1q49wg0hz2x2yjmfl";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/7cad6343104bfe5724e068660af79a6249010164/recipes/term-run";
@@ -99062,12 +101110,12 @@
       melpaBuild {
         pname = "texfrag";
         ename = "texfrag";
-        version = "20181001.53";
+        version = "20190508.2138";
         src = fetchFromGitHub {
           owner = "TobiasZawada";
           repo = "texfrag";
-          rev = "87ebd2653c39abe0b02a91ab2182e6fff562f6c7";
-          sha256 = "0fi9cih597g6iigrvdyfxa9cc3irsvfcbzf74fkp62ggpmqlal90";
+          rev = "270a8a4b5dadddc5b226d9a9c6c7868ea6bfe86f";
+          sha256 = "18ahbksxg1i3gvsayx2mhkjd1p75c60x5f8d9a3abm4h50gs5mvf";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/756649bbe2dc6233c66c3d128a8096be12231078/recipes/texfrag";
@@ -99259,6 +101307,7 @@
         };
       }) {};
     theme-looper = callPackage ({ cl-lib ? null
+                                , emacs
                                 , fetchFromGitHub
                                 , fetchurl
                                 , lib
@@ -99266,21 +101315,48 @@
       melpaBuild {
         pname = "theme-looper";
         ename = "theme-looper";
-        version = "20190402.1924";
+        version = "20190430.1827";
         src = fetchFromGitHub {
           owner = "myTerminal";
           repo = "theme-looper";
-          rev = "a9195e1899dcd7dd5c630d053841c1ab958f1728";
-          sha256 = "1mw2w09fr4s3621q4xb1027yf268hi1lc1ypabhgrckclih81aiy";
+          rev = "388138a238fbab9b4bc5ada0300c9bc5ef63d3f1";
+          sha256 = "0gab7ph1d7z0bjflqrj1y1lb4nk4c32bkpi943px0m5s5cjm54jv";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/855ea20024b606314f8590129259747cac0bcc97/recipes/theme-looper";
           sha256 = "018bixcbzri3zsasy1pp2qfvgd679ylpi9gq26qv9iwlfhlrpwgf";
           name = "recipe";
         };
-        packageRequires = [ cl-lib ];
+        packageRequires = [ cl-lib emacs ];
         meta = {
           homepage = "https://melpa.org/#/theme-looper";
+          license = lib.licenses.free;
+        };
+      }) {};
+    theme-magic = callPackage ({ emacs
+                               , fetchFromGitHub
+                               , fetchurl
+                               , lib
+                               , melpaBuild
+                               , seq }:
+      melpaBuild {
+        pname = "theme-magic";
+        ename = "theme-magic";
+        version = "20190502.1527";
+        src = fetchFromGitHub {
+          owner = "jcaw";
+          repo = "theme-magic";
+          rev = "6e842aac9204f3561a9051ffd842a82f69960d73";
+          sha256 = "0fqwbn1blsrx11aic7i228f6dai7awyc4qh51dl03yrpw330b3zm";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/321c8ea8e095aa55d12f8dfb07001b9398adcbc5/recipes/theme-magic";
+          sha256 = "01vkwdfbhh7ifk1ziqmz257mjgn3ijmcva42ay4ih1n6268lr7k5";
+          name = "recipe";
+        };
+        packageRequires = [ emacs seq ];
+        meta = {
+          homepage = "https://melpa.org/#/theme-magic";
           license = lib.licenses.free;
         };
       }) {};
@@ -99529,12 +101605,12 @@
       melpaBuild {
         pname = "tide";
         ename = "tide";
-        version = "20190321.911";
+        version = "20190507.1033";
         src = fetchFromGitHub {
           owner = "ananthakumaran";
           repo = "tide";
-          rev = "f1a3d411a3b9b7992d24f53e6afa02840a652780";
-          sha256 = "19m96firhn3rxjxxcn8d9sbbprhrmxg99lc5k665pdvdmdf1kbvx";
+          rev = "5224eae7da0a286d94a394620f9bbc8c7446a268";
+          sha256 = "0y8mpn6wlmi064crhszir1i1r2cj7dpb2i2c09rrbj1yjkgc92ri";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/a21e063011ebbb03ac70bdcf0a379f9e383bdfab/recipes/tide";
@@ -99884,23 +101960,24 @@
                         , fetchFromGitHub
                         , fetchurl
                         , lib
-                        , melpaBuild }:
+                        , melpaBuild
+                        , request }:
       melpaBuild {
         pname = "tldr";
         ename = "tldr";
-        version = "20180122.312";
+        version = "20190425.49";
         src = fetchFromGitHub {
           owner = "kuanyui";
           repo = "tldr.el";
-          rev = "398b197c8d2238628b07e1b32d0f373876279f4c";
-          sha256 = "0iq7qlis6c6r2qkdpncrhh5vsihkhvy5x4y1y8cjb7zxkh62w33f";
+          rev = "2ff0834bc58590f98bfece3efc5656d1b47c325d";
+          sha256 = "1qwx4hmqj6fbpmv230kgdv2qwv5jfmbf5kvdhcq48p4rak1r30qj";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/45af2c5d1a36fcbf739812594c5cc878bf319a26/recipes/tldr";
           sha256 = "1f1xsmkbf4j1c876qqr9h8fgx3zxjgdfzvzf6capxlx2svhxzvc9";
           name = "recipe";
         };
-        packageRequires = [ emacs ];
+        packageRequires = [ emacs request ];
         meta = {
           homepage = "https://melpa.org/#/tldr";
           license = lib.licenses.free;
@@ -99966,12 +102043,12 @@
       melpaBuild {
         pname = "toc-org";
         ename = "toc-org";
-        version = "20181108.821";
+        version = "20190603.103";
         src = fetchFromGitHub {
           owner = "snosov1";
           repo = "toc-org";
-          rev = "ebff38bfa4cc95476a20a349014e2d1862ff4647";
-          sha256 = "0ml075741iw9n4apiy9iv30wx4bgzpn6iisrzx3mxjl85kgmlmf2";
+          rev = "5ce7c249207b617c72febb27dbad7076342c1afd";
+          sha256 = "04yl9zqv6jrqfms0vxlh3zpsv1dxmx1qh0a2krzs3mrdplq4dzjm";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/1305d88eca984a66039444da1ea64f29f1950206/recipes/toc-org";
@@ -99981,6 +102058,35 @@
         packageRequires = [];
         meta = {
           homepage = "https://melpa.org/#/toc-org";
+          license = lib.licenses.free;
+        };
+      }) {};
+    todoist = callPackage ({ dash
+                           , emacs
+                           , fetchFromGitHub
+                           , fetchurl
+                           , lib
+                           , melpaBuild
+                           , org
+                           , transient }:
+      melpaBuild {
+        pname = "todoist";
+        ename = "todoist";
+        version = "20190604.728";
+        src = fetchFromGitHub {
+          owner = "abrochard";
+          repo = "emacs-todoist";
+          rev = "5f3fe44f32466c89db09625965c0c5706b42a534";
+          sha256 = "0qfv6zlw4rk6fri48s1yqg1x6x5q7rk82a28ssclbvx8q9am15wh";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/b9a75eb89bfeb0b7362bf6d2ffaf6b4750984b3a/recipes/todoist";
+          sha256 = "0fspvqr0m36mxbrnkql1gl8hwlv8qxd48f632zqzylj0vsygaxhf";
+          name = "recipe";
+        };
+        packageRequires = [ dash emacs org transient ];
+        meta = {
+          homepage = "https://melpa.org/#/todoist";
           license = lib.licenses.free;
         };
       }) {};
@@ -100569,12 +102675,12 @@
       melpaBuild {
         pname = "tramp-term";
         ename = "tramp-term";
-        version = "20180223.727";
+        version = "20190509.1219";
         src = fetchFromGitHub {
           owner = "randymorris";
           repo = "tramp-term.el";
-          rev = "7c29f888de0385a676dbf9a4e17bac0111f5c10a";
-          sha256 = "1ch9y632kggl3q6yx3g685j3dfbhy7yiwqh8cbxs3wja3rvml8xa";
+          rev = "27b370f3a43638d6845b3b3a93c3d7a806bd3b66";
+          sha256 = "1jsr7j6wc0qzbcb0d7ljvf1qyvsjcpfb9wnhhz587ygcd4yvfqfv";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/5c84660c641f0bdf3cca8ad2a0f8f6e5d18b59c3/recipes/tramp-term";
@@ -100622,12 +102728,12 @@
       melpaBuild {
         pname = "transient";
         ename = "transient";
-        version = "20190319.1228";
+        version = "20190528.104";
         src = fetchFromGitHub {
           owner = "magit";
           repo = "transient";
-          rev = "9e30038d2d69e4ad0f3333777137af52e4771442";
-          sha256 = "0mp4sfnaznqy5klslgnma5aj7k07r1qka2qnr48qi4shgq3s23jy";
+          rev = "8bfa489644ba5c287f1775b317a5755a3f232e48";
+          sha256 = "08iyw5sww0c3glwykc9030nxda23d5agi8m91rxyn7740vviyv77";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/ee7bfefdf4423d63706a6dcf128886ca6b514e6b/recipes/transient";
@@ -100787,12 +102893,12 @@
       melpaBuild {
         pname = "treemacs";
         ename = "treemacs";
-        version = "20190405.748";
+        version = "20190601.1554";
         src = fetchFromGitHub {
           owner = "Alexander-Miller";
           repo = "treemacs";
-          rev = "32a241d0aaa5c713815a1a040eea52a5c2b01589";
-          sha256 = "0s6znv09y1ngca5hxw85niqhp5ddg9f0w88qjkp2ryva1q1wc0c3";
+          rev = "c639085595485ce749d150f65589d26d38b3aab9";
+          sha256 = "10vddvb9n35w0v4q79y5bn0fr33380w75r90484kirvs5ilq896h";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/37cca017cf529a0553ba73bcb824a945ec8b1137/recipes/treemacs";
@@ -100814,12 +102920,12 @@
       melpaBuild {
         pname = "treemacs-evil";
         ename = "treemacs-evil";
-        version = "20190214.1221";
+        version = "20190416.2225";
         src = fetchFromGitHub {
           owner = "Alexander-Miller";
           repo = "treemacs";
-          rev = "de1ba5217ca4c41fc36d405832b749b6fffd2b82";
-          sha256 = "0wk280qs99py3s3lykm3pd3v3nbml1c9hkal29cx0475m12fc5lw";
+          rev = "39364c8f3392ffe93035169f68128f8eeaaaa2e7";
+          sha256 = "0y69n7c55d5bf0j1qicxw6pjjzbn4rff773ldlr5hwfi485wc13y";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/37cca017cf529a0553ba73bcb824a945ec8b1137/recipes/treemacs-evil";
@@ -100871,12 +102977,12 @@
       melpaBuild {
         pname = "treemacs-magit";
         ename = "treemacs-magit";
-        version = "20190327.2335";
+        version = "20190501.2241";
         src = fetchFromGitHub {
           owner = "Alexander-Miller";
           repo = "treemacs";
-          rev = "4e5f182eb11c5e4ee752de4972a92adab1320d29";
-          sha256 = "189gvc5v0ggy4xm81f0467al20qzbfb0gw2vg4l7y07bf3fzzvq8";
+          rev = "3f98c6af32b355f2cf62e8ef174a2c29f3de76ff";
+          sha256 = "09z1mrvnwj6inmg4k8m6y4cw09yak0zz2l9yybp2w3r3jvrnn56v";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/1719c6bfc346e63f58221ea2c6e625b98f4ea368/recipes/treemacs-magit";
@@ -100898,12 +103004,12 @@
       melpaBuild {
         pname = "treemacs-projectile";
         ename = "treemacs-projectile";
-        version = "20190402.2237";
+        version = "20190416.830";
         src = fetchFromGitHub {
           owner = "Alexander-Miller";
           repo = "treemacs";
-          rev = "2392ac22caa196ed6850f0accf9d7cd24b11375d";
-          sha256 = "0d1k9nmvycbw46b4fjsj15srnmdahfklrh3c6r6sr95ngwl17dic";
+          rev = "7ba9dcaaf850640e805f29d0d64aa254ec544c04";
+          sha256 = "1l4llp9znrxyvcy60bcx1kr1zzxl9jw0w7pdi6n1v6idbs4rvjrs";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/37cca017cf529a0553ba73bcb824a945ec8b1137/recipes/treemacs-projectile";
@@ -100953,12 +103059,12 @@
       melpaBuild {
         pname = "trident-mode";
         ename = "trident-mode";
-        version = "20190329.433";
+        version = "20190410.1336";
         src = fetchFromGitHub {
           owner = "johnmastro";
           repo = "trident-mode.el";
-          rev = "a128f766e1138e6e04146312b7c8ebbad0dae131";
-          sha256 = "141gvvwzql7pnv0d161cj2hpvpkav27lp1gdk1ilf45b3fqqqa87";
+          rev = "109a1bc10bd0c4b47679a6ca5c4cd27c7c8d4ccb";
+          sha256 = "0blbxjaddzhkvzlys46yrzszywmyjkmfhwks52v4laya76rgxm45";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/091dcc3775ec2137cb61d66df4e72aca4900897a/recipes/trident-mode";
@@ -101186,12 +103292,12 @@
       melpaBuild {
         pname = "tuareg";
         ename = "tuareg";
-        version = "20190407.807";
+        version = "20190604.718";
         src = fetchFromGitHub {
           owner = "ocaml";
           repo = "tuareg";
-          rev = "9157f25980dede0599c6f9a42cc492081752f515";
-          sha256 = "0lvjh3a1sl1y29hsfh8dm7hjf25q0mmagdiv8bm07a680wgfii9x";
+          rev = "b6271c4496a29b74ad1e47d6802b9cfba415fe77";
+          sha256 = "02a1bgaakh89s40adc363jmgrs5dkswmgqlwjkq0blyj01rih2yi";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/01fb6435a1dfeebdf4e7fa3f4f5928bc75526809/recipes/tuareg";
@@ -101883,12 +103989,12 @@
       melpaBuild {
         pname = "undo-propose";
         ename = "undo-propose";
-        version = "20190322.917";
+        version = "20190408.2336";
         src = fetchFromGitHub {
           owner = "jackkamm";
           repo = "undo-propose-el";
-          rev = "036e66c1ac4b0358b34727d2c9b65853347dad89";
-          sha256 = "1ah2x0fwf2ybz3i4cjs19fmx7aq1xfgnh4x623qy12v7ab4pvd3m";
+          rev = "5f1fa99a04369a959aad01b476fe4f34229f28cd";
+          sha256 = "1p9h1fqmva07mcs46rqrg9vqn537b615as84s9b7xh76k1r8h1c0";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/308eec15ebfd301b34f0d9f019250c9089c4d6e2/recipes/undo-propose";
@@ -102581,12 +104687,12 @@
       melpaBuild {
         pname = "use-package";
         ename = "use-package";
-        version = "20190405.1347";
+        version = "20190529.1340";
         src = fetchFromGitHub {
           owner = "jwiegley";
           repo = "use-package";
-          rev = "0ee88b5cac41acf974c4bedb8859931ead8bfc79";
-          sha256 = "0gv976iajc0qf9pbqyljc9mdnyirf353d3w6h38khwqmqv11p6br";
+          rev = "4aa14a4fcd5ca52b3f1bfcf5ab294173f7bbe390";
+          sha256 = "0ilizp2kdv9j792fsmndjfq33fx2c19rr2g4pgaajp1cad2pp2jw";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/51a19a251c879a566d4ae451d94fcb35e38a478b/recipes/use-package";
@@ -102717,16 +104823,16 @@
       melpaBuild {
         pname = "use-ttf";
         ename = "use-ttf";
-        version = "20181206.902";
+        version = "20190516.2202";
         src = fetchFromGitHub {
-          owner = "jcs090218";
+          owner = "elpa-host";
           repo = "use-ttf";
-          rev = "569b5df758bb85b69a98b3bed108b0735179eed9";
-          sha256 = "0ama7qqi32vp5mgsdbz6vixp6h5jhkq1m82jqrrgddcd5ih8zan1";
+          rev = "3ee594ac25f01c9c2a92e5e3f64ee078f745b861";
+          sha256 = "11zvb1vwmljk46dypsd5332z4qrl15crhjlynddmi2n7kgw4d5f5";
         };
         recipe = fetchurl {
-          url = "https://raw.githubusercontent.com/milkypostman/melpa/8af853b2db58300ba1685e3547a9f96c05b04df6/recipes/use-ttf";
-          sha256 = "08bylry03q1vy1dx8vcdc4drrn4c97hr45nsz5xc0369jmfvqavs";
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/ec27ae185c0308c445e461dc84f398483ca08c5a/recipes/use-ttf";
+          sha256 = "0gxrn05qcnf54c5895nw68088b9mngsf7sij2prwyfw0ghdl9s8k";
           name = "recipe";
         };
         packageRequires = [ emacs s ];
@@ -103104,12 +105210,12 @@
       melpaBuild {
         pname = "vc-hgcmd";
         ename = "vc-hgcmd";
-        version = "20190404.1202";
+        version = "20190506.338";
         src = fetchFromGitHub {
           owner = "muffinmad";
           repo = "emacs-vc-hgcmd";
-          rev = "6379ef242cc2ac8366a6e6f1c588245577c76a3a";
-          sha256 = "1zvggg9kpl6d2wrsjlrnjmb0dhmwmd9x6q2yj3g08bv6gsz3nfil";
+          rev = "e0f6e412c66bb8d57549d0d83dcdcab5b71db664";
+          sha256 = "0mcdyy3qcci0x78q06kilfxm14nzmwfzwg7n3njh93i2h1plr7ic";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/111142342ab81dcaa88a831ba620be499a334c3f/recipes/vc-hgcmd";
@@ -103266,12 +105372,12 @@
       melpaBuild {
         pname = "vdirel";
         ename = "vdirel";
-        version = "20181001.435";
+        version = "20190429.2324";
         src = fetchFromGitHub {
           owner = "DamienCassou";
           repo = "vdirel";
-          rev = "dfe5f9478405b8292f85fc911db92e81b627626a";
-          sha256 = "1m1k5sfmvi3hw8l4qd4sfhi9h8wk9jd4psb62m4bjf5gbk5ld1pw";
+          rev = "255496e6808e7a3da1b0afef873dc4920c2b117f";
+          sha256 = "0zq2lqj4s3n4japfmjm56yg120l1lk7d0h1jysdp8d4mzdb2m0p0";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/72b5ea3f4444c3de73d986a28e1d12bf47c40246/recipes/vdirel";
@@ -103867,12 +105973,12 @@
       melpaBuild {
         pname = "visual-fill-column";
         ename = "visual-fill-column";
-        version = "20190405.1454";
+        version = "20190422.1454";
         src = fetchFromGitHub {
           owner = "joostkremers";
           repo = "visual-fill-column";
-          rev = "a84e36e483ac14eddf1a905e9025534a06bbc0d1";
-          sha256 = "1l7j6h9x57gr46i88h830fg4qs2yqi5r08z6vdxnx4m5gdv0ll0s";
+          rev = "772d4b25ba19f57409cd03524be0f5bfdc2e8da1";
+          sha256 = "1k4a7nqc2zxwxrcrryap2jk6bwc6ln3j6yzgkg5yyf2imsbil4br";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/c7628c805840c4687686d0b9dc5007342864721e/recipes/visual-fill-column";
@@ -103893,12 +105999,12 @@
       melpaBuild {
         pname = "visual-regexp";
         ename = "visual-regexp";
-        version = "20170228.1716";
+        version = "20190414.114";
         src = fetchFromGitHub {
           owner = "benma";
           repo = "visual-regexp.el";
-          rev = "b3096c2d391ff4e28a2a4e8cd82efbf11071ea85";
-          sha256 = "12zpmzwyp85dzsjpxd3279kpfi9yz3jwc1k9fnb3xv3pjiil5svg";
+          rev = "3e3ed81a3cbadef1f1f4cb16f9112a58641d70ca";
+          sha256 = "12p3rlhdphwmx1kxsjzcl2wj3i6qgpvw8iwhg1whs6yqgaxivixd";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/091dcc3775ec2137cb61d66df4e72aca4900897a/recipes/visual-regexp";
@@ -104090,6 +106196,32 @@
           license = lib.licenses.free;
         };
       }) {};
+    vterm = callPackage ({ emacs
+                         , fetchFromGitHub
+                         , fetchurl
+                         , lib
+                         , melpaBuild }:
+      melpaBuild {
+        pname = "vterm";
+        ename = "vterm";
+        version = "20190502.1000";
+        src = fetchFromGitHub {
+          owner = "akermu";
+          repo = "emacs-libvterm";
+          rev = "db9679d77dda82299f7c3aab79a3f5b0967ddce3";
+          sha256 = "1rb4raq9hx86pv4pkkf5vx62x9bip1hjdx3iiwxviz6kkzfcy236";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/91a71615c0a32565e455ac81d9bc90443aa8caf9/recipes/vterm";
+          sha256 = "0nn15pz2ys4bmpyks190x22f8s2fcr793f95h0c2m67cfjmnd478";
+          name = "recipe";
+        };
+        packageRequires = [ emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/vterm";
+          license = lib.licenses.free;
+        };
+      }) {};
     vue-html-mode = callPackage ({ fetchFromGitHub
                                  , fetchurl
                                  , lib
@@ -104126,12 +106258,12 @@
       melpaBuild {
         pname = "vue-mode";
         ename = "vue-mode";
-        version = "20190212.1412";
+        version = "20190414.1931";
         src = fetchFromGitHub {
           owner = "AdamNiederer";
           repo = "vue-mode";
-          rev = "a2e60b0fd245f8f502025dd32399a9f10b82dcb3";
-          sha256 = "1ybz7djmcp2mpga04g7jlsfkjirajg8w5z6jx0dsyqk69rd21gln";
+          rev = "031edd1f97db6e7d8d6c295c0e6d58dd128b9e71";
+          sha256 = "047l5nxw86dvls8an65mmqcy673n37pyli7s0d52yi07jk0lw1yx";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/6440f81aed1fcddcaf7afeedb74520e605211986/recipes/vue-mode";
@@ -104202,12 +106334,12 @@
       melpaBuild {
         pname = "w3m";
         ename = "w3m";
-        version = "20190404.1609";
+        version = "20190527.2050";
         src = fetchFromGitHub {
           owner = "emacs-w3m";
           repo = "emacs-w3m";
-          rev = "0b85cb2dd4deb348edff25b40e17332af49ad981";
-          sha256 = "0sjc6giwzvkndyh6r6v2jiggdqln6y8v39809dn9lj0gj9wz3p4d";
+          rev = "bbece278b90269260399458c4357ed2542c68211";
+          sha256 = "1wy6fbzkgww23bqhjhc5wlkzqjg8j68wc5v35qr0db3m1r81gnmj";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/85c53c48caab0845101c487e4fee7e2cda15f706/recipes/w3m";
@@ -104385,12 +106517,12 @@
       melpaBuild {
         pname = "wand";
         ename = "wand";
-        version = "20180815.331";
+        version = "20190514.356";
         src = fetchFromGitHub {
           owner = "cmpitg";
           repo = "wand";
-          rev = "5c0d4833a3afc57e4b2398250139729cc9131d16";
-          sha256 = "1d7zv5mk9mqlp40hzbf62y080a2aqvjw4x7y9frh33217r8h5b6i";
+          rev = "39ae16ad4f031c25c56b4bb82130d3815c0000f8";
+          sha256 = "1sg7xyzaw55rl85hkjn5p06cfhz6r4zlw17nrppwbfs2yvq71b6h";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/38be840bbb32094b753ec169b717a70817006655/recipes/wand";
@@ -104745,12 +106877,12 @@
       melpaBuild {
         pname = "web-mode";
         ename = "web-mode";
-        version = "20190301.900";
+        version = "20190521.2310";
         src = fetchFromGitHub {
           owner = "fxbois";
           repo = "web-mode";
-          rev = "c8a3b33e088d2a910c000804966b804bba33f982";
-          sha256 = "04py5kqzhmgw2g9rqjlx9cffz71xbcdn1sjiglibmawqgy83chk3";
+          rev = "a67d387f41d45a1bfad694fa06a4fcd504e6e357";
+          sha256 = "1drdp51dz1jin7ycsr4nlx2nxy7h3wk67pia4ydaxsk45k3k6zpm";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/6f0565555eaa356141422c5175d6cca4e9eb5c00/recipes/web-mode";
@@ -104772,12 +106904,12 @@
       melpaBuild {
         pname = "web-mode-edit-element";
         ename = "web-mode-edit-element";
-        version = "20181214.509";
+        version = "20190531.152";
         src = fetchFromGitHub {
           owner = "jtkDvlp";
           repo = "web-mode-edit-element";
-          rev = "30f0f697212a85a9b881549fc272fa7c96d3e703";
-          sha256 = "1qnk4skzj6b47h8c2yg05hc7iv8y4102izlfc490307y264rv051";
+          rev = "ad5d7e4dc2420bdd00ce65d9adffbd38a5904afa";
+          sha256 = "143xh6xc7qd88hjjmcs9fd2zlgxl0hhgx5fplhbi9zxd2ihhz0dg";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/855ea20024b606314f8590129259747cac0bcc97/recipes/web-mode-edit-element";
@@ -104957,12 +107089,12 @@
       melpaBuild {
         pname = "websocket";
         ename = "websocket";
-        version = "20190405.2119";
+        version = "20190407.1852";
         src = fetchFromGitHub {
           owner = "ahyatt";
           repo = "emacs-websocket";
-          rev = "d34f5f095dced553eb3f30924a22a88e6763f4b4";
-          sha256 = "08qi79a0lb2d3hqbv3hanwwhhqv29z5h97v4417apnd045jl855k";
+          rev = "a5a3ddb5cad82f4259c07b7a49c95cdfe5fe6daa";
+          sha256 = "1zlazr9imm9zlf48mgrag1yaa1s224v42rc1624zvdy58n7la1sx";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/091dcc3775ec2137cb61d66df4e72aca4900897a/recipes/websocket";
@@ -105011,12 +107143,12 @@
       melpaBuild {
         pname = "weechat";
         ename = "weechat";
-        version = "20180513.310";
+        version = "20190520.851";
         src = fetchFromGitHub {
           owner = "the-kenny";
           repo = "weechat.el";
-          rev = "bcf714e32b012c6a89d5c0a82ab3a74d454908ff";
-          sha256 = "1gm2yhz3qy55qqwf0ccrqw4nifxaig4jpdqmcl0ydx1n3myxx64l";
+          rev = "d9a13306ea8be27367f92e9202d116a88fa1f441";
+          sha256 = "1z9lav09jsmhshlk0xnbp21y9apzhd9zv08h88sdg942v0fn2fid";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/e38255a31a4ca31541c97a506a55f82e2670abe6/recipes/weechat";
@@ -105245,12 +107377,12 @@
       melpaBuild {
         pname = "which-key";
         ename = "which-key";
-        version = "20190315.548";
+        version = "20190528.1814";
         src = fetchFromGitHub {
           owner = "justbur";
           repo = "emacs-which-key";
-          rev = "187ac0eb8990b62d4bfd83aac10a0ae68cdd2ff5";
-          sha256 = "0zl2vksl5jk3l23z4v7m05xha6l953c84zw1ffalcqxrrcs0737r";
+          rev = "ba03e7e5bcbe3f7d95be2cfddd71454151bb98c8";
+          sha256 = "1rwnvkwa7cvp7rbsik8xlv6f01s8x7f3bcrxfbi9q3ylr1c145fl";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/315865a3df97c0694f648633d44b8b34df1ac76d/recipes/which-key";
@@ -105260,6 +107392,34 @@
         packageRequires = [ emacs ];
         meta = {
           homepage = "https://melpa.org/#/which-key";
+          license = lib.licenses.free;
+        };
+      }) {};
+    which-key-posframe = callPackage ({ emacs
+                                      , fetchFromGitHub
+                                      , fetchurl
+                                      , lib
+                                      , melpaBuild
+                                      , posframe
+                                      , which-key }:
+      melpaBuild {
+        pname = "which-key-posframe";
+        ename = "which-key-posframe";
+        version = "20190427.403";
+        src = fetchFromGitHub {
+          owner = "yanghaoxie";
+          repo = "which-key-posframe";
+          rev = "e7f28608c7fc9507e407c6b840dff09062df533a";
+          sha256 = "0954llm57gfy3lvq8s32mqdswbv20na0v28gi61kw7023f1wg7ri";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/56ab10dc99ea4f5b207f9874124aff414d859a17/recipes/which-key-posframe";
+          sha256 = "1vpdni3ascz2zw6k1xrnw2vqnq8p30mc7d8v81qdbjb58q27l8ll";
+          name = "recipe";
+        };
+        packageRequires = [ emacs posframe which-key ];
+        meta = {
+          homepage = "https://melpa.org/#/which-key-posframe";
           license = lib.licenses.free;
         };
       }) {};
@@ -105374,12 +107534,12 @@
       melpaBuild {
         pname = "whizzml-mode";
         ename = "whizzml-mode";
-        version = "20180711.910";
+        version = "20190512.1856";
         src = fetchFromGitHub {
           owner = "whizzml";
           repo = "whizzml-mode";
-          rev = "f457052dc5426d542ca69185a5a87905f08f1310";
-          sha256 = "15nlnch97rgpcsxv5prw4ikzl5gbnzycqmq4h1x8n16ianbgh249";
+          rev = "cb476ed0d6be52e0b8c38f5b643cbbfceda1b4ca";
+          sha256 = "1iklmzqb7200xniygd3gj3pa8d18z3pnabslsvd0k4qqvyvwnlxw";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/11f26b15c326c3b8541bac510579b32493916042/recipes/whizzml-mode";
@@ -105392,6 +107552,32 @@
           license = lib.licenses.free;
         };
       }) {};
+    whois = callPackage ({ emacs
+                         , fetchFromGitHub
+                         , fetchurl
+                         , lib
+                         , melpaBuild }:
+      melpaBuild {
+        pname = "whois";
+        ename = "whois";
+        version = "20190529.854";
+        src = fetchFromGitHub {
+          owner = "lassik";
+          repo = "emacs-whois";
+          rev = "b4cdab4d25225c6e834727a7d85cdb0d493da152";
+          sha256 = "058wym1iwgz5n5yd508xdc05ncdyqbs53a5c9mq0s6gs06h5xfyw";
+        };
+        recipe = fetchurl {
+          url = "https://raw.githubusercontent.com/milkypostman/melpa/719895d3db6daae5df00d4823a62fcc0f7bf2d9d/recipes/whois";
+          sha256 = "061jbk97ma21id0vpkvxdslfvs2x0wqw8c32mwhdcqjqjc74k9km";
+          name = "recipe";
+        };
+        packageRequires = [ emacs ];
+        meta = {
+          homepage = "https://melpa.org/#/whois";
+          license = lib.licenses.free;
+        };
+      }) {};
     whole-line-or-region = callPackage ({ fetchFromGitHub
                                         , fetchurl
                                         , lib
@@ -105399,12 +107585,12 @@
       melpaBuild {
         pname = "whole-line-or-region";
         ename = "whole-line-or-region";
-        version = "20181211.1556";
+        version = "20190410.1915";
         src = fetchFromGitHub {
           owner = "purcell";
           repo = "whole-line-or-region";
-          rev = "d816cf566f02a37ab46b44675e9f538a63a47d05";
-          sha256 = "1b8n02dv5fyspsgi7daz6i790hp6s0lkiyj7gz8q34sf2924knvf";
+          rev = "15f17488f98868f1628a3f9d91a812b1f89bc73a";
+          sha256 = "18qzmpw41bqw2ymynya3hgn9skj13r5s6d2b14r78hvmv4bc9h9r";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/855ea20024b606314f8590129259747cac0bcc97/recipes/whole-line-or-region";
@@ -105995,12 +108181,12 @@
       melpaBuild {
         pname = "with-editor";
         ename = "with-editor";
-        version = "20190224.131";
+        version = "20190511.457";
         src = fetchFromGitHub {
           owner = "magit";
           repo = "with-editor";
-          rev = "38df9bfc2227bcb7ac4899c83a03756d5f171450";
-          sha256 = "00jz4a3004w10l6ip7wcb4zbvlsi8wbgnjpgr5p030y21q6gk5ki";
+          rev = "66bec91c859f305445b766394eb25248c1172426";
+          sha256 = "1z2h9casyw1b93ikq2mf9xixyvbl90zddf0s66lqfiyj2y376pq3";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/8c52c840dc35f3fd17ec660e113ddbb53aa99076/recipes/with-editor";
@@ -106077,12 +108263,12 @@
       melpaBuild {
         pname = "with-venv";
         ename = "with-venv";
-        version = "20190123.1834";
+        version = "20190515.2306";
         src = fetchFromGitHub {
           owner = "10sr";
           repo = "with-venv-el";
-          rev = "4dd29606e2f29de1488c0678736b3ea92876f09e";
-          sha256 = "1i3dsvkvcmf5zmfwy988bz9wp7jbcpdrijdzcfqyy5spkqgv031c";
+          rev = "283b35e33f012657ef23e154b6bdf362377d82e6";
+          sha256 = "1s0vnsvhlcx1z5sbiyhk4iizakx4cbvjxwygdamrl8s0bnigqhfd";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/555a2e49f18fbae59913459466babf8d55bd2151/recipes/with-venv";
@@ -106290,12 +108476,12 @@
       melpaBuild {
         pname = "worf";
         ename = "worf";
-        version = "20190404.323";
+        version = "20190519.948";
         src = fetchFromGitHub {
           owner = "abo-abo";
           repo = "worf";
-          rev = "57c4c1a02532fdc8c2393cec69d89ef423ed529e";
-          sha256 = "1nn2hkj0lnk81ga4976h2dbgfarnidrvcf9zfcz6gxxrsp7knh8c";
+          rev = "00d191b347397bd7ad1f5b95cfe39fa3fce9fc91";
+          sha256 = "0mp5f6hp8pqckfsi4bxcg09kcfndvsbc2nnqbgdw87bidwlzhzmy";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/f00f8765e35c21dd1a4b5c01c239ed4d15170ab7/recipes/worf";
@@ -107331,12 +109517,12 @@
       melpaBuild {
         pname = "xquery-tool";
         ename = "xquery-tool";
-        version = "20170605.126";
+        version = "20190523.419";
         src = fetchFromGitHub {
           owner = "paddymcall";
           repo = "xquery-tool.el";
-          rev = "171abb0c4560c1a50e1a7def07eb61052ed30609";
-          sha256 = "1h3zqq4izzwlg22lj0813bid4j4r5m0blcx33rfak1ngw34zrcza";
+          rev = "dc939a6d779e83fa06c4486e53dbeb3846c38c02";
+          sha256 = "10rp8wbvbab2z3rcyfsb2jxyj3fphq9g25wmai8c610z4s8rldlq";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/cc71e5ea4a0ecb006f62617f5b6caadc9b3c77b2/recipes/xquery-tool";
@@ -107409,12 +109595,12 @@
       melpaBuild {
         pname = "xterm-color";
         ename = "xterm-color";
-        version = "20190407.1110";
+        version = "20190602.501";
         src = fetchFromGitHub {
           owner = "atomontage";
           repo = "xterm-color";
-          rev = "749307da49323883c15d8789a958fa74607228cc";
-          sha256 = "0hh18vxkr71p4ipzly4w6jx4qy4c1zrfzz2q38vshh1x78lcm77l";
+          rev = "ff64312ad412c8b3e87a059139f288205d221e15";
+          sha256 = "1hl2n0mlnskz0f43dz41h11dkyw1pn3x9sq61w0qzjkkbbyz5cqk";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/b34a42f1bf5641871da8ce2b688325023262b643/recipes/xterm-color";
@@ -107771,12 +109957,12 @@
       melpaBuild {
         pname = "yang-mode";
         ename = "yang-mode";
-        version = "20180306.407";
+        version = "20190507.24";
         src = fetchFromGitHub {
           owner = "mbj4668";
           repo = "yang-mode";
-          rev = "340aec635e359609b22f7e94df15af1af2b070f6";
-          sha256 = "0795z6s71vlb709n5lpx2f9adfjndafg1h5860zvy1qc4m1054rz";
+          rev = "4b4ab4d4a79d37d6c31c6ea7cccbc425e0b1eded";
+          sha256 = "0sqp8vwlymwl2dp6bh1gf8725j1fd9sqj4qfgva09rmkq8fdivfm";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/bb42ab9b5f118baaf6766c478046552b686981a1/recipes/yang-mode";
@@ -107797,12 +109983,12 @@
       melpaBuild {
         pname = "yankpad";
         ename = "yankpad";
-        version = "20190319.716";
+        version = "20190604.1327";
         src = fetchFromGitHub {
           owner = "Kungsgeten";
           repo = "yankpad";
-          rev = "91effa1b160cc984c99f126152690da9cba95e30";
-          sha256 = "03dqicig1axdadmj8xdzcwnnvvf3k8j0y5wjwjp6rszhzlk0ag60";
+          rev = "ae60dcdf44ef42e77db1d9ba0e0c68d063d85294";
+          sha256 = "1fpy7d47x2liysa74adk9yn7jxhyqqjfkc1mxj0prdaa6skcarza";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/e64746d10f9e0158621a7c4dc41dc2eca6ad573c/recipes/yankpad";
@@ -107848,12 +110034,12 @@
       melpaBuild {
         pname = "yara-mode";
         ename = "yara-mode";
-        version = "20170719.2351";
+        version = "20190423.10";
         src = fetchFromGitHub {
           owner = "binjo";
           repo = "yara-mode";
-          rev = "af5c05b34a29fc1bd73a6d21c82cc76320b33e5c";
-          sha256 = "1v8z3cwwla42d3r317091g5i7bj1hlbr9sd1p9s9b7y134gpd1xp";
+          rev = "cd8093b1bc4fc260462f5284b157008fefa84880";
+          sha256 = "04pl0kbx5g8wz00x7bhpi9w29wmxdmy5dhdq3j4rk3nys5njxr8v";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/ef22d2dad1bae62721710bbff4b7228204d7c425/recipes/yara-mode";
@@ -107976,12 +110162,12 @@
       melpaBuild {
         pname = "yasnippet";
         ename = "yasnippet";
-        version = "20181015.512";
+        version = "20190502.1514";
         src = fetchFromGitHub {
           owner = "joaotavora";
           repo = "yasnippet";
-          rev = "1d96da2e08664c31ff7f6f7441da1f4fa5680b1f";
-          sha256 = "01sjmc62rvyjysp031pwiqizk6b8i1jdxnq4v24ikx7d2f3bmpjy";
+          rev = "f056a4def80fa07132d9dd929ddedfb9d0fabd28";
+          sha256 = "1n9gdp4a06g9rzckp4m6lwjbqsi45ha5zlb7zcvzk3wkf43fd1p9";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/5d1927dc3351d3522de1baccdc4ce200ba52bd6e/recipes/yasnippet";
@@ -108002,12 +110188,12 @@
       melpaBuild {
         pname = "yasnippet-snippets";
         ename = "yasnippet-snippets";
-        version = "20190316.319";
+        version = "20190513.349";
         src = fetchFromGitHub {
           owner = "AndreaCrotti";
           repo = "yasnippet-snippets";
-          rev = "e378404d01ad031bdc88b9bcb01d5c877c26eca6";
-          sha256 = "1g82j3a7y5f9viy24alg6ihd1535l2m6pdj4bg53j9nh19xi9jb7";
+          rev = "15e4b08f7484c049d6b043263c5e09bc73846e32";
+          sha256 = "1sva5n77bydliq1jxa3914n8gw07v3ghp9lkh1rr2q6plawrcivs";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/42490bbdac871bce302fbc9a0488ff7de354627e/recipes/yasnippet-snippets";
@@ -108029,12 +110215,12 @@
       melpaBuild {
         pname = "yatemplate";
         ename = "yatemplate";
-        version = "20180617.252";
+        version = "20180617.232";
         src = fetchFromGitHub {
           owner = "mineo";
           repo = "yatemplate";
-          rev = "4f4fca9f04f7088c98aa195cf33635a35a6055cb";
-          sha256 = "04nd9fcp0ff2sjhwrq4nqjicc50m7498vq1qzw2cn5c5gaqmzff8";
+          rev = "1d83419746669dbc436b1c6a164c3d29bd8ff4de";
+          sha256 = "1ipjawx0sadw1vijswm7wzwjnkds1pas925mbacvc3kcxg5jwjvx";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/8ba3cdb74f121cbf36b6d9d5a434c363905ce526/recipes/yatemplate";
@@ -108054,11 +110240,11 @@
       melpaBuild {
         pname = "yatex";
         ename = "yatex";
-        version = "20190406.910";
+        version = "20190524.2248";
         src = fetchhg {
           url = "https://www.yatex.org/hgrepos/yatex";
-          rev = "2ed79846fd53";
-          sha256 = "0yx4679h2g7c8di7vbg9a2341fr988badibn1i38b1qjcrinfm1b";
+          rev = "714f3527b4a1";
+          sha256 = "12sqy2wrlgzi71vn3q5h47z1i6l6di3pnr4pmn0ixdp500gvy2fv";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/9854c39fc1889891fe460d0d5ac9224de3f6c635/recipes/yatex";
@@ -108137,12 +110323,12 @@
       melpaBuild {
         pname = "ycmd";
         ename = "ycmd";
-        version = "20180724.556";
+        version = "20190416.107";
         src = fetchFromGitHub {
           owner = "abingham";
           repo = "emacs-ycmd";
-          rev = "fe35b7f2e3d9370941b9e537c9bc578d814acce2";
-          sha256 = "10h3whhz4bli4r6d945qdwv0627842l84vp6binqzw7lddd72y6g";
+          rev = "6f4f7384b82203cccf208e3ec09252eb079439f9";
+          sha256 = "1bl86x8nqw4jqzb8pfm6hm316hmk1bx8v3qz7wq9z92hb67ck2kn";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/4b25378540c64d0214797348579671bf2b8cc696/recipes/ycmd";
@@ -108252,12 +110438,12 @@
       melpaBuild {
         pname = "yoficator";
         ename = "yoficator";
-        version = "20181220.555";
+        version = "20190509.920";
         src = fetchFromGitLab {
           owner = "link2xt";
           repo = "yoficator";
-          rev = "95840df90063ba16a5f43c84de0746af6dfc01fc";
-          sha256 = "1k9fxvc4jwbxddakig5lnk5xy79g3f6wn5151wdfk9ynq0m2fyrf";
+          rev = "fa914f9648515bca54b5e558ca57d2b65fa57491";
+          sha256 = "0mgkwjprcj47zn8kd3ppqnbnmnn00cvnbs0r0h5951966vshh13f";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/5156f01564978718dd99ab3a54f19b6512de5c3c/recipes/yoficator";
@@ -108277,12 +110463,12 @@
       melpaBuild {
         pname = "yoshi-theme";
         ename = "yoshi-theme";
-        version = "20170330.0";
+        version = "20190505.28";
         src = fetchFromGitHub {
           owner = "ryuslash";
           repo = "yoshi-theme";
-          rev = "eab4fb67e8fec47c25c4c1393ac1211f043dbd44";
-          sha256 = "01al6pzl9mz04b43a3lwnhdvr5i71qhafz6frl5m9q2k6x1x2n2f";
+          rev = "70365870ff823b954aa85972217d8f116c45d939";
+          sha256 = "1myrvw0brl6cn3gljbplgxj3mr3mzicfymg7sir8hrk4d5g498yn";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/6e9a549e31c4097ee24b4bff12ec5d20d3beac68/recipes/yoshi-theme";
@@ -108436,12 +110622,12 @@
       melpaBuild {
         pname = "zenburn-theme";
         ename = "zenburn-theme";
-        version = "20190317.1146";
+        version = "20190510.234";
         src = fetchFromGitHub {
           owner = "bbatsov";
           repo = "zenburn-emacs";
-          rev = "0f14f780420602da823271fb2eb6251ff4daab9e";
-          sha256 = "0anv22dhqpsgvag8vbvgdfbs50054715rhfj9z4qkysxwzzysmjr";
+          rev = "b6090a1a343d5173e38e2966f7cf44d96cba037c";
+          sha256 = "1arplxd7f5li0dkd8zydh8ac84yk1crwjmq6hd38nsqgc53iimcl";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/091dcc3775ec2137cb61d66df4e72aca4900897a/recipes/zenburn-theme";
@@ -108566,12 +110752,12 @@
       melpaBuild {
         pname = "zerodark-theme";
         ename = "zerodark-theme";
-        version = "20181218.49";
+        version = "20190528.223";
         src = fetchFromGitHub {
           owner = "NicolasPetton";
           repo = "zerodark-theme";
-          rev = "a697570aeb5b8c008961e0869f5e05740f43113d";
-          sha256 = "02i2vra853wb8nng37ybii70b3z6p10j5s3jnv9j2dlcnajbfvbr";
+          rev = "df22536a244293591575e56970bf83814faa7c14";
+          sha256 = "0pfyd1iqs7l2ngwgvj9n0r9k1px7yl16h8n502xdyf0pprxcs4p6";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/d00b78ead693e844e35c760fe2c39b8ed6cb0d81/recipes/zerodark-theme";
@@ -108644,12 +110830,12 @@
       melpaBuild {
         pname = "zmq";
         ename = "zmq";
-        version = "20190326.852";
+        version = "20190516.1443";
         src = fetchFromGitHub {
           owner = "dzop";
           repo = "emacs-zmq";
-          rev = "3965bec1ac232f0f7f35e7e91626e192688407b4";
-          sha256 = "02lcgq53gsg3li6fhga4njxfs5vb6xdh07r8z4cq9rmwfm0wilfq";
+          rev = "e4a657b237c42151f088de95e572a238361e7fc5";
+          sha256 = "0j9sd1vcbmrpxykzkp7ifrb0v889ahlg0f6r8813lq4881yxf63j";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/72f4dcc2723de826bf1af7235ac6d9119a243c63/recipes/zmq";
@@ -108854,12 +111040,12 @@
       melpaBuild {
         pname = "zoom";
         ename = "zoom";
-        version = "20180310.421";
+        version = "20190523.600";
         src = fetchFromGitHub {
           owner = "cyrus-and";
           repo = "zoom";
-          rev = "c97ffaf6d0032007f13974b4d542558f9d686e39";
-          sha256 = "0jfz9z6g1zf2jmw5sinnnwnd6z0q8qrgj337f8d2g7mchy85l6fv";
+          rev = "578295532fb1c4ad2a2e95894e65cce02f812b54";
+          sha256 = "1qcni15mps7w9waail21x0fy2rrd5y8cm4yzi8rs2ar4vqrjbyyp";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/3fe094c99756ad29eda9bc51f31bb70c4ddc4131/recipes/zoom";
@@ -109009,12 +111195,12 @@
       melpaBuild {
         pname = "zoutline";
         ename = "zoutline";
-        version = "20190211.851";
+        version = "20190520.1119";
         src = fetchFromGitHub {
           owner = "abo-abo";
           repo = "zoutline";
-          rev = "2232139b64f9adabe81f48dd8d2f059e3f19edda";
-          sha256 = "1hq8m8n1zq63k04z9h1wmp69r8mv6vb9fzxgslwl683kid6srqwi";
+          rev = "63756846f8540b6faf89d885438186e4fe1c7d8a";
+          sha256 = "1w0zh6vs7klgivq5r030a82mcfg1zwic4x3fimyiqyg5n8p67hyx";
         };
         recipe = fetchurl {
           url = "https://raw.githubusercontent.com/milkypostman/melpa/4a26341f491145938aee9b531cd861200bfa2f6d/recipes/zoutline";
