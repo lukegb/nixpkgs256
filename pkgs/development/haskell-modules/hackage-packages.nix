@@ -17899,7 +17899,6 @@ self: {
        description = "Shell script analysis tool";
        license = stdenv.lib.licenses.gpl3;
        hydraPlatforms = stdenv.lib.platforms.none;
-       broken = true;
      }) {};
 
   "Shellac" = callPackage
