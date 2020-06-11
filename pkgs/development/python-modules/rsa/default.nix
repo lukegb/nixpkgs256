@@ -6,6 +6,7 @@
 , mock
 , isPy3k
 , pythonOlder
+, poetry
 }:
 
 buildPythonPackage rec {
@@ -23,6 +24,9 @@ buildPythonPackage rec {
   preConfigure = stdenv.lib.optionalString (isPy3k && pythonOlder "3.7") ''
     substituteInPlace setup.py --replace "open('README.md')" "open('README.md',encoding='utf-8')"
   '';
+
+  # No tests in archive
+  doCheck = false;
 
   meta = with stdenv.lib; {
     homepage = "https://stuvel.eu/rsa";
