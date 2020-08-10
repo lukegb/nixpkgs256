@@ -94062,19 +94062,19 @@ self: {
 
   "functor-combinators" = callPackage
     ({ mkDerivation, assoc, base, bifunctors, comonad, constraints
-     , containers, contravariant, dependent-sum, deriving-compat, dlist
-     , free, hedgehog, invariant, kan-extensions, mmorph, mtl
+     , containers, contravariant, dependent-sum, deriving-compat, free
+     , hedgehog, invariant, kan-extensions, mmorph, mtl
      , natural-transformation, nonempty-containers, pointed, profunctors
      , semigroupoids, sop-core, tagged, tasty, tasty-hedgehog, these
      , transformers, trivial-constraint, vinyl
      }:
      mkDerivation {
        pname = "functor-combinators";
-       version = "0.3.1.0";
-       sha256 = "11mm6v521ysnf1mmbbi4g48lnnpw0kagsc2gdmqi88waqp4lb24l";
+       version = "0.3.2.0";
+       sha256 = "1axx8wnwdb7nnmndgd6av4xas6xrnc5zc9fjwhsnc2n56wwk4msr";
        libraryHaskellDepends = [
          assoc base bifunctors comonad constraints containers contravariant
-         deriving-compat dlist free invariant kan-extensions mmorph mtl
+         deriving-compat free invariant kan-extensions mmorph mtl
          natural-transformation nonempty-containers pointed profunctors
          semigroupoids sop-core tagged these transformers trivial-constraint
          vinyl
@@ -242992,8 +242992,8 @@ self: {
     ({ mkDerivation, base, vector }:
      mkDerivation {
        pname = "summer";
-       version = "0.1.0.0";
-       sha256 = "1m23508k96lq8csjgbn4n3vl3lmzj5366almq40zgngxarnpcwgm";
+       version = "0.1.1.0";
+       sha256 = "1aw0cb7hrjapkbkmb3wgpiirn6m0azhzzil5jm2g309w6sn49n97";
        libraryHaskellDepends = [ base vector ];
        testHaskellDepends = [ base ];
        description = "An implementation of extensible products and sums";
