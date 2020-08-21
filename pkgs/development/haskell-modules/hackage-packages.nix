@@ -52122,6 +52122,8 @@ self: {
        ];
        description = "Mining Client for Kadena Chainweb";
        license = stdenv.lib.licenses.bsd3;
+       hydraPlatforms = stdenv.lib.platforms.none;
+       broken = true;
      }) {};
 
   "chalk" = callPackage
