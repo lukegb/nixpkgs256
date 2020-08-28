@@ -22473,6 +22473,7 @@ self: {
        ];
        description = "Convert between Accelerate arrays and JuicyPixels images";
        license = stdenv.lib.licenses.bsd3;
+       hydraPlatforms = stdenv.lib.platforms.none;
      }) {};
 
   "accelerate-io-array" = callPackage
@@ -22489,6 +22490,7 @@ self: {
        ];
        description = "Convert between Accelerate and array";
        license = stdenv.lib.licenses.bsd3;
+       hydraPlatforms = stdenv.lib.platforms.none;
      }) {};
 
   "accelerate-io-bmp" = callPackage
@@ -22502,6 +22504,7 @@ self: {
        ];
        description = "Convert between Accelerate arrays and BMP images";
        license = stdenv.lib.licenses.bsd3;
+       hydraPlatforms = stdenv.lib.platforms.none;
      }) {};
 
   "accelerate-io-bytestring" = callPackage
@@ -22513,6 +22516,7 @@ self: {
        libraryHaskellDepends = [ accelerate base bytestring ];
        description = "Convert between Accelerate and ByteString";
        license = stdenv.lib.licenses.bsd3;
+       hydraPlatforms = stdenv.lib.platforms.none;
      }) {};
 
   "accelerate-io-cereal" = callPackage
@@ -22527,6 +22531,7 @@ self: {
        ];
        description = "Binary serialisation of Accelerate arrays using cereal";
        license = stdenv.lib.licenses.bsd3;
+       hydraPlatforms = stdenv.lib.platforms.none;
      }) {};
 
   "accelerate-io-repa" = callPackage
@@ -22538,6 +22543,7 @@ self: {
        libraryHaskellDepends = [ accelerate base repa ];
        description = "Convert between Accelerate and Repa arrays";
        license = stdenv.lib.licenses.bsd3;
+       hydraPlatforms = stdenv.lib.platforms.none;
      }) {};
 
   "accelerate-io-vector" = callPackage
@@ -22554,6 +22560,7 @@ self: {
        ];
        description = "Convert between Accelerate and vector";
        license = stdenv.lib.licenses.bsd3;
+       hydraPlatforms = stdenv.lib.platforms.none;
      }) {};
 
   "accelerate-kullback-liebler" = callPackage
@@ -61520,6 +61527,7 @@ self: {
        ];
        description = "Hashing-based container types";
        license = stdenv.lib.licenses.bsd3;
+       hydraPlatforms = stdenv.lib.platforms.none;
      }) {};
 
   "containers-benchmark" = callPackage
@@ -115078,6 +115086,7 @@ self: {
        libraryHaskellDepends = [ accelerate base template-haskell ];
        description = "A class for types which can be converted into a hash value";
        license = stdenv.lib.licenses.bsd3;
+       hydraPlatforms = stdenv.lib.platforms.none;
      }) {};
 
   "hashable-extras" = callPackage
