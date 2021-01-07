@@ -108,7 +108,7 @@ let
 
     patches = [
       # Fixes for NixOS jsoncpp
-      ../system-jsoncpp.patch
+      ./system-jsoncpp.patch
 
       ./relax-dependencies.patch
 
