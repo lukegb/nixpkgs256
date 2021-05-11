@@ -237079,6 +237079,8 @@ self: {
        ];
        description = "SimpleXMQ message broker";
        license = lib.licenses.agpl3Only;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "simplistic-generics" = callPackage
