@@ -98707,9 +98707,7 @@ self: {
        ];
        description = "Generically derive traversals, lenses and prisms";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        maintainers = with lib.maintainers; [ maralorn ];
-       broken = true;
      }) {};
 
   "generic-optics-lite" = callPackage
