@@ -64769,6 +64769,9 @@ self: {
        ];
        description = "Crack various integer and floating-point data formats";
        license = lib.licenses.bsd3;
+       platforms = [
+         "armv7l-linux" "i686-linux" "x86_64-darwin" "x86_64-linux"
+       ];
      }) {};
 
   "craft" = callPackage
@@ -202929,6 +202932,7 @@ self: {
        executableHaskellDepends = [ base mtl optparse-generic text ];
        description = "Basic plotting of tabular data for the command line";
        license = lib.licenses.gpl3Only;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "plotfont" = callPackage
