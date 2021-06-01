@@ -188408,6 +188408,7 @@ self: {
        ];
        description = "Generate nix sources expr for the latest version of packages";
        license = lib.licenses.mit;
+       maintainers = with lib.maintainers; [ berberman ];
      }) {};
 
   "nvim-hs" = callPackage
