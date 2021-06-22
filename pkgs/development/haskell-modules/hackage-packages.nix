@@ -138143,6 +138143,7 @@ self: {
        ];
        description = "Helpers for creating database tests with hspec and pg-transact";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "hspec-server" = callPackage
@@ -200058,6 +200059,8 @@ self: {
        ];
        description = "A postgresql-simple transaction monad";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "pgdl" = callPackage
@@ -206569,6 +206572,7 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "A PostgreSQL backed queue";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "postgresql-simple-sop" = callPackage
