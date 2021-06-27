@@ -171298,6 +171298,7 @@ self: {
        ];
        description = "A matrix client library";
        license = lib.licenses.asl20;
+       maintainers = with lib.maintainers; [ maralorn ];
      }) {};
 
   "matrix-lens" = callPackage
