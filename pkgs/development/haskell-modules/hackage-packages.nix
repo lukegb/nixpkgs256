@@ -159536,9 +159536,7 @@ self: {
        platforms = [
          "armv7l-linux" "i686-linux" "x86_64-darwin" "x86_64-linux"
        ];
-       hydraPlatforms = lib.platforms.none;
        maintainers = with lib.maintainers; [ sternenseemann ];
-       broken = true;
      }) {};
 
   "largeword" = callPackage
