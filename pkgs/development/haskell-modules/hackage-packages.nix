@@ -70207,6 +70207,8 @@ self: {
        ];
        description = "Read PDF form fields";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "data-pprint" = callPackage
@@ -149517,6 +149519,8 @@ self: {
        ];
        description = "An implementation of Allen's interval algebra for temporal logic";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "interval-functor" = callPackage
@@ -151413,6 +151417,8 @@ self: {
        ];
        description = "An IFS constraint solver";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "iterio-server" = callPackage
@@ -166761,6 +166767,7 @@ self: {
        ];
        description = "Lightning Network Daemon (LND) client library for Haskell";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "load-balancing" = callPackage
@@ -167104,6 +167111,8 @@ self: {
        ];
        description = "Structured logging solution (base package)";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "log-domain" = callPackage
@@ -167178,6 +167187,7 @@ self: {
        ];
        description = "Structured logging solution (Elasticsearch back end)";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "log-postgres" = callPackage
@@ -208061,6 +208071,8 @@ self: {
        libraryHaskellDepends = [ base exceptions postgresql-simple ];
        description = "Automatic re-connection support for PostgreSQL";
        license = lib.licenses.asl20;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "postgresql-schema" = callPackage
@@ -279657,6 +279669,7 @@ self: {
        ];
        description = "A logging middleware for WAI applications";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "wai-logger" = callPackage
