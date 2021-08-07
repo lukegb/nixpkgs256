@@ -189656,8 +189656,6 @@ self: {
        ];
        description = "Make Elm style HTTP requests";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {};
 
   "nri-kafka" = callPackage
