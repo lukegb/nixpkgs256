@@ -52448,6 +52448,15 @@ let
         sha512 = "/2HA0Ec70TvQnXdzynFffkjA6XN+1e2pEv/uKS5Ulca40g2L7KuOE3riasHoNVHOsFD5KKZgDsMk1CP3Tw9s+A==";
       };
     };
+    "rollup-2.51.1" = {
+      name = "rollup";
+      packageName = "rollup";
+      version = "2.51.1";
+      src = fetchurl {
+        url = "https://registry.npmjs.org/rollup/-/rollup-2.51.1.tgz";
+        sha512 = "8xfDbAtBleXotb6qKEHWuo/jkn94a9dVqGc7Rwl3sqspCVlnCfbRek7ldhCARSi7h32H0xR4QThm1t9zHN+3uw==";
+      };
+    };
     "rollup-2.56.0" = {
       name = "rollup";
       packageName = "rollup";
@@ -109906,7 +109915,7 @@ in
       sources."resolve-from-4.0.0"
       sources."reusify-1.0.4"
       sources."rimraf-3.0.2"
-      sources."rollup-2.56.0"
+      sources."rollup-2.51.1"
       sources."run-parallel-1.2.0"
       sources."safe-buffer-5.2.1"
       sources."semver-7.3.5"
