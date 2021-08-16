@@ -2483,7 +2483,6 @@ self: {
        ];
        description = "An interpreter of Hagino's Categorical Programming Language (CPL)";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "CSPM-CoreLanguage" = callPackage
@@ -21918,7 +21917,6 @@ self: {
        ];
        description = "A MUD client library";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "Yogurt-Standalone" = callPackage
@@ -21938,7 +21936,6 @@ self: {
        executableSystemDepends = [ readline ];
        description = "A functional MUD client";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {inherit (pkgs) readline;};
 
   "Z-Botan" = callPackage
@@ -60568,6 +60565,8 @@ self: {
        ];
        description = "Dhall instances for composite records";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "composite-ekg" = callPackage
@@ -133873,7 +133872,6 @@ self: {
        executableToolDepends = [ alex happy ];
        description = "A language based on homotopy type theory with an interval type";
        license = lib.licenses.gpl2Only;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "hora" = callPackage
@@ -138469,7 +138467,6 @@ self: {
        ];
        description = "Nock 5K interpreter";
        license = lib.licenses.publicDomain;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "hsnoise" = callPackage
@@ -143160,7 +143157,6 @@ self: {
        ];
        description = "A simple command line calculator";
        license = "GPL";
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "hutton" = callPackage
@@ -153004,6 +153000,8 @@ self: {
        ];
        description = "Yet another streaming library";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "jinquantities" = callPackage
@@ -167305,6 +167303,7 @@ self: {
        ];
        description = "Support for developing against the LNURL protocol";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "lnurl-authenticator" = callPackage
@@ -167327,6 +167326,7 @@ self: {
        executableHaskellDepends = [ base Clipboard optparse-applicative ];
        description = "A command line tool to manage LNURL auth identities";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "load-balancing" = callPackage
@@ -176520,7 +176520,6 @@ self: {
        ];
        description = "Miniature FORTH-like interpreter";
        license = lib.licenses.mit;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "minilens" = callPackage
@@ -177372,7 +177371,6 @@ self: {
        ];
        description = "Generate cabal files for a Haskell project";
        license = "GPL";
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "ml-w" = callPackage
@@ -180471,6 +180469,7 @@ self: {
        ];
        description = "A GUI library for writing native Haskell applications";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {GLEW = null;};
 
   "monomorphic" = callPackage
@@ -216358,7 +216357,6 @@ self: {
        ];
        description = "A package for prompting values from the command-line";
        license = lib.licenses.mit;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "queue" = callPackage
@@ -220126,7 +220124,6 @@ self: {
        libraryHaskellDepends = [ base readline StateVar ];
        description = "Readline with variables (setX/getY) wrapped in state vars";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "readme-lhs" = callPackage
@@ -255243,7 +255240,6 @@ self: {
        ];
        description = "Clojure without alphanumerics";
        license = lib.licenses.lgpl3Only;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "sweet-egison" = callPackage
@@ -271015,7 +271011,6 @@ self: {
        ];
        description = "A Haskell-based CLI Twitter client";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "twitter-conduit" = callPackage
