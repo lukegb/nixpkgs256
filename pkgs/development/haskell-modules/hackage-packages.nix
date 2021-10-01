@@ -236088,6 +236088,8 @@ self: {
        libraryHaskellDepends = [ base semigroupoids ];
        description = "Support for QualifiedDo with semigroupoids classes";
        license = lib.licenses.asl20;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "semigroupoids-syntax" = callPackage
@@ -254982,6 +254984,8 @@ self: {
        benchmarkHaskellDepends = [ base directory gauge streamly ];
        description = "Streamly combinators for LZ4 compression";
        license = lib.licenses.asl20;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "streamly-posix" = callPackage
@@ -269475,6 +269479,8 @@ self: {
        testHaskellDepends = [ base hspec ];
        description = "Shows how to test a simple service using tmp-proc";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "tmp-proc-postgres" = callPackage
@@ -291442,6 +291448,8 @@ self: {
        librarySystemDepends = [ xmlsec1 ];
        description = "Verifying XML signatures";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {xmlsec1 = null;};
 
   "xml2html" = callPackage
