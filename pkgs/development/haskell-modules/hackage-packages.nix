@@ -206386,6 +206386,7 @@ self: {
        ];
        description = "A pleasant PostgreSQL layer";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "pg-extras" = callPackage
