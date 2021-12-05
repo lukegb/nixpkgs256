@@ -158598,8 +158598,6 @@ self: {
          vector vty
        ];
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {};
 
   "jet-stream" = callPackage
