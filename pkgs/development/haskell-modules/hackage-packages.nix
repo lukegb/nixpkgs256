@@ -122672,6 +122672,8 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "This library 'Has' transformers";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "hasbolt" = callPackage
@@ -129727,6 +129729,8 @@ self: {
        ];
        description = "More informative parser";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "headergen" = callPackage
@@ -163598,6 +163602,8 @@ self: {
        testHaskellDepends = [ base simple-cmd ];
        description = "CLI tool for installing rpms directly from Fedora Koji";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "kontra-config" = callPackage
