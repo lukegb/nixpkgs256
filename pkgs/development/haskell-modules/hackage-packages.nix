@@ -62797,6 +62797,7 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "Short description";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "conduit-algorithms" = callPackage
@@ -131423,6 +131424,8 @@ self: {
        ];
        description = "Fast JSON decoding via simdjson C++ bindings";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "hermit" = callPackage
@@ -170147,6 +170150,8 @@ self: {
        librarySystemDepends = [ xlsxwriter ];
        description = "Bindings to libxlsxwriter";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {xlsxwriter = null;};
 
   "libxml" = callPackage
@@ -245470,6 +245475,8 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "Implementation of servant-util primitives for beam-postgres";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "servant-validate" = callPackage
