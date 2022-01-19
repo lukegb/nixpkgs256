@@ -141884,7 +141884,6 @@ self: {
        description = "Convert an eventlog into the speedscope json format";
        license = lib.licenses.bsd3;
        hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {};
 
   "hs-swisstable-hashtables-class" = callPackage
