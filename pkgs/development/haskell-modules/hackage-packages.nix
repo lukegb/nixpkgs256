@@ -231650,7 +231650,7 @@ self: {
        license = lib.licenses.agpl3Only;
        hydraPlatforms = lib.platforms.none;
        broken = true;
-     }) {rure = null;};
+     }) {inherit (pkgs) rure;};
 
   "regex-tdfa" = callPackage
     ({ mkDerivation, array, base, bytestring, containers, directory
