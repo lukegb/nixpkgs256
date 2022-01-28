@@ -33730,6 +33730,8 @@ self: {
        ];
        description = "functions for working with arrows";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "arrowapply-utils" = callPackage
@@ -57834,6 +57836,7 @@ self: {
        ];
        description = "Testing framework for Morley";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "clevercss" = callPackage
@@ -154871,6 +154874,7 @@ self: {
        testToolDepends = [ tasty-discover ];
        description = "Convenient imperative eDSL over Lorentz";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "inf-interval" = callPackage
@@ -188545,6 +188549,7 @@ self: {
        testToolDepends = [ tasty-discover ];
        description = "Client to interact with the Tezos blockchain";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "morley-prelude" = callPackage
@@ -188587,6 +188592,7 @@ self: {
        testToolDepends = [ tasty-discover ];
        description = "Upgradeability infrastructure based on Morley";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "morloc" = callPackage
@@ -295004,6 +295010,7 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "Ethereum support for Haskell Web3 library";
        license = lib.licenses.asl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "web3-ipfs" = callPackage
@@ -295051,6 +295058,8 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "Polkadot support for Haskell Web3 library";
        license = lib.licenses.asl20;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "web3-provider" = callPackage
