@@ -1,79 +1,61 @@
 { lib
 , stdenv
 , fetchFromGitHub
-, fetchurl
-, gnome2
-, gst_all_1
+, autoconf
 , gtk2
-, gtk3
 , libGL
 , libGLU
 , libSM
 , libXinerama
-, libXtst
 , libXxf86vm
 , pkg-config
 , xorgproto
-, compat28 ? false
-, compat30 ? true
+, compat24 ? false
+, compat26 ? true
 , unicode ? true
-, withGtk2 ? true
 , withMesa ? lib.elem stdenv.hostPlatform.system lib.platforms.mesaPlatforms
-, withWebKit ? false, webkitgtk
 , darwin
 }:
 
 assert withMesa -> libGLU != null && libGL != null;
-assert withWebKit -> webkitgtk != null;
-
-assert withGtk2 -> (!withWebKit);
-
 let
   inherit (darwin.stubs) setfile;
-  inherit (darwin.apple_sdk.frameworks) AGL Carbon Cocoa Kernel QTKit;
-  inherit (gnome2) GConf;
-  inherit (gst_all_1) gst-plugins-base gstreamer;
-  gtk = if withGtk2 then gtk2 else gtk3;
+  inherit (darwin.apple_sdk.frameworks) AGL Carbon Cocoa Kernel QuickTime;
 in
 stdenv.mkDerivation rec {
-  pname = "wxwidgets";
-  version = "3.1.5";
+  pname = "wxGTK";
+  version = "2.9.5";
 
   src = fetchFromGitHub {
     owner = "wxWidgets";
     repo = "wxWidgets";
     rev = "v${version}";
-    hash = "sha256-2zMvcva0GUDmSYK0Wk3/2Y6R3F7MgdqGBrOhmWgVA6g=";
-    fetchSubmodules = true;
+    hash = "sha256-izefAPU4lORZxQja7/InHyElJ1++2lDloR+xPudsRNE=";
   };
 
   patches = [
     # https://github.com/wxWidgets/wxWidgets/issues/17942
-    ../0001-fix-assertion-using-hide-in-destroy.patch
+    ./0001-fix-assertion-using-hide-in-destroy.patch
   ];
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    autoconf
+    pkg-config
+  ];
 
   buildInputs = [
-    gst-plugins-base
-    gstreamer
-    gtk
+    gtk2
     libSM
     libXinerama
-    libXtst
     libXxf86vm
     xorgproto
   ]
-  ++ lib.optionals withGtk2 [
-    GConf
-  ]
   ++ lib.optional withMesa libGLU
-  ++ lib.optional withWebKit webkitgtk
   ++ lib.optionals stdenv.isDarwin [
     Carbon
     Cocoa
     Kernel
-    QTKit
+    QuickTime
     setfile
   ];
 
@@ -81,26 +63,22 @@ stdenv.mkDerivation rec {
 
   configureFlags = [
     "--disable-precomp-headers"
-    "--enable-mediactrl"
-    (if compat28 then "--enable-compat28" else "--disable-compat28")
-    (if compat30 then "--enable-compat30" else "--disable-compat30")
+    "--enable-gtk2"
+    (if compat24 then "--enable-compat24" else "--disable-compat24")
+    (if compat26 then "--enable-compat26" else "--disable-compat26")
   ]
   ++ lib.optional unicode "--enable-unicode"
   ++ lib.optional withMesa "--with-opengl"
-  ++ lib.optionals stdenv.isDarwin [
-    # allow building on 64-bit
+  ++ lib.optionals stdenv.isDarwin [ # allow building on 64-bit
     "--enable-universal-binaries"
     "--with-cocoa"
     "--with-macosx-version-min=10.7"
-  ]
-  ++ lib.optionals withWebKit [
-    "--enable-webview"
-    "--enable-webviewwebkit"
   ];
 
   SEARCH_LIB = "${libGLU.out}/lib ${libGL.out}/lib ";
 
   preConfigure = ''
+    ./autogen.sh
     substituteInPlace configure --replace \
       'SEARCH_INCLUDE=' 'DUMMY_SEARCH_INCLUDE='
     substituteInPlace configure --replace \
@@ -115,11 +93,11 @@ stdenv.mkDerivation rec {
       "-framework System" "-lSystem"
   '';
 
-  postInstall = "
+  postInstall = ''
     pushd $out/include
     ln -s wx-*/* .
     popd
-  ";
+  '';
 
   enableParallelBuilding = true;
 
@@ -137,14 +115,13 @@ stdenv.mkDerivation rec {
       database support, HTML viewing and printing, and much more.
     '';
     license = licenses.wxWindows;
-    maintainers = with maintainers; [ AndersonTorres tfmoraes ];
-    platforms = platforms.linux ++ platforms.darwin;
-    broken = stdenv.isDarwin; # ofBorg is failing, don't know if internal
+    maintainers = with maintainers; [ AndersonTorres ];
+    platforms = platforms.darwin ++ platforms.linux;
+    badPlatforms = [ "x86_64-darwin" ];
   };
 
   passthru = {
-    inherit gtk;
-    inherit compat28 compat30 unicode;
+    inherit compat24 compat26 unicode;
+    gtk = gtk2;
   };
-
 }
