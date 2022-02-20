@@ -246309,8 +246309,6 @@ self: {
        ];
        description = "A framework for generating singleton types";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {};
 
   "singletons-th_3_1" = callPackage
@@ -246328,7 +246326,6 @@ self: {
        description = "A framework for generating singleton types";
        license = lib.licenses.bsd3;
        hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {};
 
   "singnal" = callPackage
