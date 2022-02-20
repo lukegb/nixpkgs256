@@ -268561,8 +268561,6 @@ self: {
        ];
        description = "Template Haskell construction utilities";
        license = lib.licenses.mit;
-       hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {};
 
   "th-lift" = callPackage
