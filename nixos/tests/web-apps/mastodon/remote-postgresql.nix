@@ -1,4 +1,4 @@
-import ../make-test-python.nix ({pkgs, ...}:
+import ../../make-test-python.nix ({pkgs, ...}:
 let
   cert = pkgs: pkgs.runCommand "selfSignedCerts" { buildInputs = [ pkgs.openssl ]; } ''
     openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -nodes -subj '/CN=mastodon.local' -days 36500
@@ -7,23 +7,45 @@ let
   '';
 
   hosts = ''
-    192.168.2.101 mastodon.local
+    192.168.2.103 mastodon.local
   '';
 
 in
 {
-  name = "mastodon";
+  name = "mastodon-remote-postgresql";
   meta.maintainers = with pkgs.lib.maintainers; [ erictapen izorkin turion ];
 
   nodes = {
-    server = { pkgs, ... }: {
-
-      virtualisation.memorySize = 2048;
-
+    database = {
       networking = {
         interfaces.eth1 = {
           ipv4.addresses = [
-            { address = "192.168.2.101"; prefixLength = 24; }
+            { address = "192.168.2.102"; prefixLength = 24; }
+          ];
+        };
+        extraHosts = hosts;
+        firewall.allowedTCPPorts = [ 5432 ];
+      };
+
+      services.postgresql = {
+        enable = true;
+        enableTCPIP = true;
+        authentication = ''
+          hostnossl mastodon_local mastodon_test 192.168.2.201/32 md5
+        '';
+        initialScript = pkgs.writeText "postgresql_init.sql" ''
+          CREATE ROLE mastodon_test LOGIN PASSWORD 'SoDTZcISc3f1M1LJsRLT';
+          CREATE DATABASE mastodon_local TEMPLATE template0 ENCODING UTF8;
+          GRANT ALL PRIVILEGES ON DATABASE mastodon_local TO mastodon_test;
+        '';
+      };
+    };
+
+    nginx = {
+      networking = {
+        interfaces.eth1 = {
+          ipv4.addresses = [
+            { address = "192.168.2.103"; prefixLength = 24; }
           ];
         };
         extraHosts = hosts;
@@ -34,31 +56,73 @@ in
         pki.certificateFiles = [ "${cert pkgs}/cert.pem" ];
       };
 
-      services.redis.servers.mastodon = {
+      services.nginx = {
         enable = true;
-        bind = "127.0.0.1";
-        port = 31637;
+        recommendedProxySettings = true;
+        virtualHosts."mastodon.local" = {
+          root = "/var/empty";
+          forceSSL = true;
+          enableACME = pkgs.lib.mkForce false;
+          sslCertificate = "${cert pkgs}/cert.pem";
+          sslCertificateKey = "${cert pkgs}/key.pem";
+          locations."/" = {
+            tryFiles = "$uri @proxy";
+          };
+          locations."@proxy" = {
+            proxyPass = "http://192.168.2.201:55001";
+            proxyWebsockets = true;
+          };
+          locations."/api/v1/streaming/" = {
+            proxyPass = "http://192.168.2.201:55002";
+            proxyWebsockets = true;
+          };
+        };
+      };
+    };
+
+    server = { pkgs, ... }: {
+      virtualisation.memorySize = 2048;
+
+      environment = {
+        etc = {
+          "mastodon/password-posgressql-db".text = ''
+            SoDTZcISc3f1M1LJsRLT
+          '';
+        };
+      };
+
+      networking = {
+        interfaces.eth1 = {
+          ipv4.addresses = [
+            { address = "192.168.2.201"; prefixLength = 24; }
+          ];
+        };
+        extraHosts = hosts;
+        firewall.allowedTCPPorts = [ 55001 55002 ];
       };
 
       services.mastodon = {
         enable = true;
-        configureNginx = true;
+        configureNginx = false;
         localDomain = "mastodon.local";
         enableUnixSocket = false;
+        database = {
+          createLocally = false;
+          host = "192.168.2.102";
+          port = 5432;
+          name = "mastodon_local";
+          user = "mastodon_test";
+          passwordFile = "/etc/mastodon/password-posgressql-db";
+        };
         smtp = {
           createLocally = false;
           fromAddress = "mastodon@mastodon.local";
         };
         extraConfig = {
+          BIND = "0.0.0.0";
           EMAIL_DOMAIN_ALLOWLIST = "example.com";
-        };
-      };
-
-      services.nginx = {
-        virtualHosts."mastodon.local" = {
-          enableACME = pkgs.lib.mkForce false;
-          sslCertificate = "${cert pkgs}/cert.pem";
-          sslCertificateKey = "${cert pkgs}/key.pem";
+          RAILS_SERVE_STATIC_FILES = "true";
+          TRUSTED_PROXY_IP = "192.168.2.103";
         };
       };
     };
@@ -68,7 +132,7 @@ in
       networking = {
         interfaces.eth1 = {
           ipv4.addresses = [
-            { address = "192.168.2.102"; prefixLength = 24; }
+            { address = "192.168.2.202"; prefixLength = 24; }
           ];
         };
         extraHosts = hosts;
@@ -83,9 +147,10 @@ in
   testScript = ''
     start_all()
 
-    server.wait_for_unit("nginx.service")
+    database.wait_for_unit("postgresql.service")
+    database.wait_for_open_port(5432)
+
     server.wait_for_unit("redis-mastodon.service")
-    server.wait_for_unit("postgresql.service")
     server.wait_for_unit("mastodon-sidekiq.service")
     server.wait_for_unit("mastodon-streaming.service")
     server.wait_for_unit("mastodon-web.service")
@@ -104,7 +169,7 @@ in
 
     # Simple check tootctl commands
     # Check Mastodon version
-    server.succeed("mastodon-tootctl version | grep '${pkgs.mastodon.version}'")
+    server.succeed("mastodon-tootctl version | grep '${pkgs.mastodon.version}")
 
     # Manage accounts
     server.succeed("mastodon-tootctl email_domain_blocks add example.com")
@@ -126,5 +191,7 @@ in
 
     server.shutdown()
     client.shutdown()
+    database.shutdown()
+    nginx.shutdown()
   '';
 })
