@@ -1,6 +1,5 @@
 { lib
 , mkDerivation
-, fetchFromGitLab
 , cmake
 , extra-cmake-modules
 , applet-window-buttons
@@ -10,23 +9,15 @@
 , kio
 , kirigami2
 , mauikit
+, mauikit-accounts
 , mauikit-filebrowsing
-, mauikit-texteditor
 , qtmultimedia
 , qtquickcontrols2
+, taglib
 }:
 
-mkDerivation rec {
-  pname = "nota";
-  version = "2.1.1";
-
-  src = fetchFromGitLab {
-    domain = "invent.kde.org";
-    owner = "maui";
-    repo = "nota";
-    rev = "v${version}";
-    sha256 = "sha256-Sgpm5njhQDe9ohAVFcN5iPNC6v9+QZnGRPYxuLvUno8=";
-  };
+mkDerivation {
+  pname = "vvave";
 
   nativeBuildInputs = [
     cmake
@@ -41,16 +32,18 @@ mkDerivation rec {
     kio
     kirigami2
     mauikit
+    mauikit-accounts
     mauikit-filebrowsing
-    mauikit-texteditor
     qtmultimedia
     qtquickcontrols2
+    taglib
   ];
 
   meta = with lib; {
-    description = "Multi-platform text editor";
-    homepage = "https://invent.kde.org/maui/nota";
+    description = "Multi-platform media player";
+    homepage = "https://invent.kde.org/maui/vvave";
     license = licenses.gpl3Plus;
     maintainers = with maintainers; [ onny ];
   };
 }
+
