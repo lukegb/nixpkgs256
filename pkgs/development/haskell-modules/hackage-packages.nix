@@ -215436,8 +215436,6 @@ self: {
        ];
        description = "Polynomials";
        license = lib.licenses.publicDomain;
-       hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {};
 
   "polynomial-algebra" = callPackage
@@ -258116,6 +258114,7 @@ self: {
        description = "Squeal PostgreSQL Library";
        license = lib.licenses.bsd3;
        hydraPlatforms = lib.platforms.none;
+       maintainers = with lib.maintainers; [ erictapen ];
      }) {};
 
   "squeal-postgresql-ltree" = callPackage
