@@ -100365,7 +100365,6 @@ self: {
        description = "Attempt to pretty-print any input";
        license = lib.licenses.bsd3;
        hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {};
 
   "friendly-time" = callPackage
