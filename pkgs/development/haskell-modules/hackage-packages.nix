@@ -39633,7 +39633,7 @@ self: {
        ];
        description = "Create status bar menus for macOS from executables";
        license = lib.licenses.bsd3;
-       platforms = lib.platforms.linux;
+       platforms = lib.platforms.darwin;
        mainProgram = "barbly";
      }) {};
 
