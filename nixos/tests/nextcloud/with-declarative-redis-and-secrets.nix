@@ -32,13 +32,14 @@ in {
             ${adminpass}
           '');
         };
+        secretFile = "/etc/nextcloud-secrets.json";
 
         extraOptions.redis = {
           host = "/run/redis/redis.sock";
           port = 0;
           dbindex = 0;
-          password = "secret";
           timeout = 1.5;
+          # password handled via secretfile below
         };
         extraOptions.memcache = {
           local = "\OC\Memcache\Redis";
@@ -66,6 +67,17 @@ in {
           }
         ];
       };
+
+      # This file is meant to contain secret options which should
+      # not go into the nix store. Here it is just used to set the
+      # databyse type to postgres.
+      environment.etc."nextcloud-secrets.json".text = ''
+        {
+          "redis": {
+            "password": "secret"
+          }
+        }
+      '';
     };
   };
 
