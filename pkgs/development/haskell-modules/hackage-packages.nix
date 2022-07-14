@@ -19277,7 +19277,9 @@ self: {
        ];
        description = "A simple static file server, for when apache is overkill";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "simpleserver";
+       broken = true;
      }) {};
 
   "SimpleTableGenerator" = callPackage
@@ -133489,6 +133491,8 @@ self: {
        ];
        description = "Web development micro framework for haskell with typesafe URLs";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "hell" = callPackage
@@ -237580,7 +237584,9 @@ self: {
        ];
        description = "A web based Haskell IDE";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "reload-exe";
+       broken = true;
      }) {};
 
   "reloto" = callPackage
@@ -260854,6 +260860,8 @@ self: {
        ];
        description = "Simple typesafe web routing";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "solga-swagger" = callPackage
@@ -260871,6 +260879,7 @@ self: {
        ];
        description = "Swagger generation for Solga";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "solr" = callPackage
@@ -299122,6 +299131,8 @@ self: {
        ];
        description = "Typesafe URLs for Wai applications";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "wai-routing" = callPackage
