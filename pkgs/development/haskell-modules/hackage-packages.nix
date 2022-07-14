@@ -2081,6 +2081,8 @@ self: {
        testToolDepends = [ markdown-unlit ];
        description = "Batteries-included Structured Logging library";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "BlastHTTP" = callPackage
@@ -19275,7 +19277,6 @@ self: {
        ];
        description = "A simple static file server, for when apache is overkill";
        license = lib.licenses.mit;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "simpleserver";
      }) {};
 
@@ -87489,6 +87490,8 @@ self: {
        ];
        description = "Minimalistic SMTP client for Haskell";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "ehs" = callPackage
@@ -93174,6 +93177,8 @@ self: {
        ];
        description = "Monoidal Quasiquote Interpolation";
        license = "BSD-2-Clause-Patent";
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "exotic-list-monads" = callPackage
@@ -133484,7 +133489,6 @@ self: {
        ];
        description = "Web development micro framework for haskell with typesafe URLs";
        license = lib.licenses.mit;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "hell" = callPackage
@@ -134960,6 +134964,8 @@ self: {
        libraryToolDepends = [ c2hs ];
        description = "Haskell bindings for the Keystone assembler framework";
        license = lib.licenses.gpl2Only;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {inherit (pkgs) keystone;};
 
   "heyting-algebras" = callPackage
@@ -228949,6 +228955,8 @@ self: {
        ];
        description = "Types and prettyprinter for the IL of the QBE compiler backend";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "qc-oi-testgenerator" = callPackage
@@ -237572,7 +237580,6 @@ self: {
        ];
        description = "A web based Haskell IDE";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "reload-exe";
      }) {};
 
@@ -260847,7 +260854,6 @@ self: {
        ];
        description = "Simple typesafe web routing";
        license = lib.licenses.mit;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "solga-swagger" = callPackage
@@ -260865,7 +260871,6 @@ self: {
        ];
        description = "Swagger generation for Solga";
        license = lib.licenses.mit;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "solr" = callPackage
@@ -274325,7 +274330,9 @@ self: {
        ];
        description = "Autocollection of tasty tests";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "tasty-autocollect";
+       broken = true;
      }) {};
 
   "tasty-bdd" = callPackage
@@ -299115,7 +299122,6 @@ self: {
        ];
        description = "Typesafe URLs for Wai applications";
        license = lib.licenses.mit;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "wai-routing" = callPackage
