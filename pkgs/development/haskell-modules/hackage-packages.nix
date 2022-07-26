@@ -64788,7 +64788,6 @@ self: {
        ];
        description = "Short description";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "conduit-algorithms" = callPackage
@@ -214879,6 +214878,8 @@ self: {
        testHaskellDepends = [ base hspec stm temporary ];
        description = "STM transactions involving persistent storage";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "persistent-template" = callPackage
@@ -252240,7 +252241,6 @@ self: {
        ];
        description = "TypeScript client generation for Servant";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "servant-typescript-exe";
      }) {};
 
