@@ -16712,6 +16712,7 @@ self: {
        ];
        description = "Auto-active verification of floating-point programs";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "Proper" = callPackage
@@ -48816,6 +48817,7 @@ self: {
        ];
        description = "Lightning service provider";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "btree" = callPackage
@@ -51660,7 +51662,9 @@ self: {
        testToolDepends = [ hoogle tasty-discover ];
        description = "generate hoogle database for cabal project and dependencies";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "cabal-hoogle";
+       broken = true;
      }) {};
 
   "cabal-info" = callPackage
@@ -87048,7 +87052,9 @@ self: {
          pretty-simple text time unordered-containers vector
        ];
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "hectare";
+       broken = true;
      }) {};
 
   "ecu" = callPackage
@@ -88373,6 +88379,7 @@ self: {
        testHaskellDepends = [ base hspec network-bitcoin ];
        description = "Electrs client library for Haskell";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "electrum-mnemonic" = callPackage
@@ -89533,6 +89540,8 @@ self: {
        testHaskellDepends = [ aeson base hspec ];
        description = "Reasonable conventions for embedding YAML configuration with Template Haskell";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "embeddock" = callPackage
@@ -98925,7 +98934,6 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "Support for writing picture to FLAC metadata blocks with JuicyPixels";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "flaccuraterip" = callPackage
@@ -107099,6 +107107,7 @@ self: {
        ];
        description = "GenValidity support for URI";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "genvalidity-path" = callPackage
@@ -168429,6 +168438,8 @@ self: {
        testHaskellDepends = [ base ];
        description = "Formalising the rules of Konnakol, an Indian percussional art form";
        license = lib.licenses.gpl3Only;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "kontra-config" = callPackage
@@ -222721,6 +222732,8 @@ self: {
        testHaskellDepends = [ base hspec QuickCheck text ];
        description = "Types and functions for representing PostgreSQL's ltree";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "postgresql-migration" = callPackage
@@ -223036,6 +223049,7 @@ self: {
        ];
        description = "Instances for using ltree with postgresql-simple";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "postgresql-simple-migration" = callPackage
@@ -229954,6 +229968,7 @@ self: {
        ];
        description = "Delaunay triangulation, Voronoi diagrams and convex hulls";
        license = lib.licenses.gpl3Only;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "qhull-simple" = callPackage
@@ -295605,6 +295620,8 @@ self: {
        libraryHaskellDepends = [ base network-uri validity ];
        description = "Validity instances for URI";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "validity-path" = callPackage
