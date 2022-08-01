@@ -75430,7 +75430,9 @@ self: {
        ];
        description = "Data consistency alerting for PostgreSQL";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "dbmonitor";
+       broken = true;
      }) {};
 
   "dbus" = callPackage
@@ -111213,6 +111215,8 @@ self: {
        '';
        description = "PangoCairo bindings";
        license = lib.licenses.lgpl21Only;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {inherit (pkgs) cairo; inherit (pkgs) pango;};
 
   "gi-poppler" = callPackage
@@ -164967,6 +164971,7 @@ self: {
        doHaddock = false;
        description = "Lossy conversion from JSON to Sugar";
        license = "unknown";
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "json2sg";
      }) {};
 
@@ -174840,7 +174845,9 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "Move/rename according a set of rules";
        license = lib.licenses.isc;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "librarian";
+       broken = true;
      }) {};
 
   "librato" = callPackage
@@ -258295,6 +258302,8 @@ self: {
        ];
        description = "ANSI formatter for skylighting syntax highlighting library";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "skylighting-format-blaze-html" = callPackage
@@ -270600,6 +270609,7 @@ self: {
        testHaskellDepends = [ base hspec sugar tasty tasty-hspec ];
        description = "Convert sugar to common data types for code generation";
        license = "unknown";
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "sugar-json" = callPackage
@@ -283181,6 +283191,7 @@ self: {
        ];
        description = "gRPC based SDK for Tinkoff Invest API V2";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "tintin" = callPackage
