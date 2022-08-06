@@ -236228,6 +236228,7 @@ self: {
        ];
        description = "Reflex bindings for libtelnet";
        license = lib.licenses.gpl3Plus;
+       platforms = lib.platforms.linux;
      }) {};
 
   "reflex-localize" = callPackage
