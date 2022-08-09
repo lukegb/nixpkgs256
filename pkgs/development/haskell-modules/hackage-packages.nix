@@ -131919,6 +131919,7 @@ self: {
        executableHaskellDepends = [ base blake3 bytestring mmap ];
        description = "A command line tool to compute BLAKE3 hashes";
        license = lib.licenses.agpl3Only;
+       badPlatforms = [ "aarch64-linux" ];
        mainProgram = "hb3sum";
      }) {};
 
