@@ -203813,7 +203813,9 @@ self: {
        executableHaskellDepends = [ base nvim-hs ];
        description = "Neovim plugin that runs ghcid to update the quickfix list";
        license = lib.licenses.asl20;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "nvim-hs-ghcid";
+       broken = true;
      }) {};
 
   "nvvm" = callPackage
