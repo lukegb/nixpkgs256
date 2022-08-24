@@ -1,16 +1,16 @@
 { lib, stdenv
-, fetchpatch, gnu-config, autoreconfHook, bison, binutils-unwrapped
+, fetchpatch, gnu-config, autoreconfHook, bison, binutils-unwrapped_2_38
 , libiberty, libintl, zlib
 }:
 
 stdenv.mkDerivation {
   pname = "libbfd";
-  inherit (binutils-unwrapped) version src;
+  inherit (binutils-unwrapped_2_38) version src;
 
   outputs = [ "out" "dev" ];
 
-  patches = binutils-unwrapped.patches ++ [
-    ../../tools/misc/binutils/build-components-separately.patch
+  patches = binutils-unwrapped_2_38.patches ++ [
+    ./build-components-separately.patch
     (fetchpatch {
       url = "https://raw.githubusercontent.com/mxe/mxe/e1d4c144ee1994f70f86cf7fd8168fe69bd629c6/src/bfd-1-disable-subdir-doc.patch";
       sha256 = "0pzb3i74d1r7lhjan376h59a7kirw15j7swwm8pz3zy9lkdqkj6q";
