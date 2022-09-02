@@ -168549,8 +168549,6 @@ self: {
        description = "Basic rendering programs for Keid engine";
        license = lib.licenses.bsd3;
        platforms = [ "x86_64-linux" ];
-       hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {};
 
   "keid-resource-gltf" = callPackage
