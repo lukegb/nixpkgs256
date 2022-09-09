@@ -92891,8 +92891,6 @@ self: {
        ];
        description = "Bindings to libevdev";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {inherit (pkgs) libevdev;};
 
   "evdev-streamly" = callPackage
