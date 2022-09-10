@@ -92895,6 +92895,7 @@ self: {
        ];
        description = "Bindings to libevdev";
        license = lib.licenses.bsd3;
+       platforms = lib.platforms.linux;
      }) {inherit (pkgs) libevdev;};
 
   "evdev-streamly" = callPackage
@@ -92912,6 +92913,7 @@ self: {
        ];
        description = "Bridge for working with evdev and streamly";
        license = lib.licenses.bsd3;
+       platforms = lib.platforms.linux;
      }) {};
 
   "eve" = callPackage
