@@ -42316,6 +42316,8 @@ self: {
        testHaskellDepends = [ base mtl transformers ];
        description = "Make instance constraints bidirectional";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "bidirectionalization-combined" = callPackage
@@ -58163,7 +58165,9 @@ self: {
        ];
        description = "API bindings to IOHK's Cicero job scheduler";
        license = lib.licenses.asl20;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "cicero-cli";
+       broken = true;
      }) {};
 
   "cielo" = callPackage
@@ -59368,7 +59372,6 @@ self: {
        testHaskellDepends = [ base miso rfc ];
        description = "Typeclass based support for Miso, the Tasty Web Framework for Haskell";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "classy-miso-demo";
      }) {};
 
@@ -180047,6 +180050,8 @@ self: {
        libraryHaskellDepends = [ base containers hedgehog loc ];
        description = "Test-related utilities related to the /loc/ package";
        license = lib.licenses.asl20;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "local-address" = callPackage
@@ -190113,7 +190118,6 @@ self: {
        libraryHaskellDepends = [ aeson base ghcjs-base miso ];
        description = "Miso state transition logger";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "miso-examples" = callPackage
@@ -211459,6 +211463,8 @@ self: {
        testHaskellDepends = [ barbies-th base ];
        description = "Merge environment variables and command line options generically";
        license = lib.licenses.asl20;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "pang-a-lambda" = callPackage
@@ -239599,6 +239605,7 @@ self: {
        ];
        description = "application options parsing";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "regress" = callPackage
@@ -241456,7 +241463,9 @@ self: {
        ];
        description = "Reserve reloads web applications";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "reserve";
+       broken = true;
      }) {};
 
   "reservoir" = callPackage
@@ -242569,7 +242578,6 @@ self: {
        ];
        description = "Robert Fischer's Common library";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "rfc-env" = callPackage
@@ -247640,6 +247648,7 @@ self: {
        ];
        description = "The eye that watches everything you did on Twitter";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "sauron";
      }) {};
 
@@ -257833,7 +257842,9 @@ self: {
        ];
        description = "Calculate expressions involving significant figures";
        license = lib.licenses.gpl3Plus;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "significant-figures-cli";
+       broken = true;
      }) {};
 
   "signify-hs" = callPackage
@@ -274072,6 +274083,7 @@ self: {
        testToolDepends = [ sydtest-discover ];
        description = "An autodocodec companion library for sydtest";
        license = "unknown";
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "sydtest-discover" = callPackage
@@ -303451,6 +303463,7 @@ self: {
        ];
        description = "Weather and related data info command-line tool";
        license = lib.licenses.gpl3Plus;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "weatherhs";
      }) {};
 
@@ -310310,6 +310323,8 @@ self: {
        ];
        description = "Automatic generation of XStaticFile";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "xtc" = callPackage
@@ -311385,6 +311400,8 @@ self: {
        benchmarkHaskellDepends = [ base criterion deepseq ];
        description = "Yet another records libraries";
        license = lib.licenses.isc;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "yarn-lock" = callPackage
