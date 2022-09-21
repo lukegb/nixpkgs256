@@ -141386,6 +141386,8 @@ self: {
        ];
        description = "HLS Plugin to support smart selection range";
        license = lib.licenses.asl20;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "hls-splice-plugin" = callPackage
