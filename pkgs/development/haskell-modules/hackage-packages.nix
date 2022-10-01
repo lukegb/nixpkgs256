@@ -82390,6 +82390,8 @@ self: {
        benchmarkHaskellDepends = [ base bytestring text ];
        description = "On-disk storage, but referentially transparent";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "disk-free-space" = callPackage
@@ -134065,6 +134067,8 @@ self: {
        ];
        description = "Haskell interface to the HDF5 scientific data storage library";
        license = lib.licenses.publicDomain;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {hdf5-serial = null;};
 
   "hdf5-lite" = callPackage
@@ -228955,6 +228959,7 @@ self: {
        testHaskellDepends = [ aeson base filepath tasty tasty-hunit ];
        description = "A project initialization library";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "project-m36" = callPackage
@@ -246513,6 +246518,7 @@ self: {
        testHaskellDepends = [ base tasty tasty-hunit type-reflection ];
        description = "Look up class instances at runtime";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "rustls" = callPackage
@@ -291566,6 +291572,8 @@ self: {
        ];
        description = "Client access to Twitch.tv API endpoints";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "twitter" = callPackage
@@ -292413,6 +292421,8 @@ self: {
        testHaskellDepends = [ base tasty tasty-hunit ];
        description = "Support functions to work with type representations";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "type-rig" = callPackage
