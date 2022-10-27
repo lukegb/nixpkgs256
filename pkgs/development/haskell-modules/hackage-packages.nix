@@ -41231,6 +41231,7 @@ self: {
        ];
        description = "Language tags as specified by BCP 47";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "bcp47-orphans" = callPackage
@@ -41250,6 +41251,7 @@ self: {
        ];
        description = "BCP47 orphan instances";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "bcrypt" = callPackage
@@ -48477,7 +48479,9 @@ self: {
        testHaskellDepends = [ base ];
        description = "Panes library for Brick providing composition and isolation for TUI apps";
        license = lib.licenses.isc;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "mywork-example";
+       broken = true;
      }) {};
 
   "brick-skylighting" = callPackage
@@ -68983,6 +68987,8 @@ self: {
        ];
        description = "Country data type and functions";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "country-codes" = callPackage
@@ -73007,6 +73013,7 @@ self: {
        ];
        description = "Binary parsing and serialization with integrated size";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "damnpacket" = callPackage
@@ -142987,6 +142994,8 @@ self: {
        ];
        description = "OAuth2 Identity Providers";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "hoauth2-providers-tutorial" = callPackage
@@ -143008,6 +143017,7 @@ self: {
        executableHaskellDepends = [ base ];
        description = "tutorial for hoauth2-providers module";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "hoauth2-providers-tutorial";
      }) {};
 
@@ -149429,6 +149439,8 @@ self: {
        testHaskellDepends = [ base hslua-core tasty tasty-lua ];
        description = "Opinionated, but extensible Lua list type";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "hslua-marshalling" = callPackage
@@ -156465,7 +156477,9 @@ self: {
        ];
        description = "Haskell XMPP (Jabber Client) Command Line Interface (CLI)";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "hxmppc";
+       broken = true;
      }) {};
 
   "hxournal" = callPackage
@@ -159786,6 +159800,8 @@ self: {
        ];
        description = "A Prelude for Polysemy";
        license = "BSD-2-Clause-Patent";
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "incipit-base" = callPackage
@@ -199252,6 +199268,7 @@ self: {
        ];
        description = "Tool to keep track of what you have been working on and where";
        license = lib.licenses.isc;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "mywork";
      }) {};
 
@@ -199559,6 +199576,8 @@ self: {
        testHaskellDepends = [ base cereal tasty tasty-quickcheck text ];
        description = "NBT (named binary tag) serialization and deserialization";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "named-formlet" = callPackage
@@ -207442,6 +207461,8 @@ self: {
        ];
        description = "Http utilities";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "om-http-logging" = callPackage
@@ -207478,6 +207499,7 @@ self: {
        ];
        description = "om-kubernetes";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "om-legion" = callPackage
@@ -207511,6 +207533,7 @@ self: {
        ];
        description = "Legion Framework";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "om-logging" = callPackage
@@ -233963,6 +233986,8 @@ self: {
        ];
        description = "Library for lockstep-style testing with 'quickcheck-dynamic'";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "quickcheck-poly" = callPackage
@@ -275275,7 +275300,9 @@ self: {
        ];
        description = "2D resource gathering game with programmable robots";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "swarm";
+       broken = true;
      }) {};
 
   "swearjure" = callPackage
@@ -282174,7 +282201,9 @@ self: {
        executableHaskellDepends = [ base simple-get-opt ];
        description = "A library to make a quick test-runner script";
        license = lib.licenses.isc;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "test-runner";
+       broken = true;
      }) {};
 
   "test-monad-laws" = callPackage
@@ -295769,6 +295798,8 @@ self: {
        benchmarkHaskellDepends = [ base criterion deepseq lens ];
        description = "Extensible type-safe unions";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "union-angle" = callPackage
@@ -300981,6 +301012,7 @@ self: {
        description = "An intermediate language for Hoare logic style verification";
        license = lib.licenses.asl20;
        badPlatforms = [ "aarch64-linux" ];
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "verify" = callPackage
