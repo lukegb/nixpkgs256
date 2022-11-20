@@ -151666,6 +151666,7 @@ self: {
        ];
        description = "HsQML DataModel instances for Vinyl Rec";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "hsqml-demo-manic" = callPackage
@@ -151702,6 +151703,7 @@ self: {
        ];
        description = "HsQML-based implementation of Nine Men's Morris";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "hsqml-morris";
      }) {};
 
@@ -151755,6 +151757,7 @@ self: {
        ];
        description = "HsQML-based implementation of Nine Men's Morris";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "hsqml-morris";
      }) {};
 
