@@ -224560,9 +224560,7 @@ self: {
        ];
        description = "REST API for any Postgres database";
        license = lib.licenses.mit;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "postgrest";
-       broken = true;
      }) {};
 
   "postgrest-ws" = callPackage
