@@ -268428,9 +268428,7 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "A file watcher and development tool";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "sos";
-       broken = true;
      }) {};
 
   "stego-uuid" = callPackage
