@@ -14236,6 +14236,8 @@ self: {
        pname = "MonadRandom";
        version = "0.6";
        sha256 = "0i6h9s2iqj71q06i9al3s2akmdjjx16h015qb81nhgjwi4q8cf69";
+       revision = "1";
+       editedCabalFile = "1swvjlsazh6wj1k8yj7ijarmw1sfmk9fv53h1hbfqcxva4gbhnkp";
        libraryHaskellDepends = [
          base mtl primitive random transformers transformers-compat
        ];
@@ -48440,8 +48442,8 @@ self: {
      }:
      mkDerivation {
        pname = "brick-panes";
-       version = "1.0.0.2";
-       sha256 = "1g6q9pnc0a0fnp2qaxqxp8qdriifi6w362ky36csxl633nl6gsw0";
+       version = "1.0.0.3";
+       sha256 = "0qqm896gyabdscngafgmf4avajs5szds1l6fs0bw2p11xiirhc14";
        isLibrary = true;
        isExecutable = true;
        libraryHaskellDepends = [ base brick containers microlens vty ];
@@ -104918,8 +104920,8 @@ self: {
      }:
      mkDerivation {
        pname = "futhark";
-       version = "0.22.5";
-       sha256 = "02kxa6gg4bndvn1vfld8i9c8wvkg7br2aqmwxhmdf0p2p73yhy18";
+       version = "0.22.6";
+       sha256 = "1zza3jqxi9x29qcjq90b5p4zxizh2bgm5k36d7f1gbmn5fl6smz0";
        isLibrary = true;
        isExecutable = true;
        libraryHaskellDepends = [
@@ -121598,8 +121600,8 @@ self: {
      }:
      mkDerivation {
        pname = "h-raylib";
-       version = "4.5.0.7";
-       sha256 = "1n30lhj7p46w5brdba9v24kb6mf62g3fxjkz3v03wpvgpavjidj2";
+       version = "4.5.0.8";
+       sha256 = "0v2aclbqjw98wa6vwv0165b28pc6n9mvbsppxnn3y1nxsjn6nwdf";
        libraryHaskellDepends = [ base ];
        librarySystemDepends = [
          c libGL libX11 libXcursor libXi libXinerama libXrandr
@@ -256232,18 +256234,18 @@ self: {
      }) {};
 
   "shake-bench" = callPackage
-    ({ mkDerivation, aeson, base, Chart, Chart-diagrams
+    ({ mkDerivation, aeson, base, bytestring, Chart, Chart-diagrams
      , diagrams-contrib, diagrams-core, diagrams-lib, diagrams-svg
      , directory, extra, filepath, lens, lens-aeson, mtl, shake, text
      }:
      mkDerivation {
        pname = "shake-bench";
-       version = "0.1.1.0";
-       sha256 = "1p2xa2kxfvzy2c188i9czr5w4jck4sxw2jb7s9dc1b5xf1a4bi01";
+       version = "0.2.0.0";
+       sha256 = "0jyx1pwj4wh80026ndxz7dapp7hw1v21z9bpd1073g73h7l5kw91";
        libraryHaskellDepends = [
-         aeson base Chart Chart-diagrams diagrams-contrib diagrams-core
-         diagrams-lib diagrams-svg directory extra filepath lens lens-aeson
-         mtl shake text
+         aeson base bytestring Chart Chart-diagrams diagrams-contrib
+         diagrams-core diagrams-lib diagrams-svg directory extra filepath
+         lens lens-aeson mtl shake text
        ];
        description = "Build rules for historical benchmarking";
        license = lib.licenses.asl20;
@@ -257720,10 +257722,8 @@ self: {
      }:
      mkDerivation {
        pname = "shower";
-       version = "0.2.0.2";
-       sha256 = "0flad49vvqww2pbf6j8557szffd7wb3z375avhvzwqyklimwipgn";
-       revision = "1";
-       editedCabalFile = "0d5vfb65lq6f36lagsf89dj45gs68dyv6cc6lqxz0c23bv91qarc";
+       version = "0.2.0.3";
+       sha256 = "0bxg88jbg5pj1nm48c1s04dl7l5psq35jsw60y3v1xpnszx95r1r";
        isLibrary = true;
        isExecutable = true;
        libraryHaskellDepends = [ base megaparsec pretty ];
@@ -266938,6 +266938,25 @@ self: {
        ];
        description = "Format an SRT";
        license = lib.licenses.mit;
+     }) {};
+
+  "srv" = callPackage
+    ({ mkDerivation, async, base, bytestring, containers, directory
+     , raw-strings-qq, wai, wai-app-static, warp, warp-tls, yaml
+     }:
+     mkDerivation {
+       pname = "srv";
+       version = "0.1.0.0";
+       sha256 = "0bbiz8n8v8lscxzxdhqwppyvrsvapk5xilm35kah1bp0rs8mi1w0";
+       isLibrary = false;
+       isExecutable = true;
+       executableHaskellDepends = [
+         async base bytestring containers directory raw-strings-qq wai
+         wai-app-static warp warp-tls yaml
+       ];
+       description = "A simple web server for local usage";
+       license = lib.licenses.asl20;
+       mainProgram = "srv";
      }) {};
 
   "sscan" = callPackage
@@ -278142,6 +278161,23 @@ self: {
        ];
        description = "Modern and extensible testing framework";
        license = lib.licenses.mit;
+     }) {};
+
+  "tasty_1_4_3" = callPackage
+    ({ mkDerivation, ansi-terminal, base, containers
+     , optparse-applicative, stm, tagged, transformers, unix
+     }:
+     mkDerivation {
+       pname = "tasty";
+       version = "1.4.3";
+       sha256 = "006bf4gyc30i2gvb17hj1mzrh1kwnwf7l050x3f72wi6c2axl87l";
+       libraryHaskellDepends = [
+         ansi-terminal base containers optparse-applicative stm tagged
+         transformers unix
+       ];
+       description = "Modern and extensible testing framework";
+       license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "tasty-ant-xml" = callPackage
