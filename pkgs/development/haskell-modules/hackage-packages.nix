@@ -214199,29 +214199,6 @@ self: {
      }) {};
 
   "patch" = callPackage
-    ({ mkDerivation, base, constraints-extras, containers
-     , dependent-map, dependent-sum, directory, filemanip, filepath
-     , hedgehog, hlint, HUnit, indexed-traversable, lens
-     , monoidal-containers, semialign, semigroupoids, these
-     , transformers, witherable
-     }:
-     mkDerivation {
-       pname = "patch";
-       version = "0.0.6.0";
-       sha256 = "0wgxmk9vfrgnq5vg93jwzkszxmyrk91b36fnnlm8qr6mlg7j8m0z";
-       libraryHaskellDepends = [
-         base constraints-extras containers dependent-map dependent-sum
-         indexed-traversable lens monoidal-containers semialign
-         semigroupoids these transformers witherable
-       ];
-       testHaskellDepends = [
-         base containers directory filemanip filepath hedgehog hlint HUnit
-       ];
-       description = "Data structures for describing changes to other data structures";
-       license = lib.licenses.bsd3;
-     }) {};
-
-  "patch_0_0_8_0" = callPackage
     ({ mkDerivation, base, commutative-semigroups, constraints-extras
      , containers, dependent-map, dependent-sum, directory, filemanip
      , filepath, hedgehog, hlint, HUnit, indexed-traversable, lens
@@ -214243,7 +214220,6 @@ self: {
        ];
        description = "Data structures for describing changes to other data structures";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "patch-combinators" = callPackage
@@ -237954,46 +237930,6 @@ self: {
      }) {};
 
   "reflex" = callPackage
-    ({ mkDerivation, base, bifunctors, comonad, constraints
-     , constraints-extras, containers, criterion, data-default, deepseq
-     , dependent-map, dependent-sum, directory, exception-transformers
-     , filemanip, filepath, haskell-src-exts, haskell-src-meta, hlint
-     , hspec, lens, loch-th, MemoTrie, mmorph, monad-control
-     , monoidal-containers, mtl, patch, prim-uniq, primitive, process
-     , proctest, profunctors, random, ref-tf, reflection, semialign
-     , semigroupoids, split, stm, syb, template-haskell, text, these
-     , these-lens, time, transformers, unbounded-delays, witherable
-     }:
-     mkDerivation {
-       pname = "reflex";
-       version = "0.8.2.0";
-       sha256 = "1hvagxcs413bqairxf77vp19484mxnbfckhd44wv22ncwfh5mq6d";
-       revision = "3";
-       editedCabalFile = "1sax4fx7pgn85dvih4y6mnvhdq8nssan1rcys5kdfhirnr4vgn1m";
-       libraryHaskellDepends = [
-         base bifunctors comonad constraints constraints-extras containers
-         data-default dependent-map dependent-sum exception-transformers
-         haskell-src-exts haskell-src-meta lens MemoTrie mmorph
-         monad-control monoidal-containers mtl patch prim-uniq primitive
-         profunctors random ref-tf reflection semialign semigroupoids stm
-         syb template-haskell these time transformers unbounded-delays
-         witherable
-       ];
-       testHaskellDepends = [
-         base bifunctors constraints constraints-extras containers deepseq
-         dependent-map dependent-sum directory filemanip filepath hlint
-         hspec lens monoidal-containers mtl patch proctest ref-tf semialign
-         split text these these-lens transformers witherable
-       ];
-       benchmarkHaskellDepends = [
-         base containers criterion deepseq dependent-map dependent-sum
-         loch-th mtl primitive process ref-tf split stm time transformers
-       ];
-       description = "Higher-order Functional Reactive Programming";
-       license = lib.licenses.bsd3;
-     }) {};
-
-  "reflex_0_8_2_2" = callPackage
     ({ mkDerivation, base, bifunctors, commutative-semigroups, comonad
      , constraints, constraints-extras, containers, criterion
      , data-default, deepseq, dependent-map, dependent-sum, directory
@@ -238032,7 +237968,6 @@ self: {
        ];
        description = "Higher-order Functional Reactive Programming";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "reflex-animation" = callPackage
@@ -238194,47 +238129,6 @@ self: {
      }) {};
 
   "reflex-dom-core" = callPackage
-    ({ mkDerivation, aeson, async, base, bifunctors, bimap
-     , blaze-builder, bytestring, case-insensitive, chrome-test-utils
-     , constraints, constraints-extras, containers, contravariant
-     , data-default, dependent-map, dependent-sum
-     , dependent-sum-template, directory, exception-transformers
-     , exceptions, filepath, ghcjs-dom, hlint, hspec, hspec-core
-     , hspec-webdriver, http-types, HUnit, jsaddle, jsaddle-warp
-     , keycode, lens, lifted-base, monad-control, mtl, network
-     , network-uri, primitive, process, random, ref-tf, reflex
-     , semialign, semigroups, silently, stm, template-haskell, temporary
-     , text, these, transformers, unix, wai, wai-websockets, warp
-     , webdriver, websockets, which, zenc
-     }:
-     mkDerivation {
-       pname = "reflex-dom-core";
-       version = "0.7.0.1";
-       sha256 = "0lhi04i5wfkgblcifah6znkwi6v7294pna48527ns74f0bjc7yy3";
-       libraryHaskellDepends = [
-         aeson base bifunctors bimap blaze-builder bytestring
-         case-insensitive constraints containers contravariant data-default
-         dependent-map dependent-sum dependent-sum-template directory
-         exception-transformers ghcjs-dom jsaddle keycode lens monad-control
-         mtl network-uri primitive random ref-tf reflex semialign semigroups
-         stm template-haskell text these transformers unix zenc
-       ];
-       testHaskellDepends = [
-         aeson async base bytestring chrome-test-utils constraints
-         constraints-extras containers dependent-map dependent-sum
-         dependent-sum-template directory exceptions filepath ghcjs-dom
-         hlint hspec hspec-core hspec-webdriver http-types HUnit jsaddle
-         jsaddle-warp lens lifted-base network process random ref-tf reflex
-         silently temporary text wai wai-websockets warp webdriver
-         websockets which
-       ];
-       description = "Functional Reactive Web Apps with Reflex";
-       license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
-       broken = true;
-     }) {chrome-test-utils = null;};
-
-  "reflex-dom-core_0_7_0_2" = callPackage
     ({ mkDerivation, aeson, async, base, bifunctors, bimap
      , blaze-builder, bytestring, case-insensitive, chrome-test-utils
      , commutative-semigroups, constraints, constraints-extras
