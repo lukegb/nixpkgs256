@@ -273095,8 +273095,10 @@ self: {
        ];
        description = "Structured editing Emacs mode for Haskell";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "structured-haskell-mode";
        maintainers = [ lib.maintainers.peti ];
+       broken = true;
      }) {};
 
   "structured-mongoDB" = callPackage
