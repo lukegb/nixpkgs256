@@ -120073,9 +120073,7 @@ self: {
        executableHaskellDepends = [ base ];
        description = "Present the module dependencies of a program as a \"dot\" graph";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "graphmod";
-       broken = true;
      }) {};
 
   "graphmod-plugin" = callPackage
