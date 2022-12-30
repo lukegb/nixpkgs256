@@ -17288,6 +17288,8 @@ self: {
        ];
        description = "A reflective JSON serializer/parser";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "RLP" = callPackage
@@ -48892,6 +48894,7 @@ self: {
        license = lib.licenses.agpl3Only;
        hydraPlatforms = lib.platforms.none;
        mainProgram = "brittany";
+       broken = true;
      }) {};
 
   "brittany" = callPackage
@@ -48927,7 +48930,9 @@ self: {
        ];
        description = "Haskell source code formatter";
        license = lib.licenses.agpl3Only;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "brittany";
+       broken = true;
      }) {};
 
   "broadcast-chan" = callPackage
@@ -153199,6 +153204,8 @@ self: {
        ];
        description = "A library for encoding and decoding bodies of HTTP messages";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "http-enumerator" = callPackage
@@ -157861,6 +157868,8 @@ self: {
        testHaskellDepends = [ base ];
        description = "Type safe iconv wrapper";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "ide-backend" = callPackage
@@ -163510,7 +163519,9 @@ self: {
        ];
        description = "Automated Local Cabal Package Testing and Uploading";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "iridium";
+       broken = true;
      }) {};
 
   "iris" = callPackage
@@ -165431,6 +165442,7 @@ self: {
        ];
        description = "Extract all JavaScript from an HTML page and consolidate it in one script";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "jespresso";
      }) {};
 
@@ -177253,6 +177265,8 @@ self: {
        testHaskellDepends = [ base bytestring iconv transformers ];
        description = "Wrapper for libpafe";
        license = lib.licenses.gpl2Only;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {pafe = null;};
 
   "libpq" = callPackage
@@ -192160,6 +192174,8 @@ self: {
        ];
        description = "Mock records of functions easily";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "mockery" = callPackage
@@ -236742,6 +236758,8 @@ self: {
        benchmarkHaskellDepends = [ base-noprelude gauge relude ];
        description = "Client for rating.chgk.info API and CSV tables (documentation in Russian)";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "rating-systems" = callPackage
