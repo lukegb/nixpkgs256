@@ -243902,7 +243902,7 @@ self: {
        hydraPlatforms = lib.platforms.none;
      }) {};
 
-  "retrie" = callPackage
+  "retrie_1_1_0_0" = callPackage
     ({ mkDerivation, ansi-terminal, async, base, bytestring, containers
      , data-default, deepseq, directory, filepath, ghc, ghc-exactprint
      , ghc-paths, haskell-src-exts, HUnit, list-t, mtl
@@ -243931,9 +243931,10 @@ self: {
        ];
        description = "A powerful, easy-to-use codemodding tool for Haskell";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
-  "retrie_1_2_1_1" = callPackage
+  "retrie" = callPackage
     ({ mkDerivation, ansi-terminal, async, base, bytestring, containers
      , data-default, deepseq, directory, exceptions, filepath, ghc
      , ghc-exactprint, ghc-paths, haskell-src-exts, HUnit, list-t, mtl
@@ -243961,7 +243962,6 @@ self: {
        ];
        description = "A powerful, easy-to-use codemodding tool for Haskell";
        license = lib.licenses.mit;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "retroclash-lib" = callPackage
