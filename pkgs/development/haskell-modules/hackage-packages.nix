@@ -310320,9 +310320,7 @@ self: {
        ];
        description = "A cffi-based python binding for X";
        license = "unknown";
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "xcffibgen";
-       broken = true;
      }) {};
 
   "xchat-plugin" = callPackage
