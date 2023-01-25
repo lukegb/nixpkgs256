@@ -35620,6 +35620,8 @@ self: {
        ];
        description = "ASN.1 BER Encode and Decode";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "asn1-codec" = callPackage
@@ -50631,7 +50633,6 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "Patch byte-representable data in a bytestream";
        license = lib.licenses.mit;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "bytepatch";
        maintainers = [ lib.maintainers.raehik ];
      }) {};
@@ -97973,6 +97974,8 @@ self: {
        libraryToolDepends = [ c2hs ];
        description = "C bindings plus conveniences for the festival tts system";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {Festival = null; inherit (pkgs) alsa-lib; estbase = null; 
          estools = null; eststring = null; inherit (pkgs) gomp; 
          inherit (pkgs) ncurses;};
@@ -194057,6 +194060,8 @@ self: {
        ];
        description = "GHC plugin to desugar ! into do-notation";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "monadic-recursion-schemes" = callPackage
