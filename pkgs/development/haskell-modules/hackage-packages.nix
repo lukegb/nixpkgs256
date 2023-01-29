@@ -213037,6 +213037,7 @@ self: {
        description = "Conversion between documentation formats";
        license = lib.licenses.gpl2Plus;
        mainProgram = "pandoc";
+       maintainers = [ lib.maintainers.maralorn ];
      }) {};
 
   "pandoc-crossref" = callPackage
@@ -213074,6 +213075,7 @@ self: {
        description = "Pandoc filter for cross-references";
        license = lib.licenses.gpl2Only;
        mainProgram = "pandoc-crossref";
+       maintainers = [ lib.maintainers.maralorn ];
      }) {};
 
   "pandoc-csv2table" = callPackage
