@@ -50741,6 +50741,7 @@ self: {
        ];
        description = "Fast logging";
        license = lib.licenses.bsd3;
+       badPlatforms = lib.platforms.darwin;
      }) {};
 
   "byteorder" = callPackage
@@ -50787,6 +50788,7 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "Patch byte-representable data in a bytestream";
        license = lib.licenses.mit;
+       platforms = lib.platforms.x86;
        mainProgram = "bytepatch";
        maintainers = [ lib.maintainers.raehik ];
      }) {};
@@ -281634,6 +281636,7 @@ self: {
        testHaskellDepends = [ base tasty ];
        description = "Bencmarking using instruction counting";
        license = lib.licenses.bsd3;
+       platforms = lib.platforms.linux;
      }) {inherit (pkgs) papi;};
 
   "tasty-prelude" = callPackage
