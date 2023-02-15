@@ -191694,19 +191694,18 @@ self: {
      }) {};
 
   "minicurl" = callPackage
-    ({ mkDerivation, base, bytestring, cryptohash-sha256, HUnit
-     , libcurl
+    ({ mkDerivation, base, bytestring, cryptohash-sha256, curl, HUnit
      }:
      mkDerivation {
        pname = "minicurl";
        version = "0";
        sha256 = "0zyvy4iakc7m3hblmc6kmm7nkwajjg5wsvxwd51d4idlm1b11xm2";
        libraryHaskellDepends = [ base bytestring ];
-       libraryPkgconfigDepends = [ libcurl ];
+       libraryPkgconfigDepends = [ curl ];
        testHaskellDepends = [ base bytestring cryptohash-sha256 HUnit ];
        description = "Minimal bindings to libcurl";
        license = lib.licenses.bsd3;
-     }) {libcurl = null;};
+     }) {inherit (pkgs) curl;};
 
   "miniforth" = callPackage
     ({ mkDerivation, base, containers, lens, MonadRandom, mtl
