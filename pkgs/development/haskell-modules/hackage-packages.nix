@@ -39852,6 +39852,8 @@ self: {
        libraryPkgconfigDepends = [ babl ];
        description = "Haskell bindings to BABL library";
        license = lib.licenses.lgpl3Only;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {inherit (pkgs) babl;};
 
   "babylon" = callPackage
@@ -49143,6 +49145,8 @@ self: {
        libraryHaskellDepends = [ base brick containers microlens vector ];
        description = "Search forward or backward for certain kinds of items in brick list";
        license = lib.licenses.bsd0;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "brick-panes" = callPackage
@@ -49933,6 +49937,8 @@ self: {
        ];
        description = "A backend agnostic, concurrent BTree";
        license = "LGPL";
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "btrfs" = callPackage
@@ -61607,6 +61613,8 @@ self: {
        ];
        description = "Create Core Lightning Plugins";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "clr-bindings" = callPackage
@@ -94654,6 +94662,7 @@ self: {
        libraryHaskellDepends = [ base containers eventuo11y prometheus ];
        description = "Prometheus backend for eventuo11y";
        license = lib.licenses.asl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "every" = callPackage
@@ -97519,6 +97528,8 @@ self: {
        benchmarkHaskellDepends = [ base bytestring criterion ];
        description = "A fast, but bare bones, bytestring parser combinators library";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "fastpbkdf2" = callPackage
@@ -109322,6 +109333,7 @@ self: {
        ];
        description = "Generators for typed directory forests";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "genvalidity-hspec" = callPackage
@@ -145792,6 +145804,7 @@ self: {
        libraryHaskellDepends = [ base horizon-spec lens ];
        description = "Horizon Stable Package Set Lenses";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "horizon-spec-pretty" = callPackage
@@ -145807,6 +145820,7 @@ self: {
        ];
        description = "Horizon Stable Package Set Pretty Printer";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "horizontal-rule" = callPackage
@@ -169746,6 +169760,8 @@ self: {
        ];
        description = "Application wrapper for the k8s environment";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "kademlia" = callPackage
@@ -169799,6 +169815,8 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "Low-level Haskell client library for Apache Kafka 0.7.";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "kafka-client-sync" = callPackage
@@ -170762,6 +170780,7 @@ self: {
        ];
        description = "DSL for creating zero-knowledge proofs";
        license = lib.licenses.asl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "keenser" = callPackage
@@ -176227,6 +176246,7 @@ self: {
        ];
        description = "LaunchDarkly Server-Side SDK - Redis Integration";
        license = lib.licenses.asl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "launchpad-control" = callPackage
@@ -190138,7 +190158,9 @@ self: {
        ];
        description = "Bulk image or strict bytestring storage";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "megastore";
+       broken = true;
      }) {};
 
   "meldable-heap" = callPackage
@@ -197664,7 +197686,6 @@ self: {
        ];
        description = "Generación interactiva de mosaicos";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "mosquitto-hs" = callPackage
@@ -205034,6 +205055,8 @@ self: {
        libraryHaskellDepends = [ base text ];
        description = "newline specifications as values";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "newports" = callPackage
@@ -235994,7 +236017,9 @@ self: {
        executableToolDepends = [ alex happy ];
        description = "Quite Useless DB";
        license = lib.licenses.lgpl3Only;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "qudb";
+       broken = true;
      }) {};
 
   "quenya-verb" = callPackage
@@ -251789,6 +251814,8 @@ self: {
        testToolDepends = [ alex ];
        description = "A staged lexer generator";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "sasl" = callPackage
@@ -297225,7 +297252,6 @@ self: {
        executableHaskellDepends = [ base diagrams-lib text ];
        description = "Typed and composable spreadsheets";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        maintainers = [ lib.maintainers.Gabriel439 ];
      }) {};
 
@@ -310512,6 +310538,7 @@ self: {
        testHaskellDepends = [ base gamma tasty tasty-hunit ];
        description = "Weierstrass Elliptic Functions";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "weigh" = callPackage
@@ -310954,6 +310981,8 @@ self: {
        libraryHaskellDepends = [ base binary serialise wide-word ];
        description = "Instances for wide-word";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "wigner-symbols" = callPackage
