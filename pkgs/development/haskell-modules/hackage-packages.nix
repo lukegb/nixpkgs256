@@ -138897,7 +138897,9 @@ self: {
        executableHaskellDepends = [ base ];
        description = "Hess-Smith panel code for inviscid 2-d airfoil analysis";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "hfoil";
+       broken = true;
      }) {};
 
   "hformat" = callPackage
@@ -145892,6 +145894,8 @@ self: {
        ];
        description = "Horizon Stable Package Set Type Definitions";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "horizon-spec-lens" = callPackage
@@ -145903,6 +145907,7 @@ self: {
        libraryHaskellDepends = [ base horizon-spec lens ];
        description = "Horizon Stable Package Set Lenses";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "horizon-spec-pretty" = callPackage
@@ -145918,6 +145923,7 @@ self: {
        ];
        description = "Horizon Stable Package Set Pretty Printer";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "horizontal-rule" = callPackage
@@ -177285,6 +177291,8 @@ self: {
        ];
        description = "examples for learn-physics";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "learning-hmm" = callPackage
@@ -227252,6 +227260,8 @@ self: {
        testHaskellDepends = [ base hspec hspec-core ];
        description = "Simple work queue for bounded concurrency";
        license = lib.licenses.isc;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "pooled-io" = callPackage
