@@ -55006,6 +55006,7 @@ self: {
        ];
        description = "Canadian income tax calculation";
        license = lib.licenses.gpl3Plus;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "complete-canadian-t1-form";
      }) {};
 
@@ -61121,6 +61122,8 @@ self: {
        testToolDepends = [ lima ];
        description = "Declaratively describe spreadsheets";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "cless" = callPackage
@@ -71283,6 +71286,8 @@ self: {
        doHaddock = false;
        description = "Compositional representable executable machines";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "crf-chain1" = callPackage
@@ -73763,6 +73768,8 @@ self: {
        ];
        description = "Fast, Haskell RPC";
        license = lib.licenses.publicDomain;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "curryrs" = callPackage
@@ -78380,6 +78387,7 @@ self: {
        testHaskellDepends = [ base mwc-probability ];
        description = "DIY Markov Chains";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "decode-utf8" = callPackage
@@ -94746,7 +94754,9 @@ self: {
        executableHaskellDepends = [ aeson base filepath githash text ];
        description = "Visualise an eventlog";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "eventlog2html";
+       broken = true;
      }) {};
 
   "eventloop" = callPackage
@@ -97050,7 +97060,9 @@ self: {
        ];
        description = "Rational arithmetic in an irrational world";
        license = lib.licenses.gpl3Plus;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "factory";
+       broken = true;
      }) {};
 
   "facts" = callPackage
@@ -100867,6 +100879,7 @@ self: {
        ];
        description = "Calculates file-size frequency-distribution";
        license = "GPL";
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "fishfood";
      }) {};
 
@@ -103745,6 +103758,7 @@ self: {
        ];
        description = "Parse and serialize FDF, the Forms Data Format";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "formura" = callPackage
@@ -115233,6 +115247,8 @@ self: {
        libraryPkgconfigDepends = [ webkitgtk-web-process-extension ];
        description = "WebKitWebProcessExtension bindings";
        license = lib.licenses.lgpl21Only;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {webkitgtk-web-process-extension = null;};
 
   "gi-wnck" = callPackage
@@ -147628,6 +147644,8 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "Alternative to 'directory' package with ByteString based filepaths";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "hpath-filepath" = callPackage
@@ -147656,6 +147674,7 @@ self: {
        ];
        description = "High-level IO operations on files/directories";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "hpath-posix" = callPackage
@@ -151932,6 +151951,7 @@ self: {
        ];
        description = "Command-line interface for Lua";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "hslua-core" = callPackage
@@ -152255,6 +152275,7 @@ self: {
        ];
        description = "Lua module to work with file zips";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "hslua-objectorientation" = callPackage
@@ -152362,6 +152383,8 @@ self: {
        ];
        description = "Isocline-based Lua REPL";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "hslua-typing" = callPackage
@@ -152382,6 +152405,8 @@ self: {
        ];
        description = "Type specifiers for Lua";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "hsluv-haskell" = callPackage
@@ -156836,6 +156861,8 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "HTTP/3 library";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "httpd-shed" = callPackage
@@ -160436,6 +160463,7 @@ self: {
        ];
        description = "Haskell interval types. Bounds checking.";
        license = lib.licenses.asl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "i18n" = callPackage
@@ -169933,6 +169961,8 @@ self: {
        ];
        description = "Fully-featured JSON-RPC 2.0 library";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "json-rpc-client" = callPackage
@@ -173507,6 +173537,8 @@ self: {
        testHaskellDepends = [ base ];
        description = "Type-level integers. Like KnownNat, but for integers.";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "kind-rational" = callPackage
@@ -173519,6 +173551,7 @@ self: {
        testHaskellDepends = [ base kind-integer ];
        description = "Type-level rationals. Like KnownNat, but for rationals.";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "kinds" = callPackage
@@ -180596,6 +180629,8 @@ self: {
        ];
        description = "Parsing, formatting, and validating international phone numbers";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {phonenumber = null; inherit (pkgs) protobuf;};
 
   "libpq" = callPackage
@@ -193787,6 +193822,8 @@ self: {
        ];
        description = "The Metropolis algorithm";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "migrant-core" = callPackage
@@ -225355,6 +225392,8 @@ self: {
        ];
        description = "WebSockets support for pipes";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "pipes-ordered-zip" = callPackage
@@ -244436,6 +244475,7 @@ self: {
          reflex reflex-test-host relude semialign some text these
        ];
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "reflex-process" = callPackage
@@ -257204,6 +257244,8 @@ self: {
        libraryHaskellDepends = [ base exceptions unix ];
        description = "Cross-platform abstraction for system semaphores";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "semaphore-plus" = callPackage
@@ -273266,6 +273308,7 @@ self: {
        ];
        description = "A file-packing application";
        license = "GPL";
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "squeeze";
      }) {};
 
@@ -293160,6 +293203,7 @@ self: {
          relude semialign template-haskell text text-icu these vector vty
        ];
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "tip-haskell-frontend" = callPackage
@@ -301885,6 +301929,7 @@ self: {
        ];
        description = "uniform text based operations to call http";
        license = "GPL";
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "uniform-io" = callPackage
@@ -301927,6 +301972,8 @@ self: {
        ];
        description = "handling of JSON and YAML in an uniform way";
        license = "GPL";
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "uniform-latex2pdf" = callPackage
@@ -301941,6 +301988,7 @@ self: {
        ];
        description = "convert a latex `tex` file to a pdf";
        license = "GPL";
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "uniform-pair" = callPackage
@@ -301972,6 +302020,7 @@ self: {
        ];
        description = "handling of some pandoc stuff";
        license = "GPL";
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "uniform-shake" = callPackage
@@ -301983,6 +302032,7 @@ self: {
        libraryHaskellDepends = [ base shake uniform-json uniformBase ];
        description = "uniform wrapper for shake";
        license = "GPL";
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "uniform-strings" = callPackage
@@ -311151,6 +311201,7 @@ self: {
        ];
        description = "Warp based on QUIC";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "warp-static" = callPackage
@@ -314793,7 +314844,9 @@ self: {
        ];
        description = "Command-line tool to get random words";
        license = lib.licenses.asl20;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "wordlist";
+       broken = true;
      }) {};
 
   "wordn" = callPackage
@@ -319673,6 +319726,8 @@ self: {
        ];
        description = "Testing library for Yampa";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "yampa2048" = callPackage
