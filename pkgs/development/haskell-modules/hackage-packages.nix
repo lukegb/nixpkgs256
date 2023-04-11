@@ -17991,6 +17991,7 @@ self: {
        ];
        description = "converting text to properly encoded german umlauts";
        license = "GPL";
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "replaceUmlaut";
      }) {};
 
@@ -74465,6 +74466,7 @@ self: {
        ];
        description = "daino is a static site generator (SSG) using shake and pandoc";
        license = "GPL";
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "daino";
      }) {};
 
@@ -101127,7 +101129,9 @@ self: {
        ];
        description = "Program to manage the imports of a haskell module";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "fix-imports";
+       broken = true;
      }) {};
 
   "fix-parser-simple" = callPackage
@@ -109357,6 +109361,8 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "Database persistence using generics";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "generic-pretty" = callPackage
@@ -142129,6 +142135,7 @@ self: {
        ];
        description = "Haskell/Nix development build tools";
        license = "BSD-2-Clause-Patent";
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "hix";
      }) {};
 
@@ -232269,6 +232276,7 @@ self: {
        ];
        description = "Pretty print charts from ghci";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "prettyclass" = callPackage
@@ -234781,6 +234789,8 @@ self: {
        testHaskellDepends = [ base tasty tasty-hunit tasty-quickcheck ];
        description = "Proquints: Identifiers that are Readable, Spellable, and Pronounceable";
        license = "EUPL-1.2";
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "prosidy" = callPackage
@@ -293452,6 +293462,7 @@ self: {
        ];
        description = "a terminal based unicode diagram editing tool";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "tip-haskell-frontend" = callPackage
