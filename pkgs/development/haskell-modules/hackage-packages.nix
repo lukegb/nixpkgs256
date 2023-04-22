@@ -290649,7 +290649,6 @@ self: {
        description = "Library for Time parsing from Text into UTCTime";
        license = lib.licenses.bsd3;
        hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {};
 
   "text-trie" = callPackage
