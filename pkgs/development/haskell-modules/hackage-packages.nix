@@ -299750,6 +299750,7 @@ self: {
        ];
        description = "Simple 2D Game Engine";
        license = lib.licenses.zlib;
+       badPlatforms = lib.platforms.darwin;
        mainProgram = "example";
      }) {};
 
