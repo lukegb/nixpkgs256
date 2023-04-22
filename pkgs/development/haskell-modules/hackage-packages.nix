@@ -194019,6 +194019,7 @@ self: {
        ];
        description = "A control midi surface";
        license = lib.licenses.bsd3;
+       platforms = lib.platforms.linux;
        mainProgram = "midisurface";
      }) {};
 
@@ -277819,6 +277820,7 @@ self: {
        ];
        description = "Programmatically edit MIDI event streams via ALSA";
        license = lib.licenses.bsd3;
+       platforms = lib.platforms.linux;
      }) {};
 
   "streaming" = callPackage
