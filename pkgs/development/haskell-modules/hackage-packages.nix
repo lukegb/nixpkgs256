@@ -46067,6 +46067,7 @@ self: {
        ];
        description = "A library for working with bitcoin-core regtest networks";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "bitcoind-rpc-explorer";
      }) {};
 
@@ -46089,6 +46090,8 @@ self: {
        ];
        description = "A streamlined interface to bitcoin core using Haskoin types and Servant";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "bitfield" = callPackage
@@ -80262,6 +80265,8 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "Desktop Portal";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "despair" = callPackage
@@ -106945,7 +106950,9 @@ self: {
        ];
        description = "call-by-value lambda-calculus with meta-programming";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "lambda-cbv";
+       broken = true;
      }) {};
 
   "funcons-simple" = callPackage
@@ -174068,6 +174075,7 @@ self: {
        ];
        description = "Repa-like array processing using LLVM JIT";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "knead-arithmetic" = callPackage
@@ -174081,6 +174089,7 @@ self: {
        ];
        description = "Linear algebra and interpolation using LLVM JIT";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "knit" = callPackage
@@ -184291,6 +184300,7 @@ self: {
        ];
        description = "Support for writing an EDSL with LLVM-JIT as target";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "llvm-extension" = callPackage
@@ -184337,6 +184347,8 @@ self: {
        doHaddock = false;
        description = "Utility functions for the llvm interface";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "llvm-ffi" = callPackage
@@ -194068,7 +194080,9 @@ self: {
        description = "A control midi surface";
        license = lib.licenses.bsd3;
        platforms = lib.platforms.linux;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "midisurface";
+       broken = true;
      }) {};
 
   "mighttpd" = callPackage
@@ -235258,6 +235272,7 @@ self: {
        executableHaskellDepends = [ base ];
        description = "Telegram bot for proof assistants";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "proof-assistant-bot";
      }) {};
 
@@ -253204,7 +253219,9 @@ self: {
        ];
        description = "An experimental proof assistant for synthetic ∞-categories";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "rzk";
+       broken = true;
      }) {};
 
   "s-cargot" = callPackage
@@ -278098,6 +278115,8 @@ self: {
        description = "Programmatically edit MIDI event streams via ALSA";
        license = lib.licenses.bsd3;
        platforms = lib.platforms.linux;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "streaming" = callPackage
@@ -284000,6 +284019,8 @@ self: {
        ];
        description = "Audio signal processing coded in Haskell";
        license = "GPL";
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "synthesizer-alsa" = callPackage
@@ -284150,6 +284171,7 @@ self: {
        doHaddock = false;
        description = "Efficient signal processing using runtime compilation";
        license = lib.licenses.gpl3Only;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "synthesizer-midi" = callPackage
@@ -294040,6 +294062,8 @@ self: {
        ];
        description = "Library for Time Series processing";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "timespan" = callPackage
@@ -299741,7 +299765,9 @@ self: {
        description = "Simple 2D Game Engine";
        license = lib.licenses.zlib;
        badPlatforms = lib.platforms.darwin;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "example";
+       broken = true;
      }) {};
 
   "twirp" = callPackage
