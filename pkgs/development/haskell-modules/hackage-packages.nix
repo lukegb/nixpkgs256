@@ -180486,6 +180486,7 @@ self: {
        benchmarkHaskellDepends = [ base bytestring criterion unix ];
        description = "A Haskell binding for libfuse-3.x";
        license = lib.licenses.mit;
+       platforms = lib.platforms.linux;
      }) {inherit (pkgs) fuse3;};
 
   "libgit" = callPackage
