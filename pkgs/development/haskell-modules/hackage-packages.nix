@@ -278564,9 +278564,7 @@ self: {
        testSystemDepends = [ archive ];
        description = "Stream data from archives using the streamly library";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        maintainers = [ lib.maintainers.shlok ];
-       broken = true;
      }) {archive = null;};
 
   "streamly-binary" = callPackage
