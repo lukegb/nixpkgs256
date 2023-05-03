@@ -278564,7 +278564,6 @@ self: {
        testSystemDepends = [ archive ];
        description = "Stream data from archives using the streamly library";
        license = lib.licenses.bsd3;
-       maintainers = [ lib.maintainers.shlok ];
      }) {archive = null;};
 
   "streamly-binary" = callPackage
@@ -278714,7 +278713,6 @@ self: {
        description = "Stream data to or from LMDB databases using the streamly library";
        license = lib.licenses.bsd3;
        hydraPlatforms = lib.platforms.none;
-       maintainers = [ lib.maintainers.shlok ];
        broken = true;
      }) {inherit (pkgs) lmdb;};
 
