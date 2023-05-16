@@ -99320,6 +99320,7 @@ self: {
        testHaskellDepends = [ base simple-cmd ];
        description = "Fedora repoquery tool";
        license = lib.licenses.gpl3Only;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "fdrq";
      }) {};
 
@@ -217448,7 +217449,6 @@ self: {
        ];
        description = "A tool to convert symbolic regression expressions into different formats";
        license = lib.licenses.gpl3Only;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "pandoc-symreg";
      }) {};
 
@@ -274310,9 +274310,7 @@ self: {
        ];
        description = "A general framework to work with Symbolic Regression expression trees";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "bench-srtree";
-       broken = true;
      }) {};
 
   "srv" = callPackage
