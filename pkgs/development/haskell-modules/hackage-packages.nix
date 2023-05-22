@@ -192841,6 +192841,7 @@ self: {
        libraryHaskellDepends = [ base transformers ];
        description = "Open temporary anonymous Linux file handles";
        license = lib.licenses.asl20;
+       platforms = lib.platforms.linux;
      }) {};
 
   "meminfo" = callPackage
