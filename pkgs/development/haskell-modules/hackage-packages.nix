@@ -63722,6 +63722,7 @@ self: {
        ];
        description = "Linear Programming using COIN-OR/CLP and comfort-array";
        license = lib.licenses.bsd3;
+       badPlatforms = [ "aarch64-linux" ];
      }) {inherit (pkgs) clp;};
 
   "cointracking-imports" = callPackage
