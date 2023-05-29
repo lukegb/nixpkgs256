@@ -84917,7 +84917,6 @@ self: {
        ];
        description = "A Zookeeper back-end for Cloud Haskell";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "distributed-static" = callPackage
@@ -107474,7 +107473,6 @@ self: {
        ];
        description = "GLL parser with simple combinator interface";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "funion" = callPackage
@@ -127881,6 +127879,7 @@ self: {
        testHaskellDepends = [ base halide-haskell hspec JuicyPixels ];
        description = "Integration between Halide and JuicyPixels";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "halide-arrayfire" = callPackage
@@ -127893,6 +127892,7 @@ self: {
        testHaskellDepends = [ arrayfire base halide-haskell hspec ];
        description = "Integration between Halide and ArrayFire";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "halide-haskell" = callPackage
@@ -228083,7 +228083,6 @@ self: {
        ];
        description = "Multi-backend (zookeeper and sqlite) DNS Server using persistent-library";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "pocket-dns";
      }) {};
 
@@ -228708,6 +228707,7 @@ self: {
        ];
        description = "Haskell to Purescript & Scala 3 transpiler";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "polyglot";
      }) {};
 
@@ -261674,6 +261674,7 @@ self: {
        ];
        description = "Instances of classes from openapi3 for servant-queryparam-core";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "servant-queryparam-server" = callPackage
@@ -326769,7 +326770,6 @@ self: {
        testHaskellDepends = [ async base hspec uuid Z-Data ];
        description = "A haskell binding to Apache Zookeeper C library(mt) using Haskell Z project";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {inherit (pkgs) zookeeper_mt;};
 
   "zot" = callPackage
