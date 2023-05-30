@@ -84915,6 +84915,7 @@ self: {
        ];
        description = "A Zookeeper back-end for Cloud Haskell";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "distributed-static" = callPackage
@@ -228086,6 +228087,7 @@ self: {
        ];
        description = "Multi-backend (zookeeper and sqlite) DNS Server using persistent-library";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "pocket-dns";
      }) {};
 
