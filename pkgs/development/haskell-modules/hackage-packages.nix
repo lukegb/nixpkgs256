@@ -148686,7 +148686,9 @@ self: {
        ];
        description = "a lightweight HTTP proxy server, and more";
        license = lib.licenses.asl20;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "hprox";
+       broken = true;
      }) {};
 
   "hps" = callPackage
@@ -164396,6 +164398,8 @@ self: {
        testHaskellDepends = [ base hspec inline-c ];
        description = "Lets you embed Objective-C code into Haskell";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "inline-c-win32" = callPackage
@@ -276788,7 +276792,9 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "See README on Github for more information";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "static-ls";
+       broken = true;
      }) {};
 
   "static-resources" = callPackage
@@ -316616,6 +316622,8 @@ self: {
        ];
        description = "Word8 set";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "wordchoice" = callPackage
