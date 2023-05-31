@@ -157630,6 +157630,8 @@ self: {
        ];
        description = "Auto-generated httpstan API Client";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "htune" = callPackage
