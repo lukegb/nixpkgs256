@@ -63756,6 +63756,7 @@ self: {
        description = "Linear Programming using COIN-OR/CLP and comfort-array";
        license = lib.licenses.bsd3;
        badPlatforms = [ "aarch64-linux" ];
+       maintainers = [ lib.maintainers.thielema ];
      }) {inherit (pkgs) clp;};
 
   "cointracking-imports" = callPackage
@@ -182986,6 +182987,7 @@ self: {
        ];
        description = "Linear Programming basic definitions";
        license = lib.licenses.bsd3;
+       maintainers = [ lib.maintainers.thielema ];
      }) {};
 
   "linear-smc" = callPackage
