@@ -307562,7 +307562,6 @@ self: {
        description = "Cabal plugin for UUAGC";
        license = lib.licenses.bsd3;
        hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {};
 
   "uuagc-diagrams" = callPackage
