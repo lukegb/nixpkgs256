@@ -128235,8 +128235,6 @@ self: {
        ];
        description = "Haskell bindings to Halide";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {Halide = null;};
 
   "halipeto" = callPackage
