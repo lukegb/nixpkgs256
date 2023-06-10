@@ -293602,6 +293602,7 @@ self: {
        description = "A graphical tool for profiling parallel Haskell programs";
        license = lib.licenses.bsd3;
        mainProgram = "threadscope";
+       maintainers = [ lib.maintainers.maralorn ];
      }) {};
 
   "threefish" = callPackage
