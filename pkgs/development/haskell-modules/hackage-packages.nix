@@ -128210,6 +128210,7 @@ self: {
        testHaskellDepends = [ base halide-haskell hspec JuicyPixels ];
        description = "Integration between Halide and JuicyPixels";
        license = lib.licenses.bsd3;
+       platforms = lib.platforms.linux;
      }) {};
 
   "halide-arrayfire" = callPackage
@@ -128247,6 +128248,7 @@ self: {
        ];
        description = "Haskell bindings to Halide";
        license = lib.licenses.bsd3;
+       platforms = lib.platforms.linux;
      }) {Halide = null;};
 
   "halipeto" = callPackage
