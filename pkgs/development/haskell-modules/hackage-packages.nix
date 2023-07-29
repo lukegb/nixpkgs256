@@ -5910,7 +5910,6 @@ self: {
        ];
        description = "A collection of facts about the real world";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "FailT" = callPackage
@@ -14344,6 +14343,7 @@ self: {
        testHaskellDepends = [ base ];
        description = "Renders backgrounds & borders";
        license = lib.licenses.gpl3Only;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "Monocle" = callPackage
@@ -36958,7 +36958,6 @@ self: {
        ];
        description = "A source-code formatter for ATS";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "atsfmt";
      }) {};
 
@@ -71625,7 +71624,6 @@ self: {
        libraryHaskellDepends = [ base digits QuickCheck safe ];
        description = "An implementation of Douglas Crockford's base32 encoding";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "crocodile" = callPackage
@@ -81908,7 +81906,6 @@ self: {
        ];
        description = "Parse raster and SVG files for diagrams";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "diagrams-lib" = callPackage
@@ -103505,7 +103502,6 @@ self: {
        testHaskellDepends = [ base hspec QuickCheck ];
        description = "Pure-functional language bindings to FontConfig";
        license = lib.licenses.mit;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "fontconfig-pure";
      }) {inherit (pkgs) fontconfig;};
 
@@ -107704,7 +107700,6 @@ self: {
        ];
        description = "Haskell symbolic execution engine";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "g2q" = callPackage
@@ -107716,7 +107711,6 @@ self: {
        libraryHaskellDepends = [ base g2 ];
        description = "G2Q allows constraint programming, via writing Haskell predicates";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "g4ip" = callPackage
@@ -129633,6 +129627,7 @@ self: {
        ];
        description = "Hash digests for files and directories";
        license = lib.licenses.asl20;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "hasherize";
      }) {};
 
@@ -135712,7 +135707,6 @@ self: {
        libraryHaskellDepends = [ base bytestring Decimal digits split ];
        description = "Packed binary-coded decimal (BCD) serialization";
        license = lib.licenses.mit;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "hbeanstalk" = callPackage
@@ -163010,7 +163004,6 @@ self: {
        executableHaskellDepends = [ base optparse-applicative parsec ];
        description = "Type inference and checker for JavaScript (experimental)";
        license = lib.licenses.gpl2Only;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "infinite-list" = callPackage
@@ -178958,7 +178951,6 @@ self: {
        ];
        description = "Lenses for toml-parser";
        license = lib.licenses.isc;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "lens-tutorial" = callPackage
@@ -182484,7 +182476,6 @@ self: {
        libraryHaskellDepends = [ base liquid-ghc-prim liquidhaskell ];
        description = "Drop-in base replacement for LiquidHaskell";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "liquid-bytestring" = callPackage
@@ -182500,7 +182491,6 @@ self: {
        libraryHaskellDepends = [ bytestring liquid-base liquidhaskell ];
        description = "LiquidHaskell specs for the bytestring package";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "liquid-containers" = callPackage
@@ -182516,7 +182506,6 @@ self: {
        libraryHaskellDepends = [ containers liquid-base liquidhaskell ];
        description = "LiquidHaskell specs for the containers package";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "liquid-fixpoint" = callPackage
@@ -182554,7 +182543,6 @@ self: {
        doCheck = false;
        description = "Predicate Abstraction-based Horn-Clause/Implication Constraint Solver";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "fixpoint";
      }) {inherit (pkgs) git; inherit (pkgs) nettools; 
          inherit (pkgs) z3;};
@@ -182570,7 +182558,6 @@ self: {
        libraryHaskellDepends = [ ghc-prim liquidhaskell ];
        description = "Drop-in ghc-prim replacement for LiquidHaskell";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "liquid-parallel" = callPackage
@@ -182585,7 +182572,6 @@ self: {
        libraryHaskellDepends = [ liquid-base liquidhaskell parallel ];
        description = "LiquidHaskell specs for the parallel package";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "liquid-platform" = callPackage
@@ -182605,7 +182591,6 @@ self: {
        ];
        description = "A battery-included platform for LiquidHaskell";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "liquidhaskell";
      }) {};
 
@@ -182623,7 +182608,6 @@ self: {
        ];
        description = "General utility modules for LiquidHaskell";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "liquid-vector" = callPackage
@@ -182637,7 +182621,6 @@ self: {
        libraryHaskellDepends = [ liquid-base liquidhaskell vector ];
        description = "LiquidHaskell specs for the vector package";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "liquidhaskell" = callPackage
@@ -182677,7 +182660,6 @@ self: {
        testSystemDepends = [ z3 ];
        description = "Liquid Types for Haskell";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "liquid";
      }) {inherit (pkgs) z3;};
 
@@ -186765,7 +186747,6 @@ self: {
        libraryHaskellDepends = [ base digits QuickCheck ];
        description = "An implementation of Luhn's check digit algorithm";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "lui" = callPackage
@@ -252378,7 +252359,6 @@ self: {
        testToolDepends = [ tasty-discover ];
        description = "Relational proof system for probabilistic algorithms";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "safe-decimal" = callPackage
@@ -279678,7 +279658,6 @@ self: {
        ];
        description = "Apply CSS styles to a document tree";
        license = lib.licenses.gpl3Only;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "stylist-traits" = callPackage
@@ -279692,7 +279671,6 @@ self: {
        libraryHaskellDepends = [ base css-syntax network-uri text ];
        description = "Traits, datatypes, & parsers for Haskell Stylist";
        license = lib.licenses.gpl3Only;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "stylized" = callPackage
@@ -284816,7 +284794,6 @@ self: {
        ];
        description = "Generate test-suites from refinement types";
        license = lib.licenses.mit;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "target";
      }) {inherit (pkgs) z3;};
 
@@ -317155,7 +317132,6 @@ self: {
        ];
        description = "Bridge between xml-conduit/html-conduit and stylist";
        license = lib.licenses.mit;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "xml-conduit-writer" = callPackage
