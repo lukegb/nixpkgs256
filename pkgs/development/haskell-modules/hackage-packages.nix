@@ -79561,6 +79561,22 @@ self: {
      }) {};
 
   "dependent-sum-template" = callPackage
+    ({ mkDerivation, base, constraints-extras, dependent-sum
+     , template-haskell, th-abstraction, th-extras
+     }:
+     mkDerivation {
+       pname = "dependent-sum-template";
+       version = "0.1.1.1";
+       sha256 = "03xffmih70ksk7jgfs3ypaa91bm1x21fjxqpj1gkhp9gbj6w2vyl";
+       libraryHaskellDepends = [
+         base dependent-sum template-haskell th-abstraction th-extras
+       ];
+       testHaskellDepends = [ base constraints-extras dependent-sum ];
+       description = "Template Haskell code to generate instances of classes in dependent-sum package";
+       license = lib.licenses.publicDomain;
+     }) {};
+
+  "dependent-sum-template_0_1_2_0" = callPackage
     ({ mkDerivation, base, constraints-extras, containers, mtl, some
      , template-haskell, th-abstraction
      }:
@@ -79576,6 +79592,7 @@ self: {
        ];
        description = "Template Haskell code to generate instances of classes in some package";
        license = lib.licenses.publicDomain;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "depends" = callPackage
