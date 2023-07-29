@@ -263585,6 +263585,7 @@ self: {
        description = "A tool for generating shell.nix files";
        license = lib.licenses.asl20;
        mainProgram = "shellify";
+       maintainers = [ lib.maintainers.danielrolls ];
      }) {};
 
   "shellish" = callPackage
