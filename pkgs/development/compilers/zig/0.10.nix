@@ -8,8 +8,10 @@
 , coreutils
 }@args:
 
-import ./generic.nix args "sha256-69QIkkKzApOGfrBdgtmxFMDytRkSh+0YiaJQPbXsBeo=" {
+import ./generic.nix args {
   version = "0.10.1";
+
+  hash = "sha256-69QIkkKzApOGfrBdgtmxFMDytRkSh+0YiaJQPbXsBeo=";
 
   outputs = [ "out" "doc" ];
 
