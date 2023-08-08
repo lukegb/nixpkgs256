@@ -283519,6 +283519,7 @@ self: {
        librarySystemDepends = [ systemd ];
        description = "systemd bindings";
        license = lib.licenses.bsd3;
+       platforms = lib.platforms.linux;
      }) {inherit (pkgs) systemd;};
 
   "systemd-socket-activation" = callPackage
