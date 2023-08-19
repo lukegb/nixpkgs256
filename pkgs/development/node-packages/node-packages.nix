@@ -89960,50 +89960,6 @@ in
     bypassCache = true;
     reconstructLock = true;
   };
-  gqlint = nodeEnv.buildNodePackage {
-    name = "gqlint";
-    packageName = "gqlint";
-    version = "1.8.0";
-    src = fetchurl {
-      url = "https://registry.npmjs.org/gqlint/-/gqlint-1.8.0.tgz";
-      sha512 = "X5tNjxscqbH8xHXubB8kY6yGt11krk+RuB6N/zI2B2RdRadzwavBRMAHkIJzp2RpFgliF08UqP/p+spS/aNd5w==";
-    };
-    dependencies = [
-      sources."ansi-regex-2.1.1"
-      sources."ansi-styles-2.2.1"
-      sources."babel-code-frame-6.26.0"
-      sources."chalk-1.1.3"
-      sources."commander-2.20.3"
-      sources."encoding-0.1.13"
-      sources."escape-string-regexp-1.0.5"
-      sources."esutils-2.0.3"
-      sources."graphql-14.7.0"
-      sources."has-ansi-2.0.0"
-      sources."iconv-lite-0.6.3"
-      sources."is-stream-1.1.0"
-      sources."iterall-1.3.0"
-      sources."js-tokens-3.0.2"
-      sources."lodash-4.17.21"
-      sources."node-fetch-1.7.3"
-      sources."pad-component-0.0.1"
-      sources."pluralize-5.1.0"
-      sources."prettier-1.19.1"
-      sources."safer-buffer-2.1.2"
-      sources."strip-ansi-3.0.1"
-      sources."supports-color-2.0.0"
-      sources."text-table-0.2.0"
-      sources."wordwrap-1.0.0"
-    ];
-    buildInputs = globalBuildInputs;
-    meta = {
-      description = "GraphQL Linter";
-      homepage = "https://github.com/happylinks/gqlint#readme";
-      license = "MIT";
-    };
-    production = true;
-    bypassCache = true;
-    reconstructLock = true;
-  };
   gulp = nodeEnv.buildNodePackage {
     name = "gulp";
     packageName = "gulp";
