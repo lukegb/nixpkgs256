@@ -108650,53 +108650,6 @@ in
     bypassCache = true;
     reconstructLock = true;
   };
-  immich = nodeEnv.buildNodePackage {
-    name = "immich";
-    packageName = "immich";
-    version = "0.41.0";
-    src = fetchurl {
-      url = "https://registry.npmjs.org/immich/-/immich-0.41.0.tgz";
-      sha512 = "F+DIJ41/1L4Cqs0NqubcD2qttYcxTs32DCZS2l6U7d+a4SVtbxYwtEkvljSKACka1vokmHetpveGyRau2FdZ8w==";
-    };
-    dependencies = [
-      sources."ansi-regex-5.0.1"
-      sources."ansi-styles-3.2.1"
-      sources."asynckit-0.4.0"
-      sources."axios-0.26.1"
-      sources."chalk-2.4.2"
-      sources."cli-progress-3.12.0"
-      sources."color-convert-1.9.3"
-      sources."color-name-1.1.3"
-      sources."combined-stream-1.0.8"
-      sources."commander-9.5.0"
-      sources."delayed-stream-1.0.0"
-      sources."emoji-regex-8.0.0"
-      sources."escape-string-regexp-1.0.5"
-      sources."fdir-5.3.0"
-      sources."follow-redirects-1.15.2"
-      sources."form-data-4.0.0"
-      sources."has-flag-3.0.0"
-      sources."is-fullwidth-code-point-3.0.0"
-      sources."mime-db-1.52.0"
-      sources."mime-types-2.1.35"
-      sources."p-limit-3.1.0"
-      sources."picomatch-2.3.1"
-      sources."string-width-4.2.3"
-      sources."strip-ansi-6.0.1"
-      sources."supports-color-5.5.0"
-      sources."systeminformation-5.18.15"
-      sources."yocto-queue-0.1.0"
-    ];
-    buildInputs = globalBuildInputs;
-    meta = {
-      description = "Immich CLI";
-      homepage = "https://github.com/alextran1502/immich-cli#readme";
-      license = "MIT";
-    };
-    production = true;
-    bypassCache = true;
-    reconstructLock = true;
-  };
   insect = nodeEnv.buildNodePackage {
     name = "insect";
     packageName = "insect";
