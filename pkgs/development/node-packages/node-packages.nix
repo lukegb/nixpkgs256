@@ -91203,23 +91203,6 @@ in
     bypassCache = true;
     reconstructLock = true;
   };
-  coc-imselect = nodeEnv.buildNodePackage {
-    name = "coc-imselect";
-    packageName = "coc-imselect";
-    version = "0.0.15";
-    src = fetchurl {
-      url = "https://registry.npmjs.org/coc-imselect/-/coc-imselect-0.0.15.tgz";
-      sha512 = "CtKPtAx7s1PTxbuYp4PmUq6Pmwt4HmLcNk39bvjzajR+5sx67N7MjHvF51oDTIqJA/9mxb+prqMcmPfnTYo5Eg==";
-    };
-    buildInputs = globalBuildInputs;
-    meta = {
-      description = "Input method extension for coc.nvim on mac.";
-      license = "MIT";
-    };
-    production = true;
-    bypassCache = true;
-    reconstructLock = true;
-  };
   coc-java = nodeEnv.buildNodePackage {
     name = "coc-java";
     packageName = "coc-java";
