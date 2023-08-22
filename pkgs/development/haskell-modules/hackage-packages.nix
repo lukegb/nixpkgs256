@@ -28662,6 +28662,7 @@ self: {
        ];
        description = "Amazon Access Analyzer SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-account" = callPackage
@@ -28680,6 +28681,7 @@ self: {
        ];
        description = "Amazon Account SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-alexa-business" = callPackage
@@ -28717,6 +28719,7 @@ self: {
        ];
        description = "Amazon Prometheus Service SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-amplify" = callPackage
@@ -28735,6 +28738,7 @@ self: {
        ];
        description = "Amazon Amplify SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-amplifybackend" = callPackage
@@ -28753,6 +28757,7 @@ self: {
        ];
        description = "Amazon AmplifyBackend SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-amplifyuibuilder" = callPackage
@@ -28771,6 +28776,7 @@ self: {
        ];
        description = "Amazon Amplify UI Builder SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-apigateway" = callPackage
@@ -28808,6 +28814,7 @@ self: {
        ];
        description = "Amazon ApiGatewayManagementApi SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-apigatewayv2" = callPackage
@@ -28826,6 +28833,7 @@ self: {
        ];
        description = "Amazon ApiGatewayV2 SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-appconfig" = callPackage
@@ -28844,6 +28852,7 @@ self: {
        ];
        description = "Amazon AppConfig SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-appconfigdata" = callPackage
@@ -28862,6 +28871,7 @@ self: {
        ];
        description = "Amazon AppConfig Data SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-appflow" = callPackage
@@ -28880,6 +28890,7 @@ self: {
        ];
        description = "Amazon Appflow SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-appintegrations" = callPackage
@@ -28898,6 +28909,7 @@ self: {
        ];
        description = "Amazon AppIntegrations Service SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-application-autoscaling" = callPackage
@@ -28935,6 +28947,7 @@ self: {
        ];
        description = "Amazon CloudWatch Application Insights SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-applicationcostprofiler" = callPackage
@@ -28953,6 +28966,7 @@ self: {
        ];
        description = "Amazon Application Cost Profiler SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-appmesh" = callPackage
@@ -28971,6 +28985,7 @@ self: {
        ];
        description = "Amazon App Mesh SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-apprunner" = callPackage
@@ -28989,6 +29004,7 @@ self: {
        ];
        description = "Amazon App Runner SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-appstream" = callPackage
@@ -29045,6 +29061,7 @@ self: {
        ];
        description = "Amazon ARC - Zonal Shift SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-athena" = callPackage
@@ -29082,6 +29099,7 @@ self: {
        ];
        description = "Amazon Audit Manager SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-autoscaling" = callPackage
@@ -29138,6 +29156,7 @@ self: {
        ];
        description = "Amazon Backup SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-backup-gateway" = callPackage
@@ -29156,6 +29175,7 @@ self: {
        ];
        description = "Amazon Backup Gateway SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-backupstorage" = callPackage
@@ -29174,6 +29194,7 @@ self: {
        ];
        description = "Amazon Backup Storage SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-batch" = callPackage
@@ -29211,6 +29232,7 @@ self: {
        ];
        description = "Amazon BillingConductor SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-braket" = callPackage
@@ -29229,6 +29251,7 @@ self: {
        ];
        description = "Amazon Braket SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-budgets" = callPackage
@@ -29304,6 +29327,7 @@ self: {
        ];
        description = "Amazon Chime SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-chime-sdk-identity" = callPackage
@@ -29322,6 +29346,7 @@ self: {
        ];
        description = "Amazon Chime SDK Identity SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-chime-sdk-media-pipelines" = callPackage
@@ -29340,6 +29365,7 @@ self: {
        ];
        description = "Amazon Chime SDK Media Pipelines SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-chime-sdk-meetings" = callPackage
@@ -29358,6 +29384,7 @@ self: {
        ];
        description = "Amazon Chime SDK Meetings SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-chime-sdk-messaging" = callPackage
@@ -29376,6 +29403,7 @@ self: {
        ];
        description = "Amazon Chime SDK Messaging SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-chime-sdk-voice" = callPackage
@@ -29394,6 +29422,7 @@ self: {
        ];
        description = "Amazon Chime SDK Voice SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-cloud9" = callPackage
@@ -29431,6 +29460,7 @@ self: {
        ];
        description = "Amazon Cloud Control API SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-clouddirectory" = callPackage
@@ -29658,6 +29688,7 @@ self: {
        ];
        description = "Amazon CodeArtifact SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-codebuild" = callPackage
@@ -29733,6 +29764,7 @@ self: {
        ];
        description = "Amazon CodeGuru Reviewer SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-codeguruprofiler" = callPackage
@@ -29751,6 +29783,7 @@ self: {
        ];
        description = "Amazon CodeGuru Profiler SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-codepipeline" = callPackage
@@ -29807,6 +29840,7 @@ self: {
        ];
        description = "Amazon CodeStar connections SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-codestar-notifications" = callPackage
@@ -29825,6 +29859,7 @@ self: {
        ];
        description = "Amazon CodeStar Notifications SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-cognito-identity" = callPackage
@@ -29919,6 +29954,7 @@ self: {
        ];
        description = "Amazon Comprehend Medical SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-compute-optimizer" = callPackage
@@ -29937,6 +29973,7 @@ self: {
        ];
        description = "Amazon Compute Optimizer SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-config" = callPackage
@@ -29993,6 +30030,7 @@ self: {
        ];
        description = "Amazon Connect Contact Lens SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-connectcampaigns" = callPackage
@@ -30011,6 +30049,7 @@ self: {
        ];
        description = "Amazon ConnectCampaignService SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-connectcases" = callPackage
@@ -30029,6 +30068,7 @@ self: {
        ];
        description = "Amazon Connect Cases SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-connectparticipant" = callPackage
@@ -30047,6 +30087,7 @@ self: {
        ];
        description = "Amazon Connect Participant Service SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-contrib-rds-utils" = callPackage
@@ -30087,6 +30128,7 @@ self: {
        ];
        description = "Amazon Control Tower SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-core" = callPackage
@@ -30174,6 +30216,7 @@ self: {
        ];
        description = "Amazon Connect Customer Profiles SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-databrew" = callPackage
@@ -30192,6 +30235,7 @@ self: {
        ];
        description = "Amazon Glue DataBrew SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-dataexchange" = callPackage
@@ -30210,6 +30254,7 @@ self: {
        ];
        description = "Amazon Data Exchange SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-datapipeline" = callPackage
@@ -30247,6 +30292,7 @@ self: {
        ];
        description = "Amazon DataSync SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-detective" = callPackage
@@ -30265,6 +30311,7 @@ self: {
        ];
        description = "Amazon Detective SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-devicefarm" = callPackage
@@ -30302,6 +30349,7 @@ self: {
        ];
        description = "Amazon DevOps Guru SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-directconnect" = callPackage
@@ -30358,6 +30406,7 @@ self: {
        ];
        description = "Amazon Data Lifecycle Manager SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-dms" = callPackage
@@ -30395,6 +30444,7 @@ self: {
        ];
        description = "Amazon DocumentDB with MongoDB compatibility SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-docdb-elastic" = callPackage
@@ -30413,6 +30463,7 @@ self: {
        ];
        description = "Amazon DocumentDB Elastic Clusters SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-drs" = callPackage
@@ -30431,6 +30482,7 @@ self: {
        ];
        description = "Amazon Elastic Disaster Recovery Service SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-ds" = callPackage
@@ -30531,6 +30583,7 @@ self: {
        ];
        description = "Amazon Elastic Block Store SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-ec2" = callPackage
@@ -30568,6 +30621,7 @@ self: {
        ];
        description = "Amazon EC2 Instance Connect SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-ecr" = callPackage
@@ -30605,6 +30659,7 @@ self: {
        ];
        description = "Amazon Elastic Container Registry Public SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-ecs" = callPackage
@@ -30661,6 +30716,7 @@ self: {
        ];
        description = "Amazon Elastic Kubernetes Service SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-elastic-inference" = callPackage
@@ -30679,6 +30735,7 @@ self: {
        ];
        description = "Amazon Elastic Inference SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-elasticache" = callPackage
@@ -30830,6 +30887,7 @@ self: {
        ];
        description = "Amazon EMR Containers SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-emr-serverless" = callPackage
@@ -30848,6 +30906,7 @@ self: {
        ];
        description = "Amazon EMR Serverless SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-evidently" = callPackage
@@ -30866,6 +30925,7 @@ self: {
        ];
        description = "Amazon CloudWatch Evidently SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-finspace" = callPackage
@@ -30884,6 +30944,7 @@ self: {
        ];
        description = "Amazon FinSpace User Environment Management service SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-finspace-data" = callPackage
@@ -30902,6 +30963,7 @@ self: {
        ];
        description = "Amazon FinSpace Public API SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-fis" = callPackage
@@ -30920,6 +30982,7 @@ self: {
        ];
        description = "Amazon Fault Injection Simulator SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-fms" = callPackage
@@ -30957,6 +31020,7 @@ self: {
        ];
        description = "Amazon Forecast Service SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-forecastquery" = callPackage
@@ -30975,6 +31039,7 @@ self: {
        ];
        description = "Amazon Forecast Query Service SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-frauddetector" = callPackage
@@ -30993,6 +31058,7 @@ self: {
        ];
        description = "Amazon Fraud Detector SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-fsx" = callPackage
@@ -31011,6 +31077,7 @@ self: {
        ];
        description = "Amazon FSx SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-gamelift" = callPackage
@@ -31048,6 +31115,7 @@ self: {
        ];
        description = "Amazon GameSparks SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-glacier" = callPackage
@@ -31085,6 +31153,7 @@ self: {
        ];
        description = "Amazon Global Accelerator SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-glue" = callPackage
@@ -31122,6 +31191,7 @@ self: {
        ];
        description = "Amazon Managed Grafana SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-greengrass" = callPackage
@@ -31159,6 +31229,7 @@ self: {
        ];
        description = "Amazon IoT Greengrass V2 SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-groundstation" = callPackage
@@ -31177,6 +31248,7 @@ self: {
        ];
        description = "Amazon Ground Station SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-guardduty" = callPackage
@@ -31233,6 +31305,7 @@ self: {
        ];
        description = "Amazon HealthLake SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-honeycode" = callPackage
@@ -31251,6 +31324,7 @@ self: {
        ];
        description = "Amazon Honeycode SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-iam" = callPackage
@@ -31311,6 +31385,7 @@ self: {
        ];
        description = "Amazon SSO Identity Store SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-imagebuilder" = callPackage
@@ -31329,6 +31404,7 @@ self: {
        ];
        description = "Amazon EC2 Image Builder SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-importexport" = callPackage
@@ -31385,6 +31461,7 @@ self: {
        ];
        description = "Amazon Inspector2 SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-iot" = callPackage
@@ -31479,6 +31556,7 @@ self: {
        ];
        description = "Amazon IoT RoboRunner SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-iot1click-devices" = callPackage
@@ -31497,6 +31575,7 @@ self: {
        ];
        description = "Amazon IoT 1-Click Devices Service SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-iot1click-projects" = callPackage
@@ -31515,6 +31594,7 @@ self: {
        ];
        description = "Amazon IoT 1-Click Projects Service SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-iotdeviceadvisor" = callPackage
@@ -31533,6 +31613,7 @@ self: {
        ];
        description = "Amazon IoT Core Device Advisor SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-iotevents" = callPackage
@@ -31551,6 +31632,7 @@ self: {
        ];
        description = "Amazon IoT Events SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-iotevents-data" = callPackage
@@ -31569,6 +31651,7 @@ self: {
        ];
        description = "Amazon IoT Events Data SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-iotfleethub" = callPackage
@@ -31587,6 +31670,7 @@ self: {
        ];
        description = "Amazon IoT Fleet Hub SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-iotfleetwise" = callPackage
@@ -31605,6 +31689,7 @@ self: {
        ];
        description = "Amazon IoT FleetWise SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-iotsecuretunneling" = callPackage
@@ -31623,6 +31708,7 @@ self: {
        ];
        description = "Amazon IoT Secure Tunneling SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-iotsitewise" = callPackage
@@ -31641,6 +31727,7 @@ self: {
        ];
        description = "Amazon IoT SiteWise SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-iotthingsgraph" = callPackage
@@ -31659,6 +31746,7 @@ self: {
        ];
        description = "Amazon IoT Things Graph SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-iottwinmaker" = callPackage
@@ -31677,6 +31765,7 @@ self: {
        ];
        description = "Amazon IoT TwinMaker SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-iotwireless" = callPackage
@@ -31695,6 +31784,7 @@ self: {
        ];
        description = "Amazon IoT Wireless SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-ivs" = callPackage
@@ -31713,6 +31803,7 @@ self: {
        ];
        description = "Amazon Interactive Video Service SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-ivschat" = callPackage
@@ -31731,6 +31822,7 @@ self: {
        ];
        description = "Amazon Interactive Video Service Chat SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-kafka" = callPackage
@@ -31749,6 +31841,7 @@ self: {
        ];
        description = "Amazon Managed Streaming for Kafka SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-kafkaconnect" = callPackage
@@ -31767,6 +31860,7 @@ self: {
        ];
        description = "Amazon Managed Streaming for Kafka Connect SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-kendra" = callPackage
@@ -31785,6 +31879,7 @@ self: {
        ];
        description = "Amazon KendraFrontendService SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-keyspaces" = callPackage
@@ -31803,6 +31898,7 @@ self: {
        ];
        description = "Amazon Keyspaces SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-kinesis" = callPackage
@@ -31935,6 +32031,7 @@ self: {
        ];
        description = "Amazon Kinesis Video Signaling Channels SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-kinesis-video-webrtc-storage" = callPackage
@@ -31953,6 +32050,7 @@ self: {
        ];
        description = "Amazon Kinesis Video WebRTC Storage SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-kinesisanalyticsv2" = callPackage
@@ -31971,6 +32069,7 @@ self: {
        ];
        description = "Amazon Kinesis Analytics SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-kms" = callPackage
@@ -32008,6 +32107,7 @@ self: {
        ];
        description = "Amazon Lake Formation SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-lambda" = callPackage
@@ -32083,6 +32183,7 @@ self: {
        ];
        description = "Amazon Lex Model Building V2 SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-license-manager" = callPackage
@@ -32101,6 +32202,7 @@ self: {
        ];
        description = "Amazon License Manager SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-license-manager-linux-subscriptions" = callPackage
@@ -32119,6 +32221,7 @@ self: {
        ];
        description = "Amazon License Manager Linux Subscriptions SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-license-manager-user-subscriptions" = callPackage
@@ -32137,6 +32240,7 @@ self: {
        ];
        description = "Amazon License Manager User Subscriptions SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-lightsail" = callPackage
@@ -32174,6 +32278,7 @@ self: {
        ];
        description = "Amazon Location Service SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-lookoutequipment" = callPackage
@@ -32192,6 +32297,7 @@ self: {
        ];
        description = "Amazon Lookout for Equipment SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-lookoutmetrics" = callPackage
@@ -32210,6 +32316,7 @@ self: {
        ];
        description = "Amazon Lookout for Metrics SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-lookoutvision" = callPackage
@@ -32228,6 +32335,7 @@ self: {
        ];
        description = "Amazon Lookout for Vision SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-m2" = callPackage
@@ -32246,6 +32354,7 @@ self: {
        ];
        description = "Amazon MainframeModernization SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-macie" = callPackage
@@ -32264,6 +32373,7 @@ self: {
        ];
        description = "Amazon Macie SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-maciev2" = callPackage
@@ -32282,6 +32392,7 @@ self: {
        ];
        description = "Amazon Macie 2 SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-managedblockchain" = callPackage
@@ -32300,6 +32411,7 @@ self: {
        ];
        description = "Amazon Managed Blockchain SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-marketplace-analytics" = callPackage
@@ -32337,6 +32449,7 @@ self: {
        ];
        description = "Amazon Marketplace Catalog Service SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-marketplace-entitlement" = callPackage
@@ -32412,6 +32525,7 @@ self: {
        ];
        description = "Amazon MediaConnect SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-mediaconvert" = callPackage
@@ -32487,6 +32601,7 @@ self: {
        ];
        description = "Amazon Elemental MediaPackage VOD SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-mediastore" = callPackage
@@ -32543,6 +32658,7 @@ self: {
        ];
        description = "Amazon MediaTailor SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-memorydb" = callPackage
@@ -32561,6 +32677,7 @@ self: {
        ];
        description = "Amazon MemoryDB SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-mgn" = callPackage
@@ -32579,6 +32696,7 @@ self: {
        ];
        description = "Amazon Application Migration Service SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-migration-hub-refactor-spaces" = callPackage
@@ -32597,6 +32715,7 @@ self: {
        ];
        description = "Amazon Migration Hub Refactor Spaces SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-migrationhub" = callPackage
@@ -32634,6 +32753,7 @@ self: {
        ];
        description = "Amazon Migration Hub Config SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-migrationhuborchestrator" = callPackage
@@ -32652,6 +32772,7 @@ self: {
        ];
        description = "Amazon Migration Hub Orchestrator SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-migrationhubstrategy" = callPackage
@@ -32670,6 +32791,7 @@ self: {
        ];
        description = "Amazon Migration Hub Strategy Recommendations SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-ml" = callPackage
@@ -32745,6 +32867,7 @@ self: {
        ];
        description = "Amazon MWAA SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-neptune" = callPackage
@@ -32763,6 +32886,7 @@ self: {
        ];
        description = "Amazon Neptune SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-network-firewall" = callPackage
@@ -32781,6 +32905,7 @@ self: {
        ];
        description = "Amazon Network Firewall SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-networkmanager" = callPackage
@@ -32799,6 +32924,7 @@ self: {
        ];
        description = "Amazon Network Manager SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-nimble" = callPackage
@@ -32817,6 +32943,7 @@ self: {
        ];
        description = "Amazon NimbleStudio SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-oam" = callPackage
@@ -32835,6 +32962,7 @@ self: {
        ];
        description = "Amazon CloudWatch Observability Access Manager SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-omics" = callPackage
@@ -32853,6 +32981,7 @@ self: {
        ];
        description = "Amazon Omics SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-opensearch" = callPackage
@@ -32871,6 +33000,7 @@ self: {
        ];
        description = "Amazon OpenSearch Service SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-opensearchserverless" = callPackage
@@ -32889,6 +33019,7 @@ self: {
        ];
        description = "Amazon OpenSearch Service Serverless SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-opsworks" = callPackage
@@ -32964,6 +33095,7 @@ self: {
        ];
        description = "Amazon Outposts SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-panorama" = callPackage
@@ -32982,6 +33114,7 @@ self: {
        ];
        description = "Amazon Panorama SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-personalize" = callPackage
@@ -33000,6 +33133,7 @@ self: {
        ];
        description = "Amazon Personalize SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-personalize-events" = callPackage
@@ -33018,6 +33152,7 @@ self: {
        ];
        description = "Amazon Personalize Events SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-personalize-runtime" = callPackage
@@ -33036,6 +33171,7 @@ self: {
        ];
        description = "Amazon Personalize Runtime SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-pi" = callPackage
@@ -33054,6 +33190,7 @@ self: {
        ];
        description = "Amazon Performance Insights SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-pinpoint" = callPackage
@@ -33091,6 +33228,7 @@ self: {
        ];
        description = "Amazon Pinpoint Email Service SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-pinpoint-sms-voice" = callPackage
@@ -33109,6 +33247,7 @@ self: {
        ];
        description = "Amazon Pinpoint SMS and Voice Service SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-pinpoint-sms-voice-v2" = callPackage
@@ -33127,6 +33266,7 @@ self: {
        ];
        description = "Amazon Pinpoint SMS Voice V2 SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-pipes" = callPackage
@@ -33145,6 +33285,7 @@ self: {
        ];
        description = "Amazon EventBridge Pipes SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-polly" = callPackage
@@ -33201,6 +33342,7 @@ self: {
        ];
        description = "Amazon Private 5G SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-proton" = callPackage
@@ -33219,6 +33361,7 @@ self: {
        ];
        description = "Amazon Proton SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-qldb" = callPackage
@@ -33237,6 +33380,7 @@ self: {
        ];
        description = "Amazon QLDB SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-qldb-session" = callPackage
@@ -33255,6 +33399,7 @@ self: {
        ];
        description = "Amazon QLDB Session SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-quicksight" = callPackage
@@ -33273,6 +33418,7 @@ self: {
        ];
        description = "Amazon QuickSight SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-ram" = callPackage
@@ -33291,6 +33437,7 @@ self: {
        ];
        description = "Amazon Resource Access Manager SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-rbin" = callPackage
@@ -33309,6 +33456,7 @@ self: {
        ];
        description = "Amazon Recycle Bin SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-rds" = callPackage
@@ -33346,6 +33494,7 @@ self: {
        ];
        description = "Amazon RDS DataService SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-redshift" = callPackage
@@ -33383,6 +33532,7 @@ self: {
        ];
        description = "Amazon Redshift Data API Service SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-redshift-serverless" = callPackage
@@ -33401,6 +33551,7 @@ self: {
        ];
        description = "Amazon Redshift Serverless SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-rekognition" = callPackage
@@ -33438,6 +33589,7 @@ self: {
        ];
        description = "Amazon Resilience Hub SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-resource-explorer-v2" = callPackage
@@ -33456,6 +33608,7 @@ self: {
        ];
        description = "Amazon Resource Explorer SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-resourcegroups" = callPackage
@@ -33512,6 +33665,7 @@ self: {
        ];
        description = "Amazon RoboMaker SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-rolesanywhere" = callPackage
@@ -33530,6 +33684,7 @@ self: {
        ];
        description = "Amazon IAM Roles Anywhere SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-route53" = callPackage
@@ -33605,6 +33760,7 @@ self: {
        ];
        description = "Amazon Route53 Recovery Cluster SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-route53-recovery-control-config" = callPackage
@@ -33623,6 +33779,7 @@ self: {
        ];
        description = "Amazon Route53 Recovery Control Config SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-route53-recovery-readiness" = callPackage
@@ -33641,6 +33798,7 @@ self: {
        ];
        description = "Amazon Route53 Recovery Readiness SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-route53resolver" = callPackage
@@ -33659,6 +33817,7 @@ self: {
        ];
        description = "Amazon Route 53 Resolver SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-rum" = callPackage
@@ -33677,6 +33836,7 @@ self: {
        ];
        description = "Amazon CloudWatch RUM SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-s3" = callPackage
@@ -33721,6 +33881,7 @@ self: {
        ];
        description = "Amazon Simple Storage Service SDK - Client-Side Encryption";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-s3-streaming" = callPackage
@@ -33759,6 +33920,7 @@ self: {
        ];
        description = "Amazon S3 on Outposts SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-sagemaker" = callPackage
@@ -33796,6 +33958,7 @@ self: {
        ];
        description = "Amazon Augmented AI Runtime SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-sagemaker-edge" = callPackage
@@ -33814,6 +33977,7 @@ self: {
        ];
        description = "Amazon Sagemaker Edge Manager SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-sagemaker-featurestore-runtime" = callPackage
@@ -33832,6 +33996,7 @@ self: {
        ];
        description = "Amazon SageMaker Feature Store Runtime SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-sagemaker-geospatial" = callPackage
@@ -33850,6 +34015,7 @@ self: {
        ];
        description = "Amazon SageMaker geospatial capabilities SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-sagemaker-metrics" = callPackage
@@ -33868,6 +34034,7 @@ self: {
        ];
        description = "Amazon SageMaker Metrics Service SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-sagemaker-runtime" = callPackage
@@ -33905,6 +34072,7 @@ self: {
        ];
        description = "Amazon Savings Plans SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-scheduler" = callPackage
@@ -33923,6 +34091,7 @@ self: {
        ];
        description = "Amazon EventBridge Scheduler SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-schemas" = callPackage
@@ -33941,6 +34110,7 @@ self: {
        ];
        description = "Amazon Schemas SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-sdb" = callPackage
@@ -33997,6 +34167,7 @@ self: {
        ];
        description = "Amazon SecurityHub SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-securitylake" = callPackage
@@ -34015,6 +34186,7 @@ self: {
        ];
        description = "Amazon Security Lake SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-serverlessrepo" = callPackage
@@ -34052,6 +34224,7 @@ self: {
        ];
        description = "Amazon Quotas SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-servicecatalog" = callPackage
@@ -34089,6 +34262,7 @@ self: {
        ];
        description = "Amazon Service Catalog App Registry SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-ses" = callPackage
@@ -34126,6 +34300,7 @@ self: {
        ];
        description = "Amazon Simple Email Service SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-shield" = callPackage
@@ -34163,6 +34338,7 @@ self: {
        ];
        description = "Amazon Signer SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-simspaceweaver" = callPackage
@@ -34181,6 +34357,7 @@ self: {
        ];
        description = "Amazon SimSpace Weaver SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-sms" = callPackage
@@ -34218,6 +34395,7 @@ self: {
        ];
        description = "Amazon Pinpoint SMS and Voice Service SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-snow-device-management" = callPackage
@@ -34236,6 +34414,7 @@ self: {
        ];
        description = "Amazon Snow Device Management SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-snowball" = callPackage
@@ -34330,6 +34509,7 @@ self: {
        ];
        description = "Amazon Systems Manager Incident Manager Contacts SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-ssm-incidents" = callPackage
@@ -34348,6 +34528,7 @@ self: {
        ];
        description = "Amazon Systems Manager Incident Manager SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-ssm-sap" = callPackage
@@ -34366,6 +34547,7 @@ self: {
        ];
        description = "Amazon Systems Manager for SAP SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-sso" = callPackage
@@ -34384,6 +34566,7 @@ self: {
        ];
        description = "Amazon Single Sign-On SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-sso-admin" = callPackage
@@ -34402,6 +34585,7 @@ self: {
        ];
        description = "Amazon Single Sign-On Admin SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-sso-oidc" = callPackage
@@ -34420,6 +34604,7 @@ self: {
        ];
        description = "Amazon SSO OIDC SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-stepfunctions" = callPackage
@@ -34514,6 +34699,7 @@ self: {
        ];
        description = "Amazon Support App SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-swf" = callPackage
@@ -34551,6 +34737,7 @@ self: {
        ];
        description = "Amazon Synthetics SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-test" = callPackage
@@ -34591,6 +34778,7 @@ self: {
        ];
        description = "Amazon Textract SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-timestream-query" = callPackage
@@ -34609,6 +34797,7 @@ self: {
        ];
        description = "Amazon Timestream Query SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-timestream-write" = callPackage
@@ -34627,6 +34816,7 @@ self: {
        ];
        description = "Amazon Timestream Write SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-transcribe" = callPackage
@@ -34664,6 +34854,7 @@ self: {
        ];
        description = "Amazon Transfer Family SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-translate" = callPackage
@@ -34701,6 +34892,7 @@ self: {
        ];
        description = "Amazon Voice ID SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-waf" = callPackage
@@ -34757,6 +34949,7 @@ self: {
        ];
        description = "Amazon WAFV2 SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-wellarchitected" = callPackage
@@ -34775,6 +34968,7 @@ self: {
        ];
        description = "Amazon Well-Architected Tool SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-wisdom" = callPackage
@@ -34793,6 +34987,7 @@ self: {
        ];
        description = "Amazon Connect Wisdom Service SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-workdocs" = callPackage
@@ -34830,6 +35025,7 @@ self: {
        ];
        description = "Amazon WorkLink SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-workmail" = callPackage
@@ -34867,6 +35063,7 @@ self: {
        ];
        description = "Amazon WorkMail Message Flow SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-workspaces" = callPackage
@@ -34904,6 +35101,7 @@ self: {
        ];
        description = "Amazon WorkSpaces Web SDK";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amazonka-xray" = callPackage
@@ -139544,7 +139742,6 @@ self: {
        ];
        description = "composable SQL generation";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "hasqly-mysql" = callPackage
@@ -139560,7 +139757,6 @@ self: {
        ];
        description = "composable SQL generation";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "hastache" = callPackage
@@ -144501,7 +144697,6 @@ self: {
        libraryPkgconfigDepends = [ gdal ];
        description = "Haskell binding to the GDAL library";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {inherit (pkgs) gdal;};
 
   "hgdbmi" = callPackage
@@ -203132,7 +203327,6 @@ self: {
        description = "A datagrid widget for the Monomer library";
        license = lib.licenses.mit;
        badPlatforms = lib.platforms.darwin;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "monomorphic" = callPackage
@@ -207724,7 +207918,6 @@ self: {
        ];
        description = "pure haskell MySQL driver";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "mysql-haskell-nem" = callPackage
@@ -207740,7 +207933,6 @@ self: {
        ];
        description = "Adds a interface like mysql-simple to mysql-haskell";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "mysql-haskell-openssl" = callPackage
@@ -211309,6 +211501,7 @@ self: {
        ];
        description = "Network functions that do not throw exceptions";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "network-uri" = callPackage
@@ -227194,7 +227387,6 @@ self: {
        ];
        description = "A pure haskell backend for the persistent library using MySQL database server";
        license = lib.licenses.mit;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "persistent-mysql-haskell-example";
      }) {};
 
@@ -268015,7 +268207,6 @@ self: {
        ];
        description = "SHA-1 Hash";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "shade" = callPackage
@@ -280464,6 +280655,7 @@ self: {
          aeson base bytestring hspec mtl QuickCheck yaml
        ];
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "stackctl";
      }) {};
 
@@ -281449,7 +281641,6 @@ self: {
        libraryHaskellDepends = [ base fficxx-runtime template-haskell ];
        description = "Binding to Standard Template Library C++";
        license = lib.licenses.bsd2;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "stdf" = callPackage
@@ -284718,7 +284909,6 @@ self: {
        ];
        description = "Interface library for strongSwan SQL backend";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "strongswan-sql";
      }) {};
 
@@ -289885,6 +290075,7 @@ self: {
        ];
        description = "The Tahoe-LAFS' Content-Hash-Key (CHK) cryptographic protocol";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "tahoe-chk-encrypt";
      }) {};
 
@@ -289930,6 +290121,7 @@ self: {
        ];
        description = "An implementation of the \"Great Black Swamp\" LAFS protocol";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "tahoe-ssk" = callPackage
@@ -289960,6 +290152,7 @@ self: {
        ];
        description = "An implementation of the Tahoe-LAFS SSK cryptographic protocols";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "tai" = callPackage
@@ -293022,7 +293215,6 @@ self: {
        ];
        description = "TensorFlow bindings";
        license = lib.licenses.asl20;
-       hydraPlatforms = lib.platforms.none;
      }) {inherit (pkgs) libtensorflow;};
 
   "tensorflow-core-ops" = callPackage
@@ -293043,7 +293235,6 @@ self: {
        ];
        description = "Haskell wrappers for Core Tensorflow Ops";
        license = lib.licenses.asl20;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "tensorflow-logging" = callPackage
@@ -293072,7 +293263,6 @@ self: {
        ];
        description = "TensorBoard related functionality";
        license = lib.licenses.asl20;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "tensorflow-mnist" = callPackage
@@ -293156,7 +293346,6 @@ self: {
        ];
        description = "Friendly layer around TensorFlow bindings";
        license = lib.licenses.asl20;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "tensorflow-proto" = callPackage
@@ -310391,7 +310580,6 @@ self: {
        ];
        description = "A mysql-haskell backend for the users library";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "users-persistent" = callPackage
