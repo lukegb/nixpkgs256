@@ -172662,6 +172662,7 @@ self: {
        ];
        description = "A job queue library";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "jobs-ui" = callPackage
