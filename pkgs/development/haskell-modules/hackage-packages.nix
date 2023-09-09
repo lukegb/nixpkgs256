@@ -261093,6 +261093,7 @@ self: {
        description = "A software defined radio library";
        license = lib.licenses.bsd3;
        platforms = lib.platforms.x86_64;
+       badPlatforms = lib.platforms.darwin;
      }) {};
 
   "seacat" = callPackage
