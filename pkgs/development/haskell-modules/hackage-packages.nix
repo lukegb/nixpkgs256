@@ -8331,6 +8331,7 @@ self: {
        description = "Utilities for reading, manipulating, and writing HDR images";
        license = lib.licenses.bsd3;
        badPlatforms = lib.platforms.darwin;
+       hydraPlatforms = lib.platforms.none;
      }) {inherit (pkgs) pfstools;};
 
   "HERA" = callPackage
