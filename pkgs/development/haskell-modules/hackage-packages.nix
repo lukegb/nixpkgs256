@@ -227075,6 +227075,7 @@ self: {
        ];
        description = "Backend for persistent library using Zookeeper";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "persona" = callPackage
