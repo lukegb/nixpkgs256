@@ -10,7 +10,8 @@
 , gnugrep
 }:
 let
-  pname = "gawk";
+  inherit (import ./common.nix { inherit lib; }) meta;
+  pname = "gawk-mes";
   # >=3.1.x is incompatible with mes-libc
   version = "3.0.6";
 
@@ -25,7 +26,7 @@ let
   ];
 in
 bash.runCommand "${pname}-${version}" {
-  inherit pname version;
+  inherit pname version meta;
 
   nativeBuildInputs = [
     tinycc.compiler
@@ -40,14 +41,6 @@ bash.runCommand "${pname}-${version}" {
       ${result}/bin/awk --version
       mkdir $out
     '';
-
-  meta = with lib; {
-    description = "GNU implementation of the Awk programming language";
-    homepage = "https://www.gnu.org/software/gawk";
-    license = licenses.gpl3Plus;
-    maintainers = teams.minimal-bootstrap.members;
-    platforms = platforms.unix;
-  };
 } ''
   # Unpack
   ungz --file ${src} --output gawk.tar
