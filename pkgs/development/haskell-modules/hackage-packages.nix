@@ -35,6 +35,8 @@ self: {
        executableHaskellDepends = [ base GLUT OpenGL random ];
        description = "Examples of 3D graphics programming with OpenGL";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "3dmodels" = callPackage
@@ -686,7 +688,9 @@ self: {
        testHaskellDepends = [ base hspec ];
        description = "An easy-to-use video game framework for Haskell";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "actionkid";
+       broken = true;
      }) {};
 
   "Adaptive" = callPackage
@@ -1215,7 +1219,9 @@ self: {
        ];
        description = "Visualisation of Strange Attractors in 3-Dimensions";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "Attrac";
+       broken = true;
      }) {};
 
   "Aurochs" = callPackage
@@ -8434,6 +8440,8 @@ self: {
        testHaskellDepends = [ base hspec QuickCheck ];
        description = "2D game engine written in Haskell";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "HGL" = callPackage
@@ -9912,6 +9920,8 @@ self: {
        testHaskellDepends = [ base bytestring directory GLUT HUnit ];
        description = "Haskell-embedded OpenGL";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "HaLeX" = callPackage
@@ -14101,7 +14111,9 @@ self: {
        executableHaskellDepends = [ base GLUT random ];
        description = "A FRP library based on signal functions";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "MoeExample";
+       broken = true;
      }) {};
 
   "MoeDict" = callPackage
@@ -14279,7 +14291,9 @@ self: {
        executableHaskellDepends = [ array base directory GLUT OpenGL ];
        description = "2-D arcade scroller";
        license = "GPL";
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "monadius";
+       broken = true;
      }) {};
 
   "Monadoro" = callPackage
@@ -16642,7 +16656,9 @@ self: {
        executableHaskellDepends = [ array base clock GLUT random ];
        description = "An imaginary world";
        license = "GPL";
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "Pollutocracy";
+       broken = true;
      }) {};
 
   "PortFusion" = callPackage
@@ -17700,7 +17716,9 @@ self: {
        ];
        description = "Soccer simulation";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "Rasenschach";
+       broken = true;
      }) {};
 
   "Rasterific" = callPackage
@@ -38523,7 +38541,9 @@ self: {
        executableHaskellDepends = [ base GLUT mtl OpenGL stm ];
        description = "Space-based real time strategy game";
        license = "GPL";
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "armada";
+       broken = true;
      }) {};
 
   "armor" = callPackage
@@ -41748,6 +41768,8 @@ self: {
        ];
        description = "Generates and displays patterns from next nearest neighbors cellular automata";
        license = lib.licenses.gpl3Only;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "automata" = callPackage
@@ -52425,7 +52447,9 @@ self: {
        ];
        description = "audio-visual pseudo-physical simulation of colliding circles";
        license = lib.licenses.gpl3Only;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "bowntz";
+       broken = true;
      }) {};
 
   "box" = callPackage
@@ -61407,7 +61431,9 @@ self: {
        description = "Combinators for building and processing 2D images";
        license = lib.licenses.bsd3;
        badPlatforms = lib.platforms.darwin;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "chalkboard-server-1_9_0_16";
+       broken = true;
      }) {};
 
   "chalkboard-viewer" = callPackage
@@ -61420,6 +61446,7 @@ self: {
        description = "OpenGL based viewer for chalkboard rendered images";
        license = lib.licenses.bsd3;
        badPlatforms = lib.platforms.darwin;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "chalmers-lava2000" = callPackage
@@ -77243,7 +77270,9 @@ self: {
        executableHaskellDepends = [ base GLUT Yampa ];
        description = "3D Yampa/GLUT Puzzle Game";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "cuboid";
+       broken = true;
      }) {};
 
   "cuckoo" = callPackage
@@ -81430,7 +81459,9 @@ self: {
        ];
        description = "Data consistency alerting for PostgreSQL";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "dbmonitor";
+       broken = true;
      }) {};
 
   "dbus" = callPackage
@@ -91778,7 +91809,9 @@ self: {
        ];
        description = "Network multiplayer 2D shooting game";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "dual";
+       broken = true;
      }) {};
 
   "dual-tree" = callPackage
@@ -92399,6 +92432,8 @@ self: {
        testHaskellDepends = [ base ];
        description = "FRP library for processing-for-haskell package";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "dynamic" = callPackage
@@ -108754,7 +108789,9 @@ self: {
        executableHaskellDepends = [ array base GLUT OpenGL random ];
        description = "A 3-D First Person Shooter Game";
        license = "GPL";
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "frag";
+       broken = true;
      }) {};
 
   "frame" = callPackage
@@ -111653,6 +111690,8 @@ self: {
        testHaskellDepends = [ async base hspec ];
        description = "Fast Mutable Vars";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "fwgl" = callPackage
@@ -121247,6 +121286,8 @@ self: {
        libraryHaskellDepends = [ base gloss reactive-banana ];
        description = "An Interface for gloss in terms of a reactive-banana Behavior";
        license = lib.licenses.gpl3Only;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "gloss-devil" = callPackage
@@ -121298,7 +121339,9 @@ self: {
        testHaskellDepends = [ base directory filepath gloss JuicyPixels ];
        description = "Export Gloss pictures to png, bmp, tga, tiff, gif and juicy-pixels-image";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "gloss-export-exe";
+       broken = true;
      }) {};
 
   "gloss-game" = callPackage
@@ -121310,6 +121353,8 @@ self: {
        libraryHaskellDepends = [ base gloss gloss-juicy ];
        description = "Gloss wrapper that simplifies writing games";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "gloss-juicy" = callPackage
@@ -134977,7 +135022,9 @@ self: {
        executableHaskellDepends = [ base containers gloss ];
        description = "Go and Checkers game in Haskell";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "haskell-go-checkers";
+       broken = true;
      }) {};
 
   "haskell-google-trends" = callPackage
@@ -143426,7 +143473,9 @@ self: {
        ];
        description = "A small game based on domino-like hexagonal tiles";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "hexmino";
+       broken = true;
      }) {};
 
   "hexml" = callPackage
@@ -143913,7 +143962,9 @@ self: {
        executableHaskellDepends = [ base ];
        description = "Hess-Smith panel code for inviscid 2-d airfoil analysis";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "hfoil";
+       broken = true;
      }) {};
 
   "hformat" = callPackage
@@ -152214,7 +152265,9 @@ self: {
        ];
        description = "AI of Pylos game with GLUT interface";
        license = "GPL";
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "hpylos";
+       broken = true;
      }) {};
 
   "hpyrg" = callPackage
@@ -152707,6 +152760,8 @@ self: {
        ];
        description = "Example Monte Carlo simulations implemented with Carbon";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "hs-cdb" = callPackage
@@ -158611,6 +158666,8 @@ self: {
        ];
        description = "Beginner friendly graphics library";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "htestu" = callPackage
@@ -160817,7 +160874,9 @@ self: {
        description = "harmonic analyser and tuner for musical instruments";
        license = lib.licenses.bsd3;
        platforms = lib.platforms.linux;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "htune";
+       broken = true;
      }) {};
 
   "htvm" = callPackage
@@ -178719,6 +178778,8 @@ self: {
        libraryHaskellDepends = [ base GLUT mtl OpenGL time ];
        description = "Educational drawing canvas for FP explorers";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "lambda-cube" = callPackage
@@ -179076,7 +179137,9 @@ self: {
        ];
        description = "Lambdabot for Telegram";
        license = lib.licenses.gpl2Plus;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "telegram-lambdabot";
+       broken = true;
      }) {};
 
   "lambdabot-trusted" = callPackage
@@ -182582,6 +182645,8 @@ self: {
        ];
        description = "examples for learn-physics";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "learning-hmm" = callPackage
@@ -184724,6 +184789,8 @@ self: {
        ];
        description = "Bindings for secp256k1";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {inherit (pkgs) secp256k1;};
 
   "libsodium" = callPackage
@@ -185331,7 +185398,9 @@ self: {
        ];
        description = "A boulderdash-like game and solution validator";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "lifter";
+       broken = true;
      }) {};
 
   "lifx-lan" = callPackage
@@ -193172,7 +193241,9 @@ self: {
        ];
        description = "A zooming visualisation of the Mandelbrot Set as many Julia Sets";
        license = lib.licenses.gpl3Only;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "mandulia";
+       broken = true;
      }) {};
 
   "mangopay" = callPackage
@@ -193850,6 +193921,8 @@ self: {
        ];
        description = "Generates mountainous terrain using a random walk algorithm";
        license = lib.licenses.gpl3Only;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "marshal-contt" = callPackage
@@ -195168,6 +195241,8 @@ self: {
        isExecutable = true;
        executableHaskellDepends = [ base gloss ];
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "mcmc" = callPackage
@@ -219529,6 +219604,8 @@ self: {
        libraryHaskellDepends = [ base colour gloss random ];
        description = "Implements an osculatory packing (kissing circles) algorithm and display";
        license = lib.licenses.gpl3Only;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "osdkeys" = callPackage
@@ -239329,7 +239406,9 @@ self: {
        executableHaskellDepends = [ base ];
        description = "Telegram bot for proof assistants";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "proof-assistant-bot";
+       broken = true;
      }) {};
 
   "proof-combinators" = callPackage
@@ -249048,6 +249127,8 @@ self: {
        ];
        description = "An reflex interface for gloss";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "reflex-gloss-scene" = callPackage
@@ -273552,6 +273633,8 @@ self: {
        libraryHaskellDepends = [ base GLUT OpenGL random ];
        description = "Snake Game Using OpenGL";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "snap" = callPackage
@@ -276358,7 +276441,9 @@ self: {
        ];
        description = "A breakout clone written in netwire and gloss";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "spanout";
+       broken = true;
      }) {};
 
   "sparkle" = callPackage
@@ -296683,7 +296768,9 @@ self: {
        executableHaskellDepends = [ base ];
        description = "Visual rendering for Tidal patterns and osc messages";
        license = lib.licenses.gpl3Only;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "tidal-vis";
+       broken = true;
      }) {};
 
   "tie-knot" = callPackage
@@ -302017,7 +302104,9 @@ self: {
        benchmarkHaskellDepends = [ base criterion ];
        description = "A Tropical Geometry package for Haskell";
        license = lib.licenses.gpl3Only;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "tropical-geometry";
+       broken = true;
      }) {};
 
   "true-name" = callPackage
@@ -302230,7 +302319,9 @@ self: {
        executableHaskellDepends = [ base gloss stm vector ];
        description = "Real time TSP tour visualization";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "tsp-viz";
+       broken = true;
      }) {};
 
   "tsparse" = callPackage
@@ -302950,6 +303041,8 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "Tiny web application framework for WAI";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "tweak" = callPackage
@@ -318533,7 +318626,9 @@ self: {
        ];
        description = "A Haskell window manager";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "whim";
+       broken = true;
      }) {};
 
   "whiskers" = callPackage
@@ -320137,6 +320232,8 @@ self: {
        ];
        description = "LOGO-like Turtle graphics with a monadic interface";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "wp-archivebot" = callPackage
@@ -324583,6 +324680,8 @@ self: {
        ];
        description = "Connects Yampa and GLUT";
        license = lib.licenses.gpl3Only;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "yampa-sdl2" = callPackage
@@ -324634,7 +324733,9 @@ self: {
        executableHaskellDepends = [ base gloss random Yampa ];
        description = "2048 game clone using Yampa/Gloss";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "yampa2048";
+       broken = true;
      }) {};
 
   "yandex-translate" = callPackage
