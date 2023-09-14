@@ -86125,7 +86125,6 @@ self: {
        ];
        description = "reflex backend for diagrams drawing EDSL";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "diagrams-rubiks-cube" = callPackage
@@ -112527,6 +112526,7 @@ self: {
        ];
        description = "A library for downloading data from a Great Black Swamp server";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "gbu" = callPackage
@@ -160585,6 +160585,7 @@ self: {
        doHaddock = false;
        description = "Perform HTTP Requests";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "http-exchange-instantiations" = callPackage
@@ -160610,6 +160611,7 @@ self: {
        doHaddock = false;
        description = "Instantiations of http-exchange";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "http-grammar" = callPackage
@@ -174748,7 +174750,6 @@ self: {
        ];
        description = "Type-level JSON specification";
        license = lib.licenses.mit;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "json-spec-elm" = callPackage
@@ -212270,6 +212271,7 @@ self: {
        ];
        description = "Build custom libraries for Nginx haskell module";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "nhm-tool";
      }) {};
 
@@ -241446,7 +241448,6 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "A parser generator";
        license = "(Apache-2.0 OR MPL-2.0)";
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "ptera-core" = callPackage
@@ -241470,7 +241471,6 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "A parser generator";
        license = "(Apache-2.0 OR MPL-2.0)";
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "ptera-th" = callPackage
@@ -241495,7 +241495,6 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "A parser generator";
        license = "(Apache-2.0 OR MPL-2.0)";
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "pthread" = callPackage
@@ -247423,6 +247422,7 @@ self: {
        ];
        description = "Create React components in Haskell";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "react-flux" = callPackage
@@ -249638,7 +249638,6 @@ self: {
        ];
        description = "Use colonnade with reflex-dom";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "reflex-dom-contrib" = callPackage
@@ -250088,7 +250087,6 @@ self: {
        description = "Helper widgets for reflex-localize";
        license = lib.licenses.mit;
        badPlatforms = [ "aarch64-linux" ] ++ lib.platforms.darwin;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "reflex-monad-auth" = callPackage
@@ -290442,6 +290440,7 @@ self: {
        ];
        description = "Tahoe-LAFS directory-like abstraction for collections of data objects";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "tahoe-great-black-swamp" = callPackage
@@ -299775,7 +299774,6 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "A lexer generator";
        license = "(Apache-2.0 OR MPL-2.0)";
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "tlex-core" = callPackage
@@ -299799,7 +299797,6 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "A lexer generator";
        license = "(Apache-2.0 OR MPL-2.0)";
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "tlex-debug" = callPackage
@@ -299822,7 +299819,6 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "Debug utilities for Tlex";
        license = "(Apache-2.0 OR MPL-2.0)";
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "tlex-encoding" = callPackage
@@ -299845,7 +299841,6 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "Encoding plugin for Tlex";
        license = "(Apache-2.0 OR MPL-2.0)";
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "tlex-th" = callPackage
@@ -299869,7 +299864,6 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "TemplateHaskell plugin for Tlex";
        license = "(Apache-2.0 OR MPL-2.0)";
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "tls" = callPackage
@@ -302490,7 +302484,6 @@ self: {
        ];
        description = "Reactive Type Safe Routing";
        license = lib.licenses.mit;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "trasa-server" = callPackage
