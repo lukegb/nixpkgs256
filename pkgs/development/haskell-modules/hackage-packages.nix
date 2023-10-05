@@ -1550,6 +1550,7 @@ self: {
        testHaskellDepends = [ base gamma tasty tasty-hunit ];
        description = "Bessel J-function, Anger J-function, Weber E-function, and Anger-Weber function";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "BiGUL" = callPackage
@@ -6319,6 +6320,7 @@ self: {
        ];
        description = "Transform objects of the package FiniteCategories into graphs using GraphViz";
        license = lib.licenses.gpl3Plus;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "FiniteMap" = callPackage
@@ -138314,7 +138316,6 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "Storage and index for Bitcoin and Bitcoin Cash";
        license = lib.licenses.mit;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "haskoin-store";
      }) {};
 
@@ -213041,6 +213042,7 @@ self: {
        ];
        description = "Active health checks and monitoring of Nginx upstreams";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "ngx-export-log" = callPackage
@@ -291456,7 +291458,6 @@ self: {
        ];
        description = "The Tahoe-LAFS' Content-Hash-Key (CHK) cryptographic protocol";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "tahoe-chk-encrypt";
      }) {};
 
@@ -291524,7 +291525,6 @@ self: {
        ];
        description = "An implementation of the \"Great Black Swamp\" LAFS protocol";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "tahoe-ssk" = callPackage
@@ -322886,7 +322886,6 @@ self: {
        ];
        description = "Lazy wrapper to HaXML, HXT, TagSoup via custom XML tree structure";
        license = lib.licenses.gpl3Only;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "wrecker" = callPackage
