@@ -311607,8 +311607,8 @@ self: {
        ];
        description = "Unleash feature toggle client";
        license = lib.licenses.mit;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "example";
+       maintainers = [ lib.maintainers.evenbrenden ];
      }) {};
 
   "unleash-client-haskell-core" = callPackage
@@ -311628,8 +311628,7 @@ self: {
        ];
        description = "Unleash feature toggle client core";
        license = lib.licenses.mit;
-       hydraPlatforms = lib.platforms.none;
-       broken = true;
+       maintainers = [ lib.maintainers.evenbrenden ];
      }) {};
 
   "unlift" = callPackage
