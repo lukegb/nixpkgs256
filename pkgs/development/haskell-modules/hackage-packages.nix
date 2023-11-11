@@ -222443,6 +222443,7 @@ self: {
        ];
        description = "Tool to update ostree deployment pin";
        license = lib.licenses.gpl3Only;
+       badPlatforms = lib.platforms.darwin;
        mainProgram = "ostree-pin";
      }) {};
 
