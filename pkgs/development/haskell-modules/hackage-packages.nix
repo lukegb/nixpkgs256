@@ -317970,6 +317970,7 @@ self: {
        ];
        description = "Windows backend for Vty";
        license = lib.licenses.bsd3;
+       platforms = lib.platforms.windows;
      }) {};
 
   "vulkan" = callPackage
