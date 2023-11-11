@@ -259528,6 +259528,7 @@ self: {
        testHaskellDepends = [ base ];
        description = "Let your mind know that your hands need a rest!";
        license = lib.licenses.bsd2;
+       badPlatforms = lib.platforms.darwin;
      }) {};
 
   "rspp" = callPackage
