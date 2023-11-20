@@ -6425,6 +6425,7 @@ self: {
        ];
        description = "Examples for the Flint2 library";
        license = lib.licenses.gpl2Only;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "Flippi" = callPackage
@@ -258942,7 +258943,6 @@ self: {
        ];
        description = "Directed rounding for built-in floating types";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "rounding" = callPackage
