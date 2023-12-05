@@ -37318,6 +37318,7 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "FFI API generator for several languages";
        license = lib.licenses.gpl3Only;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "apigen";
      }) {};
 
@@ -91192,6 +91193,7 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "A cross-platform dotfiles manager";
        license = lib.licenses.gpl3Plus;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "dojang";
      }) {};
 
