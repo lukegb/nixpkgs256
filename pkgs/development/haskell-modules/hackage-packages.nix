@@ -252103,7 +252103,6 @@ self: {
        ];
        description = "A GHCi widget library for use in reflex applications";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "reflex-ghci";
      }) {};
 
@@ -252331,7 +252330,6 @@ self: {
        ];
        description = "Reflex FRP interface for running system processes";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "readme";
      }) {};
 
@@ -252420,9 +252418,7 @@ self: {
        testHaskellDepends = [ base containers extra hspec reflex text ];
        description = "Reflex FRP host and widgets for VTY applications";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "example";
-       broken = true;
      }) {};
 
   "reform" = callPackage
