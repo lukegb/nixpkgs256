@@ -240597,6 +240597,21 @@ self: {
        license = lib.licenses.bsd3;
      }) {};
 
+  "primitive-unlifted_0_1_3_1" = callPackage
+    ({ mkDerivation, base, bytestring, primitive, stm, text-short }:
+     mkDerivation {
+       pname = "primitive-unlifted";
+       version = "0.1.3.1";
+       sha256 = "1gilzgclpvz200sybw86nmdm7084nrklscq48cs36qqlgcd0wcwb";
+       revision = "1";
+       editedCabalFile = "0y3zdwbs1fdzspj1k95jyjrhm7za38gb6ada031bp02ifxbvsvsf";
+       libraryHaskellDepends = [ base bytestring primitive text-short ];
+       testHaskellDepends = [ base primitive stm ];
+       description = "Primitive GHC types with unlifted types inside";
+       license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+     }) {};
+
   "primitive-unlifted" = callPackage
     ({ mkDerivation, array, base, bytestring, primitive, QuickCheck
      , quickcheck-classes-base, stm, tasty, tasty-quickcheck, text-short
