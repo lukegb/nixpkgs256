@@ -1,4 +1,4 @@
-declare composerRepository
+declare composerVendor
 declare version
 declare composerNoDev
 declare composerNoPlugins
@@ -14,29 +14,27 @@ source @phpScriptUtils@
 composerInstallConfigureHook() {
     echo "Executing composerInstallConfigureHook"
 
-    if [[ ! -e "${composerRepository}" ]]; then
-        echo "No local composer repository found."
+    setComposeRootVersion
+
+    if [[ ! -e "${composerVendor}" ]]; then
+        echo "No local composer vendor found."
         exit 1
     fi
 
-    if [[ -e "$composerLock" ]]; then
-        cp "$composerLock" composer.lock
-    fi
+    install -Dm644 ${composerVendor}/composer.{json,lock} .
 
     if [[ ! -f "composer.lock" ]]; then
-        setComposeRootVersion
-
         composer \
             --no-install \
             --no-interaction \
             --no-progress \
+            --optimize-autoloader \
             ${composerNoDev:+--no-dev} \
             ${composerNoPlugins:+--no-plugins} \
             ${composerNoScripts:+--no-scripts} \
             update
 
-        mkdir -p $out
-        cp composer.lock $out/
+        install -Dm644 composer.lock -t $out/
 
         echo
         echo -e "\e[31mERROR: No composer.lock found\e[0m"
@@ -54,36 +52,13 @@ composerInstallConfigureHook() {
         exit 1
     fi
 
-    echo "Validating consistency between composer.lock and ${composerRepository}/composer.lock"
-    if ! @cmp@ -s "composer.lock" "${composerRepository}/composer.lock"; then
-        echo
-        echo -e "\e[31mERROR: vendorHash is out of date\e[0m"
-        echo
-        echo -e "\e[31mcomposer.lock is not the same in $composerRepository\e[0m"
-        echo
-        echo -e "\e[31mTo fix the issue:\e[0m"
-        echo -e '\e[31m1. Set vendorHash to an empty string: `vendorHash = "";`\e[0m'
-        echo -e '\e[31m2. Build the derivation and wait for it to fail with a hash mismatch\e[0m'
-        echo -e '\e[31m3. Copy the "got: sha256-..." value back into the vendorHash field\e[0m'
-        echo -e '\e[31m   You should have: vendorHash = "sha256-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX=";\e[0m'
-        echo
-
-        exit 1
-    fi
-
-    chmod +w composer.json composer.lock
+    chmod +w composer.{json,lock}
 
     echo "Finished composerInstallConfigureHook"
 }
 
 composerInstallBuildHook() {
     echo "Executing composerInstallBuildHook"
-
-    setComposeRootVersion
-
-    # Since this file cannot be generated in the composer-repository-hook.sh
-    # because the file contains hardcoded nix store paths, we generate it here.
-    composer build-local-repo-lock -m "${composerRepository}" .
 
     echo "Finished composerInstallBuildHook"
 }
@@ -99,17 +74,7 @@ composerInstallCheckHook() {
 composerInstallInstallHook() {
     echo "Executing composerInstallInstallHook"
 
-    setComposeRootVersion
-
-    # Finally, run `composer install` to install the dependencies and generate
-    # the autoloader.
-    composer \
-      --no-interaction \
-      --no-progress \
-      ${composerNoDev:+--no-dev} \
-      ${composerNoPlugins:+--no-plugins} \
-      ${composerNoScripts:+--no-scripts} \
-      install
+    cp -ar ${composerVendor}/* .
 
     # Copy the relevant files only in the store.
     mkdir -p "$out"/share/php/"${pname}"
