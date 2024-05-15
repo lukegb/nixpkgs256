@@ -75510,10 +75510,8 @@ self: {
          vector
        ];
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "cornelis";
        maintainers = [ lib.maintainers.malo lib.maintainers.phijor ];
-       broken = true;
      }) {};
 
   "coroutine-enumerator" = callPackage
