@@ -25108,6 +25108,8 @@ self: {
        ];
        description = "implements ACME clients (rfc-8555)";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "acme-now" = callPackage
@@ -75508,7 +75510,9 @@ self: {
          vector
        ];
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "cornelis";
+       broken = true;
      }) {};
 
   "coroutine-enumerator" = callPackage
@@ -88938,7 +88942,9 @@ self: {
        ];
        description = "Gemini client";
        license = lib.licenses.gpl3Only;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "diohsc";
+       broken = true;
      }) {};
 
   "diophantine" = callPackage
@@ -99628,7 +99634,9 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "Source code error pretty printing";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "errata-example";
+       broken = true;
      }) {};
 
   "errno" = callPackage
@@ -194208,6 +194216,7 @@ self: {
        ];
        description = "A simple text parser with decent errors";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "looksee-trip" = callPackage
@@ -201841,6 +201850,7 @@ self: {
        ];
        description = "a minimalistic DNS-authoritative server";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "microdns";
      }) {};
 
@@ -221833,6 +221843,8 @@ self: {
        testHaskellDepends = [ base ];
        description = "Text search utilities for Opaleye";
        license = lib.licenses.agpl3Plus;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "opaleye-trans" = callPackage
@@ -244017,6 +244029,8 @@ self: {
        ];
        description = "Some curated and opinionated packages for building Haskell services";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "prodapi-proxy" = callPackage
@@ -244036,6 +244050,7 @@ self: {
        ];
        description = "write an HTTP proxy with prodapi counters";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "prodapi-userauth" = callPackage
@@ -244054,6 +244069,7 @@ self: {
        ];
        description = "a base lib for performing user-authentication in prodapi services";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "producer" = callPackage
@@ -287363,6 +287379,8 @@ self: {
        ];
        description = "An implementation of a real-time concurrent queue";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "stm-queue-extras" = callPackage
