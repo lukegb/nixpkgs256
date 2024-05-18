@@ -170182,7 +170182,6 @@ self: {
        description = "JSX-like but for Haskell";
        license = lib.licenses.mit;
        hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {};
 
   "ihs" = callPackage
