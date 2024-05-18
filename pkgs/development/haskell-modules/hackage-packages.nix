@@ -165046,7 +165046,6 @@ self: {
        description = "A native HTTP2 client library";
        license = lib.licenses.bsd3;
        hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {};
 
   "http2-client-exe" = callPackage
