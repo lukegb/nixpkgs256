@@ -12953,7 +12953,6 @@ self: {
        ];
        description = "Code for the book Learn Physics with Functional Programming";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "LPFP-core" = callPackage
@@ -22165,7 +22164,6 @@ self: {
        ];
        description = "Painless 3D graphics, no affiliation with gloss";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "Vis_1_0_0" = callPackage
@@ -27717,6 +27715,7 @@ self: {
        ];
        description = "Automatically generate a GraphQL API for an SQLite database";
        license = lib.licenses.agpl3Plus;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "airgql";
      }) {};
 
@@ -52610,6 +52609,7 @@ self: {
        testHaskellDepends = [ base hedgehog ];
        description = "visual bloom filter for neotrellis m4 output";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "bloohm";
      }) {};
 
@@ -165060,7 +165060,6 @@ self: {
        ];
        description = "A command-line http2 client";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "http2-client-exe";
      }) {};
 
@@ -167025,6 +167024,7 @@ self: {
        doHaddock = false;
        description = "Opinionated polysemy library";
        license = lib.licenses.asl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "hw-prim" = callPackage
@@ -187665,7 +187665,6 @@ self: {
        executableHaskellDepends = [ base gloss gnuplot Vis ];
        description = "Haskell code for learning physics";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "learn-physics-examples" = callPackage
@@ -248219,7 +248218,6 @@ self: {
        testHaskellDepends = [ aeson base hspec ];
        description = "Send push notifications to mobile iOS devices";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "sendapn";
      }) {};
 
@@ -271368,7 +271366,6 @@ self: {
        ];
        description = "Generate HTTP2 clients from Servant API descriptions";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "servant-iCalendar" = callPackage
@@ -297335,6 +297332,7 @@ self: {
        ];
        description = "CLI task / todo list manager with SQLite backend";
        license = lib.licenses.agpl3Plus;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "tasklite";
      }) {};
 
@@ -297372,6 +297370,7 @@ self: {
        benchmarkHaskellDepends = [ base criterion protolude ];
        description = "CLI task / todo list manager with SQLite backend";
        license = lib.licenses.agpl3Plus;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "taskpool" = callPackage
