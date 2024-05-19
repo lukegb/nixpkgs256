@@ -186018,7 +186018,6 @@ self: {
        description = "Parser and pretty printer for the Thrift IDL format";
        license = lib.licenses.bsd3;
        hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {};
 
   "language-tl" = callPackage
