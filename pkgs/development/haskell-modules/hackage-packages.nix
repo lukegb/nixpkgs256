@@ -100234,6 +100234,7 @@ self: {
        ];
        description = "Test framework with virtual network using Linux namespaces";
        license = lib.licenses.gpl3Only;
+       platforms = lib.platforms.linux;
      }) {};
 
   "erf" = callPackage
