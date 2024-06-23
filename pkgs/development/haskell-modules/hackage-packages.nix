@@ -143381,6 +143381,7 @@ self: {
        ];
        description = "A monad for interfacing with external SMT solvers";
        license = lib.licenses.gpl3Only;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "haspara" = callPackage
@@ -178785,6 +178786,7 @@ self: {
        testHaskellDepends = [ base random resourcet time ];
        description = "Job queue";
        license = lib.licenses.asl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "jobqueue" = callPackage
@@ -188736,7 +188738,6 @@ self: {
        testHaskellDepends = [ base bytestring hspec process semigroups ];
        description = "Pure Haskell LDAP Client Library";
        license = lib.licenses.bsd2;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "ldap-client-og" = callPackage
@@ -297676,6 +297677,7 @@ self: {
        ];
        description = "Let you put anything in the system tray";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "systranything";
      }) {};
 
