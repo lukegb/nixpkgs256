@@ -10236,7 +10236,6 @@ self: {
        libraryHaskellDepends = [ base bytestring serialport stm ];
        description = "An Haskell library to drive the french Minitel through a serial port";
        license = lib.licenses.gpl3Only;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "HaPy" = callPackage
@@ -15151,7 +15150,6 @@ self: {
        ];
        description = "A Haskell interface to Lego Mindstorms NXT";
        license = lib.licenses.lgpl3Only;
-       hydraPlatforms = lib.platforms.none;
      }) {bluetooth = null;};
 
   "NXTDSL" = callPackage
@@ -48202,7 +48200,6 @@ self: {
        ];
        description = "Implementation of the BGAPI serial protocol";
        license = lib.licenses.mit;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "bglibtest";
      }) {};
 
@@ -52734,7 +52731,6 @@ self: {
        testHaskellDepends = [ base hedgehog ];
        description = "visual bloom filter for neotrellis m4 output";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "bloohm";
      }) {};
 
@@ -56275,7 +56271,6 @@ self: {
        ];
        description = "Haskell interface to the Bus Pirate binary interface";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "buster" = callPackage
@@ -115447,7 +115442,6 @@ self: {
        libraryHaskellDepends = [ base bytestring serialport ];
        description = "Interface to the FXPak/FXPak Pro USB interface";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "g-npm" = callPackage
@@ -133306,7 +133300,6 @@ self: {
        ];
        description = "Control your Arduino board from Haskell";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "hBDD" = callPackage
@@ -136499,7 +136492,6 @@ self: {
        ];
        testHaskellDepends = [ base bytestring ];
        license = "GPL";
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "hamlog";
      }) {};
 
@@ -222690,7 +222682,6 @@ self: {
        testHaskellDepends = [ base ];
        description = "Communicate to OBD interfaces over ELM327";
        license = lib.licenses.gpl3Only;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "obdd" = callPackage
@@ -294325,7 +294316,6 @@ self: {
        ];
        description = "A Haskell interface to SUMP-compatible logic analyzers";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "sundown" = callPackage
@@ -306545,7 +306535,6 @@ self: {
        ];
        description = "Serial support for tidal";
        license = lib.licenses.gpl3Only;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "tidal-vis" = callPackage
@@ -307812,7 +307801,6 @@ self: {
        ];
        description = "TinyMesh - communicating with auto-meshing sensor network";
        license = lib.licenses.bsd2;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "tinyXml" = callPackage
