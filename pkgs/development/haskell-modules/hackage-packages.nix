@@ -191358,6 +191358,7 @@ self: {
        doHaddock = false;
        description = "A versatile, flexible and executable formal model for the RISC-V architecture";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "riscv-tiny";
      }) {};
 
@@ -226236,6 +226237,7 @@ self: {
        ];
        description = "Settings parsing for Haskell: command-line arguments, environment variables, and configuration values";
        license = lib.licenses.lgpl3Only;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "opt-env-conf-test" = callPackage
@@ -226263,6 +226265,7 @@ self: {
        testToolDepends = [ sydtest-discover ];
        description = "A testing companion package for opt-env-conf";
        license = "unknown";
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "opt-env-conf-example";
      }) {};
 
@@ -233536,6 +233539,7 @@ self: {
        description = "Extracts text from PDF using poppler";
        license = lib.licenses.bsd3;
        mainProgram = "pdftotext.hs";
+       maintainers = [ lib.maintainers.mpscholten ];
      }) {poppler-cpp = null;};
 
   "pdynload" = callPackage
@@ -248900,7 +248904,6 @@ self: {
        ];
        description = "Language support for the PureScript programming language";
        license = lib.licenses.mit;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "pseudo-boolean" = callPackage
@@ -250027,7 +250030,6 @@ self: {
        ];
        description = "TypeScript Declaration File (.d.ts) generator for PureScript";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "purs-tsd-gen";
      }) {};
 
@@ -315629,7 +315631,6 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "Type-safe transformations and purifications of PreCures (Japanese Battle Heroine)";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "typescript-docs" = callPackage
@@ -340395,7 +340396,6 @@ self: {
        testToolDepends = [ purescript ];
        description = "Zephyr, tree-shaking for the PureScript language";
        license = lib.licenses.mpl20;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "zephyr";
      }) {};
 
