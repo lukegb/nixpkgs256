@@ -335938,6 +335938,7 @@ self: {
        doHaddock = false;
        description = "Text-based notification server for XMobar";
        license = lib.licenses.bsd3;
+       badPlatforms = lib.platforms.darwin;
      }) {};
 
   "xor" = callPackage
