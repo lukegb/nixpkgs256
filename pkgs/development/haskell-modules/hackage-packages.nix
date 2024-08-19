@@ -994,6 +994,7 @@ self: {
        description = "Near-future Sci-Fi roguelike and tactical squad combat game";
        license = lib.licenses.agpl3Plus;
        badPlatforms = lib.platforms.darwin;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "Allure";
      }) {};
 
@@ -2170,6 +2171,8 @@ self: {
        testToolDepends = [ markdown-unlit ];
        description = "Using Blammo with WAI";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "BlastHTTP" = callPackage
@@ -13193,6 +13196,7 @@ self: {
        description = "A game engine library for tactical squad ASCII roguelike dungeon crawlers";
        license = lib.licenses.bsd3;
        badPlatforms = lib.platforms.darwin;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "LambdaHack";
      }) {};
 
@@ -38734,6 +38738,8 @@ self: {
        doHaddock = false;
        description = "Apple array language compiler";
        license = lib.licenses.agpl3Only;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "applicable" = callPackage
@@ -43335,6 +43341,8 @@ self: {
        ];
        description = "Autodocodec interpreters for nix";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "autodocodec-openapi3" = callPackage
@@ -43423,6 +43431,8 @@ self: {
        ];
        description = "Autodocodec interpreters for Servant Multipart";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "autodocodec-swagger2" = callPackage
@@ -43440,6 +43450,8 @@ self: {
        ];
        description = "Autodocodec interpreters for swagger2";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "autodocodec-yaml" = callPackage
@@ -47780,6 +47792,8 @@ self: {
        ];
        description = "FRP Yampa replacement implemented with Monadic Stream Functions";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "beautifHOL" = callPackage
@@ -74150,6 +74164,8 @@ self: {
        ];
        description = "Tracable multi-source config management";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "congruence-relation" = callPackage
@@ -82813,6 +82829,7 @@ self: {
        testToolDepends = [ tasty-discover ];
        description = "A basic framework for effect systems based on effects represented by GADTs";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "data-effects-core" = callPackage
@@ -82828,6 +82845,8 @@ self: {
        testToolDepends = [ tasty-discover ];
        description = "A basic framework for effect systems based on effects represented by GADTs";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "data-effects-th" = callPackage
@@ -82851,6 +82870,7 @@ self: {
        testToolDepends = [ tasty-discover ];
        description = "Template Haskell utilities for the data-effects library";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "data-elevator" = callPackage
@@ -107054,7 +107074,9 @@ self: {
        testHaskellDepends = [ base simple-cmd ];
        description = "Fedora release repos package query tool";
        license = lib.licenses.gpl3Only;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "fedora-repoquery";
+       broken = true;
      }) {};
 
   "fee-estimate" = callPackage
@@ -113082,6 +113104,8 @@ self: {
        ];
        description = "Some extensions to the hw-kafka-client library";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "freddy" = callPackage
@@ -140714,6 +140738,8 @@ self: {
        libraryToolDepends = [ c2hs ];
        description = "Distributed parallel programming in Haskell using MPI";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {open-pal = null; open-rte = null; inherit (pkgs) openmpi;};
 
   "haskell-names" = callPackage
@@ -147138,6 +147164,8 @@ self: {
        testToolDepends = [ tasty-discover ];
        description = "Supplemental library for hedgehog";
        license = lib.licenses.asl20;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "hedgehog-fakedata" = callPackage
@@ -147541,6 +147569,7 @@ self: {
        testToolDepends = [ tasty-discover ];
        description = "higher-order effects done right";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "heftia-effects" = callPackage
@@ -147568,6 +147597,7 @@ self: {
        testToolDepends = [ tasty-discover ];
        description = "higher-order effects done right";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "hegg" = callPackage
@@ -155245,6 +155275,8 @@ self: {
        testHaskellDepends = [ base ];
        description = "Nix store database support";
        license = lib.licenses.asl20;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "hnix-store-json" = callPackage
@@ -155266,6 +155298,7 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "JSON serialization for core types";
        license = lib.licenses.asl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "hnix-store-nar" = callPackage
@@ -155314,6 +155347,8 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "Read-only Nix store";
        license = lib.licenses.asl20;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "hnix-store-remote" = callPackage
@@ -155393,6 +155428,8 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "Test utilities and instances";
        license = lib.licenses.asl20;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "hnn" = callPackage
@@ -165496,6 +165533,8 @@ self: {
        testHaskellDepends = [ base lucid servant text ];
        description = "Use htmx with various haskell libraries";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "htn" = callPackage
@@ -172285,6 +172324,8 @@ self: {
        testHaskellDepends = [ aeson base hspec neat-interpolation text ];
        description = "Call GPT4 from your Haskell apps";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "ihs" = callPackage
@@ -180591,7 +180632,9 @@ self: {
        ];
        description = "Load JSON from files in a directory structure";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "jsondir";
+       broken = true;
      }) {};
 
   "json-encoder" = callPackage
@@ -210704,6 +210747,7 @@ self: {
        description = "A GUI library for writing native Haskell applications";
        license = lib.licenses.bsd3;
        badPlatforms = lib.platforms.darwin;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "dev-test-app";
      }) {inherit (pkgs) glew;};
 
@@ -219284,6 +219328,8 @@ self: {
        description = "Network functions that do not throw exceptions";
        license = lib.licenses.bsd3;
        badPlatforms = lib.platforms.darwin;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "network-uri" = callPackage
@@ -230710,6 +230756,8 @@ self: {
        ];
        description = "Lenses for Pandoc";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "pandora" = callPackage
@@ -245456,6 +245504,8 @@ self: {
        libraryHaskellDepends = [ adjunctions base deepseq lens mtl ];
        description = "A library for writing predicates and transformations over predicates in Haskell";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "predicate-typed" = callPackage
@@ -257791,7 +257841,9 @@ self: {
        ];
        description = "Simplify a set of equations by removing redundancies";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "reduce-equations";
+       broken = true;
      }) {};
 
   "reducers" = callPackage
@@ -270722,6 +270774,7 @@ self: {
        executableHaskellDepends = [ base pretty-simple sdl2 text ];
        description = "small testing tool for sdl2 and accelerated drivers";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "sdl-try-drivers";
      }) {};
 
@@ -270746,6 +270799,8 @@ self: {
        testHaskellDepends = [ base deepseq linear vector weigh ];
        description = "Both high- and low-level bindings to the SDL library (version 2.0.6+).";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {inherit (pkgs) SDL2;};
 
   "sdl2-cairo" = callPackage
@@ -270757,6 +270812,7 @@ self: {
        libraryHaskellDepends = [ base cairo linear sdl2 ];
        description = "Render with Cairo on SDL textures";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "sdl2-cairo-image" = callPackage
@@ -270836,6 +270892,7 @@ self: {
        executablePkgconfigDepends = [ SDL2 SDL2_gfx ];
        description = "Haskell bindings to SDL2_gfx";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "sdl2-gfx-example";
      }) {inherit (pkgs) SDL2; inherit (pkgs) SDL2_gfx;};
 
@@ -270930,6 +270987,7 @@ self: {
        description = "Bindings to SDL2_ttf";
        license = lib.licenses.bsd3;
        badPlatforms = lib.platforms.darwin;
+       hydraPlatforms = lib.platforms.none;
      }) {inherit (pkgs) SDL2; inherit (pkgs) SDL2_ttf;};
 
   "sdnv" = callPackage
@@ -302323,7 +302381,9 @@ self: {
        ];
        description = "Easily define multiple interrelated data types";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "tedious-web-exe";
+       broken = true;
      }) {};
 
   "teeth" = callPackage
@@ -316205,6 +316265,8 @@ self: {
        ];
        description = "A framework for strongly typed FSM";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "typed-process" = callPackage
@@ -331828,6 +331890,8 @@ self: {
        testHaskellDepends = [ attoparsec base bytestring hspec text ];
        description = "A library for working with .wkt files.";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "wl-pprint" = callPackage
@@ -335949,6 +336013,8 @@ self: {
        description = "Text-based notification server for XMobar";
        license = lib.licenses.bsd3;
        badPlatforms = lib.platforms.darwin;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "xor" = callPackage
@@ -340896,6 +340962,8 @@ self: {
        ];
        description = "Yosys RTL Intermediate Language";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "youtube" = callPackage
