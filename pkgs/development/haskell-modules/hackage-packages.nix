@@ -62683,6 +62683,7 @@ self: {
        ];
        description = "Toy dependency injection framework";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "cauldron-example-wiring";
      }) {};
 
@@ -113267,6 +113268,7 @@ self: {
        ];
        description = "...";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "freckle-kafka" = callPackage
@@ -113314,6 +113316,7 @@ self: {
        ];
        description = "..";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "freckle-otel" = callPackage
@@ -113339,6 +113342,7 @@ self: {
        ];
        description = "...";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "freckle-prelude" = callPackage
@@ -165844,6 +165848,7 @@ self: {
        libraryHaskellDepends = [ base htmx lucid2 text ];
        description = "Use htmx with lucid";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "htmx-servant" = callPackage
@@ -165857,6 +165862,7 @@ self: {
        ];
        description = "Use htmx with servant";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "htn" = callPackage
@@ -195397,6 +195403,7 @@ self: {
        libraryHaskellDepends = [ base smash ];
        description = "Helpers for working with NonEmpty lists";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "listenbrainz-client" = callPackage
@@ -226391,7 +226398,6 @@ self: {
        ];
        description = "Haskell binding to OpenCV-3.x extra modules";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "opencv-raw" = callPackage
@@ -317054,6 +317060,7 @@ self: {
        testHaskellDepends = [ base ];
        description = "GUI framework based on typed-fsm";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "typed-process" = callPackage
@@ -332120,6 +332127,7 @@ self: {
        executableHaskellDepends = [ base ];
        testHaskellDepends = [ base tasty tasty-hunit ];
        license = lib.licenses.gpl3Only;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "wikimusic-api-exe";
      }) {};
 
@@ -332139,6 +332147,7 @@ self: {
          time uuid vector wikimusic-model-hs
        ];
        license = lib.licenses.gpl3Only;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "wikimusic-model-hs" = callPackage
@@ -332186,6 +332195,7 @@ self: {
        ];
        executableHaskellDepends = [ base relude ];
        license = lib.licenses.gpl3Only;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "wikimusic-ssr-exe";
      }) {};
 
