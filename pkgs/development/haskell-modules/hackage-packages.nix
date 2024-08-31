@@ -53238,6 +53238,8 @@ self: {
        ];
        description = "Algebraic effects and named handlers in Bluefin";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "bluefin-internal" = callPackage
@@ -54450,6 +54452,8 @@ self: {
        ];
        description = "ScopeH and ScopeT extras for bound";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "bound-gen" = callPackage
@@ -88822,6 +88826,8 @@ self: {
        ];
        description = "Intermediate language for static code analysis";
        license = lib.licenses.gpl3Only;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "di" = callPackage
@@ -148521,6 +148527,8 @@ self: {
        benchmarkHaskellDepends = [ base tasty-bench uuid ];
        description = "Generate UUIDv7 values";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "her-lexer" = callPackage
@@ -158955,7 +158963,9 @@ self: {
        executableHaskellDepends = [ base hmatrix random ];
        description = "A library for simulating quantum circuits";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "hqcsim-exe";
+       broken = true;
      }) {};
 
   "hquantlib" = callPackage
@@ -165601,6 +165611,8 @@ self: {
        benchmarkHaskellDepends = [ base criterion text ];
        description = "Validating an email address against HTML standard";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "html-entities" = callPackage
@@ -282468,7 +282480,9 @@ self: {
        ];
        description = "Batteries-included, opinionated test framework";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "skeletest-preprocessor";
+       broken = true;
      }) {};
 
   "skeleton" = callPackage
@@ -311248,6 +311262,8 @@ self: {
        testToolDepends = [ sydtest-discover ];
        description = "A thread-safe concurrent token-bucket rate limiter that guarantees fairness";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "token-search" = callPackage
@@ -317134,6 +317150,8 @@ self: {
        ];
        description = "typed session framework";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "typed-spreadsheet" = callPackage
