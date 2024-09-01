@@ -244509,6 +244509,8 @@ self: {
        doHaddock = false;
        description = "low-level binding to libpq: configure based provider";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "postgresql-libpq-notify" = callPackage
@@ -244539,6 +244541,8 @@ self: {
        doHaddock = false;
        description = "low-level binding to libpq: pkg-config based provider";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {libpq = null;};
 
   "postgresql-lo-stream" = callPackage
