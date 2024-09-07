@@ -44245,6 +44245,7 @@ self: {
        testToolDepends = [ tasty-discover ];
        description = "Types and optics for manipulating Amazon Resource Names (ARNs)";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "aws-cloudfront-signed-cookies" = callPackage
@@ -114774,6 +114775,7 @@ self: {
        ];
        description = "Abstract interface for the file system";
        license = lib.licenses.asl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "fs-events" = callPackage
@@ -114811,6 +114813,7 @@ self: {
        ];
        description = "Simulated file systems";
        license = lib.licenses.asl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "fsh-csv" = callPackage
@@ -257063,6 +257066,7 @@ self: {
        doHaddock = false;
        description = "Codecs for use with AWS rds-data";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "rds-data";
      }) {};
 
