@@ -337743,6 +337743,31 @@ self: {
 
   "xmonad-contrib" = callPackage
     ({ mkDerivation, base, bytestring, containers, deepseq, directory
+     , filepath, hspec, mtl, process, QuickCheck, random, time, unix
+     , utf8-string, X11, X11-xft, xmonad
+     }:
+     mkDerivation {
+       pname = "xmonad-contrib";
+       version = "0.18.0";
+       sha256 = "1ccccz7jmksm2j5maqdfq2z135ggpdh0fl92k87w05663hxq1cb4";
+       libraryHaskellDepends = [
+         base bytestring containers deepseq directory filepath mtl process
+         random time unix utf8-string X11 X11-xft xmonad
+       ];
+       testHaskellDepends = [
+         base bytestring containers deepseq directory hspec mtl process
+         QuickCheck random time unix utf8-string X11 xmonad
+       ];
+       description = "Community-maintained extensions for xmonad";
+       license = lib.licenses.bsd3;
+       maintainers = [
+         lib.maintainers.dschrempf lib.maintainers.ivanbrennan
+         lib.maintainers.peti lib.maintainers.slotThe
+       ];
+     }) {};
+
+  "xmonad-contrib_0_18_1" = callPackage
+    ({ mkDerivation, base, bytestring, containers, deepseq, directory
      , filepath, hspec, mtl, process, QuickCheck, random, time
      , transformers, unix, utf8-string, X11, X11-xft, xmonad
      }:
@@ -337760,6 +337785,7 @@ self: {
        ];
        description = "Community-maintained extensions for xmonad";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        maintainers = [
          lib.maintainers.dschrempf lib.maintainers.ivanbrennan
          lib.maintainers.peti lib.maintainers.slotThe
