@@ -68350,6 +68350,7 @@ self: {
        description = "CLI tool to easily spin up and control compute instances in various cloud environments";
        license = lib.licenses.bsd3;
        mainProgram = "cloudy";
+       maintainers = [ lib.maintainers.cdepillabout ];
      }) {};
 
   "cloudyfs" = callPackage
