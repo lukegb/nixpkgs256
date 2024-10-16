@@ -1,17 +1,29 @@
-{ lib, stdenv, fetchFromGitHub, cmake, curl }:
+{
+  lib,
+  stdenv,
+  fetchFromGitHub,
+  cmake,
+  curl,
+  staticOnly ? stdenv.hostPlatform.isStatic,
+}:
 
-let version = "1.10.5"; in
+let
+  version = "1.11.0";
+in
 stdenv.mkDerivation {
   pname = "libcpr";
   inherit version;
 
-  outputs = [ "out" "dev" ];
+  outputs = [
+    "out"
+    "dev"
+  ];
 
   src = fetchFromGitHub {
     owner = "libcpr";
     repo = "cpr";
     rev = version;
-    hash = "sha256-mAuU2uF8d+aHvCmotgIrBi/pUp1jkP6G0f98M76zjOw=";
+    hash = "sha256-jWyss0krj8MVFqU1LAig+4UbXO5pdcWIT+hCs9DxemM=";
   };
 
   nativeBuildInputs = [ cmake ];
@@ -19,6 +31,7 @@ stdenv.mkDerivation {
   propagatedBuildInputs = [ curl ];
 
   cmakeFlags = [
+    "-DBUILD_SHARED_LIBS=${if staticOnly then "OFF" else "ON"}"
     "-DCPR_USE_SYSTEM_CURL=ON"
   ];
 
