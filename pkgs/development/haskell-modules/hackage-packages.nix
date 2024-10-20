@@ -219991,6 +219991,18 @@ self: {
        license = lib.licenses.bsd3;
      }) {};
 
+  "network-run_0_4_0" = callPackage
+    ({ mkDerivation, base, bytestring, network, time-manager }:
+     mkDerivation {
+       pname = "network-run";
+       version = "0.4.0";
+       sha256 = "07ndlpmsbzhd8sfk8rv1xm543g7v111rilysb9fl0llgzas8hra8";
+       libraryHaskellDepends = [ base bytestring network time-manager ];
+       description = "Simple network runner library";
+       license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+     }) {};
+
   "network-run_0_4_1" = callPackage
     ({ mkDerivation, base, bytestring, network, time-manager }:
      mkDerivation {
