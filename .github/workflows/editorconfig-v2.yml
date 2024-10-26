@@ -1,4 +1,4 @@
-name: "Checking EditorConfig"
+name: "Checking EditorConfig v2"
 
 permissions:
   pull-requests: read

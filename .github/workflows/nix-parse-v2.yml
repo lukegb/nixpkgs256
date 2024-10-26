@@ -1,4 +1,4 @@
-name: "Check whether nix files are parseable"
+name: "Check whether nix files are parseable v2"
 
 permissions:
   pull-requests: read
