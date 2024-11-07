@@ -14377,7 +14377,9 @@ self: {
        ];
        description = "A small compiler for Haskell";
        license = lib.licenses.asl20;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "mhs";
+       broken = true;
      }) {};
 
   "MicrosoftTranslator" = callPackage
@@ -26688,6 +26690,8 @@ self: {
        ];
        description = "Type-level default fields for aeson Generic FromJSON parser";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "aeson-generics-typescript" = callPackage
@@ -102465,6 +102469,7 @@ self: {
        libraryHaskellDepends = [ base essence-of-live-coding vivid ];
        description = "General purpose live coding framework - vivid backend";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "essence-of-live-coding-warp" = callPackage
@@ -131978,6 +131983,8 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "GraphQL with batteries";
        license = lib.licenses.mpl20;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "graphql-utils" = callPackage
@@ -161092,6 +161099,8 @@ self: {
        benchmarkHaskellDepends = [ base text ];
        description = "Bindings to the Tango Controls system";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {inherit (pkgs) tango;};
 
   "hs-term-emulator" = callPackage
@@ -172711,6 +172720,8 @@ self: {
        doHaddock = false;
        description = "Branch on whether a constraint is satisfied";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "ifcxt" = callPackage
@@ -189624,6 +189635,7 @@ self: {
        ];
        description = "Scalable anonymous records";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "large-anon-testsuite-fourmolu-preprocessor";
      }) {};
 
@@ -225974,6 +225986,8 @@ self: {
        testHaskellDepends = [ base silently tasty tasty-hunit text ];
        description = "Ollama Haskell library";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "olwrapper" = callPackage
@@ -246766,6 +246780,7 @@ self: {
        ];
        description = "HMAC-based deterministic random bit generator";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "ppad-secp256k1" = callPackage
@@ -246789,6 +246804,7 @@ self: {
        ];
        description = "Schnorr signatures & ECDSA on the elliptic curve secp256k1";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "ppad-sha256" = callPackage
@@ -246806,6 +246822,8 @@ self: {
        benchmarkHaskellDepends = [ base bytestring criterion SHA ];
        description = "The SHA-256 and HMAC-SHA256 algorithms";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "ppad-sha512" = callPackage
@@ -246823,6 +246841,8 @@ self: {
        benchmarkHaskellDepends = [ base bytestring criterion SHA ];
        description = "The SHA-512 and HMAC-SHA512 algorithms";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "ppm" = callPackage
@@ -318873,6 +318893,8 @@ self: {
        testHaskellDepends = [ base tasty tasty-hunit tasty-quickcheck ];
        description = "Plugin to faciliate type-level let";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "typelevel" = callPackage
@@ -342978,6 +343000,8 @@ self: {
        ];
        description = "Add-ons to Yi, the Haskell-Scriptable Editor";
        license = lib.licenses.gpl2Only;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "yi-core" = callPackage
@@ -343268,6 +343292,8 @@ self: {
        libraryHaskellDepends = [ base yi ];
        description = "Monokai colour theme for the Yi text editor";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "yi-rope" = callPackage
@@ -343318,6 +343344,8 @@ self: {
        libraryHaskellDepends = [ base yi ];
        description = "Solarized colour theme for the Yi text editor";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "yi-spolsky" = callPackage
@@ -343329,6 +343357,8 @@ self: {
        libraryHaskellDepends = [ base yi ];
        description = "Spolsky colour theme for the Yi text editor";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "yi-vty" = callPackage
