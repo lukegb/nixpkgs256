@@ -229737,8 +229737,6 @@ self: {
        librarySystemDepends = [ opencascade-occt ];
        description = "Thin Wrapper for the OpenCASCADE CAD Kernel";
        license = lib.licenses.lgpl21Only;
-       hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {inherit (pkgs) opencascade-occt;};
 
   "opencc" = callPackage
@@ -335058,7 +335056,6 @@ self: {
        ];
        description = "Declarative CAD/Solid Modeling Library";
        license = lib.licenses.lgpl21Only;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "waterfall-cad-examples" = callPackage
@@ -335081,7 +335078,6 @@ self: {
        ];
        description = "Examples for Waterfall CAD, a Declarative CAD/Solid Modeling Library";
        license = lib.licenses.lgpl21Only;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "waterfall-cad-examples";
      }) {};
 
