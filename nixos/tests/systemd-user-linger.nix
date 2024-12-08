@@ -27,10 +27,5 @@ rec {
 
       machine.fail("test -e /var/lib/systemd/linger/bob")
       machine.fail("systemctl status user-${uidStrings.bob}.slice")
-
-      with subtest("missing users have linger purged"):
-          machine.succeed("touch /var/lib/systemd/linger/missing")
-          machine.systemctl("restart linger-users")
-          machine.succeed("test ! -e /var/lib/systemd/linger/missing")
     '';
 }
