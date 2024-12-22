@@ -45111,6 +45111,7 @@ self: {
        description = "Extract recent daily AWS costs";
        license = lib.licenses.gpl2Only;
        mainProgram = "aws-spend-summary";
+       maintainers = [ lib.maintainers.danielrolls ];
      }) {};
 
   "aws-transcribe-ws" = callPackage
@@ -100618,8 +100619,6 @@ self: {
        testHaskellDepends = [ base bytestring HUnit QuickCheck ];
        description = "A library for various character encodings";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {};
 
   "encoding-io" = callPackage
@@ -131411,17 +131410,19 @@ self: {
      }) {};
 
   "gpu-vulkan-core" = callPackage
-    ({ mkDerivation, base, c-enum, c-struct, nowdoc, text, vulkan }:
+    ({ mkDerivation, base, c-enum, c-struct, nowdoc, text
+     , vulkan-loader
+     }:
      mkDerivation {
        pname = "gpu-vulkan-core";
        version = "0.1.0.8";
        sha256 = "1539ara1achh8anhgyijlrmipsxsm6n7plsr4181g3rvljadp9m7";
        libraryHaskellDepends = [ base c-enum c-struct nowdoc text ];
-       libraryPkgconfigDepends = [ vulkan ];
+       libraryPkgconfigDepends = [ vulkan-loader ];
        testHaskellDepends = [ base c-enum c-struct nowdoc text ];
        description = "Thin wrapper for Vulkan API";
        license = lib.licenses.bsd3;
-     }) {vulkan = null;};
+     }) {inherit (pkgs) vulkan-loader;};
 
   "gpu-vulkan-middle" = callPackage
     ({ mkDerivation, base, bytestring, c-enum, containers, data-default
@@ -136836,8 +136837,6 @@ self: {
        ];
        description = "Mailgun REST api interface for Haskell";
        license = lib.licenses.mit;
-       hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {};
 
   "hailgun-send" = callPackage
@@ -275971,8 +275970,6 @@ self: {
        testToolDepends = [ hspec-discover markdown-unlit ];
        description = "servant-server/servant-auth compatibility";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {};
 
   "servant-auth-swagger" = callPackage
@@ -307585,8 +307582,6 @@ self: {
        testToolDepends = [ hspec-discover tasty-discover ];
        description = "Docker containers for your integration tests";
        license = lib.licenses.mit;
-       hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {};
 
   "testing-feat" = callPackage
@@ -316666,8 +316661,6 @@ self: {
        testHaskellDepends = [ base containers template-haskell time ];
        description = "Template Haskell hack to violate module abstractions";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {};
 
   "truelevel" = callPackage
@@ -329262,14 +329255,14 @@ self: {
   "vulkan" = callPackage
     ({ mkDerivation, base, bytestring, containers, inline-c, tasty
      , tasty-discover, tasty-hunit, template-haskell, transformers
-     , vector, vulkan
+     , vector, vulkan-loader
      }:
      mkDerivation {
        pname = "vulkan";
        version = "3.26.2";
        sha256 = "1y0yrcc2z43s98gyics9v56j0nkh6xk8knmqwslndsznzma6ga0c";
        libraryHaskellDepends = [ base bytestring transformers vector ];
-       libraryPkgconfigDepends = [ vulkan ];
+       libraryPkgconfigDepends = [ vulkan-loader ];
        testHaskellDepends = [
          base containers inline-c tasty tasty-hunit template-haskell
        ];
@@ -329279,7 +329272,7 @@ self: {
        badPlatforms = [
          "i686-linux" "armv7l-linux"
        ] ++ lib.platforms.darwin;
-     }) {vulkan = null;};
+     }) {inherit (pkgs) vulkan-loader;};
 
   "vulkan-api" = callPackage
     ({ mkDerivation, base }:
