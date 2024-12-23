@@ -36499,7 +36499,6 @@ self: {
        ];
        description = "A simple streamly wrapper for amqp";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "amqp-utils" = callPackage
@@ -47807,7 +47806,6 @@ self: {
        doHaddock = false;
        description = "DB migration library for beam, targeting Postgres";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "beam-core" = callPackage
@@ -47912,7 +47910,6 @@ self: {
        ];
        description = "Connection layer between beam and postgres";
        license = lib.licenses.mit;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "beam-sqlite" = callPackage
@@ -64028,7 +64025,6 @@ self: {
        ];
        description = "A REST Web Api server template for building (micro)services";
        license = lib.licenses.mit;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "chakra-exe";
      }) {};
 
@@ -100140,7 +100136,6 @@ self: {
        ];
        description = "Sending eMail in Haskell made easy";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "email-header" = callPackage
@@ -131407,6 +131402,7 @@ self: {
        ];
        description = "Vulkan library";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "gpu-vulkan-core" = callPackage
@@ -131452,6 +131448,7 @@ self: {
        ];
        description = "Medium wrapper for Vulkan API";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "gpx-conduit" = callPackage
@@ -136852,7 +136849,6 @@ self: {
        ];
        description = "A program to send emails throught the Mailgun api";
        license = lib.licenses.mit;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "hailgun-send";
      }) {};
 
@@ -136869,7 +136865,6 @@ self: {
        ];
        description = "Easy-to-use wrapper for the hailgun package";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "hails" = callPackage
@@ -171374,7 +171369,6 @@ self: {
        libraryHaskellDepends = [ base bytestring encoding hxt mtl ];
        description = "Helper functions for HXT";
        license = "LGPL";
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "hxweb" = callPackage
@@ -176668,6 +176662,7 @@ self: {
        executableHaskellDepends = [ base posix-timer streaming unix ];
        description = "Poll modern Intel/AMD CPU power consumption on Linux via RAPL";
        license = lib.licenses.agpl3Only;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "intel-powermon";
      }) {};
 
@@ -191030,6 +191025,8 @@ self: {
        libraryHaskellDepends = [ array base vector ];
        description = "L-BFGS optimization";
        license = "unknown";
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "lca" = callPackage
@@ -224579,6 +224576,7 @@ self: {
        ];
        description = "Unified interface to various numerical optimization algorithms";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "numeric-optimization-ad" = callPackage
@@ -224600,6 +224598,7 @@ self: {
        ];
        description = "Wrapper of numeric-optimization package for using with AD package";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "numeric-optimization-backprop" = callPackage
@@ -245623,6 +245622,8 @@ self: {
        libraryHaskellDepends = [ base transformers-base unix ];
        description = "Bindings to POSIX clock and timer functions";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "posix-waitpid" = callPackage
@@ -262721,7 +262722,6 @@ self: {
        ];
        description = "Hey! Hey! Can u rel8?";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        maintainers = [ lib.maintainers.sternenseemann ];
      }) {};
 
@@ -270746,6 +270746,8 @@ self: {
        testToolDepends = [ sandwich ];
        description = "Contexts for the Sandwich test library";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "sandwich-hedgehog" = callPackage
@@ -276882,6 +276884,8 @@ self: {
        testHaskellDepends = [ base ];
        description = "HATEOAS extension for servant";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "servant-haxl-client" = callPackage
@@ -279795,7 +279799,6 @@ self: {
        ];
        description = "SGF (Smart Game Format) parser";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "sgrep" = callPackage
@@ -305643,6 +305646,7 @@ self: {
        testToolDepends = [ skeletest ];
        description = "Astronomical Observations (FITS, ASDF, WCS, etc)";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "teleshell" = callPackage
@@ -339947,6 +339951,8 @@ self: {
        testHaskellDepends = [ base bytestring hedgehog ];
        description = "XTEA (eXtended Tiny Encryption Algorithm)";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "xtest" = callPackage
