@@ -47806,6 +47806,8 @@ self: {
        doHaddock = false;
        description = "DB migration library for beam, targeting Postgres";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "beam-core" = callPackage
@@ -64025,7 +64027,9 @@ self: {
        ];
        description = "A REST Web Api server template for building (micro)services";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "chakra-exe";
+       broken = true;
      }) {};
 
   "chalk" = callPackage
@@ -100160,6 +100164,8 @@ self: {
        ];
        description = "Sending eMail in Haskell made easy";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "email-header" = callPackage
@@ -136873,7 +136879,9 @@ self: {
        ];
        description = "A program to send emails throught the Mailgun api";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "hailgun-send";
+       broken = true;
      }) {};
 
   "hailgun-simple" = callPackage
@@ -171393,6 +171401,8 @@ self: {
        libraryHaskellDepends = [ base bytestring encoding hxt mtl ];
        description = "Helper functions for HXT";
        license = "LGPL";
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "hxweb" = callPackage
