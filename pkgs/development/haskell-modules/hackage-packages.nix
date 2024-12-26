@@ -265867,8 +265867,6 @@ self: {
        libraryHaskellDepends = [ base ];
        description = "Low-level parallel operators on bulk random-accessble arrays";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {};
 
   "repa-examples" = callPackage
@@ -265988,8 +265986,6 @@ self: {
        ];
        description = "Scalar data types and conversions";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {};
 
   "repa-series" = callPackage
