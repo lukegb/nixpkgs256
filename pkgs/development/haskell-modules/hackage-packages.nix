@@ -28531,9 +28531,7 @@ self: {
        benchmarkHaskellDepends = [ base criterion deepseq text vector ];
        description = "Fast Aho-Corasick string searching";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "dump-automaton";
-       broken = true;
      }) {};
 
   "alg" = callPackage
@@ -132725,7 +132723,6 @@ self: {
        ];
        description = "Vulkan library";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "gpu-vulkan-core" = callPackage
@@ -132771,7 +132768,6 @@ self: {
        ];
        description = "Medium wrapper for Vulkan API";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "gpx-conduit" = callPackage
@@ -145962,7 +145958,6 @@ self: {
        ];
        description = "Haskell bindings to libtorch, supporting both typed and untyped tensors";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "hasktorch-codegen" = callPackage
@@ -160162,6 +160157,7 @@ self: {
          posix-escape text time typed-process unliftio unordered-containers
        ];
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "hotel";
      }) {};
 
@@ -162333,6 +162329,7 @@ self: {
        ];
        description = "[synopsis]";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "hs-opentelemetry-exporter-handle" = callPackage
@@ -162505,6 +162502,7 @@ self: {
          tasty tasty-hunit text
        ];
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "hs-opentelemetry-instrumentation-wai" = callPackage
@@ -162633,6 +162631,7 @@ self: {
        ];
        description = "OpenTelemetry SDK for use in applications";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "hs-opentelemetry-utils-exceptions" = callPackage
@@ -162648,6 +162647,7 @@ self: {
        ];
        testHaskellDepends = [ base ];
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "hs-opentelemetry-vendor-honeycomb" = callPackage
@@ -207235,6 +207235,7 @@ self: {
        ];
        description = "No-fuss syntax with s-expressions";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "mellon-core" = callPackage
@@ -230367,6 +230368,7 @@ self: {
        ];
        description = "GHC plugin for open telemetry";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "opentelemetry-wai" = callPackage
@@ -249328,6 +249330,7 @@ self: {
        benchmarkHaskellDepends = [ base bytestring criterion ];
        description = "base58 and base58check encoding/decoding";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "ppad-bech32" = callPackage
@@ -265833,7 +265836,6 @@ self: {
        ];
        description = "Bulk array representations and operators";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "repa-bytestring" = callPackage
@@ -265863,7 +265865,6 @@ self: {
        ];
        description = "Packing and unpacking flat tables";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "repa-devil" = callPackage
@@ -265947,7 +265948,6 @@ self: {
        ];
        description = "Data-parallel data flows";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "repa-io" = callPackage
@@ -266050,7 +266050,6 @@ self: {
        libraryHaskellDepends = [ base mtl primitive repa-scalar vector ];
        description = "Stream functions not present in the vector library";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "repa-v4l2" = callPackage
@@ -305927,7 +305926,6 @@ self: {
        executableHaskellDepends = [ base ];
        description = "Line oriented fast enough text search";
        license = lib.licenses.gpl3Only;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "talash";
      }) {};
 
@@ -325104,6 +325102,7 @@ self: {
        testHaskellDepends = [ base int-like mtl optics prop-unit ];
        description = "A union-find/map data structure";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "union" = callPackage
