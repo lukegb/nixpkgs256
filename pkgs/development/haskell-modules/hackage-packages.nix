@@ -86730,6 +86730,8 @@ self: {
        ];
        description = "de Bruijn indices and levels";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "debruijn-safe" = callPackage
@@ -86741,6 +86743,8 @@ self: {
        libraryHaskellDepends = [ base deepseq fin some ];
        description = "de Bruijn indices and levels";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "debug" = callPackage
@@ -87124,6 +87128,8 @@ self: {
        ];
        description = "Deeply-nested, multiple key type maps";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "deep-transformations" = callPackage
@@ -99095,6 +99101,8 @@ self: {
        doHaddock = false;
        description = "Effectful effects for testing";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "effective-aspects" = callPackage
@@ -125956,6 +125964,8 @@ self: {
        libraryPkgconfigDepends = [ networkmanager ];
        description = "NM bindings";
        license = lib.licenses.lgpl21Only;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {inherit (pkgs) networkmanager;};
 
   "gi-notify" = callPackage
@@ -145975,6 +145985,7 @@ self: {
        ];
        description = "Haskell bindings to libtorch, supporting both typed and untyped tensors";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "hasktorch-codegen" = callPackage
@@ -163634,6 +163645,8 @@ self: {
        ];
        description = "Haskell SuperCollider";
        license = lib.licenses.gpl3Only;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "hsc3-auditor" = callPackage
@@ -164771,7 +164784,9 @@ self: {
        ];
        description = "A SFTP client tool for secure file transfer operations";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "hsftp";
+       broken = true;
      }) {};
 
   "hsgnutls" = callPackage
@@ -195476,7 +195491,9 @@ self: {
        ];
        description = "libremidi bindings for haskell";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "libremidi-exe";
+       broken = true;
      }) {inherit (pkgs) pipewire; inherit (pkgs) systemd;};
 
   "libretls" = callPackage
@@ -195762,6 +195779,8 @@ self: {
        testHaskellDepends = [ base hspec safe-exceptions ];
        description = "Haskell bindings for PyTorch";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {c10 = null; torch = null; torch_cpu = null;};
 
   "libtorch-ffi-helper" = callPackage
@@ -195888,6 +195907,8 @@ self: {
        ];
        description = "Bindings for the libXML2 SAX interface";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {inherit (pkgs) libxml2;};
 
   "libxslt" = callPackage
@@ -240626,6 +240647,8 @@ self: {
        testToolDepends = [ hspec-discover proto-lens-protoc ];
        description = "Parse PostgreSQL DDL and DML: Haskell bindings for libpg_query";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {pg_query = null;};
 
   "pg-recorder" = callPackage
@@ -265852,6 +265875,7 @@ self: {
        ];
        description = "Bulk array representations and operators";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "repa-bytestring" = callPackage
@@ -265881,6 +265905,8 @@ self: {
        ];
        description = "Packing and unpacking flat tables";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "repa-devil" = callPackage
@@ -265964,6 +265990,7 @@ self: {
        ];
        description = "Data-parallel data flows";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "repa-io" = callPackage
@@ -266066,6 +266093,8 @@ self: {
        libraryHaskellDepends = [ base mtl primitive repa-scalar vector ];
        description = "Stream functions not present in the vector library";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "repa-v4l2" = callPackage
@@ -305942,7 +305971,9 @@ self: {
        executableHaskellDepends = [ base ];
        description = "Line oriented fast enough text search";
        license = lib.licenses.gpl3Only;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "talash";
+       broken = true;
      }) {};
 
   "tamarin-prover" = callPackage
@@ -306894,6 +306925,8 @@ self: {
        ];
        description = "Additional golden test helpers for the tasty-golden package";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "tasty-grading-system" = callPackage
@@ -315289,6 +315322,8 @@ self: {
        testHaskellDepends = [ base ];
        description = "Library to build tiny apps in Haskell";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "tinyfiledialogs" = callPackage
@@ -324041,6 +324076,8 @@ self: {
        ];
        description = "Unification based on unbound-generics";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "unbound-kind-generics" = callPackage
@@ -338576,7 +338613,9 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "Convenient interface for interacting with WLED devices";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "wled-json-exe";
+       broken = true;
      }) {};
 
   "wobsurv" = callPackage
