@@ -28,7 +28,7 @@ buildNpmPackage rec {
 
   npmFlags = lib.optionals (!withSystemd) [ "--omit=optional" ];
 
-  passthru.tests.zigbee2mqtt = nixosTests.zigbee2mqtt;
+  passthru.tests.zigbee2mqtt = nixosTests.zigbee2mqtt_1;
   passthru.updateScript = nix-update-script { };
 
   meta = with lib; {
