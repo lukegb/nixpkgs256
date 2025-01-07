@@ -1,8 +1,9 @@
 {
   lib,
   stdenv,
-  fetchFromGitHub,
   curl,
+  expat,
+  fetchFromGitHub,
   gst_all_1,
   gtk3,
   libGL,
@@ -11,37 +12,45 @@
   libXinerama,
   libXtst,
   libXxf86vm,
+  libpng,
+  libtiff,
+  libjpeg_turbo,
+  zlib,
+  pcre2,
   pkg-config,
   xorgproto,
   compat28 ? false,
   compat30 ? true,
   unicode ? true,
-  withCurl ? false,
-  withPrivateFonts ? false,
-  withEGL ? true,
   withMesa ? !stdenv.hostPlatform.isDarwin,
-  withWebKit ? stdenv.hostPlatform.isDarwin,
+  withWebKit ? true,
   webkitgtk_4_0,
-  setfile,
-  libpng,
 }:
+let
+  catch = fetchFromGitHub {
+    owner = "wxWidgets";
+    repo = "Catch";
+    rev = "5f5e4cecd1cafc85e109471356dec29e778d2160";
+    hash = "sha256-fB/E17tiAicAkq88Je/YFYohJ6EHJOO54oQaqiR/OzY=";
+  };
 
+  nanosvg = fetchFromGitHub {
+    owner = "wxWidgets";
+    repo = "nanosvg";
+    rev = "ccdb1995134d340a93fb20e3a3d323ccb3838dd0";
+    hash = "sha256-ymziU0NgGqxPOKHwGm0QyEdK/8jL/QYk5UdIQ3Tn8jw=";
+  };
+in
 stdenv.mkDerivation rec {
   pname = "wxwidgets";
-  version = "3.1.7";
+  version = "3.2.6";
 
   src = fetchFromGitHub {
     owner = "wxWidgets";
     repo = "wxWidgets";
     rev = "v${version}";
-    hash = "sha256-9qYPatpTT28H+fz77o7/Y3YVmiK0OCsiQT5QAYe93M0=";
-    fetchSubmodules = true;
+    hash = "sha256-7dc7NGiKSonFFaWp3UxLYqDc1Cc6no1Eba0QmtzX5mM=";
   };
-
-  patches = [
-    # https://github.com/wxWidgets/wxWidgets/issues/17942
-    ./patches/0001-fix-assertion-using-hide-in-destroy.patch
-  ];
 
   nativeBuildInputs = [ pkg-config ];
 
@@ -49,8 +58,14 @@ stdenv.mkDerivation rec {
     [
       gst_all_1.gst-plugins-base
       gst_all_1.gstreamer
+      libpng
+      libtiff
+      libjpeg_turbo
+      zlib
+      pcre2
     ]
-    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+    ++ lib.optionals stdenv.hostPlatform.isLinux [
+      curl
       gtk3
       libSM
       libXinerama
@@ -58,12 +73,10 @@ stdenv.mkDerivation rec {
       libXxf86vm
       xorgproto
     ]
-    ++ lib.optional withCurl curl
     ++ lib.optional withMesa libGLU
-    ++ lib.optional (withWebKit && !stdenv.hostPlatform.isDarwin) webkitgtk_4_0
+    ++ lib.optional (withWebKit && stdenv.hostPlatform.isLinux) webkitgtk_4_0
     ++ lib.optionals stdenv.hostPlatform.isDarwin [
-      setfile
-      libpng
+      expat
     ];
 
   configureFlags =
@@ -72,17 +85,22 @@ stdenv.mkDerivation rec {
       # This is the default option, but be explicit
       "--disable-monolithic"
       "--enable-mediactrl"
+      "--with-nanosvg"
+      "--disable-rpath"
+      "--enable-repro-build"
+      "--enable-webrequest"
       (if compat28 then "--enable-compat28" else "--disable-compat28")
       (if compat30 then "--enable-compat30" else "--disable-compat30")
     ]
-    ++ lib.optional (!withEGL) "--disable-glcanvasegl"
     ++ lib.optional unicode "--enable-unicode"
-    ++ lib.optional withCurl "--enable-webrequest"
-    ++ lib.optional withPrivateFonts "--enable-privatefonts"
     ++ lib.optional withMesa "--with-opengl"
     ++ lib.optionals stdenv.hostPlatform.isDarwin [
       "--with-osx_cocoa"
       "--with-libiconv"
+      "--with-urlsession" # for wxWebRequest
+    ]
+    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+      "--with-libcurl" # for wxWebRequest
     ]
     ++ lib.optionals withWebKit [
       "--enable-webview"
@@ -91,24 +109,12 @@ stdenv.mkDerivation rec {
 
   SEARCH_LIB = lib.optionalString (
     !stdenv.hostPlatform.isDarwin
-  ) "${libGLU.out}/lib ${libGL.out}/lib ";
+  ) "${libGLU.out}/lib ${libGL.out}/lib";
 
-  preConfigure =
-    ''
-      substituteInPlace configure --replace \
-        'SEARCH_INCLUDE=' 'DUMMY_SEARCH_INCLUDE='
-      substituteInPlace configure --replace \
-        'SEARCH_LIB=' 'DUMMY_SEARCH_LIB='
-      substituteInPlace configure --replace \
-        /usr /no-such-path
-    ''
-    + lib.optionalString stdenv.hostPlatform.isDarwin ''
-      substituteInPlace configure --replace \
-        'ac_cv_prog_SETFILE="/Developer/Tools/SetFile"' \
-        'ac_cv_prog_SETFILE="${setfile}/bin/SetFile"'
-      substituteInPlace configure --replace \
-        "-framework System" "-lSystem"
-    '';
+  preConfigure = ''
+    cp -r ${catch}/* 3rdparty/catch/
+    cp -r ${nanosvg}/* 3rdparty/nanosvg/
+  '';
 
   postInstall = "
     pushd $out/include
