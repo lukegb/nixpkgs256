@@ -330269,8 +330269,6 @@ self: {
        testHaskellDepends = [ base tasty tasty-hunit ];
        description = "A compatibility layer for GHC's 'wherefrom' function";
        license = lib.licenses.bsd2;
-       hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {};
 
   "wherefrom-compat_0_2_0_0" = callPackage
@@ -330286,7 +330284,6 @@ self: {
        description = "A compatibility layer for GHC's 'wherefrom' function";
        license = lib.licenses.bsd2;
        hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {};
 
   "which" = callPackage
