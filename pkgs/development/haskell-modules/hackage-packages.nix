@@ -154944,8 +154944,6 @@ self: {
        testHaskellDepends = [ base ];
        description = "Nix store database support";
        license = lib.licenses.asl20;
-       hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {};
 
   "hnix-store-json" = callPackage
@@ -155016,8 +155014,6 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "Read-only Nix store";
        license = lib.licenses.asl20;
-       hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {};
 
   "hnix-store-remote" = callPackage
@@ -155097,8 +155093,6 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "Test utilities and instances";
        license = lib.licenses.asl20;
-       hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {};
 
   "hnn" = callPackage
