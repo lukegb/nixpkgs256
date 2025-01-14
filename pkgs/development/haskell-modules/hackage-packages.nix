@@ -36670,6 +36670,7 @@ self: {
        description = "Turn regular Haskell programs into Android Activities";
        license = lib.licenses.bsd3;
        hydraPlatforms = lib.platforms.none;
+       maintainers = [ lib.maintainers.alexfmpe ];
        broken = true;
      }) {};
 
@@ -57038,6 +57039,7 @@ self: {
        ];
        description = "Aeson instances for ByteString, using base 64 encoding";
        license = lib.licenses.bsd3;
+       maintainers = [ lib.maintainers.alexfmpe ];
      }) {};
 
   "bytestring-arbitrary" = callPackage
@@ -210228,6 +210230,7 @@ self: {
        ];
        description = "A monoidal map with the right group instance";
        license = lib.licenses.bsd3;
+       maintainers = [ lib.maintainers.alexfmpe ];
      }) {};
 
   "monoid-owns" = callPackage
@@ -243446,8 +243449,6 @@ self: {
        doHaddock = false;
        description = "low-level binding to libpq: configure based provider";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {};
 
   "postgresql-libpq-notify" = callPackage
@@ -243478,8 +243479,6 @@ self: {
        doHaddock = false;
        description = "low-level binding to libpq: pkg-config based provider";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {libpq = null;};
 
   "postgresql-lo-stream" = callPackage
@@ -258354,6 +258353,7 @@ self: {
        ];
        description = "Reflex FRP interface for watching files";
        license = lib.licenses.bsd3;
+       maintainers = [ lib.maintainers.alexfmpe ];
      }) {};
 
   "reflex-gadt-api" = callPackage
@@ -305719,6 +305719,7 @@ self: {
        testHaskellDepends = [ base containers template-haskell ];
        description = "Nicer interface for reified information about data types";
        license = lib.licenses.isc;
+       maintainers = [ lib.maintainers.alexfmpe ];
      }) {};
 
   "th-alpha" = callPackage
