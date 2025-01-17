@@ -191606,9 +191606,7 @@ self: {
        ];
        description = "libremidi bindings for haskell";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "libremidi-exe";
-       broken = true;
      }) {inherit (pkgs) pipewire; inherit (pkgs) systemd;};
 
   "libretls" = callPackage
