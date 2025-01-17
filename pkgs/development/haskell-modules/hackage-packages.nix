@@ -122770,7 +122770,7 @@ self: {
 
   "gi-gdkx114" = callPackage
     ({ mkDerivation, base, bytestring, Cabal, containers, gi-cairo
-     , gi-gdk4, gi-gio, gi-gobject, gi-xlib, gtk4-x11, haskell-gi
+     , gi-gdk4, gi-gio, gi-gobject, gi-xlib, gtk4, haskell-gi
      , haskell-gi-base, haskell-gi-overloading, text, transformers
      }:
      mkDerivation {
@@ -122785,10 +122785,10 @@ self: {
          gi-xlib haskell-gi haskell-gi-base haskell-gi-overloading text
          transformers
        ];
-       libraryPkgconfigDepends = [ gtk4-x11 ];
+       libraryPkgconfigDepends = [ gtk4 ];
        description = "GdkX11 4.x bindings";
        license = lib.licenses.lgpl21Only;
-     }) {gtk4-x11 = null;};
+     }) {inherit (pkgs) gtk4;};
 
   "gi-ges" = callPackage
     ({ mkDerivation, base, bytestring, Cabal, containers, gi-gio
@@ -123430,7 +123430,7 @@ self: {
   "gi-gtksource5" = callPackage
     ({ mkDerivation, base, bytestring, Cabal, containers, gi-atk
      , gi-cairo, gi-gdk4, gi-gdkpixbuf, gi-gio, gi-glib, gi-gobject
-     , gi-gtk4, gi-pango, gtksourceview, haskell-gi, haskell-gi-base
+     , gi-gtk4, gi-pango, gtksourceview5, haskell-gi, haskell-gi-base
      , haskell-gi-overloading, text, transformers
      }:
      mkDerivation {
@@ -123446,10 +123446,10 @@ self: {
          gi-gio gi-glib gi-gobject gi-gtk4 gi-pango haskell-gi
          haskell-gi-base haskell-gi-overloading text transformers
        ];
-       libraryPkgconfigDepends = [ gtksourceview ];
+       libraryPkgconfigDepends = [ gtksourceview5 ];
        description = "GtkSource 5.x bindings";
        license = lib.licenses.lgpl21Only;
-     }) {inherit (pkgs) gtksourceview;};
+     }) {inherit (pkgs) gtksourceview5;};
 
   "gi-handy" = callPackage
     ({ mkDerivation, base, bytestring, Cabal, containers, gi-atk
