@@ -191894,8 +191894,6 @@ self: {
        testHaskellDepends = [ base hspec safe-exceptions ];
        description = "Haskell bindings for PyTorch";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {c10 = null; torch = null; torch_cpu = null;};
 
   "libtorch-ffi-helper" = callPackage
@@ -191907,6 +191905,8 @@ self: {
        libraryHaskellDepends = [ base ghc ];
        description = "Helpers for integrating libtorch-ffi with Hasktorch";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "libversion" = callPackage
