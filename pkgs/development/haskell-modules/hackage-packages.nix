@@ -327828,9 +327828,7 @@ self: {
        executableHaskellDepends = [ base http-types wai warp ];
        description = "Socket activation and other systemd integration for the Warp web server (WAI)";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "warp-systemd-example";
-       broken = true;
      }) {};
 
   "warp-tls" = callPackage
