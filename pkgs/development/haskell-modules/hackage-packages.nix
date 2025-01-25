@@ -152310,7 +152310,9 @@ self: {
      mkDerivation {
        pname = "hledger";
        version = "1.40";
-       sha256 = "189lbp9dmg9kxik5zg7nk6jm8h5p8hpq1z01zsj8c29x8b8md7b7";
+       revision = "1";
+       editedCabalFile = "sha256-rH/omwwZ4I9sbH/giH9zFzcJsB5r/1ARGjDnqIrvfgM=";
+       sha256 = "sha256-Z51W0UI9CYak/gH8gC9Et0BUpZn2vF9m7DO92tJdNKE=";
        isLibrary = true;
        isExecutable = true;
        libraryHaskellDepends = [
@@ -152573,7 +152575,9 @@ self: {
      mkDerivation {
        pname = "hledger-lib";
        version = "1.40";
-       sha256 = "05kap7kgjlh3y7j6ld0jqih21ad7acxd9cv18h0gb7kbwn7qm8vi";
+       revision = "1";
+       editedCabalFile = "sha256-p9AK1zBOBiUhxFsoyQfdG97pbtoNr9E6q7R8VaIM/0g=";
+       sha256 = "sha256-caOKj+VrnvUARGGz1DpTp6kgYMQSNGrk8QNS+ea5ahY=";
        libraryHaskellDepends = [
          aeson aeson-pretty ansi-terminal array base base-compat
          blaze-markup bytestring call-stack cassava cassava-megaparsec
@@ -152700,7 +152704,9 @@ self: {
      mkDerivation {
        pname = "hledger-ui";
        version = "1.40";
-       sha256 = "0rvijrnmkc21nllqcbkn6fh51ifp1n1p8qgmckfp5pngqg40vvnz";
+       revision = "1";
+       editedCabalFile = "sha256-VfcJBBnQomN9Lf0xnBhK+SHfsUo5MeOl6kEOkXUgQeo=";
+       sha256 = "sha256-3+4NyMPP3nLdZPVhdIMN18VQoDN2LoYptUGwWW2WcWc=";
        isLibrary = true;
        isExecutable = true;
        libraryHaskellDepends = [
@@ -152779,7 +152785,9 @@ self: {
      mkDerivation {
        pname = "hledger-web";
        version = "1.40";
-       sha256 = "1dsvsgdan7f8zc0z9x4zri2q6ccajvqpjpv18zj488ihknshiwgq";
+       revision = "1";
+       editedCabalFile = "sha256-bZEOrjEy0yGxdY8P9ELDNENCn45bInc/mJhy06uNT6E=";
+       sha256 = "sha256-+PEItZ0wIkTkR2FfefGWijGDRcyf9PQB+8gdq9rTW7c=";
        isLibrary = true;
        isExecutable = true;
        libraryHaskellDepends = [
