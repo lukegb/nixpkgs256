@@ -198410,43 +198410,6 @@ self: {
        license = lib.licenses.bsd3;
      }) {};
 
-  "lsp-types_2_0_2_0" = callPackage
-    ({ mkDerivation, aeson, base, binary, containers, data-default
-     , deepseq, Diff, directory, dlist, exceptions, file-embed, filepath
-     , hashable, hspec, hspec-discover, indexed-traversable
-     , indexed-traversable-instances, lens, lens-aeson, mod, mtl
-     , network-uri, prettyprinter, QuickCheck, quickcheck-instances
-     , regex, row-types, safe, some, template-haskell, text
-     , unordered-containers
-     }:
-     mkDerivation {
-       pname = "lsp-types";
-       version = "2.0.2.0";
-       sha256 = "0s895x3b8fpcj2b0ia3d4dmwk4vhg6h2anmzffkpr3drsq5bi1j6";
-       isLibrary = true;
-       isExecutable = true;
-       libraryHaskellDepends = [
-         aeson base binary containers data-default deepseq Diff dlist
-         exceptions file-embed filepath hashable indexed-traversable
-         indexed-traversable-instances lens lens-aeson mod mtl network-uri
-         prettyprinter row-types safe some template-haskell text
-         unordered-containers
-       ];
-       executableHaskellDepends = [
-         base containers directory filepath mtl prettyprinter regex text
-       ];
-       testHaskellDepends = [
-         aeson base filepath hspec lens network-uri QuickCheck
-         quickcheck-instances row-types text
-       ];
-       testToolDepends = [ hspec-discover ];
-       doHaddock = false;
-       description = "Haskell library for the Microsoft Language Server Protocol, data types";
-       license = lib.licenses.mit;
-       hydraPlatforms = lib.platforms.none;
-       mainProgram = "generator";
-     }) {};
-
   "lsp-types_2_1_1_0" = callPackage
     ({ mkDerivation, aeson, base, binary, containers, data-default
      , deepseq, Diff, directory, dlist, exceptions, file-embed, filepath
