@@ -205615,8 +205615,6 @@ self: {
        ];
        description = "Prisms and isomorphisms for microlens";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {};
 
   "microlens-process" = callPackage
