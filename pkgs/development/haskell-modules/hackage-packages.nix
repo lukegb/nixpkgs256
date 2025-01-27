@@ -192636,8 +192636,6 @@ self: {
        libraryHaskellDepends = [ base ghc ];
        description = "Helpers for integrating libtorch-ffi with Hasktorch";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {};
 
   "libversion" = callPackage
@@ -208236,8 +208234,6 @@ self: {
        ];
        description = "Mock library for test in Haskell";
        license = lib.licenses.mit;
-       hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {};
 
   "mockery" = callPackage
@@ -244018,8 +244014,6 @@ self: {
        libraryHaskellDepends = [ base transformers-base unix ];
        description = "Bindings to POSIX clock and timer functions";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {};
 
   "posix-waitpid" = callPackage
