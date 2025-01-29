@@ -29538,6 +29538,7 @@ self: {
        ];
        description = "Comprehensive Amazon Web Services SDK";
        license = lib.licenses.mpl20;
+       maintainers = [ lib.maintainers.mpscholten ];
      }) {};
 
   "amazonka-accessanalyzer" = callPackage
@@ -44168,7 +44169,6 @@ self: {
        testToolDepends = [ tasty-discover ];
        description = "Types and optics for manipulating Amazon Resource Names (ARNs)";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "aws-cloudfront-signed-cookies" = callPackage
@@ -62603,7 +62603,6 @@ self: {
        ];
        description = "Dependency injection library";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "cauldron-example-wiring";
      }) {};
 
@@ -109235,7 +109234,6 @@ self: {
        ];
        description = "Wrapper for Google Firestore/Datastore API";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "first-and-last" = callPackage
@@ -109523,6 +109521,7 @@ self: {
        testHaskellDepends = [ base ghc-internal ];
        description = "Fixed-point number build on generic integral number";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "fixed-length" = callPackage
@@ -113131,6 +113130,7 @@ self: {
        ];
        description = "Small utility for Amazon Elastic Container Service";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "freckle-env" = callPackage
@@ -113304,6 +113304,7 @@ self: {
        ];
        description = "An intentionally-leaky StatsD interface to Datadog";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "freddy" = callPackage
@@ -114128,6 +114129,7 @@ self: {
        ];
        description = "Identifies and replaces frequent subsequences in long strings";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "frequent-substring-exe";
      }) {};
 
@@ -114585,7 +114587,6 @@ self: {
        ];
        description = "Simulated file systems";
        license = lib.licenses.asl20;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "fsh-csv" = callPackage
@@ -122678,7 +122679,6 @@ self: {
        doHaddock = false;
        description = "ghc toolchain installer";
        license = lib.licenses.lgpl3Only;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "ghcup";
      }) {};
 
@@ -122797,9 +122797,10 @@ self: {
      }) {inherit (pkgs) atk;};
 
   "gi-ayatana-appindicator3" = callPackage
-    ({ mkDerivation, ayatana-appindicator3, base, bytestring, Cabal
-     , containers, gi-gdk3, gi-gobject, gi-gtk3, haskell-gi
-     , haskell-gi-base, haskell-gi-overloading, text, transformers
+    ({ mkDerivation, base, bytestring, Cabal, containers, gi-gdk3
+     , gi-gobject, gi-gtk3, haskell-gi, haskell-gi-base
+     , haskell-gi-overloading, libayatana-appindicator, text
+     , transformers
      }:
      mkDerivation {
        pname = "gi-ayatana-appindicator3";
@@ -122812,12 +122813,12 @@ self: {
          base bytestring containers gi-gdk3 gi-gobject gi-gtk3 haskell-gi
          haskell-gi-base haskell-gi-overloading text transformers
        ];
-       libraryPkgconfigDepends = [ ayatana-appindicator3 ];
+       libraryPkgconfigDepends = [ libayatana-appindicator ];
        description = "libayatana-appindicator3 bindings";
        license = lib.licenses.lgpl21Only;
        hydraPlatforms = lib.platforms.none;
        broken = true;
-     }) {ayatana-appindicator3 = null;};
+     }) {inherit (pkgs) libayatana-appindicator;};
 
   "gi-cairo" = callPackage
     ({ mkDerivation, base, bytestring, Cabal, cairo, containers
@@ -130778,6 +130779,7 @@ self: {
        ];
        description = "Vulkan library";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "gpu-vulkan-core" = callPackage
@@ -131152,6 +131154,7 @@ self: {
        ];
        description = "Native Haskell implementation of the gRPC framework";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "graph" = callPackage
@@ -133097,6 +133100,7 @@ self: {
        ];
        description = "Implementation of the pure part of the gRPC spec";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "gruff" = callPackage
@@ -143852,7 +143856,6 @@ self: {
        ];
        description = "Haskell bindings to libtorch, supporting both typed and untyped tensors";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "hasktorch-codegen" = callPackage
@@ -148464,7 +148467,6 @@ self: {
        ];
        description = "Haskell-based shell scripting language";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "hell";
      }) {};
 
@@ -154283,7 +154285,6 @@ self: {
        sha256 = "0aa602m024s3ch23np2iixmkwv6474va20bjdgiwdgc8vahg4grg";
        description = "Convert to GADT syntax plugin";
        license = lib.licenses.asl20;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "hls-graph" = callPackage
@@ -154486,7 +154487,6 @@ self: {
        sha256 = "0lqy7c3vqn832gs9z86n4clsqb6g73rhnlrvn3sg3h8hkxasfzjf";
        description = "Exactprint refactorings for Haskell Language Server";
        license = lib.licenses.asl20;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "hls-refine-imports-plugin" = callPackage
@@ -154518,7 +154518,6 @@ self: {
        sha256 = "15gjh7r9cc43yz1zp52q349fag4nxv25vhzn5pdma4ch366xyr4g";
        description = "Rename plugin for Haskell Language Server";
        license = lib.licenses.asl20;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "hls-retrie-plugin" = callPackage
@@ -154529,7 +154528,6 @@ self: {
        sha256 = "11cl4q79jxl73s62ccdarp1570k95picgn3q8lgnqznc6ywdv3zh";
        description = "Retrie integration plugin for Haskell Language Server";
        license = lib.licenses.asl20;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "hls-selection-range-plugin" = callPackage
@@ -154592,7 +154590,6 @@ self: {
        sha256 = "00fx8rxdnmam0672vb0az2lw5inqyc22cjfrh8wiwx36i28r8zqj";
        description = "HLS Plugin to expand TemplateHaskell Splices and QuasiQuotes";
        license = lib.licenses.asl20;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "hls-stan-plugin" = callPackage
@@ -155587,7 +155584,6 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "JSON serialization for core types";
        license = lib.licenses.asl20;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "hnix-store-nar" = callPackage
@@ -175582,7 +175578,6 @@ self: {
        executableHaskellDepends = [ base posix-timer streaming unix ];
        description = "Poll modern Intel/AMD CPU power consumption on Linux via RAPL";
        license = lib.licenses.agpl3Only;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "intel-powermon";
      }) {};
 
@@ -185851,6 +185846,7 @@ self: {
        ];
        description = "Key/Value Indexed Table container and formatting library";
        license = lib.licenses.isc;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "kyotocabinet" = callPackage
@@ -192219,7 +192215,6 @@ self: {
        testToolDepends = [ tasty-discover ];
        description = "Raft consensus algorithm";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "raft-example";
      }) {};
 
@@ -227362,7 +227357,6 @@ self: {
        ];
        description = "Settings parsing for Haskell: command-line arguments, environment variables, and configuration values";
        license = lib.licenses.lgpl3Only;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "opt-env-conf-test" = callPackage
@@ -227390,7 +227384,6 @@ self: {
        testToolDepends = [ sydtest-discover ];
        description = "A testing companion package for opt-env-conf";
        license = "unknown";
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "opt-env-conf-example";
      }) {};
 
@@ -245564,6 +245557,7 @@ self: {
        ];
        description = "A HMAC-based key derivation function";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "ppad-hmac-drbg" = callPackage
@@ -259358,10 +259352,8 @@ self: {
        ];
        description = "Interact with a GADT API in your reflex-dom application";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "readme";
        maintainers = [ lib.maintainers.alexfmpe ];
-       broken = true;
      }) {};
 
   "reflex-ghci" = callPackage
@@ -262912,7 +262904,6 @@ self: {
        ];
        description = "Track allocated resources";
        license = lib.licenses.asl20;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "resource-simple" = callPackage
@@ -268989,6 +268980,7 @@ self: {
        ];
        description = "Sandwich integration with Selenium WebDriver";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "sarasvati" = callPackage
@@ -289545,6 +289537,7 @@ self: {
        ];
        description = "A general library to work with Symbolic Regression expression trees";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {inherit (pkgs) nlopt;};
 
   "srtree_2_0_0_4" = callPackage
@@ -302578,6 +302571,7 @@ self: {
        doHaddock = false;
        description = "Tests defined by Search Using Golden Answer References";
        license = lib.licenses.isc;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "tasty-tap" = callPackage
@@ -325440,9 +325434,7 @@ self: {
        doHaddock = false;
        description = "Functor-parametric containers";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        maintainers = [ lib.maintainers.alexfmpe ];
-       broken = true;
      }) {};
 
   "vflow-types" = callPackage
