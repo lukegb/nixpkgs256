@@ -209090,10 +209090,8 @@ self: {
        ];
        description = "A library for probabilistic programming";
        license = lib.licenses.mit;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "example";
        maintainers = [ lib.maintainers.turion ];
-       broken = true;
      }) {};
 
   "monad-bool" = callPackage
