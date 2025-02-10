@@ -144767,14 +144767,14 @@ self: {
        license = lib.licenses.bsd3;
      }) {};
 
-  "hasql-notifications_0_2_2_0" = callPackage
+  "hasql-notifications_0_2_2_2" = callPackage
     ({ mkDerivation, base, bytestring, hasql, hasql-pool, hspec
      , postgresql-libpq, QuickCheck, text
      }:
      mkDerivation {
        pname = "hasql-notifications";
-       version = "0.2.2.0";
-       sha256 = "060fz6mwnb7q68v8aah455wmzfgk03a7bnr57zq5dm4wfm8cycaz";
+       version = "0.2.2.2";
+       sha256 = "1978z8wxx91dp36gqymr8ncl7yvnmy3l2fm1b2v46llhn339zrfv";
        isLibrary = true;
        isExecutable = true;
        libraryHaskellDepends = [
