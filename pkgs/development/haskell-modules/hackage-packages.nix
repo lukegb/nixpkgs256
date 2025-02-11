@@ -212035,9 +212035,7 @@ self: {
        ];
        description = "Morpheus GraphQL CLI";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "morpheus";
-       broken = true;
      }) {};
 
   "morpheus-graphql-code-gen-utils" = callPackage
