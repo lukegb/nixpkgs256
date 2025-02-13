@@ -42982,8 +42982,6 @@ self: {
        ];
        description = "Variable-length integer decoding for Attoparsec";
        license = lib.licenses.lgpl3Only;
-       hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {};
 
   "attosplit" = callPackage
