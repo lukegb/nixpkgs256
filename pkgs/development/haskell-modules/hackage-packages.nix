@@ -184510,9 +184510,7 @@ self: {
        testHaskellDepends = [ array base containers HUnit split ];
        description = "CLI and library to generate QR codes";
        license = lib.licenses.mit;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "kewar";
-       broken = true;
      }) {};
 
   "key" = callPackage
