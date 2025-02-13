@@ -5638,6 +5638,8 @@ self: {
        ];
        description = "The Elm language module";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "Emping" = callPackage
@@ -98756,6 +98758,8 @@ self: {
        ];
        description = "Compile Elm code to JS within Haskell";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "elm-compiler" = callPackage
@@ -98794,6 +98798,8 @@ self: {
        ];
        description = "Values to help with elm-package, elm-make, and elm-lang.org.";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "elm-core-sources" = callPackage
@@ -98874,7 +98880,9 @@ self: {
        ];
        description = "Tool for sharing and using Elm libraries";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "elm-get";
+       broken = true;
      }) {};
 
   "elm-hybrid" = callPackage
@@ -98930,7 +98938,9 @@ self: {
        ];
        description = "A build tool for Elm projects";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "elm-make";
+       broken = true;
      }) {};
 
   "elm-package" = callPackage
@@ -98960,7 +98970,9 @@ self: {
        ];
        description = "Package manager for Elm libraries";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "elm-package";
+       broken = true;
      }) {};
 
   "elm-reactor" = callPackage
@@ -98985,7 +98997,9 @@ self: {
        ];
        description = "Interactive development tool for Elm programs";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "elm-reactor";
+       broken = true;
      }) {};
 
   "elm-repl" = callPackage
@@ -99011,7 +99025,9 @@ self: {
        ];
        description = "a REPL for Elm";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "elm-repl";
+       broken = true;
      }) {};
 
   "elm-server" = callPackage
@@ -99031,7 +99047,9 @@ self: {
        ];
        description = "Server for developing Elm projects";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "elm-server";
+       broken = true;
      }) {};
 
   "elm-street" = callPackage
@@ -99121,6 +99139,8 @@ self: {
        ];
        description = "The Elm language Yesod compatibility module";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "elm2nix" = callPackage
@@ -111045,6 +111065,7 @@ self: {
        ];
        description = "Http Client addon for Fluid";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "fluid-idl-scotty" = callPackage
@@ -111058,6 +111079,7 @@ self: {
        ];
        description = "Scotty server add-on for Fluid";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "fluidsynth" = callPackage
@@ -226542,6 +226564,8 @@ self: {
        ];
        description = "An implementation of the OpenID-2.0 spec.";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {};
 
   "openid-connect" = callPackage
@@ -237214,6 +237238,8 @@ self: {
        testSystemDepends = [ pHash ];
        description = "Haskell bindings to pHash, the open source perceptual hash library";
        license = lib.licenses.gpl3Only;
+       hydraPlatforms = lib.platforms.none;
+       broken = true;
      }) {pHash = null;};
 
   "phatsort" = callPackage
@@ -282019,7 +282045,9 @@ self: {
        executablePkgconfigDepends = [ libXft xext ];
        description = "A programming language for simple GUIs";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "sindre";
+       broken = true;
      }) {inherit (pkgs.xorg) libXft; xext = null;};
 
   "single-tuple" = callPackage
