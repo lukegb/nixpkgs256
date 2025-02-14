@@ -92690,7 +92690,7 @@ self: {
        ];
        testToolDepends = [ hspec-discover ];
        doHaddock = false;
-       testTarget = "spec";
+       testTargets = [ "spec" ];
        description = "DNS library in Haskell";
        license = lib.licenses.bsd3;
      }) {};
@@ -157037,7 +157037,7 @@ self: {
          wai wai-logger warp warp-tls zlib
        ];
        executableHaskellDepends = [ base ];
-       testTarget = "--test-option=--no-net";
+       testFlags = [ "--no-net" ];
        description = "Haskell API Search";
        license = lib.licenses.bsd3;
        mainProgram = "hoogle";
@@ -163558,7 +163558,10 @@ self: {
          transformers
        ];
        testToolDepends = [ hspec-meta ];
-       testTarget = "--test-option=--skip --test-option='Test.Hspec.Core.Runner.hspecResult runs specs in parallel'";
+       testFlags = [
+         "--skip"
+         "'Test.Hspec.Core.Runner.hspecResult runs specs in parallel'"
+       ];
        description = "A Testing Framework for Haskell";
        license = lib.licenses.mit;
        hydraPlatforms = lib.platforms.none;
@@ -163587,7 +163590,10 @@ self: {
          temporary tf-random time transformers
        ];
        testToolDepends = [ hspec-meta ];
-       testTarget = "--test-option=--skip --test-option='Test.Hspec.Core.Runner.hspecResult runs specs in parallel'";
+       testFlags = [
+         "--skip"
+         "'Test.Hspec.Core.Runner.hspecResult runs specs in parallel'"
+       ];
        description = "A Testing Framework for Haskell";
        license = lib.licenses.mit;
      }) {};
