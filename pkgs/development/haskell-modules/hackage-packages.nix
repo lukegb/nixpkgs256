@@ -185721,9 +185721,7 @@ self: {
        ];
        description = "Krank checks issue tracker link status in your source code";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "krank";
-       broken = true;
      }) {};
 
   "krapsh" = callPackage
