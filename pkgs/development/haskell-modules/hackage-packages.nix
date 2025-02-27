@@ -37146,6 +37146,20 @@ self: {
        broken = true;
      }) {};
 
+  "ansi-terminal_1_0_2" = callPackage
+    ({ mkDerivation, ansi-terminal-types, base, colour }:
+     mkDerivation {
+       pname = "ansi-terminal";
+       version = "1.0.2";
+       sha256 = "0d6qm3ph6drim7g81yx46nmgspxsf4nnr2d91fa0fy3cyv5idra6";
+       isLibrary = true;
+       isExecutable = true;
+       libraryHaskellDepends = [ ansi-terminal-types base colour ];
+       description = "Simple ANSI terminal support";
+       license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
+     }) {};
+
   "ansi-terminal" = callPackage
     ({ mkDerivation, ansi-terminal-types, base, colour }:
      mkDerivation {
@@ -37186,6 +37200,20 @@ self: {
        testToolDepends = [ hspec-discover ];
        description = "cross-platform library for terminal games";
        license = lib.licenses.gpl3Only;
+     }) {};
+
+  "ansi-terminal-types_0_11_5" = callPackage
+    ({ mkDerivation, base, colour }:
+     mkDerivation {
+       pname = "ansi-terminal-types";
+       version = "0.11.5";
+       sha256 = "1lgxnhnzgk4mwlnh8zdgx8w8pa4q4n140mvd1880acgli41j6yxz";
+       revision = "1";
+       editedCabalFile = "02mhl78kmjfa0h22khcjdaaxyvanv717rb2mi3l0jiawv7gl117p";
+       libraryHaskellDepends = [ base colour ];
+       description = "Types and functions used to represent SGR aspects";
+       license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "ansi-terminal-types" = callPackage
