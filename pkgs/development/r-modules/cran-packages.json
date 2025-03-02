@@ -109197,8 +109197,8 @@
     },
     "rix": {
       "name": "rix",
-      "version": "0.15.2",
-      "sha256": "0wkckfwhjkjylvw8lnlff4pd4d5qvl4vn1i94himxnpi49ryj6lg",
+      "version": "0.15.5",
+      "sha256": "sha256-hZ/BbCcJssaJ6qP0U9f7iFW2h8MumDZ+1Y3F6lgS1ZQ=",
       "depends": ["codetools", "curl", "jsonlite", "sys"]
     },
     "rjade": {
