@@ -207548,8 +207548,6 @@ self: {
        libraryHaskellDepends = [ aeson base ghcjs-base miso ];
        description = "Miso state transition logger";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {};
 
   "miso-examples" = callPackage
@@ -207562,8 +207560,6 @@ self: {
        isExecutable = true;
        description = "A tasty Haskell front-end web framework";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
-       broken = true;
      }) {};
 
   "miso-from-html" = callPackage
