@@ -248091,9 +248091,7 @@ self: {
        ];
        description = "Middleware to map LISTEN/NOTIFY messages to Websockets";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
        mainProgram = "postgres-websockets";
-       broken = true;
      }) {};
 
   "postgresql-binary_0_13_1_3" = callPackage
