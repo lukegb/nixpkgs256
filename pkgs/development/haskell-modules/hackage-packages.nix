@@ -21803,6 +21803,7 @@ self: {
        ];
        description = "Typing speed game";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "TypeClass";
      }) {};
 
@@ -54859,6 +54860,7 @@ self: {
        executableHaskellDepends = [ base haskgame mtl SDL ];
        description = "A simple Breakout game implementation";
        license = "GPL";
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "breakout";
      }) {};
 
@@ -60993,7 +60995,6 @@ self: {
        description = "Candid integration";
        license = lib.licenses.asl20;
        mainProgram = "hcandid";
-       maintainers = [ lib.maintainers.nomeata ];
      }) {};
 
   "canon" = callPackage
@@ -65230,6 +65231,7 @@ self: {
        ];
        description = "Constraint Handling Rules";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "chr-data" = callPackage
@@ -65248,6 +65250,7 @@ self: {
        ];
        description = "Datatypes required for chr library";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "chr-lang" = callPackage
@@ -101855,7 +101858,6 @@ self: {
        ];
        description = "Espial is an open-source, web-based bookmarking server";
        license = lib.licenses.agpl3Only;
-       maintainers = [ lib.maintainers.dalpd ];
      }) {};
 
   "esqueleto" = callPackage
@@ -105863,6 +105865,7 @@ self: {
        ];
        description = "A fun falling blocks game";
        license = "GPL";
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "fallingblocks";
      }) {};
 
@@ -120545,14 +120548,14 @@ self: {
 
   "ghc-exactprint_1_7_1_0" = callPackage
     ({ mkDerivation, base, bytestring, Cabal-syntax, containers
-     , data-default, Diff, directory, fail, filemanip, filepath, free
-     , ghc, ghc-boot, ghc-paths, HUnit, mtl, ordered-containers
-     , silently, syb
+     , data-default, Diff, directory, extra, fail, filepath, free, ghc
+     , ghc-boot, ghc-paths, HUnit, mtl, ordered-containers, silently
+     , syb
      }:
      mkDerivation {
        pname = "ghc-exactprint";
        version = "1.7.1.0";
-       sha256 = "sha256-fu+n3Z5TWIsxL+XkOxtfSWxDlH1426jYhrRQUvFOqs0=";
+       sha256 = "1kda9vqm4l5lhvcainvqgna46v29bwdkpr755wqqnn2kkvfsgvvy";
        isLibrary = true;
        isExecutable = true;
        libraryHaskellDepends = [
@@ -120561,7 +120564,7 @@ self: {
        ];
        testHaskellDepends = [
          base bytestring Cabal-syntax containers data-default Diff directory
-         fail filemanip filepath ghc ghc-boot ghc-paths HUnit mtl
+         extra fail filepath ghc ghc-boot ghc-paths HUnit mtl
          ordered-containers silently syb
        ];
        description = "ExactPrint for GHC";
@@ -130875,6 +130878,7 @@ self: {
        ];
        description = "VK_KHR_surface extension of the Vulkan API";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "gpu-vulkan-khr-surface-glfw" = callPackage
@@ -130898,6 +130902,7 @@ self: {
        ];
        description = "GLFW surface for Vulkan";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "gpu-vulkan-khr-swapchain" = callPackage
@@ -130922,6 +130927,7 @@ self: {
        ];
        description = "VK_KHR_swapchain extension of the Vulkan API";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "gpu-vulkan-middle" = callPackage
@@ -140268,6 +140274,7 @@ self: {
        ];
        description = "A breakout game written in Yampa using SDL";
        license = "unknown";
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "haskanoid";
      }) {};
 
@@ -143309,6 +143316,7 @@ self: {
        libraryHaskellDepends = [ base containers haskell98 SDL SDL-ttf ];
        description = "Haskell game library";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "haskheap" = callPackage
@@ -145259,6 +145267,7 @@ self: {
        ];
        description = "An example program that shows how to use Hasql streams with Rel8";
        license = lib.licenses.mit;
+       hydraPlatforms = lib.platforms.none;
        mainProgram = "hasql-streaming";
      }) {};
 
@@ -163552,7 +163561,6 @@ self: {
        ];
        description = "A SPARQL query generator and DSL, and a client to query a SPARQL server";
        license = lib.licenses.bsd3;
-       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "hspear" = callPackage
@@ -190576,7 +190584,6 @@ self: {
        ];
        description = "LEB128 and SLEB128 encoding";
        license = lib.licenses.mit;
-       maintainers = [ lib.maintainers.nomeata ];
      }) {};
 
   "leetify" = callPackage
@@ -199277,6 +199284,7 @@ self: {
        ];
        description = "Purely FunctionaL User Interface";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "luis-client" = callPackage
@@ -257270,6 +257278,7 @@ self: {
        ];
        description = "Reactive Banana bindings for SDL";
        license = lib.licenses.gpl3Only;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "reactive-banana-sdl2" = callPackage
@@ -261314,6 +261323,7 @@ self: {
        ];
        description = "Hey! Hey! Can u rel8?";
        license = lib.licenses.bsd3;
+       hydraPlatforms = lib.platforms.none;
        maintainers = [ lib.maintainers.sternenseemann ];
      }) {};
 
@@ -278486,6 +278496,7 @@ self: {
        doCheck = false;
        description = "Utilities for cross-compiling with Shake";
        license = lib.licenses.asl20;
+       hydraPlatforms = lib.platforms.none;
      }) {};
 
   "shake-literate" = callPackage
@@ -334468,7 +334479,6 @@ self: {
        license = lib.licenses.bsd3;
        hydraPlatforms = lib.platforms.none;
        mainProgram = "wstunnel";
-       maintainers = [ ];
      }) {};
 
   "wtk" = callPackage
