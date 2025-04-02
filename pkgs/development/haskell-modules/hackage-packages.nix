@@ -58862,7 +58862,6 @@ self: {
        license = lib.licenses.bsd3;
        hydraPlatforms = lib.platforms.none;
        mainProgram = "cabal-add";
-       broken = true;
      }) {};
 
   "cabal-appimage" = callPackage
