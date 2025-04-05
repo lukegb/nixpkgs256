@@ -35282,7 +35282,7 @@ self: {
       hydraPlatforms = lib.platforms.none;
       broken = true;
     }
-  ) { cmph = null; };
+  ) { inherit (pkgs) cmph; };
 
   "PermuteEffects" = callPackage (
     {
@@ -123237,7 +123237,6 @@ self: {
       ];
       description = "Extend Cabal build-depends from the command line";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "cabal-add";
     }
   ) { };
@@ -147021,7 +147020,7 @@ self: {
       hydraPlatforms = lib.platforms.none;
       broken = true;
     }
-  ) { cmph = null; };
+  ) { inherit (pkgs) cmph; };
 
   "cmptype" = callPackage (
     {
@@ -530817,6 +530816,7 @@ self: {
       description = "Middleware to map LISTEN/NOTIFY messages to Websockets";
       license = lib.licenses.bsd3;
       mainProgram = "postgres-websockets";
+      maintainers = [ lib.maintainers.wolfgangwalther ];
     }
   ) { };
 
