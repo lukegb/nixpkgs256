@@ -17783,10 +17783,10 @@ self: {
       Cabal,
       convertible,
       HDBC,
+      libpq,
       mtl,
       old-time,
       parsec,
-      postgresql,
       time,
       utf8-string,
     }:
@@ -17811,11 +17811,11 @@ self: {
         time
         utf8-string
       ];
-      librarySystemDepends = [ postgresql ];
+      librarySystemDepends = [ libpq ];
       description = "PostgreSQL driver for HDBC";
       license = lib.licenses.bsd3;
     }
-  ) { inherit (pkgs) postgresql; };
+  ) { inherit (pkgs) libpq; };
 
   "HDBC-postgresql-hstore" = callPackage (
     {
@@ -304443,7 +304443,6 @@ self: {
       doHaddock = false;
       description = "LSP server for GHC";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
       maintainers = [ lib.maintainers.maralorn ];
     }
   ) { };
@@ -307786,8 +307785,8 @@ self: {
       haskelldb-hdbc,
       HDBC,
       HDBC-postgresql,
+      libpq,
       mtl,
-      postgresql,
     }:
     mkDerivation {
       pname = "haskelldb-hdbc-postgresql";
@@ -307803,13 +307802,13 @@ self: {
         HDBC-postgresql
         mtl
       ];
-      executableSystemDepends = [ postgresql ];
+      executableSystemDepends = [ libpq ];
       description = "HaskellDB support for the HDBC PostgreSQL driver";
       license = lib.licenses.bsd3;
       hydraPlatforms = lib.platforms.none;
       mainProgram = "DBDirect-hdbc-postgresql";
     }
-  ) { inherit (pkgs) postgresql; };
+  ) { inherit (pkgs) libpq; };
 
   "haskelldb-hdbc-sqlite3" = callPackage (
     {
@@ -357353,8 +357352,8 @@ self: {
       mkDerivation,
       base,
       hsql,
+      libpq,
       old-time,
-      postgresql,
     }:
     mkDerivation {
       pname = "hsql-postgresql";
@@ -357365,12 +357364,12 @@ self: {
         hsql
         old-time
       ];
-      librarySystemDepends = [ postgresql ];
+      librarySystemDepends = [ libpq ];
       description = "A Haskell Interface to PostgreSQL via the PQ library";
       license = lib.licenses.bsd3;
       hydraPlatforms = lib.platforms.none;
     }
-  ) { inherit (pkgs) postgresql; };
+  ) { inherit (pkgs) libpq; };
 
   "hsql-sqlite3" = callPackage (
     {
@@ -417918,7 +417917,7 @@ self: {
       mkDerivation,
       base,
       bytestring,
-      postgresql,
+      libpq,
       unix,
     }:
     mkDerivation {
@@ -417930,13 +417929,13 @@ self: {
         bytestring
         unix
       ];
-      librarySystemDepends = [ postgresql ];
+      librarySystemDepends = [ libpq ];
       description = "libpq binding for Haskell";
       license = lib.licenses.bsd3;
       hydraPlatforms = lib.platforms.none;
       broken = true;
     }
-  ) { inherit (pkgs) postgresql; };
+  ) { inherit (pkgs) libpq; };
 
   "libraft" = callPackage (
     {
