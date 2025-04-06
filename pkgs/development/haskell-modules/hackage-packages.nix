@@ -304443,7 +304443,6 @@ self: {
       doHaddock = false;
       description = "LSP server for GHC";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
       maintainers = [ lib.maintainers.maralorn ];
     }
   ) { };
