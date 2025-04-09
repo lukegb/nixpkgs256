@@ -674949,6 +674949,8 @@ self: {
       ];
       description = "Type Safe Web Routing";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -674984,6 +674986,7 @@ self: {
       ];
       description = "Type safe http requests";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -675025,6 +675028,7 @@ self: {
       ];
       description = "Extra functions for trasa";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -675106,6 +675110,7 @@ self: {
       ];
       description = "Reactive Type Safe Routing";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -675141,6 +675146,7 @@ self: {
       ];
       description = "Type safe web server";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -675170,6 +675176,7 @@ self: {
       ];
       description = "Template Haskell to generate trasa routes";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
