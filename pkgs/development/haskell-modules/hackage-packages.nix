@@ -7995,6 +7995,8 @@ self: {
       ];
       description = "Configuration file reading & writing";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -94958,6 +94960,7 @@ self: {
       ];
       description = "A tool and library for building virtual machine images";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "b9c";
     }
   ) { };
@@ -372054,6 +372057,7 @@ self: {
       ];
       description = "Minimalistic .bib reference manager.";
       license = "GPL";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "imbibatch";
     }
   ) { };
@@ -465045,6 +465049,7 @@ self: {
       ];
       description = "Web application to view and kill MySQL queries";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "mywatch";
     }
   ) { };
