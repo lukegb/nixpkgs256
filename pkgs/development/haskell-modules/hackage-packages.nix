@@ -668985,6 +668985,7 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "A lexer generator";
       license = "(Apache-2.0 OR MPL-2.0)";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -669038,6 +669039,8 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "A lexer generator";
       license = "(Apache-2.0 OR MPL-2.0)";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -669088,6 +669091,7 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Debug utilities for Tlex";
       license = "(Apache-2.0 OR MPL-2.0)";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -669138,6 +669142,7 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Encoding plugin for Tlex";
       license = "(Apache-2.0 OR MPL-2.0)";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -669194,6 +669199,7 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "TemplateHaskell plugin for Tlex";
       license = "(Apache-2.0 OR MPL-2.0)";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
