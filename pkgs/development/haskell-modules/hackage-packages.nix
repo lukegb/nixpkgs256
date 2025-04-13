@@ -586625,6 +586625,7 @@ self: {
       ];
       description = "Weakened partial isomorphisms, reversible computations";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -644691,6 +644692,7 @@ self: {
       ];
       description = "Reversible parsing and pretty-printing";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -644722,6 +644724,7 @@ self: {
       ];
       description = "Syntax instances for Attoparsec";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -644757,6 +644760,7 @@ self: {
       ];
       description = "Example application using syntax, a library for abstract syntax descriptions";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "syntax-example";
     }
   ) { };
@@ -644795,6 +644799,7 @@ self: {
       ];
       description = "Example JSON parser/pretty-printer";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "syntax-example-json";
     }
   ) { };
@@ -644823,6 +644828,7 @@ self: {
       ];
       description = "Syntax instance for pretty, the pretty printing library";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -644856,6 +644862,7 @@ self: {
       ];
       description = "Text and ByteString printers for 'syntax'";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -678642,6 +678649,8 @@ self: {
       ];
       description = "Morph between tuples, or convert them from and to HLists";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
