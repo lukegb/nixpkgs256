@@ -239640,7 +239640,7 @@ self: {
     }
   ) { };
 
-  "fourmolu_0_17_0_0" = callPackage (
+  "fourmolu_0_16_0_0" = callPackage (
     {
       mkDerivation,
       aeson,
@@ -239650,7 +239650,6 @@ self: {
       binary,
       bytestring,
       Cabal-syntax,
-      choice,
       containers,
       deepseq,
       Diff,
@@ -239680,8 +239679,8 @@ self: {
     }:
     mkDerivation {
       pname = "fourmolu";
-      version = "0.17.0.0";
-      sha256 = "1nggip2rf1im4hj0y8py5rakb39wcd5hkq668nq9lj2gvqwqqfhs";
+      version = "0.16.0.0";
+      sha256 = "0vczia3hb1klvbf9fjy32ynyqaka8n7cdk0h8jg6nr89pixla9lc";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -239692,7 +239691,6 @@ self: {
         binary
         bytestring
         Cabal-syntax
-        choice
         containers
         deepseq
         Diff
@@ -239724,7 +239722,6 @@ self: {
         base
         bytestring
         Cabal-syntax
-        choice
         containers
         Diff
         directory
