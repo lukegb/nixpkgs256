@@ -559603,8 +559603,6 @@ self: {
       ];
       description = "regex-applicative on text";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
