@@ -446530,6 +446530,7 @@ self: {
       ];
       description = "Miso state transition logger";
       license = lib.licenses.bsd3;
+      platforms = [ "javascript-ghcjs" ];
     }
   ) { };
 
