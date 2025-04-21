@@ -322095,41 +322095,31 @@ self: {
     }
   ) { };
 
-  "hfsevents" =
-    callPackage
-      (
-        {
-          mkDerivation,
-          base,
-          bytestring,
-          cereal,
-          Cocoa,
-          CoreServices,
-          mtl,
-          text,
-        }:
-        mkDerivation {
-          pname = "hfsevents";
-          version = "0.1.8";
-          sha256 = "0yvgdhq9258n84qiavqhb1prvb3bzq1zk5b5psgbnh5zd3p11r64";
-          libraryHaskellDepends = [
-            base
-            bytestring
-            cereal
-            mtl
-            text
-          ];
-          librarySystemDepends = [ Cocoa ];
-          libraryToolDepends = [ CoreServices ];
-          description = "File/folder watching for OS X";
-          license = lib.licenses.bsd3;
-          platforms = lib.platforms.darwin;
-        }
-      )
-      {
-        inherit (pkgs.darwin.apple_sdk.frameworks) Cocoa;
-        inherit (pkgs.darwin.apple_sdk.frameworks) CoreServices;
-      };
+  "hfsevents" = callPackage (
+    {
+      mkDerivation,
+      base,
+      bytestring,
+      cereal,
+      mtl,
+      text,
+    }:
+    mkDerivation {
+      pname = "hfsevents";
+      version = "0.1.8";
+      sha256 = "0yvgdhq9258n84qiavqhb1prvb3bzq1zk5b5psgbnh5zd3p11r64";
+      libraryHaskellDepends = [
+        base
+        bytestring
+        cereal
+        mtl
+        text
+      ];
+      description = "File/folder watching for OS X";
+      license = lib.licenses.bsd3;
+      platforms = lib.platforms.darwin;
+    }
+  ) { };
 
   "hfusion" = callPackage (
     {
