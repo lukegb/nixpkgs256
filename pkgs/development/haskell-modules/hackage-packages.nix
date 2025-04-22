@@ -127678,7 +127678,9 @@ self: {
       ];
       description = "HIE-based Haskell call graph and source code visualizer";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "calligraphy";
+      broken = true;
     }
   ) { };
 
