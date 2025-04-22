@@ -446536,6 +446536,7 @@ self: {
       isExecutable = true;
       description = "A tasty Haskell front-end web framework";
       license = lib.licenses.bsd3;
+      platforms = [ "javascript-ghcjs" ];
     }
   ) { };
 
