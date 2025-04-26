@@ -144364,6 +144364,7 @@ self: {
       ];
       description = "Project file manager for Claude AI integrations";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -173733,6 +173734,7 @@ self: {
       ];
       description = "Audio file parsing/printing with dahdit";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -291595,9 +291597,7 @@ self: {
       ];
       description = "A service for pull-based continuous deployment based on hydra";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "hail";
-      broken = true;
     }
   ) { };
 
@@ -374129,6 +374129,7 @@ self: {
       ];
       description = "Immutaball platformer game";
       license = lib.licenses.bsd0;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -404654,6 +404655,7 @@ self: {
       ];
       description = "Haskell implementation of Langchain";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
