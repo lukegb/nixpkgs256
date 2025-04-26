@@ -49215,7 +49215,6 @@ self: {
       ];
       description = "Provides the class ParAccelerate, nothing more";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -49545,7 +49544,6 @@ self: {
       ];
       description = "Linear algebra and interpolation using the Accelerate framework";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       maintainers = [ lib.maintainers.thielema ];
     }
   ) { };
@@ -50048,7 +50046,6 @@ self: {
       ];
       description = "Accelerate frontend to the FFTW library (Fourier transform)";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       maintainers = [ lib.maintainers.thielema ];
     }
   ) { };
@@ -50100,7 +50097,6 @@ self: {
       ];
       description = "Fast Fourier transform and convolution using the Accelerate framework";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       maintainers = [ lib.maintainers.thielema ];
     }
   ) { };
@@ -50154,7 +50150,6 @@ self: {
       ];
       description = "Convert between Accelerate arrays and raw pointers";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -50331,7 +50326,6 @@ self: {
       ];
       description = "Binary serialisation of Accelerate arrays using serialise";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -50621,7 +50615,6 @@ self: {
       ];
       description = "Generate Accelerate arrays filled with high quality pseudorandom numbers";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -50691,7 +50684,6 @@ self: {
       ];
       description = "Utility functions for the Accelerate framework";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       maintainers = [ lib.maintainers.thielema ];
     }
   ) { };
@@ -58775,7 +58767,6 @@ self: {
       ];
       description = "General linear algebra structures";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -149490,7 +149481,6 @@ self: {
       ];
       description = "Working with colours in Accelerate";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -183627,7 +183617,6 @@ self: {
       ];
       description = "Deep Learning in Haskell";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "deeplearning_demonstration";
     }
   ) { };
@@ -271372,7 +271361,6 @@ self: {
       ];
       description = "Extras to interface Gloss and Accelerate";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -412149,7 +412137,6 @@ self: {
       ];
       description = "Instances to mix lens with Accelerate";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -418484,7 +418471,6 @@ self: {
       ];
       description = "Lifting linear vector spaces into Accelerate";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -465675,7 +465661,6 @@ self: {
       ];
       description = "Generate Accelerate arrays filled with high quality pseudorandom numbers";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
