@@ -377817,7 +377817,7 @@ self: {
       inline-c,
       primitive,
       process,
-      python3-embed,
+      python3,
       quickcheck-instances,
       stm,
       tasty,
@@ -377851,7 +377851,7 @@ self: {
         transformers
         vector
       ];
-      libraryPkgconfigDepends = [ python3-embed ];
+      libraryPkgconfigDepends = [ python3 ];
       testHaskellDepends = [
         base
         tasty
@@ -377867,7 +377867,7 @@ self: {
       hydraPlatforms = lib.platforms.none;
       broken = true;
     }
-  ) { python3-embed = null; };
+  ) { inherit (pkgs) python3; };
 
   "inline-r" = callPackage (
     {
