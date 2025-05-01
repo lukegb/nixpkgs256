@@ -17731,8 +17731,6 @@ self: {
       librarySystemDepends = [ libpq ];
       description = "PostgreSQL driver for HDBC";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { inherit (pkgs) libpq; };
 
@@ -564244,7 +564242,6 @@ self: {
       ];
       description = "The connector of relational-record and postgresql-pure";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -685372,7 +685369,6 @@ self: {
       ];
       description = "Admin console framework";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
