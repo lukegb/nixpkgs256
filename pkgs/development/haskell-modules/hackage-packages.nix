@@ -49213,6 +49213,8 @@ self: {
       ];
       description = "Provides the class ParAccelerate, nothing more";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -49542,6 +49544,7 @@ self: {
       ];
       description = "Linear algebra and interpolation using the Accelerate framework";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
       maintainers = [ lib.maintainers.thielema ];
     }
   ) { };
@@ -50044,7 +50047,9 @@ self: {
       ];
       description = "Accelerate frontend to the FFTW library (Fourier transform)";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
       maintainers = [ lib.maintainers.thielema ];
+      broken = true;
     }
   ) { };
 
@@ -50095,6 +50100,7 @@ self: {
       ];
       description = "Fast Fourier transform and convolution using the Accelerate framework";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
       maintainers = [ lib.maintainers.thielema ];
     }
   ) { };
@@ -50613,6 +50619,8 @@ self: {
       ];
       description = "Generate Accelerate arrays filled with high quality pseudorandom numbers";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -50682,7 +50690,9 @@ self: {
       ];
       description = "Utility functions for the Accelerate framework";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
       maintainers = [ lib.maintainers.thielema ];
+      broken = true;
     }
   ) { };
 
@@ -58761,6 +58771,8 @@ self: {
       ];
       description = "General linear algebra structures";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -124866,7 +124878,9 @@ self: {
       ];
       executableHaskellDepends = [ base ];
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "cabal-scaffold";
+      broken = true;
     }
   ) { };
 
@@ -162410,7 +162424,6 @@ self: {
       doHaddock = false;
       description = "System for verifying the correctness of generated Copilot programs";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "verify-examples";
     }
   ) { };
@@ -167768,7 +167781,6 @@ self: {
       ];
       description = "A verification tool for C programs";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -183600,7 +183612,9 @@ self: {
       ];
       description = "Deep Learning in Haskell";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "deeplearning_demonstration";
+      broken = true;
     }
   ) { };
 
@@ -253867,6 +253881,8 @@ self: {
       ];
       description = "GenValidity support for URI";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -271340,6 +271356,7 @@ self: {
       ];
       description = "Extras to interface Gloss and Accelerate";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -284781,6 +284798,8 @@ self: {
       libraryHaskellDepends = [ base ];
       description = "Gruvbox colors for use in Haskell";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -287005,6 +287024,7 @@ self: {
       ];
       description = "QUIC";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "h3spec";
     }
   ) { };
@@ -361712,6 +361732,7 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "HTTP/3 library";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -383540,6 +383561,8 @@ self: {
       doHaddock = false;
       description = "RFC-compliant universal resource identifier library (URL, URI, IRI)";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -412114,6 +412137,8 @@ self: {
       ];
       description = "Instances to mix lens with Accelerate";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -418448,6 +418473,8 @@ self: {
       ];
       description = "Lifting linear vector spaces into Accelerate";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -462817,7 +462844,9 @@ self: {
       ];
       description = "Simple tool for running commands in multiple directories";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "muld";
+      broken = true;
     }
   ) { };
 
@@ -469996,6 +470025,8 @@ self: {
       libraryHaskellDepends = [ base ];
       description = "Nerd Font Icons for use in haskell";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -486348,6 +486379,8 @@ self: {
       ];
       description = "Plugin-based explicit import generation";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -547489,6 +547522,8 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "QUIC";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -564212,6 +564247,8 @@ self: {
       ];
       description = "The connector of relational-record and postgresql-pure";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -662060,6 +662097,8 @@ self: {
       ];
       description = "Various formats for \"time\" in terms of \"text-builder\"";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -685348,6 +685387,8 @@ self: {
       ];
       description = "Admin console framework";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -710660,6 +710701,7 @@ self: {
       ];
       description = "Warp based on QUIC";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
