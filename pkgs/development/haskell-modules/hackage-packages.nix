@@ -53312,7 +53312,6 @@ self: {
       ];
       description = "Generic operations for real functions";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -53350,7 +53349,6 @@ self: {
       ];
       description = "Multi-variate real function optimisation and proving";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "aern2-mfun-benchmark-optimisation";
     }
   ) { };
@@ -53402,7 +53400,6 @@ self: {
       ];
       description = "Multi-precision ball (interval) arithmetic";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -53441,7 +53438,6 @@ self: {
       ];
       description = "Real numbers as convergent sequences of intervals";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -127923,9 +127919,7 @@ self: {
       ];
       description = "HIE-based Haskell call graph and source code visualizer";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "calligraphy";
-      broken = true;
     }
   ) { };
 
@@ -132976,8 +132970,6 @@ self: {
       ];
       description = "Exact real arithmetic using Centred Dyadic Approximations";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -166650,9 +166642,7 @@ self: {
       ];
       description = "A simple tool for visualising differences in Criterion benchmark results";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "criterion-compare";
-      broken = true;
     }
   ) { };
 
@@ -178421,9 +178411,7 @@ self: {
       ];
       description = "Data.Reify for GADTs";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "example-ast";
-      broken = true;
     }
   ) { };
 
@@ -182198,7 +182186,6 @@ self: {
       ];
       description = "Delay differential equations";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -214909,8 +214896,6 @@ self: {
       ];
       description = "Safe helpers for accessing and modifying environment variables";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -242898,8 +242883,6 @@ self: {
       ];
       description = "Instantiate the classes from the vector-space package with types from linear";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -377862,8 +377845,6 @@ self: {
       doHaddock = false;
       description = "Python interpreter embedded into haskell";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { inherit (pkgs) python3; };
 
@@ -429208,9 +429189,7 @@ self: {
       ];
       description = "Parameterized file evaluator";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "ltext";
-      broken = true;
     }
   ) { };
 
@@ -441610,8 +441589,6 @@ self: {
       ];
       description = "Library for reading `/proc/meminfo`";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -486315,7 +486292,6 @@ self: {
       ];
       description = "Legion Framework";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -486459,8 +486435,6 @@ self: {
       ];
       description = "Socket utilities";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -488721,9 +488695,7 @@ self: {
       ];
       description = "OpenAPI3 Haskell Client Code Generator";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "openapi3-code-generator-exe";
-      broken = true;
     }
   ) { };
 
@@ -611068,8 +611040,6 @@ self: {
       ];
       description = "A very quick-and-dirty WebSocket server";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -632651,8 +632621,6 @@ self: {
       ];
       description = "An implementation of a real-time concurrent queue";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
