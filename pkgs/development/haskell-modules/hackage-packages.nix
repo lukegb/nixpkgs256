@@ -1107,7 +1107,7 @@ self: {
       ];
       description = "A binding to a part of the ANSI escape code for the console";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.windows;
+      platforms = lib.platforms.windows;
     }
   ) { };
 
@@ -10450,7 +10450,7 @@ self: {
       librarySystemDepends = [ dsound ];
       description = "Partial binding to the Microsoft DirectSound API";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.windows;
+      platforms = lib.platforms.windows;
     }
   ) { dsound = null; };
 
@@ -17964,7 +17964,7 @@ self: {
       '';
       description = "HFuse is a binding for the Linux FUSE library";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.linux;
+      platforms = lib.platforms.linux;
     }
   ) { inherit (pkgs) fuse; };
 
@@ -19784,7 +19784,7 @@ self: {
       ];
       description = "quantitative finance library";
       license = lib.licenses.mit;
-      badPlatforms = lib.platforms.x86;
+      platforms = lib.platforms.x86;
     }
   ) { inherit (pkgs) gsl; };
 
@@ -33875,7 +33875,7 @@ self: {
       ];
       description = "Efficient ordered (by popcount) enumeration of bits";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.x86;
+      platforms = lib.platforms.x86;
     }
   ) { };
 
@@ -45129,7 +45129,7 @@ self: {
       ];
       description = "A simple interface to shadow passwords (aka, shadow.h)";
       license = lib.licenses.bsd3;
-      platforms = lib.platforms.darwin;
+      badPlatforms = lib.platforms.darwin;
     }
   ) { };
 
@@ -45806,7 +45806,7 @@ self: {
       ];
       description = "Bindings to the VulkanMemoryAllocator library";
       license = lib.licenses.bsd3;
-      platforms = [
+      badPlatforms = [
         "i686-linux"
         "armv7l-linux"
       ] ++ lib.platforms.darwin;
@@ -60037,7 +60037,7 @@ self: {
       libraryToolDepends = [ c2hs ];
       description = "Bindings to the ALSA simple mixer API";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.linux;
+      platforms = lib.platforms.linux;
     }
   ) { inherit (pkgs) alsa-lib; };
 
@@ -60073,7 +60073,7 @@ self: {
       libraryPkgconfigDepends = [ alsa-lib ];
       description = "Binding to the ALSA Library API (PCM audio)";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.linux;
+      platforms = lib.platforms.linux;
       maintainers = [ lib.maintainers.thielema ];
     }
   ) { inherit (pkgs) alsa-lib; };
@@ -60138,7 +60138,7 @@ self: {
       libraryPkgconfigDepends = [ alsa-lib ];
       description = "Binding to the ALSA Library API (MIDI sequencer)";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.linux;
+      platforms = lib.platforms.linux;
       maintainers = [ lib.maintainers.thielema ];
     }
   ) { inherit (pkgs) alsa-lib; };
@@ -96294,7 +96294,7 @@ self: {
       ];
       description = "Create status bar menus for macOS from executables";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.darwin;
+      platforms = lib.platforms.darwin;
       mainProgram = "barbly";
     }
   ) { };
@@ -105006,7 +105006,7 @@ self: {
       ];
       description = "parport bindings";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.linux;
+      platforms = lib.platforms.linux;
     }
   ) { };
 
@@ -109186,7 +109186,7 @@ self: {
       ];
       description = "BLAKE3 hashing algorithm";
       license = lib.licenses.asl20;
-      badPlatforms = lib.platforms.x86;
+      platforms = lib.platforms.x86;
     }
   ) { };
 
@@ -117090,7 +117090,7 @@ self: {
       ];
       description = "Bindings to the btrfs API";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.linux;
+      platforms = lib.platforms.linux;
     }
   ) { };
 
@@ -119942,7 +119942,7 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Patch byte-representable data in a bytestream";
       license = lib.licenses.mit;
-      badPlatforms = lib.platforms.x86;
+      platforms = lib.platforms.x86;
       hydraPlatforms = lib.platforms.none;
       mainProgram = "bytepatch";
       maintainers = [ lib.maintainers.raehik ];
@@ -164731,7 +164731,7 @@ self: {
       ];
       description = "Binding for the cpuid machine instruction on x86 compatible processors";
       license = lib.licenses.gpl2Only;
-      badPlatforms = lib.platforms.x86;
+      platforms = lib.platforms.x86;
     }
   ) { };
 
@@ -164811,7 +164811,7 @@ self: {
       testPkgconfigDepends = [ python3 ];
       description = "Bindings for libpython";
       license = lib.licenses.gpl3Only;
-      badPlatforms = lib.platforms.x86;
+      platforms = lib.platforms.x86;
       maintainers = [ lib.maintainers.sheepforce ];
     }
   ) { inherit (pkgs) python3; };
@@ -165922,7 +165922,7 @@ self: {
       ];
       description = "crc32c";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.x86;
+      platforms = lib.platforms.x86;
     }
   ) { };
 
@@ -173507,7 +173507,7 @@ self: {
           ];
           description = "A raw binding for the directX 11";
           license = lib.licenses.mit;
-          badPlatforms = lib.platforms.windows;
+          platforms = lib.platforms.windows;
         }
       )
       {
@@ -205115,7 +205115,7 @@ self: {
       ];
       description = "Backend for a binding to the Microsoft DirectX 9 API";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.windows;
+      platforms = lib.platforms.windows;
     }
   ) { };
 
@@ -205139,7 +205139,7 @@ self: {
       librarySystemDepends = [ d3d9 ];
       description = "A binding to the Microsoft DirectX 9 API";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.windows;
+      platforms = lib.platforms.windows;
     }
   ) { d3d9 = null; };
 
@@ -205165,7 +205165,7 @@ self: {
       librarySystemDepends = [ d3dx9 ];
       description = "A binding to the Microsoft DirectX 9 D3DX API";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.windows;
+      platforms = lib.platforms.windows;
     }
   ) { d3dx9 = null; };
 
@@ -216261,7 +216261,7 @@ self: {
       ];
       description = "Test framework with virtual network using Linux namespaces";
       license = lib.licenses.gpl3Only;
-      badPlatforms = lib.platforms.linux;
+      platforms = lib.platforms.linux;
       mainProgram = "erebos-tester";
     }
   ) { };
@@ -219465,7 +219465,7 @@ self: {
       ];
       description = "Bindings to libevdev";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.linux;
+      platforms = lib.platforms.linux;
     }
   ) { inherit (pkgs) libevdev; };
 
@@ -219503,7 +219503,7 @@ self: {
       ];
       description = "Bridge for working with evdev and streamly";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.linux;
+      platforms = lib.platforms.linux;
       hydraPlatforms = lib.platforms.none;
       broken = true;
     }
@@ -255351,7 +255351,7 @@ self: {
       ];
       description = "Geometry and matrix manipulation";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.x86;
+      platforms = lib.platforms.x86;
     }
   ) { };
 
@@ -255373,7 +255373,7 @@ self: {
       ];
       description = "Geometry and matrix manipulation";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.x86;
+      platforms = lib.platforms.x86;
     }
   ) { };
 
@@ -261232,7 +261232,7 @@ self: {
       sha256 = "1cff0sgcwdas30dgxg9mdab5rk0s1v2qkkb9cr47dl3d5wmc4add";
       description = "base library for GHCJS";
       license = lib.licenses.mit;
-      badPlatforms = [ "javascript-ghcjs" ];
+      platforms = [ "javascript-ghcjs" ];
       maintainers = [ lib.maintainers.alexfmpe ];
     }
   ) { };
@@ -261364,7 +261364,7 @@ self: {
       sha256 = "1k62w5czg544ias8q2kvhp8qnlafzisgx1p0gq8d2kh662w99kcg";
       description = "DOM library using JSFFI and GHCJS";
       license = lib.licenses.mit;
-      badPlatforms = [ "javascript-ghcjs" ];
+      platforms = [ "javascript-ghcjs" ];
       maintainers = [ lib.maintainers.alexfmpe ];
     }
   ) { };
@@ -264387,7 +264387,7 @@ self: {
       libraryPkgconfigDepends = [ gtk-mac-integration-gtk3 ];
       description = "GtkosxApplication bindings";
       license = lib.licenses.lgpl21Only;
-      badPlatforms = lib.platforms.darwin;
+      platforms = lib.platforms.darwin;
     }
   ) { inherit (pkgs) gtk-mac-integration-gtk3; };
 
@@ -285469,7 +285469,7 @@ self: {
       libraryPkgconfigDepends = [ gtk-mac-integration-gtk2 ];
       description = "Bindings for the Gtk/OS X integration library";
       license = lib.licenses.lgpl21Only;
-      badPlatforms = lib.platforms.darwin;
+      platforms = lib.platforms.darwin;
     }
   ) { inherit (pkgs) gtk-mac-integration-gtk2; };
 
@@ -286099,7 +286099,7 @@ self: {
       libraryPkgconfigDepends = [ gtk-mac-integration-gtk3 ];
       description = "Bindings for the Gtk/OS X integration library";
       license = lib.licenses.lgpl21Only;
-      badPlatforms = lib.platforms.darwin;
+      platforms = lib.platforms.darwin;
     }
   ) { inherit (pkgs) gtk-mac-integration-gtk3; };
 
@@ -293670,7 +293670,7 @@ self: {
       ];
       description = "Integration between Halide and JuicyPixels";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.linux;
+      platforms = lib.platforms.linux;
     }
   ) { };
 
@@ -293759,7 +293759,7 @@ self: {
       ];
       description = "Haskell bindings to Halide";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.linux;
+      platforms = lib.platforms.linux;
       hydraPlatforms = lib.platforms.none;
       broken = true;
     }
@@ -313298,7 +313298,7 @@ self: {
       ];
       description = "A command line tool to compute BLAKE3 hashes";
       license = lib.licenses.agpl3Only;
-      badPlatforms = lib.platforms.x86;
+      platforms = lib.platforms.x86;
       mainProgram = "hb3sum";
     }
   ) { };
@@ -337667,7 +337667,7 @@ self: {
       ];
       description = "DirectSound extension (Windows) for the Hommage sound library";
       license = "GPL";
-      badPlatforms = lib.platforms.windows;
+      platforms = lib.platforms.windows;
     }
   ) { };
 
@@ -341491,7 +341491,7 @@ self: {
       librarySystemDepends = [ papi ];
       description = "Binding for the PAPI library";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.linux;
+      platforms = lib.platforms.linux;
       hydraPlatforms = lib.platforms.none;
       broken = true;
     }
@@ -346604,7 +346604,7 @@ self: {
       ];
       description = "Data.HashTable.Class instance definition for Data.HashTable.ST.Swiss";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.x86_64;
+      platforms = lib.platforms.x86_64;
     }
   ) { };
 
@@ -350708,7 +350708,7 @@ self: {
           libraryPkgconfigDepends = [ gsl ];
           description = "Signal processing and EEG data analysis";
           license = lib.licenses.bsd3;
-          badPlatforms = lib.platforms.x86;
+          platforms = lib.platforms.x86;
         }
       )
       {
@@ -362077,7 +362077,7 @@ self: {
       ];
       description = "harmonic analyser and tuner for musical instruments";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.linux;
+      platforms = lib.platforms.linux;
       hydraPlatforms = lib.platforms.none;
       mainProgram = "htune";
       broken = true;
@@ -366232,7 +366232,7 @@ self: {
       ];
       description = "Primitive support for bit manipulation";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.x86;
+      platforms = lib.platforms.x86;
       hydraPlatforms = lib.platforms.none;
       mainProgram = "hw-prim-bits-exe";
       broken = true;
@@ -377617,7 +377617,7 @@ self: {
       ];
       description = "Inline some Assembly in ur Haskell!";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.x86;
+      platforms = lib.platforms.x86;
     }
   ) { };
 
@@ -390059,7 +390059,7 @@ self: {
       sha256 = "1icj9cll7ifrharpngwhzgfyxixckd6viwk94f8wmqbf4yyyfsmv";
       description = "Interface for JavaScript that works with GHCJS and GHC";
       license = lib.licenses.mit;
-      badPlatforms = lib.platforms.darwin;
+      platforms = lib.platforms.darwin;
       maintainers = [ lib.maintainers.alexfmpe ];
     }
   ) { };
@@ -397834,7 +397834,7 @@ self: {
       ];
       description = "Core parts of Keid engine";
       license = lib.licenses.bsd3;
-      badPlatforms = [ "x86_64-linux" ];
+      platforms = [ "x86_64-linux" ];
     }
   ) { };
 
@@ -397868,7 +397868,7 @@ self: {
       ];
       description = "Reactive Banana integration for Keid engine";
       license = lib.licenses.bsd3;
-      badPlatforms = [ "x86_64-linux" ];
+      platforms = [ "x86_64-linux" ];
     }
   ) { };
 
@@ -397898,7 +397898,7 @@ self: {
       ];
       description = "Geometry primitives for Keid engine";
       license = lib.licenses.bsd3;
-      badPlatforms = [ "x86_64-linux" ];
+      platforms = [ "x86_64-linux" ];
     }
   ) { };
 
@@ -397955,7 +397955,7 @@ self: {
       ];
       description = "Basic rendering programs for Keid engine";
       license = lib.licenses.bsd3;
-      badPlatforms = [ "x86_64-linux" ];
+      platforms = [ "x86_64-linux" ];
       hydraPlatforms = lib.platforms.none;
       broken = true;
     }
@@ -397991,7 +397991,7 @@ self: {
       ];
       description = "GLTF loader for Keid engine";
       license = lib.licenses.bsd3;
-      badPlatforms = [ "x86_64-linux" ];
+      platforms = [ "x86_64-linux" ];
     }
   ) { };
 
@@ -398019,7 +398019,7 @@ self: {
       ];
       description = "OpenAL sound system for Keid engine";
       license = lib.licenses.bsd3;
-      badPlatforms = [ "x86_64-linux" ];
+      platforms = [ "x86_64-linux" ];
     }
   ) { };
 
@@ -398063,7 +398063,7 @@ self: {
       ];
       description = "DearImGui elements for Keid engine";
       license = lib.licenses.bsd3;
-      badPlatforms = [ "x86_64-linux" ];
+      platforms = [ "x86_64-linux" ];
       hydraPlatforms = lib.platforms.none;
       broken = true;
     }
@@ -401006,7 +401006,7 @@ self: {
       libraryToolDepends = [ c2hs ];
       description = "A binding to the kqueue event library";
       license = lib.licenses.bsd3;
-      badPlatforms =
+      platforms =
         lib.platforms.darwin ++ lib.platforms.freebsd ++ lib.platforms.netbsd ++ lib.platforms.openbsd;
     }
   ) { };
@@ -414491,7 +414491,7 @@ self: {
       ];
       description = "A Haskell binding for libfuse-3.x";
       license = lib.licenses.mit;
-      badPlatforms = lib.platforms.linux;
+      platforms = lib.platforms.linux;
       hydraPlatforms = lib.platforms.none;
       broken = true;
     }
@@ -420168,7 +420168,7 @@ self: {
       ];
       description = "Bindings to Linux evdev input device interface";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.linux;
+      platforms = lib.platforms.linux;
       hydraPlatforms = lib.platforms.none;
       broken = true;
     }
@@ -420192,7 +420192,7 @@ self: {
       ];
       description = "Retrieve file fragmentation information under Linux";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.linux;
+      platforms = lib.platforms.linux;
     }
   ) { };
 
@@ -420239,7 +420239,7 @@ self: {
       ];
       description = "Thinner binding to the Linux Kernel's inotify interface";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.linux;
+      platforms = lib.platforms.linux;
     }
   ) { };
 
@@ -420282,7 +420282,7 @@ self: {
       ];
       description = "Mount and unmount filesystems";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.linux;
+      platforms = lib.platforms.linux;
     }
   ) { };
 
@@ -420304,7 +420304,7 @@ self: {
       ];
       description = "Work with linux namespaces: create new or enter existing ones";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.linux;
+      platforms = lib.platforms.linux;
       maintainers = [ lib.maintainers.alexfmpe ];
     }
   ) { };
@@ -420327,7 +420327,7 @@ self: {
       ];
       description = "Work with linux namespaces: create new or enter existing ones";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.linux;
+      platforms = lib.platforms.linux;
       hydraPlatforms = lib.platforms.none;
       maintainers = [ lib.maintainers.alexfmpe ];
     }
@@ -430769,7 +430769,7 @@ self: {
       ];
       description = "High level Haskell bindings to LXC (Linux containers)";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.linux;
+      platforms = lib.platforms.linux;
     }
   ) { };
 
@@ -441783,7 +441783,7 @@ self: {
       ];
       description = "Open temporary anonymous Linux file handles";
       license = lib.licenses.asl20;
-      badPlatforms = lib.platforms.linux;
+      platforms = lib.platforms.linux;
       hydraPlatforms = lib.platforms.none;
       broken = true;
     }
@@ -445192,7 +445192,7 @@ self: {
       ];
       description = "Convert between datatypes of the midi and the alsa packages";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.linux;
+      platforms = lib.platforms.linux;
       maintainers = [ lib.maintainers.thielema ];
     }
   ) { };
@@ -445411,7 +445411,7 @@ self: {
       ];
       description = "A control midi surface";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.linux;
+      platforms = lib.platforms.linux;
       hydraPlatforms = lib.platforms.none;
       mainProgram = "midisurface";
       broken = true;
@@ -448455,7 +448455,7 @@ self: {
       ];
       description = "Miso state transition logger";
       license = lib.licenses.bsd3;
-      badPlatforms = [ "javascript-ghcjs" ];
+      platforms = [ "javascript-ghcjs" ];
     }
   ) { };
 
@@ -448469,7 +448469,7 @@ self: {
       isExecutable = true;
       description = "A tasty Haskell front-end web framework";
       license = lib.licenses.bsd3;
-      badPlatforms = [ "javascript-ghcjs" ];
+      platforms = [ "javascript-ghcjs" ];
     }
   ) { };
 
@@ -556106,7 +556106,7 @@ self: {
       ];
       description = "An alternate implementation of push-pull FRP";
       license = "GPL";
-      badPlatforms = lib.platforms.windows;
+      platforms = lib.platforms.windows;
     }
   ) { };
 
@@ -560991,7 +560991,7 @@ self: {
       ];
       description = "Reflex bindings for libtelnet";
       license = lib.licenses.gpl3Plus;
-      badPlatforms = lib.platforms.linux;
+      platforms = lib.platforms.linux;
     }
   ) { };
 
@@ -583537,7 +583537,7 @@ self: {
       ];
       description = "Generates unique passwords for various websites from a single password";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.x86;
+      platforms = lib.platforms.x86;
       mainProgram = "scat";
     }
   ) { };
@@ -586435,7 +586435,7 @@ self: {
       ];
       description = "Stronger password hashing via sequential memory-hard functions";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.x86;
+      platforms = lib.platforms.x86;
     }
   ) { };
 
@@ -590518,7 +590518,7 @@ self: {
       ];
       description = "Sequence Alignment";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.x86;
+      platforms = lib.platforms.x86;
     }
   ) { };
 
@@ -634705,7 +634705,7 @@ self: {
       ];
       description = "Programmatically edit MIDI event streams via ALSA";
       license = lib.licenses.bsd3;
-      badPlatforms = lib.platforms.linux;
+      platforms = lib.platforms.linux;
       hydraPlatforms = lib.platforms.none;
       broken = true;
     }
@@ -648151,7 +648151,7 @@ self: {
       ];
       description = "Control synthesizer effects via ALSA/MIDI";
       license = lib.licenses.gpl3Only;
-      platforms = lib.platforms.darwin;
+      badPlatforms = lib.platforms.darwin;
       maintainers = [ lib.maintainers.thielema ];
     }
   ) { };
@@ -650207,7 +650207,7 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "A desktop bar similar to xmobar, but with more GUI";
       license = lib.licenses.bsd3;
-      platforms = lib.platforms.darwin;
+      badPlatforms = lib.platforms.darwin;
       mainProgram = "taffybar";
       maintainers = [ lib.maintainers.rvl ];
     }
@@ -660037,7 +660037,7 @@ self: {
           ];
           description = "Terminal emulator configurable in Haskell";
           license = lib.licenses.bsd3;
-          platforms = lib.platforms.darwin;
+          badPlatforms = lib.platforms.darwin;
           mainProgram = "termonad";
           maintainers = [ lib.maintainers.cdepillabout ];
         }
@@ -674465,7 +674465,7 @@ self: {
           ];
           description = "FFI bindings to libtokyotyrant";
           license = lib.licenses.bsd3;
-          platforms = lib.platforms.darwin;
+          badPlatforms = lib.platforms.darwin;
           hydraPlatforms = lib.platforms.none;
           broken = true;
         }
@@ -683802,7 +683802,7 @@ self: {
       ];
       description = "Simple 2D Game Engine";
       license = lib.licenses.zlib;
-      platforms = lib.platforms.darwin;
+      badPlatforms = lib.platforms.darwin;
       mainProgram = "example";
     }
   ) { };
@@ -702458,7 +702458,7 @@ self: {
       ];
       description = "An intermediate language for Hoare logic style verification";
       license = lib.licenses.asl20;
-      platforms = [ "aarch64-linux" ];
+      badPlatforms = [ "aarch64-linux" ];
     }
   ) { };
 
@@ -705245,7 +705245,7 @@ self: {
           ];
           description = "Bindings to VRPN";
           license = lib.licenses.mit;
-          platforms = lib.platforms.darwin;
+          badPlatforms = lib.platforms.darwin;
           mainProgram = "test-vrpn";
         }
       )
@@ -705830,7 +705830,7 @@ self: {
       testToolDepends = [ tasty-discover ];
       description = "Bindings to the Vulkan graphics API";
       license = lib.licenses.bsd3;
-      platforms = [
+      badPlatforms = [
         "i686-linux"
         "armv7l-linux"
       ] ++ lib.platforms.darwin;
@@ -705907,7 +705907,7 @@ self: {
       ];
       description = "Utils for the vulkan package";
       license = lib.licenses.bsd3;
-      platforms = lib.platforms.darwin;
+      badPlatforms = lib.platforms.darwin;
     }
   ) { };
 
@@ -715555,7 +715555,7 @@ self: {
       libraryPkgconfigDepends = [ webkitgtk_4_0 ];
       description = "JavaScriptCore FFI from webkitgtk";
       license = lib.licenses.bsd3;
-      platforms = lib.platforms.darwin;
+      badPlatforms = lib.platforms.darwin;
     }
   ) { inherit (pkgs) webkitgtk_4_0; };
 
@@ -719064,7 +719064,7 @@ self: {
       executableHaskellDepends = [ base ];
       description = "Access GPIO pins on Raspberry Pi via wiringPi library";
       license = lib.licenses.bsd3;
-      platforms = [ "aarch64-darwin" ];
+      badPlatforms = [ "aarch64-darwin" ];
     }
   ) { };
 
@@ -724129,7 +724129,7 @@ self: {
       ];
       description = "Haskell extended file attributes interface";
       license = lib.licenses.bsd3;
-      platforms = lib.platforms.darwin;
+      badPlatforms = lib.platforms.darwin;
     }
   ) { inherit (pkgs) attr; };
 
@@ -724746,7 +724746,7 @@ self: {
       executableSystemDepends = [ xgboost ];
       description = "XGBoost library for Haskell";
       license = lib.licenses.mit;
-      platforms = [
+      badPlatforms = [
         "aarch64-linux"
         "armv7l-linux"
       ] ++ lib.platforms.darwin;
@@ -727722,7 +727722,7 @@ self: {
           ];
           description = "A Minimalistic Text Based Status Bar";
           license = lib.licenses.bsd3;
-          platforms = lib.platforms.darwin;
+          badPlatforms = lib.platforms.darwin;
           mainProgram = "xmobar";
         }
       )
@@ -728127,7 +728127,7 @@ self: {
       ];
       description = "Third party extensions for xmonad with wacky dependencies";
       license = lib.licenses.bsd3;
-      platforms = lib.platforms.darwin;
+      badPlatforms = lib.platforms.darwin;
       maintainers = [ lib.maintainers.slotThe ];
     }
   ) { };
@@ -728282,7 +728282,7 @@ self: {
       ];
       description = "XMonad volume controls";
       license = lib.licenses.bsd3;
-      platforms = lib.platforms.darwin;
+      badPlatforms = lib.platforms.darwin;
     }
   ) { };
 
@@ -728419,7 +728419,7 @@ self: {
       doHaddock = false;
       description = "Text-based notification server for XMobar";
       license = lib.licenses.bsd3;
-      platforms = lib.platforms.darwin;
+      badPlatforms = lib.platforms.darwin;
     }
   ) { };
 
