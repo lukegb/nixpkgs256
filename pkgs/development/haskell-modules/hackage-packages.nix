@@ -124355,7 +124355,6 @@ self: {
       description = "Lenses and traversals for the Cabal library";
       license = lib.licenses.bsd3;
       hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
