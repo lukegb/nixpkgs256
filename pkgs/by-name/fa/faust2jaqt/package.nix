@@ -2,7 +2,7 @@
   bash,
   faust,
   jack2,
-  qtbase,
+  qt5,
   libsndfile,
   alsa-lib,
   writeText,
@@ -18,7 +18,7 @@ let
       cd -- "$(dirname "$p")"
       binary=$(basename --suffix=.dsp "$p")
       rm -f .$binary-wrapped
-      wrapProgram $binary --set QT_PLUGIN_PATH "${qtbase}/${qtbase.qtPluginPrefix}"
+      wrapProgram $binary --set QT_PLUGIN_PATH "${qt5.qtbase}/${qt5.qtbase.qtPluginPrefix}"
       sed -i $binary -e 's@exec@cd "$(dirname "$(readlink -f "''${BASH_SOURCE[0]}")")" \&\& exec@g'
       cd $workpath
     done
@@ -39,7 +39,7 @@ faust.wrapWithBuildEnv {
 
   propagatedBuildInputs = [
     jack2
-    qtbase
+    qt5.qtbase
     libsndfile
     alsa-lib
     which
@@ -52,7 +52,7 @@ faust.wrapWithBuildEnv {
       # append the wrapping code to the compilation script
       cat ${wrapBinary} >> $script
       # prevent the qmake error when running the script
-      sed -i "/QMAKE=/c\ QMAKE="${qtbase.dev}/bin/qmake"" $script
+      sed -i "/QMAKE=/c\ QMAKE="${qt5.qtbase.dev}/bin/qmake"" $script
     done
   '';
 }
