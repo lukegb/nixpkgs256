@@ -445989,8 +445989,6 @@ self: {
       ];
       description = "Semi-automatic database schema migrations";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -446036,7 +446034,6 @@ self: {
       ];
       description = "Semi-automatic database schema migrations";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -446080,8 +446077,6 @@ self: {
       ];
       description = "Semi-automatic database schema migrations";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -446121,7 +446116,6 @@ self: {
       ];
       description = "Semi-automatic database schema migrations";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
