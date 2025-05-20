@@ -72200,8 +72200,6 @@ self: {
       ];
       description = "Provides conduits to upload data to S3 using the Multipart API";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
