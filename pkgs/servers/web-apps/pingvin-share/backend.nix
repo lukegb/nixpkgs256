@@ -3,16 +3,17 @@
   buildNpmPackage,
   vips,
   pkg-config,
+  prisma,
   src,
   version,
   nixosTests,
 }:
 
 buildNpmPackage {
-  pname = "pingvin-share-frontend";
+  pname = "pingvin-share-backend";
   inherit version;
 
-  src = "${src}/frontend";
+  src = "${src}/backend";
 
   npmInstallFlags = [ "--build-from-source" ];
   installPhase = ''
@@ -20,10 +21,17 @@ buildNpmPackage {
     ln -s $out/node_modules/.bin $out/bin
   '';
 
-  buildInputs = [ vips ];
-  nativeBuildInputs = [ pkg-config ];
+  preBuild = ''
+    prisma generate
+  '';
 
-  npmDepsHash = "sha256-OLlh1YLS+fKw9Mcc2y724+WyK/j80McM2nGDLf2UzPA=";
+  buildInputs = [ vips ];
+  nativeBuildInputs = [
+    pkg-config
+    prisma
+  ];
+
+  npmDepsHash = "sha256-bc2suSGa7YTonIhUxEtNzdIUeUBubwJ6upW2tydVCnU=";
   makeCacheWritable = true;
   npmFlags = [ "--legacy-peer-deps" ];
 
@@ -32,7 +40,7 @@ buildNpmPackage {
   };
 
   meta = with lib; {
-    description = "Frontend of pingvin-share, a self-hosted file sharing platform";
+    description = "Backend of pingvin-share, a self-hosted file sharing platform";
     homepage = "https://github.com/stonith404/pingvin-share";
     downloadPage = "https://github.com/stonith404/pingvin-share/releases";
     changelog = "https://github.com/stonith404/pingvin-share/releases/tag/v${version}";
