@@ -29720,6 +29720,7 @@ self: {
       ];
       description = "A small compiler for Haskell";
       license = lib.licenses.asl20;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "mhs";
     }
   ) { };
@@ -75394,9 +75395,7 @@ self: {
       ];
       description = "Find strings with permutations (anagrams) that match a regular expression";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "anagrep";
-      broken = true;
     }
   ) { };
 
@@ -78147,8 +78146,6 @@ self: {
       ];
       description = "Utility functions commonly used while solving Advent of Code puzzles";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -87613,6 +87610,7 @@ self: {
       ];
       description = "Type-safe, composable CSS utility functions. Inspired by Tailwindcss and Elm-UI";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -89068,6 +89066,7 @@ self: {
       doHaddock = false;
       description = "right-to-left parser backward compatible with attoparsec";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -103806,8 +103805,6 @@ self: {
       ];
       description = "Extends binary with parsec/attoparsec style parsing combinators";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -106929,7 +106926,6 @@ self: {
       ];
       description = "A small tool that clears cookies (and more)";
       license = lib.licenses.gpl3Only;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "bisc";
     }
   ) { };
@@ -112071,8 +112067,6 @@ self: {
       ];
       description = "Tools for interacting with Bluesky / AT Protocol";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -122911,7 +122905,6 @@ self: {
       ];
       description = "A command line program for managing the dependency versions in a cabal file";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "cabal-bounds";
     }
   ) { };
@@ -123171,7 +123164,6 @@ self: {
       ];
       description = "A command line program for extracting compiler arguments from a cabal file";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "cabal-cargs";
     }
   ) { };
@@ -145319,6 +145311,7 @@ self: {
       ];
       description = "Unofficial Haskell SDK for the CloudEvents specification";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -185300,8 +185293,6 @@ self: {
       ];
       description = "Parse bounce messages per RFC3464, RFC3463";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -185430,7 +185421,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Facilities for storing a Haskell value, using delta types";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -215636,8 +215626,6 @@ self: {
       ];
       description = "Safe helpers for accessing and modifying environment variables";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -228216,8 +228204,6 @@ self: {
       ];
       description = "Bindings to Facebook's API";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -242617,8 +242603,6 @@ self: {
       ];
       description = "Some extensions to the envparse library";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -242799,8 +242783,6 @@ self: {
       ];
       description = "Some extensions to the hw-kafka-client library";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -251418,7 +251400,6 @@ self: {
       ];
       description = "A simple Happstack-style Gemini router";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -251454,8 +251435,6 @@ self: {
       ];
       description = "A lightweight server for the Gemini protocol";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -251503,7 +251482,6 @@ self: {
       ];
       description = "A barebones textboard for the Gemini protocol";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "gemini-textboard";
     }
   ) { };
@@ -257272,6 +257250,7 @@ self: {
       testHaskellDepends = [ base ];
       description = "A step-through machine-interface debugger for GHC Haskell";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "ghc-debug-adapter";
     }
   ) { };
@@ -346333,7 +346312,6 @@ self: {
       ];
       description = "A library for Passbook pass creation & signing";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       maintainers = [ lib.maintainers.mpscholten ];
     }
   ) { };
@@ -373135,7 +373113,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "IHaskell extension for making the use of Symtegration more seamless";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -381990,8 +381967,6 @@ self: {
       ];
       description = "A pure simulator for monadic concurrency with STM";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -406385,8 +406360,6 @@ self: {
       ];
       description = "Datatypes and parsing/printing functions to represent the Gemini markup language";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -414709,8 +414682,6 @@ self: {
       description = "A Haskell binding for libfuse-3.x";
       license = lib.licenses.mit;
       platforms = lib.platforms.linux;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { inherit (pkgs) fuse3; };
 
@@ -466881,8 +466852,6 @@ self: {
         weigh
       ];
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -487714,7 +487683,6 @@ self: {
       ];
       description = "HMAC-Based and Time-Based One-Time Passwords";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "one-time-password";
     }
   ) { };
@@ -548792,6 +548760,7 @@ self: {
       doHaddock = false;
       description = "Run external processes verified at compilation/installation";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -555253,7 +555222,6 @@ self: {
       ];
       description = "A writer-biased RAW lock";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -555971,7 +555939,6 @@ self: {
       doHaddock = false;
       description = "Codecs for use with AWS rds-data";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -568958,7 +568925,6 @@ self: {
       ];
       description = "Track allocated resources";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -589426,9 +589392,7 @@ self: {
       ];
       description = "Cryptography for the casual user";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       maintainers = [ lib.maintainers.mangoiv ];
-      broken = true;
     }
   ) { };
 
@@ -644137,9 +644101,7 @@ self: {
       ];
       description = "SystemVerilog to Verilog conversion";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "sv2v";
-      broken = true;
     }
   ) { };
 
@@ -648307,8 +648269,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Library for symbolic integration of mathematical expressions";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -687829,6 +687789,7 @@ self: {
       ];
       description = "Derive documentation from typed-protocols source code";
       license = lib.licenses.asl20;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "typed-protocols-doc-demo";
     }
   ) { };
@@ -703998,7 +703959,6 @@ self: {
       ];
       description = "Random verilog generation and simulator testing";
       license = lib.licenses.gpl3Only;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "verismith";
     }
   ) { };
@@ -720567,7 +720527,6 @@ self: {
       ];
       description = "Fast binary io-streams adapter";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -724497,7 +724456,6 @@ self: {
       executableHaskellDepends = [ base ];
       description = "WSJT-X UDP protocol";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "wsjtx-dump-udp";
     }
   ) { };
@@ -728513,8 +728471,6 @@ self: {
       ];
       description = "Parse XML from bytes";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -736926,7 +736882,6 @@ self: {
       ];
       description = "Useful glue functions between the fb library and Yesod";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
