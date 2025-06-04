@@ -512280,6 +512280,76 @@ self: {
     }
   ) { };
 
+  "persistent-test_2_13_1_3" = callPackage (
+    {
+      mkDerivation,
+      aeson,
+      base,
+      blaze-html,
+      bytestring,
+      conduit,
+      containers,
+      exceptions,
+      hspec,
+      hspec-expectations,
+      http-api-data,
+      HUnit,
+      monad-control,
+      monad-logger,
+      mtl,
+      path-pieces,
+      persistent,
+      QuickCheck,
+      quickcheck-instances,
+      random,
+      resourcet,
+      text,
+      time,
+      transformers,
+      transformers-base,
+      unliftio,
+      unliftio-core,
+      unordered-containers,
+    }:
+    mkDerivation {
+      pname = "persistent-test";
+      version = "2.13.1.3";
+      sha256 = "0qqv00nlqpnfx4h3kkd8k0y41a8dfmgj0rc0smdf6p4kl2g1hrdl";
+      libraryHaskellDepends = [
+        aeson
+        base
+        blaze-html
+        bytestring
+        conduit
+        containers
+        exceptions
+        hspec
+        hspec-expectations
+        http-api-data
+        HUnit
+        monad-control
+        monad-logger
+        mtl
+        path-pieces
+        persistent
+        QuickCheck
+        quickcheck-instances
+        random
+        resourcet
+        text
+        time
+        transformers
+        transformers-base
+        unliftio
+        unliftio-core
+        unordered-containers
+      ];
+      description = "Tests for Persistent";
+      license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+    }
+  ) { };
+
   "persistent-test" = callPackage (
     {
       mkDerivation,
