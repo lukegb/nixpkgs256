@@ -420964,7 +420964,7 @@ self: {
           lens-family,
           megaparsec,
           mtl,
-          nettools,
+          net-tools,
           optparse-applicative,
           parallel,
           parser-combinators,
@@ -421056,7 +421056,7 @@ self: {
           ];
           testSystemDepends = [
             git
-            nettools
+            net-tools
             z3
           ];
           doCheck = false;
@@ -421069,7 +421069,7 @@ self: {
       )
       {
         inherit (pkgs) git;
-        inherit (pkgs) nettools;
+        inherit (pkgs) net-tools;
         inherit (pkgs) z3;
       };
 
