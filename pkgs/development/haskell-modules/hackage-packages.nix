@@ -498720,7 +498720,6 @@ self: {
       description = "Pandoc filter for cross-references";
       license = lib.licenses.gpl2Only;
       mainProgram = "pandoc-crossref";
-      maintainers = [ lib.maintainers.maralorn ];
     }
   ) { };
 
