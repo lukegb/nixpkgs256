@@ -308296,8 +308296,6 @@ self: {
       ];
       description = "The Haskore Computer Music System";
       license = "GPL";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
