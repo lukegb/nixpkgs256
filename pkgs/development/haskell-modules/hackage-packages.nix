@@ -182871,6 +182871,7 @@ self: {
       ];
       description = "Delay differential equations";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -185416,6 +185417,8 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Facilities for storing a Haskell value, using delta types";
       license = lib.licenses.asl20;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -243806,6 +243809,8 @@ self: {
       ];
       description = "Instantiate the classes from the vector-space package with types from linear";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -245428,6 +245433,8 @@ self: {
       ];
       description = "Abstract interface for the file system";
       license = lib.licenses.asl20;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -245509,6 +245516,7 @@ self: {
       ];
       description = "Simulated file systems";
       license = lib.licenses.asl20;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -254840,6 +254848,8 @@ self: {
       ];
       description = "GenValidity support for URI";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -270837,6 +270847,8 @@ self: {
       ];
       description = "Compile git revision info into Haskell projects";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -301992,7 +302004,9 @@ self: {
       ];
       description = "Haskell port of purescript-halogen library";
       license = lib.licenses.asl20;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "halogen-core-prototype";
+      broken = true;
     }
   ) { };
 
@@ -307691,7 +307705,9 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Storage and index for Bitcoin and Bitcoin Cash";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "haskoin-store";
+      broken = true;
     }
   ) { };
 
@@ -308336,7 +308352,6 @@ self: {
       ];
       description = "Routines for realtime playback of Haskore songs";
       license = "GPL";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -422997,6 +423012,8 @@ self: {
       ];
       description = "Haskell FFI bindings to the llama.cpp LLM inference library";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { llama = null; };
 
@@ -514021,7 +514038,9 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Command-Line Manipulator of 𝜑-Calculus Expressions";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "phino";
+      broken = true;
     }
   ) { };
 
@@ -555356,6 +555375,8 @@ self: {
       ];
       description = "A writer-biased RAW lock";
       license = lib.licenses.asl20;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -556073,6 +556094,8 @@ self: {
       doHaddock = false;
       description = "Codecs for use with AWS rds-data";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -569059,6 +569082,8 @@ self: {
       ];
       description = "Track allocated resources";
       license = lib.licenses.asl20;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -663846,6 +663871,8 @@ self: {
       ];
       description = "Orphan instances of \"lawful-conversions\" for \"text-builder\"";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -693236,6 +693263,8 @@ self: {
       ];
       description = "A union-find/map data structure";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -704191,7 +704220,9 @@ self: {
       ];
       description = "Random verilog generation and simulator testing";
       license = lib.licenses.gpl3Only;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "verismith";
+      broken = true;
     }
   ) { };
 
@@ -720759,6 +720790,8 @@ self: {
       ];
       description = "Fast binary io-streams adapter";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -724688,7 +724721,9 @@ self: {
       executableHaskellDepends = [ base ];
       description = "WSJT-X UDP protocol";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "wsjtx-dump-udp";
+      broken = true;
     }
   ) { };
 
