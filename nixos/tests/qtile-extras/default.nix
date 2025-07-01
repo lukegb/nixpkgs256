@@ -1,18 +1,24 @@
 { lib, ... }:
 {
-  name = "qtile";
+  name = "qtile-extras";
 
   meta = {
-    maintainers = with lib.maintainers; [ sigmanificient ];
+    maintainers = with lib.maintainers; [
+      sigmanificient
+      gurjaka
+    ];
   };
 
   nodes.machine =
-    { pkgs, lib, ... }:
+    {
+      pkgs,
+      lib,
+      ...
+    }:
     let
       # We create a custom Qtile configuration file that adds a widget from
       # qtile-extras to the bar. This ensure that the qtile-extras package
       # also works, and that extraPackages behave as expected.
-
       config-deriv = pkgs.callPackage ./config.nix { };
     in
     {
@@ -43,10 +49,8 @@
         machine.succeed("qtile --version")
 
     with subtest("ensure we can open a new terminal"):
-        machine.sleep(2)
         machine.send_key("meta_l-ret")
         machine.wait_for_window(r"alice.*?machine")
-        machine.sleep(2)
         machine.screenshot("terminal")
   '';
 }
