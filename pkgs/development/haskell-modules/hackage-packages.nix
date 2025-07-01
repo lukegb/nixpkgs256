@@ -308352,6 +308352,8 @@ self: {
       ];
       description = "Routines for realtime playback of Haskore songs";
       license = "GPL";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -350308,6 +350310,7 @@ self: {
       ];
       description = "sendxmpp clone, sending XMPP messages via CLI";
       license = lib.licenses.agpl3Only;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "hsendxmpp";
     }
   ) { };
@@ -444395,6 +444398,7 @@ self: {
       ];
       description = "A Micro service gateway";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "simple-gateway";
     }
   ) { };
@@ -526511,6 +526515,8 @@ self: {
       ];
       description = "XEPs implementation on top of pontarius-xmpp";
       license = "unknown";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -607257,6 +607263,8 @@ self: {
       ];
       description = "Hmac sha256 signature json and http payload";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
