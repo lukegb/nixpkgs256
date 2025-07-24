@@ -425720,30 +425720,6 @@ self: {
       mkDerivation,
       base,
       enumset,
-      LLVM,
-    }:
-    mkDerivation {
-      pname = "llvm-ffi";
-      version = "20.0";
-      sha256 = "1vd9rzqq9fcml9zgrxrvplcgxd925xyy7ixprcxb8j4vc0a8hgzc";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        base
-        enumset
-      ];
-      librarySystemDepends = [ LLVM ];
-      description = "FFI bindings to the LLVM compiler toolkit";
-      license = lib.licenses.bsd3;
-      maintainers = [ lib.maintainers.thielema ];
-    }
-  ) { LLVM = null; };
-
-  "llvm-ffi_21_0" = callPackage (
-    {
-      mkDerivation,
-      base,
-      enumset,
       LLVM-21git,
     }:
     mkDerivation {
@@ -425759,7 +425735,6 @@ self: {
       librarySystemDepends = [ LLVM-21git ];
       description = "FFI bindings to the LLVM compiler toolkit";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       maintainers = [ lib.maintainers.thielema ];
     }
   ) { LLVM-21git = null; };
