@@ -1039,8 +1039,8 @@ self: {
     { mkDerivation, base }:
     mkDerivation {
       pname = "ANum";
-      version = "0.2.0.2";
-      sha256 = "06mvkp9b0hxlp1w2yp7bb6340l88mzs15azx7nma401icqdhvbpn";
+      version = "0.2.0.3";
+      sha256 = "16m5kazg4l884cp2pcv6dyb71i84w82g9hrpnm4qz239225vlg6g";
       libraryHaskellDepends = [ base ];
       testHaskellDepends = [ base ];
       description = "Num instance for Applicatives provided via the ANum newtype";
@@ -6031,6 +6031,57 @@ self: {
     }
   ) { };
 
+  "Cabal_3_16_0_0" = callPackage (
+    {
+      mkDerivation,
+      array,
+      base,
+      bytestring,
+      Cabal-syntax,
+      containers,
+      deepseq,
+      directory,
+      filepath,
+      mtl,
+      parsec,
+      pretty,
+      process,
+      time,
+      transformers,
+      unix,
+    }:
+    mkDerivation {
+      pname = "Cabal";
+      version = "3.16.0.0";
+      sha256 = "030v97qnq7299ldi6zz9lb8ashldybp9l1x2f9ga8l7m8xns72nn";
+      setupHaskellDepends = [
+        mtl
+        parsec
+      ];
+      libraryHaskellDepends = [
+        array
+        base
+        bytestring
+        Cabal-syntax
+        containers
+        deepseq
+        directory
+        filepath
+        mtl
+        parsec
+        pretty
+        process
+        time
+        transformers
+        unix
+      ];
+      doCheck = false;
+      description = "A framework for packaging Haskell software";
+      license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+    }
+  ) { };
+
   "Cabal-hooks" = callPackage (
     {
       mkDerivation,
@@ -6042,8 +6093,8 @@ self: {
     }:
     mkDerivation {
       pname = "Cabal-hooks";
-      version = "3.14";
-      sha256 = "0fj770ix5a9n7nbfmp0919c2qgg20h3m1lwjdwq27mrgzk770s57";
+      version = "3.16";
+      sha256 = "1s28vzj1s4yc54w4nrxvj786f9h5p89mazww3iia7m7sb2r21fjr";
       libraryHaskellDepends = [
         base
         Cabal
@@ -6301,6 +6352,52 @@ self: {
       pname = "Cabal-syntax";
       version = "3.14.2.0";
       sha256 = "11armvlq5ygzrsn1k4vld8fr5li1vh9gd1l4al31kz7zvbm3jpwx";
+      libraryHaskellDepends = [
+        array
+        base
+        binary
+        bytestring
+        containers
+        deepseq
+        directory
+        filepath
+        mtl
+        parsec
+        pretty
+        text
+        time
+        transformers
+      ];
+      libraryToolDepends = [ alex ];
+      description = "A library for working with .cabal files";
+      license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+    }
+  ) { };
+
+  "Cabal-syntax_3_16_0_0" = callPackage (
+    {
+      mkDerivation,
+      alex,
+      array,
+      base,
+      binary,
+      bytestring,
+      containers,
+      deepseq,
+      directory,
+      filepath,
+      mtl,
+      parsec,
+      pretty,
+      text,
+      time,
+      transformers,
+    }:
+    mkDerivation {
+      pname = "Cabal-syntax";
+      version = "3.16.0.0";
+      sha256 = "17w0av34br7l5p2hw4bvzjmmrass6s0775big1w3hiig0lbx8nzl";
       libraryHaskellDepends = [
         array
         base
@@ -7545,59 +7642,6 @@ self: {
     }:
     mkDerivation {
       pname = "Color";
-      version = "0.3.3";
-      sha256 = "14sf71lhqc1w6s3p1k8a99xgzcwfnr3v5irvfkr09rvv7fd66nva";
-      libraryHaskellDepends = [
-        base
-        data-default-class
-        deepseq
-        vector
-      ];
-      testHaskellDepends = [
-        base
-        colour
-        hspec
-        HUnit
-        JuicyPixels
-        massiv
-        massiv-test
-        QuickCheck
-        random
-        vector
-      ];
-      testToolDepends = [ hspec-discover ];
-      benchmarkHaskellDepends = [
-        base
-        colour
-        criterion
-        deepseq
-        random
-      ];
-      description = "Color spaces and conversions between them";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "Color_0_4_0" = callPackage (
-    {
-      mkDerivation,
-      base,
-      colour,
-      criterion,
-      data-default-class,
-      deepseq,
-      hspec,
-      hspec-discover,
-      HUnit,
-      JuicyPixels,
-      massiv,
-      massiv-test,
-      QuickCheck,
-      random,
-      vector,
-    }:
-    mkDerivation {
-      pname = "Color";
       version = "0.4.0";
       sha256 = "1pnvfzrqilfbxkifmp5r9m0ys06lmmhdfnskib7cc22lifg85q3x";
       libraryHaskellDepends = [
@@ -7628,7 +7672,6 @@ self: {
       ];
       description = "Color spaces and conversions between them";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -10252,44 +10295,6 @@ self: {
     }:
     mkDerivation {
       pname = "Diff";
-      version = "0.5";
-      sha256 = "0la5npl3zglzbsnlbksp0s6khb79cm6hbdxhy29sd3xivzg89k03";
-      revision = "1";
-      editedCabalFile = "1fxg0ibi80dq68draxfh1p0n4mkmyn7gm0b51jwpkq6rx8p9g2lw";
-      libraryHaskellDepends = [
-        array
-        base
-        pretty
-      ];
-      testHaskellDepends = [
-        array
-        base
-        directory
-        pretty
-        process
-        QuickCheck
-        test-framework
-        test-framework-quickcheck2
-      ];
-      description = "Diff algorithm in pure Haskell";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "Diff_1_0_2" = callPackage (
-    {
-      mkDerivation,
-      array,
-      base,
-      directory,
-      pretty,
-      process,
-      QuickCheck,
-      test-framework,
-      test-framework-quickcheck2,
-    }:
-    mkDerivation {
-      pname = "Diff";
       version = "1.0.2";
       sha256 = "11ad6ng3pqjb9dixnqk35bpgzjzva7ifnnjjlz0z5xzbsp9jcznd";
       libraryHaskellDepends = [
@@ -10309,7 +10314,6 @@ self: {
       ];
       description = "Diff algorithm in pure Haskell";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -15136,8 +15140,8 @@ self: {
       pname = "GLUT";
       version = "2.7.0.16";
       sha256 = "0vdkfj4wjzigdpzgr5l001y9wkhwgl00mclr26gf93kps14fkymn";
-      revision = "3";
-      editedCabalFile = "00jj0f8vxfz11kpw673v5hs72xciyz4jvhp8p74cbqyj11dbp35d";
+      revision = "4";
+      editedCabalFile = "0xfm8l90llyyqj3aip0i87ykq936zfl3bc7sibgdng8dhi5xj7y3";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -21325,53 +21329,6 @@ self: {
     }:
     mkDerivation {
       pname = "HaTeX";
-      version = "3.22.4.2";
-      sha256 = "1wfyzv5kpi5npqfya11dalrxffygcz7rdsmk8kk85fvzyka8p5kf";
-      libraryHaskellDepends = [
-        base
-        bibtex
-        bytestring
-        containers
-        hashable
-        matrix
-        parsec
-        prettyprinter
-        QuickCheck
-        text
-        transformers
-      ];
-      testHaskellDepends = [
-        base
-        parsec
-        QuickCheck
-        tasty
-        tasty-quickcheck
-        text
-      ];
-      description = "The Haskell LaTeX library";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "HaTeX_3_23_0_1" = callPackage (
-    {
-      mkDerivation,
-      base,
-      bibtex,
-      bytestring,
-      containers,
-      hashable,
-      matrix,
-      parsec,
-      prettyprinter,
-      QuickCheck,
-      tasty,
-      tasty-quickcheck,
-      text,
-      transformers,
-    }:
-    mkDerivation {
-      pname = "HaTeX";
       version = "3.23.0.1";
       sha256 = "1w98iprpanz7i78fzhf14rlzyhj0wmjs45xp5nrbxkzvwb1dvigk";
       libraryHaskellDepends = [
@@ -21397,7 +21354,6 @@ self: {
       ];
       description = "The Haskell LaTeX library";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -22590,6 +22546,200 @@ self: {
       ];
       description = "mastodon client module for Haskell";
       license = lib.licenses.mit;
+    }
+  ) { };
+
+  "Hastructure" = callPackage (
+    {
+      mkDerivation,
+      aeson,
+      aeson-pretty,
+      attoparsec,
+      attoparsec-aeson,
+      base,
+      base-compat,
+      bytestring,
+      containers,
+      Decimal,
+      deepseq,
+      dlist,
+      generic-lens,
+      hashable,
+      http-types,
+      lens,
+      math-functions,
+      MissingH,
+      monad-loops,
+      mtl,
+      numeric-limits,
+      openapi3,
+      parallel,
+      regex-base,
+      regex-pcre-builtin,
+      scientific,
+      servant,
+      servant-openapi3,
+      servant-server,
+      split,
+      string-conversions,
+      swagger2,
+      tabular,
+      tasty,
+      tasty-golden,
+      tasty-hspec,
+      tasty-hunit,
+      template-haskell,
+      text,
+      time,
+      vector,
+      wai,
+      wai-cors,
+      warp,
+      yaml,
+    }:
+    mkDerivation {
+      pname = "Hastructure";
+      version = "0.50.4";
+      sha256 = "15g4hsgh2spfmynz4rs9za0ifcgdgcvp4n5qgm2szf4i9sdly0cf";
+      isLibrary = true;
+      isExecutable = true;
+      libraryHaskellDepends = [
+        aeson
+        aeson-pretty
+        attoparsec
+        attoparsec-aeson
+        base
+        base-compat
+        bytestring
+        containers
+        Decimal
+        deepseq
+        dlist
+        generic-lens
+        hashable
+        http-types
+        lens
+        math-functions
+        MissingH
+        monad-loops
+        mtl
+        numeric-limits
+        openapi3
+        parallel
+        regex-base
+        regex-pcre-builtin
+        scientific
+        servant
+        servant-openapi3
+        servant-server
+        split
+        string-conversions
+        swagger2
+        tabular
+        template-haskell
+        text
+        time
+        vector
+        wai
+        wai-cors
+        warp
+        yaml
+      ];
+      executableHaskellDepends = [
+        aeson
+        aeson-pretty
+        attoparsec
+        attoparsec-aeson
+        base
+        base-compat
+        bytestring
+        containers
+        Decimal
+        deepseq
+        dlist
+        generic-lens
+        hashable
+        http-types
+        lens
+        math-functions
+        MissingH
+        monad-loops
+        mtl
+        numeric-limits
+        openapi3
+        parallel
+        regex-base
+        regex-pcre-builtin
+        scientific
+        servant
+        servant-openapi3
+        servant-server
+        split
+        string-conversions
+        swagger2
+        tabular
+        tasty
+        tasty-golden
+        tasty-hspec
+        tasty-hunit
+        template-haskell
+        text
+        time
+        vector
+        wai
+        wai-cors
+        warp
+        yaml
+      ];
+      testHaskellDepends = [
+        aeson
+        aeson-pretty
+        attoparsec
+        attoparsec-aeson
+        base
+        base-compat
+        bytestring
+        containers
+        Decimal
+        deepseq
+        dlist
+        generic-lens
+        hashable
+        http-types
+        lens
+        math-functions
+        MissingH
+        monad-loops
+        mtl
+        numeric-limits
+        openapi3
+        parallel
+        regex-base
+        regex-pcre-builtin
+        scientific
+        servant
+        servant-openapi3
+        servant-server
+        split
+        string-conversions
+        swagger2
+        tabular
+        tasty
+        tasty-golden
+        tasty-hspec
+        tasty-hunit
+        template-haskell
+        text
+        time
+        vector
+        wai
+        wai-cors
+        warp
+        yaml
+      ];
+      description = "Cashflow modeling library for structured finance";
+      license = lib.licenses.bsd3;
+      mainProgram = "Hastructure-exe";
     }
   ) { };
 
@@ -26336,18 +26486,26 @@ self: {
       mkDerivation,
       base,
       containers,
+      directory,
+      generic-lens,
+      lens,
       mtl,
     }:
     mkDerivation {
       pname = "Kawaii-Parser";
-      version = "2.0.0";
-      sha256 = "1b0b6hr128jahwlivl0w27s11l51p6y5xjijjlgqhb17yjicxfl1";
+      version = "3.0.0";
+      sha256 = "09zj4ryqypd46i4ilfqx9mf9y9cs4p4gjyqyks3a11b0qmvlhna9";
+      revision = "2";
+      editedCabalFile = "0m63mixkaiwzw0m6ksl28q26cijkkxiydrjn6vcz10ymfyjm7mkw";
       libraryHaskellDepends = [
         base
         containers
+        directory
+        generic-lens
+        lens
         mtl
       ];
-      description = "A simple parsing library";
+      description = "A simple parsing library and some additional utilities";
       license = lib.licenses.bsd3;
       hydraPlatforms = lib.platforms.none;
       broken = true;
@@ -29808,27 +29966,31 @@ self: {
       happy,
       haskell-src-exts,
       mtl,
+      optparse-applicative,
       pretty,
       process,
+      string-qq,
       transformers,
     }:
     mkDerivation {
       pname = "MiniAgda";
-      version = "0.2022.3.11";
-      sha256 = "1h1zcq3hsx8nxayzp3sa1qd1mlaigshqknkp3xn66yiv08f6vgmc";
-      isLibrary = false;
+      version = "0.2025.7.23";
+      sha256 = "13vxbq62jvbrgcxmswcb8izfwyh5d01a6n47vaz0i6qkx5hwx7xk";
+      isLibrary = true;
       isExecutable = true;
       enableSeparateDataOutput = true;
-      executableHaskellDepends = [
+      libraryHaskellDepends = [
         array
         base
         containers
         haskell-src-exts
         mtl
+        optparse-applicative
         pretty
+        string-qq
         transformers
       ];
-      executableToolDepends = [
+      libraryToolDepends = [
         alex
         happy
       ];
@@ -31718,47 +31880,6 @@ self: {
       aeson,
       base,
       bytestring,
-      cereal,
-      extra,
-      mwc-random,
-      optparse-applicative,
-      text,
-    }:
-    mkDerivation {
-      pname = "NanoID";
-      version = "3.4.0.2";
-      sha256 = "1dddc7aakhrj65kdspj8ashfdfl894ybqf7iwy94l344ikldfkaj";
-      revision = "2";
-      editedCabalFile = "0yb2bkc0mdywmn1px7i4fpfa6n37fj1fgdzsl3bmcbw9w26qikxc";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        aeson
-        base
-        bytestring
-        cereal
-        extra
-        mwc-random
-        text
-      ];
-      executableHaskellDepends = [
-        base
-        bytestring
-        mwc-random
-        optparse-applicative
-      ];
-      description = "NanoID generator";
-      license = lib.licenses.bsd3;
-      mainProgram = "nanoid";
-    }
-  ) { };
-
-  "NanoID_3_4_1_1" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      base,
-      bytestring,
       bytestring-encodings,
       cereal,
       extra,
@@ -31790,7 +31911,6 @@ self: {
       ];
       description = "NanoID generator";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "nanoid";
     }
   ) { };
@@ -35003,8 +35123,8 @@ self: {
     }:
     mkDerivation {
       pname = "PenroseKiteDart";
-      version = "1.4.3";
-      sha256 = "1nrp9cr7jxjvplkfgp4lxh3rvzf1pms8bm7kwhc4w4fzmpy3p3p1";
+      version = "1.4.4";
+      sha256 = "1mf8c72g4d0nwnkb017ljb2xgahq9212570kkz445swzc3qn713w";
       libraryHaskellDepends = [
         base
         containers
@@ -36460,8 +36580,10 @@ self: {
     }:
     mkDerivation {
       pname = "QuickCheck";
-      version = "2.14.3";
-      sha256 = "0085lwy14r7hk7ibmv8d7d54ja9zin0ijf0b27xai898dfrj43sw";
+      version = "2.15.0.1";
+      sha256 = "0zvfydg44ibs1br522rzvdlxj9mpz0h62js1hay1sj5gvdnj3cm3";
+      revision = "1";
+      editedCabalFile = "0cgfp4s51cjphsn9cls6rndisvqmi94vn95xan9g1yz6p5xk7z8c";
       libraryHaskellDepends = [
         base
         containers
@@ -36473,6 +36595,7 @@ self: {
       ];
       testHaskellDepends = [
         base
+        containers
         deepseq
         process
       ];
@@ -37585,34 +37708,6 @@ self: {
     }:
     mkDerivation {
       pname = "Ranged-sets";
-      version = "0.4.0";
-      sha256 = "1skd2a6yw7dd5vq8x81kwh28gi8sgyzg9qqqyadxmgpvy11sh9ab";
-      revision = "2";
-      editedCabalFile = "1dl69wa509yn2jvl0d4c5c036swq22i6nd73kqn0bp7vhbj4rfq4";
-      libraryHaskellDepends = [
-        base
-        HUnit
-        QuickCheck
-      ];
-      testHaskellDepends = [
-        base
-        HUnit
-        QuickCheck
-      ];
-      description = "Ranged sets for Haskell";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "Ranged-sets_0_5_0" = callPackage (
-    {
-      mkDerivation,
-      base,
-      HUnit,
-      QuickCheck,
-    }:
-    mkDerivation {
-      pname = "Ranged-sets";
       version = "0.5.0";
       sha256 = "03254dl4nl7x4dhlkj6285gc6djgwklfbg1yypl1vfl72l5bsh40";
       libraryHaskellDepends = [
@@ -37626,7 +37721,6 @@ self: {
       ];
       description = "Ranged sets for Haskell";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -39419,58 +39513,6 @@ self: {
     }:
     mkDerivation {
       pname = "SVGFonts";
-      version = "1.8.0.1";
-      sha256 = "0r3z7i7x56qvhyc51jlq084c1biy9xn72nm19mw116gx49rm32k9";
-      revision = "2";
-      editedCabalFile = "1kk7hbsd0aard9457y674rw5yvailfap1jzmvmvzmfi4ripwqxag";
-      enableSeparateDataOutput = true;
-      libraryHaskellDepends = [
-        attoparsec
-        base
-        blaze-markup
-        blaze-svg
-        bytestring
-        cereal
-        cereal-vector
-        containers
-        data-default-class
-        diagrams-core
-        diagrams-lib
-        directory
-        parsec
-        split
-        text
-        vector
-        xml
-      ];
-      description = "Fonts from the SVG-Font format";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "SVGFonts_1_8_1" = callPackage (
-    {
-      mkDerivation,
-      attoparsec,
-      base,
-      blaze-markup,
-      blaze-svg,
-      bytestring,
-      cereal,
-      cereal-vector,
-      containers,
-      data-default-class,
-      diagrams-core,
-      diagrams-lib,
-      directory,
-      parsec,
-      split,
-      text,
-      vector,
-      xml,
-    }:
-    mkDerivation {
-      pname = "SVGFonts";
       version = "1.8.1";
       sha256 = "022c81vvfkcjhgrvgyvnqpd151f6369n89lj1hfh2rmjypxmm318";
       enableSeparateDataOutput = true;
@@ -39495,7 +39537,6 @@ self: {
       ];
       description = "Fonts from the SVG-Font format";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -45195,10 +45236,8 @@ self: {
     }:
     mkDerivation {
       pname = "Unique";
-      version = "0.4.7.9";
-      sha256 = "14f1qnmhdmbam8qis725dhwq1mk9h86fsnzhkwhsx73ny9z29s1l";
-      revision = "1";
-      editedCabalFile = "10s0npnfkh7naj49afmyrvnilikp6426fbhi49f97pxrgcmy4dvw";
+      version = "0.4.8.0";
+      sha256 = "1wv9dskvs2im5a97h3xm161sbqcbw81d7knk81y876ghqqf3hr56";
       libraryHaskellDepends = [
         base
         containers
@@ -48217,40 +48256,6 @@ self: {
     }:
     mkDerivation {
       pname = "Yampa";
-      version = "0.14.12";
-      sha256 = "032kzcrxpsdb53xg7qrjl1h8vfd8alfknd8s03zsn8gg85grdnl3";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        base
-        deepseq
-        random
-        simple-affine-space
-      ];
-      benchmarkHaskellDepends = [
-        base
-        criterion
-        filepath
-        time
-      ];
-      description = "Elegant Functional Reactive Programming Language for Hybrid Systems";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "Yampa_0_15" = callPackage (
-    {
-      mkDerivation,
-      base,
-      criterion,
-      deepseq,
-      filepath,
-      random,
-      simple-affine-space,
-      time,
-    }:
-    mkDerivation {
-      pname = "Yampa";
       version = "0.15";
       sha256 = "0dxcgd7i0n5g2h041vgaam47gn3ac7i2980lq6dihvyzw8zplpcq";
       isLibrary = true;
@@ -48269,7 +48274,6 @@ self: {
       ];
       description = "Elegant Functional Reactive Programming Language for Hybrid Systems";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -54999,41 +55003,6 @@ self: {
       base,
       hspec,
       parsec,
-      template-haskell,
-      text,
-      vector,
-    }:
-    mkDerivation {
-      pname = "aeson-jsonpath";
-      version = "0.2.0.0";
-      sha256 = "1zh3psdbmcvfai6sfnkxhzfsk9icw3fbadhkhcs5k2lag9fhzy76";
-      libraryHaskellDepends = [
-        aeson
-        base
-        parsec
-        template-haskell
-        text
-        vector
-      ];
-      testHaskellDepends = [
-        aeson
-        base
-        hspec
-        parsec
-        vector
-      ];
-      description = "Parse and run JSONPath queries on Aeson documents";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "aeson-jsonpath_0_3_0_2" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      base,
-      hspec,
-      parsec,
       scientific,
       template-haskell,
       text,
@@ -55063,7 +55032,6 @@ self: {
       ];
       description = "Parse and run JSONPath queries on Aeson documents";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -76682,8 +76650,8 @@ self: {
     }:
     mkDerivation {
       pname = "ansi-terminal";
-      version = "1.1.2";
-      sha256 = "1c2n051943gkwc87vpw7nrjxr5hivzq128x9k5j2mqji0hz4ml58";
+      version = "1.1.3";
+      sha256 = "14n0d3a4351mlin4dvk9xjg3x7dksnpkdg5l0gbby2fpbhb1mlc8";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -76808,8 +76776,8 @@ self: {
     }:
     mkDerivation {
       pname = "ansi-terminal-types";
-      version = "1.1";
-      sha256 = "09axg8lpyyzm436lfmk21hawqxljln0hrjhg6gfz99cdnwz37rgj";
+      version = "1.1.3";
+      sha256 = "12d625xa33qwwzpw75zpw05mk2a5qvqwj8jdkbcrp27iawhwxjcz";
       libraryHaskellDepends = [
         base
         colour
@@ -80900,103 +80868,7 @@ self: {
       mkDerivation,
       base,
       containers,
-      directory,
-      extra,
-      filemanip,
-      filepath,
-      ghc,
-      ghc-boot-th,
-      ghc-exactprint,
-      ghc-paths,
-      optparse-applicative,
-      process,
-      refact,
-      silently,
-      syb,
-      tasty,
-      tasty-expected-failure,
-      tasty-golden,
-      transformers,
-      uniplate,
-      unix-compat,
-    }:
-    mkDerivation {
-      pname = "apply-refact";
-      version = "0.14.0.0";
-      sha256 = "17dndhrpli0149rqbcyygb4w3lpmz8068pyrkcpwvfkd21p8yikk";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        base
-        containers
-        directory
-        extra
-        filemanip
-        ghc
-        ghc-boot-th
-        ghc-exactprint
-        process
-        refact
-        syb
-        transformers
-        uniplate
-        unix-compat
-      ];
-      executableHaskellDepends = [
-        base
-        containers
-        directory
-        extra
-        filemanip
-        filepath
-        ghc
-        ghc-boot-th
-        ghc-exactprint
-        ghc-paths
-        optparse-applicative
-        process
-        refact
-        syb
-        transformers
-        uniplate
-        unix-compat
-      ];
-      testHaskellDepends = [
-        base
-        containers
-        directory
-        extra
-        filemanip
-        filepath
-        ghc
-        ghc-boot-th
-        ghc-exactprint
-        ghc-paths
-        optparse-applicative
-        process
-        refact
-        silently
-        syb
-        tasty
-        tasty-expected-failure
-        tasty-golden
-        transformers
-        uniplate
-        unix-compat
-      ];
-      description = "Perform refactorings specified by the refact library";
-      license = lib.licenses.bsd3;
-      mainProgram = "refactor";
-    }
-  ) { };
-
-  "apply-refact_0_15_0_0" = callPackage (
-    {
-      mkDerivation,
-      base,
-      containers,
       data-default,
-      data-default-class,
       directory,
       extra,
       filemanip,
@@ -81027,7 +80899,6 @@ self: {
         base
         containers
         data-default
-        data-default-class
         directory
         extra
         filemanip
@@ -81045,7 +80916,6 @@ self: {
         base
         containers
         data-default
-        data-default-class
         directory
         extra
         filemanip
@@ -81065,7 +80935,6 @@ self: {
       testHaskellDepends = [
         base
         containers
-        data-default
         directory
         extra
         filemanip
@@ -81088,7 +80957,6 @@ self: {
       ];
       description = "Perform refactorings specified by the refact library";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "refactor";
     }
   ) { };
@@ -82138,8 +82006,8 @@ self: {
     }:
     mkDerivation {
       pname = "arch-hs";
-      version = "0.12.0.1";
-      sha256 = "0j8j22yy3mz31ypw3j8bk4cz5n2pfvv41m5smg0jxxxvdf6jbdia";
+      version = "0.12.0.2";
+      sha256 = "00jpxr23db9h92k53pbca5qgww7qzni925sqlgm01ydrpi394lck";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -90303,54 +90171,6 @@ self: {
     }:
     mkDerivation {
       pname = "autodocodec";
-      version = "0.4.2.2";
-      sha256 = "1m6mhss3iw49xsc0yr663hy9prkwwwsbzg82mi27z4iq4v0hdmm6";
-      libraryHaskellDepends = [
-        aeson
-        base
-        bytestring
-        containers
-        dlist
-        hashable
-        mtl
-        scientific
-        text
-        time
-        unordered-containers
-        validity
-        validity-scientific
-        vector
-      ];
-      testHaskellDepends = [
-        base
-        doctest
-      ];
-      description = "Self-documenting encoder and decoder";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "autodocodec_0_5_0_0" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      base,
-      bytestring,
-      containers,
-      dlist,
-      doctest,
-      hashable,
-      mtl,
-      scientific,
-      text,
-      time,
-      unordered-containers,
-      validity,
-      validity-scientific,
-      vector,
-    }:
-    mkDerivation {
-      pname = "autodocodec";
       version = "0.5.0.0";
       sha256 = "172z14rfrl7jn0cwsbspyzb884szrmvq1rixd2b8ymc8d278l049";
       libraryHaskellDepends = [
@@ -90375,7 +90195,6 @@ self: {
       ];
       description = "Self-documenting encoder and decoder";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -90434,37 +90253,6 @@ self: {
     }:
     mkDerivation {
       pname = "autodocodec-nix";
-      version = "0.0.1.5";
-      sha256 = "0lfp0li2hjqad4pw27cyhzsy17frg0i1a6v6irihl362ymk8dj22";
-      libraryHaskellDepends = [
-        aeson
-        autodocodec
-        base
-        containers
-        scientific
-        text
-        unordered-containers
-        vector
-      ];
-      description = "Autodocodec interpreters for nix";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "autodocodec-nix_0_1_0_0" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      autodocodec,
-      base,
-      containers,
-      scientific,
-      text,
-      unordered-containers,
-      vector,
-    }:
-    mkDerivation {
-      pname = "autodocodec-nix";
       version = "0.1.0.0";
       sha256 = "1cp933wdbjkpm1w7nd0azvbx2ybihy3all7klmsnrwjmrfkjvqzs";
       libraryHaskellDepends = [
@@ -90479,7 +90267,6 @@ self: {
       ];
       description = "Autodocodec interpreters for nix";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -90499,8 +90286,8 @@ self: {
     }:
     mkDerivation {
       pname = "autodocodec-openapi3";
-      version = "0.2.1.4";
-      sha256 = "12mvgidsjw21q180z3z9gfms4lallixr9swslcac090y92m57q3s";
+      version = "0.3.0.1";
+      sha256 = "1p48w9w58csgyy2gk5c4j094hs2qglgy4irmzim4c4g6lajwfrvj";
       libraryHaskellDepends = [
         aeson
         autodocodec
@@ -90572,39 +90359,6 @@ self: {
     }:
     mkDerivation {
       pname = "autodocodec-servant-multipart";
-      version = "0.0.0.1";
-      sha256 = "194k3y3c8mz7x3pvghjrg7vax5hgzn86b3xrm68azxvz3q1chk3q";
-      libraryHaskellDepends = [
-        aeson
-        autodocodec
-        base
-        bytestring
-        servant-multipart
-        servant-multipart-api
-        text
-        unordered-containers
-        vector
-      ];
-      description = "Autodocodec interpreters for Servant Multipart";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "autodocodec-servant-multipart_0_0_0_2" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      autodocodec,
-      base,
-      bytestring,
-      servant-multipart,
-      servant-multipart-api,
-      text,
-      unordered-containers,
-      vector,
-    }:
-    mkDerivation {
-      pname = "autodocodec-servant-multipart";
       version = "0.0.0.2";
       sha256 = "0zdghkqmrr2d4lj71c3qh62bqvc5frhid8s8zkh3hwkkla7a1ld4";
       libraryHaskellDepends = [
@@ -90620,7 +90374,6 @@ self: {
       ];
       description = "Autodocodec interpreters for Servant Multipart";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -90673,45 +90426,6 @@ self: {
     }:
     mkDerivation {
       pname = "autodocodec-yaml";
-      version = "0.4.0.1";
-      sha256 = "04f55h2cg81iwql5rkyap86yy6g2h4jp1wlga1hvr0yrmkfvjm7g";
-      libraryHaskellDepends = [
-        autodocodec
-        autodocodec-schema
-        base
-        bytestring
-        containers
-        path
-        path-io
-        safe-coloured-text
-        scientific
-        text
-        vector
-        yaml
-      ];
-      description = "Autodocodec interpreters for yaml";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "autodocodec-yaml_0_4_0_2" = callPackage (
-    {
-      mkDerivation,
-      autodocodec,
-      autodocodec-schema,
-      base,
-      bytestring,
-      containers,
-      path,
-      path-io,
-      safe-coloured-text,
-      scientific,
-      text,
-      vector,
-      yaml,
-    }:
-    mkDerivation {
-      pname = "autodocodec-yaml";
       version = "0.4.0.2";
       sha256 = "17ll6bb0qs7nm9s2kf1b2zn67kjv5lwcrs2igllk5vlsajk4difl";
       libraryHaskellDepends = [
@@ -90730,7 +90444,6 @@ self: {
       ];
       description = "Autodocodec interpreters for yaml";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -96582,37 +96295,6 @@ self: {
     }:
     mkDerivation {
       pname = "bank-holiday-germany";
-      version = "1.3.1.0";
-      sha256 = "1a9n5vc9bqs6a6nh87px4lb9i73ad4yg0l67rlwiv80l4pqia1fi";
-      libraryHaskellDepends = [
-        base
-        time
-      ];
-      testHaskellDepends = [
-        base
-        doctest
-        hedgehog
-        hspec
-        hspec-hedgehog
-        time
-      ];
-      description = "German bank holidays and public holidays";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "bank-holiday-germany_2_1_0_0" = callPackage (
-    {
-      mkDerivation,
-      base,
-      doctest,
-      hedgehog,
-      hspec,
-      hspec-hedgehog,
-      time,
-    }:
-    mkDerivation {
-      pname = "bank-holiday-germany";
       version = "2.1.0.0";
       sha256 = "1p0grrrd949ng2hjwfx66v42c9sl2lhwxy0qg1r4b0myr77wia03";
       libraryHaskellDepends = [
@@ -96629,7 +96311,6 @@ self: {
       ];
       description = "German bank holidays and public holidays";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -96842,17 +96523,17 @@ self: {
       attoparsec,
       base,
       bytestring,
+      containers,
       mtl,
       optparse-applicative,
-      shh,
+      process,
       text,
+      unix,
     }:
     mkDerivation {
       pname = "barbly";
-      version = "0.1.0.0";
-      sha256 = "1mmbvgw5g2jb8qv7vd00iym9xyb07jx03wi6x1ldqvzfn2vcc22l";
-      revision = "1";
-      editedCabalFile = "09xb9p2ik8kpa2gras9jqs4rr55bsbd7xnmgijxxzwf9hl00k0by";
+      version = "0.2.0.0";
+      sha256 = "039q8jcfqkcgyf8yf3a7mm33dihjr7i3fz54r30mq8cbf75zxws8";
       isLibrary = false;
       isExecutable = true;
       executableHaskellDepends = [
@@ -96861,10 +96542,12 @@ self: {
         attoparsec
         base
         bytestring
+        containers
         mtl
         optparse-applicative
-        shh
+        process
         text
+        unix
       ];
       description = "Create status bar menus for macOS from executables";
       license = lib.licenses.bsd3;
@@ -97168,27 +96851,6 @@ self: {
     }:
     mkDerivation {
       pname = "base-compat";
-      version = "0.13.1";
-      sha256 = "08c43vzhq0dsnd8lqzrpimlj3h2386ybb8qksdk01fy8as6rw7fv";
-      libraryHaskellDepends = [
-        base
-        ghc-prim
-        unix
-      ];
-      description = "A compatibility layer for base";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "base-compat_0_14_1" = callPackage (
-    {
-      mkDerivation,
-      base,
-      ghc-prim,
-      unix,
-    }:
-    mkDerivation {
-      pname = "base-compat";
       version = "0.14.1";
       sha256 = "1s9mk80lb8rscb0rndm9pkh1nmkkd4dnl7nymb3qypk43ra5brkl";
       libraryHaskellDepends = [
@@ -97198,41 +96860,10 @@ self: {
       ];
       description = "A compatibility layer for base";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
   "base-compat-batteries" = callPackage (
-    {
-      mkDerivation,
-      base,
-      base-compat,
-      ghc-prim,
-      hspec,
-      hspec-discover,
-      QuickCheck,
-    }:
-    mkDerivation {
-      pname = "base-compat-batteries";
-      version = "0.13.1";
-      sha256 = "00m8lx2raldr6xvlc92za11a2sj3x0031vi6v3as0cnvl58mnliy";
-      libraryHaskellDepends = [
-        base
-        base-compat
-        ghc-prim
-      ];
-      testHaskellDepends = [
-        base
-        hspec
-        QuickCheck
-      ];
-      testToolDepends = [ hspec-discover ];
-      description = "base-compat with extra batteries";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "base-compat-batteries_0_14_1" = callPackage (
     {
       mkDerivation,
       base,
@@ -97259,7 +96890,20 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "base-compat with extra batteries";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
+    }
+  ) { };
+
+  "base-compat-constptr" = callPackage (
+    { mkDerivation, base }:
+    mkDerivation {
+      pname = "base-compat-constptr";
+      version = "0.1.0.0";
+      sha256 = "06da4aylbnihfxf3sap6mczyrlpia0l80r1ilmbng7x5bda24443";
+      revision = "2";
+      editedCabalFile = "03x7hrd4xv9xa0v72srn19v402nwws93n7jgakliabfshacd4pp3";
+      libraryHaskellDepends = [ base ];
+      description = "Backport of 'Foreign.C.ConstPtr'";
+      license = lib.licenses.agpl3Only;
     }
   ) { };
 
@@ -99580,8 +99224,8 @@ self: {
   "bcp47" = callPackage (
     {
       mkDerivation,
-      aeson,
       base,
+      case-insensitive,
       containers,
       country,
       doctest,
@@ -99594,11 +99238,11 @@ self: {
     }:
     mkDerivation {
       pname = "bcp47";
-      version = "0.2.0.6";
-      sha256 = "0k226jmpv6fnifbmbgdfvbj375an5g7bzzlcvfa1n5x65512ibp2";
+      version = "0.3.0.0";
+      sha256 = "0w2cxmr43vqjr8jfn9drgj8brdwi3wbais9bj1d7lhvadmjn5yp5";
       libraryHaskellDepends = [
-        aeson
         base
+        case-insensitive
         containers
         country
         generic-arbitrary
@@ -99608,7 +99252,6 @@ self: {
         text
       ];
       testHaskellDepends = [
-        aeson
         base
         containers
         country
@@ -99626,6 +99269,8 @@ self: {
   "bcp47-orphans" = callPackage (
     {
       mkDerivation,
+      aeson,
+      autodocodec,
       base,
       bcp47,
       cassava,
@@ -99634,6 +99279,8 @@ self: {
       hashable,
       hspec,
       http-api-data,
+      lens,
+      openapi3,
       path-pieces,
       persistent,
       QuickCheck,
@@ -99642,11 +99289,11 @@ self: {
     }:
     mkDerivation {
       pname = "bcp47-orphans";
-      version = "0.1.0.6";
-      sha256 = "18r6wwj7sq5q1r9fg0kiss5p7h0qh485paginrc46lzygx4l5r3q";
-      revision = "1";
-      editedCabalFile = "0mf4plqqr6aw9jprp3fmmkpvk2g3h8hjn4wkp23ni07v818mlvlf";
+      version = "0.1.3.0";
+      sha256 = "0b1hwlgi7kib9fkj3cy4mx9d3pakrs2dszc7gzx1i3f079mgmdy2";
       libraryHaskellDepends = [
+        aeson
+        autodocodec
         base
         bcp47
         cassava
@@ -99654,12 +99301,15 @@ self: {
         esqueleto
         hashable
         http-api-data
+        lens
+        openapi3
         path-pieces
         persistent
         serialise
         text
       ];
       testHaskellDepends = [
+        aeson
         base
         bcp47
         cassava
@@ -100282,6 +99932,8 @@ self: {
       pname = "beam-core";
       version = "0.10.4.0";
       sha256 = "1zxqyxxyid186s86lfw0sq030jckh83j3rwj6ibx4wg3flslk515";
+      revision = "1";
+      editedCabalFile = "1zwvxqfrmwnvsdj959ir6pwy3bbssyzgngh23kz40965pazxg8g6";
       libraryHaskellDepends = [
         aeson
         base
@@ -100325,9 +99977,7 @@ self: {
       large-generics,
       large-records,
       microlens,
-      record-dot-preprocessor,
       record-hasfield,
-      sop-core,
       sqlite-simple,
       tasty,
       tasty-hunit,
@@ -100336,15 +99986,13 @@ self: {
     }:
     mkDerivation {
       pname = "beam-large-records";
-      version = "0.1.1";
-      sha256 = "1vsc8aikpxwhzgjk4vlvs9wkg9hlq0942zqz0r8s98s1ad2pfmih";
+      version = "0.1.2";
+      sha256 = "193r7r9rnbqn3k8kq6s80dq8spvgbbnm9kn80xa7irp0qb2q25p6";
       libraryHaskellDepends = [
         base
         beam-core
         large-generics
         microlens
-        sop-core
-        text
       ];
       testHaskellDepends = [
         base
@@ -100354,7 +100002,6 @@ self: {
         large-generics
         large-records
         microlens
-        record-dot-preprocessor
         record-hasfield
         sqlite-simple
         tasty
@@ -100369,69 +100016,6 @@ self: {
   ) { };
 
   "beam-migrate" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      base,
-      beam-core,
-      bytestring,
-      containers,
-      deepseq,
-      dependent-map,
-      dependent-sum,
-      free,
-      ghc-prim,
-      hashable,
-      haskell-src-exts,
-      microlens,
-      mtl,
-      parallel,
-      pqueue,
-      pretty,
-      scientific,
-      text,
-      time,
-      unordered-containers,
-      uuid-types,
-      vector,
-    }:
-    mkDerivation {
-      pname = "beam-migrate";
-      version = "0.5.3.1";
-      sha256 = "0qx1nh5vvncgr4ixnraaahwp879v8wgn2lhixgzndk6zrs3y4a21";
-      revision = "1";
-      editedCabalFile = "0sm683b4k7km2378gqkvii1lb7bx79pscll72jnwfzh72dxqc2fh";
-      libraryHaskellDepends = [
-        aeson
-        base
-        beam-core
-        bytestring
-        containers
-        deepseq
-        dependent-map
-        dependent-sum
-        free
-        ghc-prim
-        hashable
-        haskell-src-exts
-        microlens
-        mtl
-        parallel
-        pqueue
-        pretty
-        scientific
-        text
-        time
-        unordered-containers
-        uuid-types
-        vector
-      ];
-      description = "SQL DDL support and migrations support library for Beam";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "beam-migrate_0_5_3_2" = callPackage (
     {
       mkDerivation,
       aeson,
@@ -100461,6 +100045,8 @@ self: {
       pname = "beam-migrate";
       version = "0.5.3.2";
       sha256 = "05cz2gh9r00dr6knigq9v7zcdmpk2b19z0pg79wimkcxa2fblb5z";
+      revision = "1";
+      editedCabalFile = "0v1hx1pxwb7xxqdcdqyj8fv9liiz44ak2wmi7my267amxdx2n6h2";
       libraryHaskellDepends = [
         aeson
         base
@@ -100487,7 +100073,6 @@ self: {
       ];
       description = "SQL DDL support and migrations support library for Beam";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -100576,91 +100161,6 @@ self: {
       conduit,
       free,
       hashable,
-      haskell-src-exts,
-      hedgehog,
-      lifted-base,
-      monad-control,
-      mtl,
-      network-uri,
-      postgresql-libpq,
-      postgresql-simple,
-      scientific,
-      tagged,
-      tasty,
-      tasty-hunit,
-      testcontainers,
-      text,
-      time,
-      transformers-base,
-      unordered-containers,
-      uuid,
-      uuid-types,
-      vector,
-    }:
-    mkDerivation {
-      pname = "beam-postgres";
-      version = "0.5.4.2";
-      sha256 = "0fczf2aqz3fasbjsz8hl0mnjhx9zq7fx68wqfgsnlpp3ycbsf7d9";
-      libraryHaskellDepends = [
-        aeson
-        attoparsec
-        base
-        beam-core
-        beam-migrate
-        bytestring
-        case-insensitive
-        conduit
-        free
-        hashable
-        haskell-src-exts
-        lifted-base
-        monad-control
-        mtl
-        network-uri
-        postgresql-libpq
-        postgresql-simple
-        scientific
-        tagged
-        text
-        time
-        transformers-base
-        unordered-containers
-        uuid-types
-        vector
-      ];
-      testHaskellDepends = [
-        aeson
-        base
-        beam-core
-        beam-migrate
-        bytestring
-        hedgehog
-        postgresql-simple
-        tasty
-        tasty-hunit
-        testcontainers
-        text
-        uuid
-        vector
-      ];
-      description = "Connection layer between beam and postgres";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "beam-postgres_0_5_4_3" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      attoparsec,
-      base,
-      beam-core,
-      beam-migrate,
-      bytestring,
-      case-insensitive,
-      conduit,
-      free,
-      hashable,
       hedgehog,
       lifted-base,
       monad-control,
@@ -100685,6 +100185,8 @@ self: {
       pname = "beam-postgres";
       version = "0.5.4.3";
       sha256 = "0v2m4cyq5cnxzwrr93m2v04zkh7fwvy1nwg7dajnpqc09kp70yzr";
+      revision = "1";
+      editedCabalFile = "1pxgbm1ch98n05smyp7p4k1s8pa2ikgd54bgk9mv58fzgzym6hxx";
       libraryHaskellDepends = [
         aeson
         attoparsec
@@ -100728,74 +100230,10 @@ self: {
       ];
       description = "Connection layer between beam and postgres";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
   "beam-sqlite" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      attoparsec,
-      base,
-      beam-core,
-      beam-migrate,
-      bytestring,
-      dlist,
-      free,
-      hashable,
-      monad-control,
-      mtl,
-      network-uri,
-      scientific,
-      sqlite-simple,
-      tasty,
-      tasty-expected-failure,
-      tasty-hunit,
-      text,
-      time,
-      transformers-base,
-    }:
-    mkDerivation {
-      pname = "beam-sqlite";
-      version = "0.5.4.0";
-      sha256 = "14yhbmq07768w8wa5ffwjnb315ln4ynkfz49z255l4pdwrpix406";
-      libraryHaskellDepends = [
-        aeson
-        attoparsec
-        base
-        beam-core
-        beam-migrate
-        bytestring
-        dlist
-        free
-        hashable
-        monad-control
-        mtl
-        network-uri
-        scientific
-        sqlite-simple
-        text
-        time
-        transformers-base
-      ];
-      testHaskellDepends = [
-        base
-        beam-core
-        beam-migrate
-        sqlite-simple
-        tasty
-        tasty-expected-failure
-        tasty-hunit
-        text
-        time
-      ];
-      description = "Beam driver for SQLite";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "beam-sqlite_0_5_4_1" = callPackage (
     {
       mkDerivation,
       aeson,
@@ -100824,6 +100262,8 @@ self: {
       pname = "beam-sqlite";
       version = "0.5.4.1";
       sha256 = "1f5yjsx7zfbfbxs3xd64rwn2m3vjffrbdn5xadhm1axhghi6srki";
+      revision = "1";
+      editedCabalFile = "0igd6nzypnnpswpybn87j7vzgy2cbgb4l19phimjdacgdjsvb4nf";
       libraryHaskellDepends = [
         aeson
         attoparsec
@@ -100857,7 +100297,6 @@ self: {
       ];
       description = "Beam driver for SQLite";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -103798,8 +103237,8 @@ self: {
     }:
     mkDerivation {
       pname = "binary-generic-combinators";
-      version = "0.4.4.0";
-      sha256 = "0kdgfhkfxsz7315jbf0a5vm15nwmd5gpgwk9hw2kwkfzl1k6iv7x";
+      version = "0.4.4.1";
+      sha256 = "1awm4v3y0wjc35kcqrkjx5vjc3jj4fpbhf09fl920l686vg5l712";
       libraryHaskellDepends = [
         base
         binary
@@ -111614,6 +111053,63 @@ self: {
     }
   ) { };
 
+  "blockio" = callPackage (
+    {
+      mkDerivation,
+      async,
+      base,
+      blockio-uring,
+      bytestring,
+      deepseq,
+      fs-api,
+      fs-sim,
+      io-classes,
+      primitive,
+      QuickCheck,
+      tasty,
+      tasty-hunit,
+      tasty-quickcheck,
+      temporary,
+      unix,
+      vector,
+    }:
+    mkDerivation {
+      pname = "blockio";
+      version = "0.1.0.1";
+      sha256 = "1cmffkkx938f2kbdfjgqqmhqdpvln2iwqm3pdpvjlm40isdpqj5c";
+      libraryHaskellDepends = [
+        base
+        blockio-uring
+        bytestring
+        deepseq
+        fs-api
+        fs-sim
+        io-classes
+        primitive
+        unix
+        vector
+      ];
+      testHaskellDepends = [
+        async
+        base
+        bytestring
+        fs-api
+        fs-sim
+        io-classes
+        primitive
+        QuickCheck
+        tasty
+        tasty-hunit
+        tasty-quickcheck
+        temporary
+        vector
+      ];
+      doHaddock = false;
+      description = "Perform batches of disk I/O operations";
+      license = lib.licenses.asl20;
+    }
+  ) { };
+
   "blockio-uring" = callPackage (
     {
       mkDerivation,
@@ -112378,8 +111874,8 @@ self: {
     }:
     mkDerivation {
       pname = "bluefin-internal";
-      version = "0.0.15.0";
-      sha256 = "1cq1v2cva1vkda1dfwv1c6z8xxxq4qlwwjx3096snsawl8jhnlnj";
+      version = "0.1.0.0";
+      sha256 = "1106fij37sq7xnmb1zrvls94frqs9ard2nggiphmc2lpkcg71whz";
       libraryHaskellDepends = [
         async
         base
@@ -112394,32 +111890,24 @@ self: {
     }
   ) { };
 
-  "bluefin-internal_0_1_0_0" = callPackage (
+  "bluefin-random" = callPackage (
     {
       mkDerivation,
-      async,
       base,
-      monad-control,
-      transformers,
-      transformers-base,
-      unliftio-core,
+      bluefin,
+      random,
     }:
     mkDerivation {
-      pname = "bluefin-internal";
-      version = "0.1.0.0";
-      sha256 = "1106fij37sq7xnmb1zrvls94frqs9ard2nggiphmc2lpkcg71whz";
+      pname = "bluefin-random";
+      version = "0.0.16.1";
+      sha256 = "1kh5xgrwxqx4z0psk0wx8n5b7f3qq80jhzvifs5vry1l1irdj24a";
       libraryHaskellDepends = [
-        async
         base
-        monad-control
-        transformers
-        transformers-base
-        unliftio-core
+        bluefin
+        random
       ];
-      testHaskellDepends = [ base ];
-      description = "The Bluefin effect system, internals";
+      description = "The Bluefin effect system, random generators";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -113132,8 +112620,8 @@ self: {
     }:
     mkDerivation {
       pname = "bolt";
-      version = "0.3.1.0";
-      sha256 = "0r3pyl170h3xyq4400j40ijp2j3nzh1sqlh0qd0fb140qcwvr35h";
+      version = "0.3.2.0";
+      sha256 = "0faml4lf320wspc43ccs8xdr0cs5ngbvaf8lwrzcqk2x0alw6v22";
       libraryHaskellDepends = [
         base
         bifunctors
@@ -115211,8 +114699,8 @@ self: {
     }:
     mkDerivation {
       pname = "box";
-      version = "0.9.3.2";
-      sha256 = "0x2h5d6jgmv4nwsl955xb89q0f1fclsg5hjn7fyyja3z8w9qnf39";
+      version = "0.9.3.3";
+      sha256 = "1gn8hrq6f32jp91ckbz1bizhbpbm2a2wkh1id6ngdhdfxs7zx3di";
       libraryHaskellDepends = [
         async
         base
@@ -115281,8 +114769,8 @@ self: {
     }:
     mkDerivation {
       pname = "box-socket";
-      version = "0.5.2.0";
-      sha256 = "13a8dclvf7m5j0a9gvmla8pr78qqrqnbqz8nc8js2yzp215p5qip";
+      version = "0.5.2.1";
+      sha256 = "0g2mw17s88z84268rdnv8jxpdrn9ix4bjk1bwc4w0krf7q750i75";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -115890,79 +115378,6 @@ self: {
       directory,
       exceptions,
       filepath,
-      microlens,
-      microlens-mtl,
-      microlens-th,
-      mtl,
-      QuickCheck,
-      stm,
-      template-haskell,
-      text,
-      text-zipper,
-      unix-compat,
-      vector,
-      vty,
-      vty-crossplatform,
-      word-wrap,
-    }:
-    mkDerivation {
-      pname = "brick";
-      version = "2.4";
-      sha256 = "124l7yay5q5dxmpf48a4m8b7fnkwpv0shsy78qjpw5fdvqf9xkvz";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        base
-        bimap
-        bytestring
-        config-ini
-        containers
-        data-clist
-        deepseq
-        directory
-        exceptions
-        filepath
-        microlens
-        microlens-mtl
-        microlens-th
-        mtl
-        stm
-        template-haskell
-        text
-        text-zipper
-        unix-compat
-        vector
-        vty
-        vty-crossplatform
-        word-wrap
-      ];
-      testHaskellDepends = [
-        base
-        containers
-        microlens
-        QuickCheck
-        vector
-        vty
-        vty-crossplatform
-      ];
-      description = "A declarative terminal user interface library";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "brick_2_9" = callPackage (
-    {
-      mkDerivation,
-      base,
-      bimap,
-      bytestring,
-      config-ini,
-      containers,
-      data-clist,
-      deepseq,
-      directory,
-      exceptions,
-      filepath,
       hashable,
       microlens,
       microlens-mtl,
@@ -116026,7 +115441,6 @@ self: {
       ];
       description = "A declarative terminal user interface library";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -118571,62 +117985,6 @@ self: {
     }:
     mkDerivation {
       pname = "bugsnag";
-      version = "1.1.0.2";
-      sha256 = "1f0jsad9z9zsj8sbirq6h1x0s7245rxv5gpciz4p8wv9ryi8d3m3";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        aeson
-        annotated-exception
-        base
-        bugsnag-hs
-        bytestring
-        containers
-        Glob
-        http-client
-        http-client-tls
-        parsec
-        template-haskell
-        text
-        th-lift-instances
-        ua-parser
-        unliftio
-        unordered-containers
-      ];
-      testHaskellDepends = [
-        annotated-exception
-        base
-        hspec
-        unliftio
-      ];
-      description = "Bugsnag error reporter for Haskell";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "bugsnag_1_2_0_0" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      annotated-exception,
-      base,
-      bugsnag-hs,
-      bytestring,
-      containers,
-      Glob,
-      hspec,
-      http-client,
-      http-client-tls,
-      parsec,
-      template-haskell,
-      text,
-      th-lift-instances,
-      ua-parser,
-      unliftio,
-      unordered-containers,
-    }:
-    mkDerivation {
-      pname = "bugsnag";
       version = "1.2.0.0";
       sha256 = "0hhr4z1jdsbg8jx2416dgpad0lirzdjiv79s4ykhfimn2pqk9liq";
       isLibrary = true;
@@ -118657,7 +118015,6 @@ self: {
       ];
       description = "Bugsnag error reporter for Haskell";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -121171,8 +120528,8 @@ self: {
     }:
     mkDerivation {
       pname = "bytesmith";
-      version = "0.3.11.1";
-      sha256 = "1vl14ndc9ys5480g0zsrsrdg0r84r2if9wrvjsyx0vxlj4phg3vp";
+      version = "0.3.13.0";
+      sha256 = "0gbpqz1r8xcqii9kj6nd1yjcdrpj49rr107v2ldylvilvqw6yh52";
       libraryHaskellDepends = [
         base
         byteslice
@@ -123212,68 +122569,10 @@ self: {
     }:
     mkDerivation {
       pname = "cabal-add";
-      version = "0.1";
-      sha256 = "1szbi0z8yf98641rwnj856gcfsvvflxwrfxraxy6rl60m7i0mab1";
-      revision = "3";
-      editedCabalFile = "0siv5ajqxcbs9c0ky94p5qk51w6cgf1zyc3rckxvlc25f4kygw4v";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        base
-        bytestring
-        Cabal
-        Cabal-syntax
-        containers
-        mtl
-      ];
-      executableHaskellDepends = [
-        base
-        bytestring
-        Cabal
-        cabal-install-parsers
-        directory
-        filepath
-        optparse-applicative
-        process
-      ];
-      testHaskellDepends = [
-        base
-        Diff
-        directory
-        process
-        string-qq
-        tasty
-        temporary
-      ];
-      description = "Extend Cabal build-depends from the command line";
-      license = lib.licenses.bsd3;
-      mainProgram = "cabal-add";
-    }
-  ) { };
-
-  "cabal-add_0_2" = callPackage (
-    {
-      mkDerivation,
-      base,
-      bytestring,
-      Cabal,
-      cabal-install-parsers,
-      Cabal-syntax,
-      containers,
-      Diff,
-      directory,
-      filepath,
-      mtl,
-      optparse-applicative,
-      process,
-      string-qq,
-      tasty,
-      temporary,
-    }:
-    mkDerivation {
-      pname = "cabal-add";
       version = "0.2";
       sha256 = "0fd098gkfmxrhq0k4j1ll5g4xwwzgmhdx0mj9hnp5xanj7z1laxg";
+      revision = "1";
+      editedCabalFile = "03z75dp7mf471mm40mfb157ng2fgp66nkyhaa6fsb3j2qfwg5wz4";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -123307,7 +122606,6 @@ self: {
       ];
       description = "Extend Cabal build-depends from the command line";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "cabal-add";
     }
   ) { };
@@ -124491,63 +123789,6 @@ self: {
     }:
     mkDerivation {
       pname = "cabal-gild";
-      version = "1.5.0.3";
-      sha256 = "0lv3w9l865nys341z3r20psvmnjm79np7898d5v9ccr8l58h1vp4";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        base
-        bytestring
-        Cabal-syntax
-        containers
-        exceptions
-        filepath
-        filepattern
-        parsec
-        pretty
-        text
-        transformers
-      ];
-      executableHaskellDepends = [ base ];
-      testHaskellDepends = [
-        base
-        bytestring
-        containers
-        directory
-        exceptions
-        filepath
-        filepattern
-        hspec
-        temporary
-        transformers
-      ];
-      description = "Formats package descriptions";
-      license = lib.licenses.mit;
-      mainProgram = "cabal-gild";
-      maintainers = [ lib.maintainers.turion ];
-    }
-  ) { };
-
-  "cabal-gild_1_6_0_2" = callPackage (
-    {
-      mkDerivation,
-      base,
-      bytestring,
-      Cabal-syntax,
-      containers,
-      directory,
-      exceptions,
-      filepath,
-      filepattern,
-      hspec,
-      parsec,
-      pretty,
-      temporary,
-      text,
-      transformers,
-    }:
-    mkDerivation {
-      pname = "cabal-gild";
       version = "1.6.0.2";
       sha256 = "166ijl0lixglqpmif2934frdcxz8x6xp1ihfbi1j338mw6l212q2";
       isLibrary = true;
@@ -124580,7 +123821,6 @@ self: {
       ];
       description = "Formats package descriptions";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "cabal-gild";
       maintainers = [ lib.maintainers.turion ];
     }
@@ -124848,7 +124088,6 @@ self: {
           filepath,
           hackage-security,
           HTTP,
-          lukko,
           mtl,
           network-uri,
           open-browser,
@@ -124863,6 +124102,7 @@ self: {
           resolv,
           safe-exceptions,
           semaphore-compat,
+          silently,
           stm,
           tagged,
           tar,
@@ -124879,8 +124119,8 @@ self: {
         }:
         mkDerivation {
           pname = "cabal-install";
-          version = "3.14.2.0";
-          sha256 = "1nvv3h9kq92ifyqqma88538579v7898pd9b52hras2h489skv8g8";
+          version = "3.16.0.0";
+          sha256 = "06jndk7xcm837rsy4y9nhy8a0162ckravh8dlnif1vmywfgljai8";
           isLibrary = true;
           isExecutable = true;
           libraryHaskellDepends = [
@@ -124902,7 +124142,6 @@ self: {
             filepath
             hackage-security
             HTTP
-            lukko
             mtl
             network-uri
             open-browser
@@ -124943,6 +124182,7 @@ self: {
             process
             QuickCheck
             random
+            silently
             tagged
             tar
             tasty
@@ -125152,8 +124392,8 @@ self: {
     }:
     mkDerivation {
       pname = "cabal-install-parsers";
-      version = "0.6.1.1";
-      sha256 = "1w4kbc7435qbkflb8rkmfgyqw3fynyfqgvy4mxay1r1zfknqvq0b";
+      version = "0.6.2";
+      sha256 = "1362p021irm0kaz7n8gdjy1ppjk914zza114cmpm87ris0i1a9jn";
       libraryHaskellDepends = [
         aeson
         base
@@ -125316,8 +124556,8 @@ self: {
     }:
     mkDerivation {
       pname = "cabal-install-solver";
-      version = "3.14.2.0";
-      sha256 = "0551cvrkbnjfqjd3byq7pczlwjdb0n1jrfsrb0j8axagylbif7g1";
+      version = "3.16.0.0";
+      sha256 = "0jp4iipc7j05hwvxpw4xiiv1rjaadc8c5a1jhqggr9q8l9pkvaw1";
       libraryHaskellDepends = [
         array
         base
@@ -125761,60 +125001,6 @@ self: {
       directory,
       extra,
       filepath,
-      http-client,
-      http-client-tls,
-      http-query,
-      simple-cabal,
-      simple-cmd,
-      simple-cmd-args,
-      text,
-      time,
-      unix,
-    }:
-    mkDerivation {
-      pname = "cabal-rpm";
-      version = "2.2.1";
-      sha256 = "0dsbnnvzss0flknf1c2fq85y9a4d26nbrlnrh2xcyfwh2mz20c9d";
-      revision = "1";
-      editedCabalFile = "1ad0j7qykd5wbn1gdfrkbc50s707h3p0ll8nfqv0if8q1bck3w8l";
-      isLibrary = false;
-      isExecutable = true;
-      executableHaskellDepends = [
-        aeson
-        base
-        bytestring
-        Cabal
-        cached-json-file
-        directory
-        extra
-        filepath
-        http-client
-        http-client-tls
-        http-query
-        simple-cabal
-        simple-cmd
-        simple-cmd-args
-        text
-        time
-        unix
-      ];
-      description = "RPM packaging tool for Haskell Cabal-based packages";
-      license = lib.licenses.gpl3Only;
-      mainProgram = "cabal-rpm";
-    }
-  ) { };
-
-  "cabal-rpm_2_3_0" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      base,
-      bytestring,
-      Cabal,
-      cached-json-file,
-      directory,
-      extra,
-      filepath,
       html-entities,
       http-client,
       http-client-tls,
@@ -125856,7 +125042,6 @@ self: {
       ];
       description = "RPM packaging tool for Haskell Cabal-based packages";
       license = lib.licenses.gpl3Only;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "cabal-rpm";
     }
   ) { };
@@ -126742,6 +125927,50 @@ self: {
     }
   ) { };
 
+  "cabal2spec_2_8_0" = callPackage (
+    {
+      mkDerivation,
+      base,
+      Cabal,
+      filepath,
+      optparse-applicative,
+      tasty,
+      tasty-golden,
+      time,
+    }:
+    mkDerivation {
+      pname = "cabal2spec";
+      version = "2.8.0";
+      sha256 = "15pgbrsjykwq30fvw70rvbsvkrabqv43qf1v4l8bi229406vflb9";
+      isLibrary = true;
+      isExecutable = true;
+      libraryHaskellDepends = [
+        base
+        Cabal
+        filepath
+        time
+      ];
+      executableHaskellDepends = [
+        base
+        Cabal
+        filepath
+        optparse-applicative
+      ];
+      testHaskellDepends = [
+        base
+        Cabal
+        filepath
+        tasty
+        tasty-golden
+      ];
+      description = "Convert Cabal files into rpm spec files";
+      license = lib.licenses.gpl3Only;
+      hydraPlatforms = lib.platforms.none;
+      mainProgram = "cabal2spec";
+      maintainers = [ lib.maintainers.peti ];
+    }
+  ) { };
+
   "cabalQuery" = callPackage (
     {
       mkDerivation,
@@ -127419,8 +126648,8 @@ self: {
     }:
     mkDerivation {
       pname = "cachix";
-      version = "1.7.9";
-      sha256 = "02q0z2f668y826f9rspwwn1kw3ma1igwsh2fp291g4sz8x6z66fv";
+      version = "1.8.0";
+      sha256 = "0axi9g6v8h29fi4lvxjxqrk4215c41zzp860hl5avdka1l0cvv5q";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -127580,8 +126809,8 @@ self: {
     }:
     mkDerivation {
       pname = "cachix-api";
-      version = "1.7.9";
-      sha256 = "1jp55yvih27xkpky4i6pl37ajwyql84cniz2nhgwdb67qac5nmgi";
+      version = "1.8.0";
+      sha256 = "02cj18aghnl8w4pr2azpgg52aha6z59lcxy6nqd6yvrzgg0lv97v";
       libraryHaskellDepends = [
         aeson
         async
@@ -127623,76 +126852,6 @@ self: {
   ) { };
 
   "cacophony" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      async,
-      attoparsec,
-      base,
-      base16-bytestring,
-      bytestring,
-      criterion,
-      cryptonite,
-      deepseq,
-      directory,
-      exceptions,
-      free,
-      hlint,
-      lens,
-      memory,
-      monad-coroutine,
-      mtl,
-      safe-exceptions,
-      text,
-      transformers,
-    }:
-    mkDerivation {
-      pname = "cacophony";
-      version = "0.10.1";
-      sha256 = "1w9v04mdyzvwndqfb8my9a82b51avgwfnl6g7w89xj37ax9ariaj";
-      revision = "1";
-      editedCabalFile = "0462qjh4qirgkr9v4fhjy28gc8pgnig1kmnrazfm2if2pqgbj0n7";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        base
-        bytestring
-        cryptonite
-        exceptions
-        free
-        lens
-        memory
-        monad-coroutine
-        mtl
-        safe-exceptions
-        transformers
-      ];
-      testHaskellDepends = [
-        aeson
-        attoparsec
-        base
-        base16-bytestring
-        bytestring
-        directory
-        hlint
-        text
-      ];
-      benchmarkHaskellDepends = [
-        async
-        base
-        base16-bytestring
-        bytestring
-        criterion
-        deepseq
-      ];
-      description = "A library implementing the Noise protocol";
-      license = lib.licenses.publicDomain;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
-    }
-  ) { };
-
-  "cacophony_0_11_0" = callPackage (
     {
       mkDerivation,
       aeson,
@@ -128733,73 +127892,6 @@ self: {
   ) { };
 
   "call-alloy" = callPackage (
-    {
-      mkDerivation,
-      async,
-      base,
-      bytestring,
-      containers,
-      directory,
-      exceptions,
-      extra,
-      file-embed,
-      filepath,
-      hspec,
-      process,
-      split,
-      string-interpolate,
-      transformers,
-      trifecta,
-      unix,
-    }:
-    mkDerivation {
-      pname = "call-alloy";
-      version = "0.5.0.1";
-      sha256 = "0c34yd6l0650qk760mmgsfgmwvhqhs43nzm7nhzkps5z1p966wmc";
-      revision = "2";
-      editedCabalFile = "0hgy6daai4i0y5rz4350dzwz4wrwlyrr5d2c7k8d6hc4d8dlhqvm";
-      enableSeparateDataOutput = true;
-      libraryHaskellDepends = [
-        async
-        base
-        bytestring
-        containers
-        directory
-        exceptions
-        extra
-        filepath
-        process
-        split
-        transformers
-        trifecta
-        unix
-      ];
-      testHaskellDepends = [
-        async
-        base
-        bytestring
-        containers
-        directory
-        exceptions
-        extra
-        file-embed
-        filepath
-        hspec
-        process
-        split
-        string-interpolate
-        transformers
-        trifecta
-        unix
-      ];
-      description = "A simple library to call Alloy given a specification";
-      license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
-    }
-  ) { };
-
-  "call-alloy_0_6_0_2" = callPackage (
     {
       mkDerivation,
       async,
@@ -133392,8 +132484,8 @@ self: {
     }:
     mkDerivation {
       pname = "cauldron";
-      version = "0.8.0.0";
-      sha256 = "1vkvxkr3lr99xvd4vqga18idcpw3p1mv8hr94qagvfqdxrd68wcl";
+      version = "0.9.0.1";
+      sha256 = "1wcym2d37qpva1gfjwqh0zw9vfp9x1aqql19mdgvlc2hpf7m02y4";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -136747,6 +135839,7 @@ self: {
       flatparse,
       formatn,
       harpie,
+      lens,
       markup-parse,
       mtl,
       numhask,
@@ -136759,8 +135852,8 @@ self: {
     }:
     mkDerivation {
       pname = "chart-svg";
-      version = "0.7.0.0";
-      sha256 = "1v1dhvn4rgv191byvr5dvaxifd48hskpqvv3kzpsq40ii7hqyj4m";
+      version = "0.8.2.1";
+      sha256 = "0nxg8ggd7nslr585sag2zzgal6scs66sf5v42hrpjdslkqks85sl";
       libraryHaskellDepends = [
         base
         bytestring
@@ -136770,6 +135863,7 @@ self: {
         flatparse
         formatn
         harpie
+        lens
         markup-parse
         mtl
         numhask
@@ -136786,61 +135880,6 @@ self: {
       ];
       description = "Charting library targetting SVGs";
       license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "chart-svg_0_8_1_0" = callPackage (
-    {
-      mkDerivation,
-      base,
-      bytestring,
-      Color,
-      containers,
-      cubicbezier,
-      doctest-parallel,
-      flatparse,
-      formatn,
-      harpie,
-      markup-parse,
-      mtl,
-      numhask,
-      numhask-space,
-      optics-core,
-      random,
-      string-interpolate,
-      text,
-      time,
-    }:
-    mkDerivation {
-      pname = "chart-svg";
-      version = "0.8.1.0";
-      sha256 = "1rsix6qdxhsgjg4zp7rh5di6y5mjxjv0mzv9g82ryl3vlcryyaj4";
-      libraryHaskellDepends = [
-        base
-        bytestring
-        Color
-        containers
-        cubicbezier
-        flatparse
-        formatn
-        harpie
-        markup-parse
-        mtl
-        numhask
-        numhask-space
-        optics-core
-        random
-        string-interpolate
-        text
-        time
-      ];
-      testHaskellDepends = [
-        base
-        doctest-parallel
-      ];
-      description = "Charting library targetting SVGs";
-      license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -138496,6 +137535,8 @@ self: {
       pname = "chimera";
       version = "0.4.1.0";
       sha256 = "1wxw0d9dq7q3a9rn3h69yjiyi94xhyip1ssii982rm35jsywak49";
+      revision = "1";
+      editedCabalFile = "1rpm93iq6kapgcd1c0711sgsav0zpxnn0b88zga35pizq9j9vrm9";
       libraryHaskellDepends = [
         adjunctions
         base
@@ -139261,10 +138302,10 @@ self: {
     }:
     mkDerivation {
       pname = "chronos";
-      version = "1.1.6.2";
-      sha256 = "08y8s9mwb69kisi0yhng6plvasy6jnj25i4ar8k2cq3vsf6bgx73";
+      version = "1.1.7.0";
+      sha256 = "0gcyv9gg8a37xcylkvq2r7pqwblvfvchvqjih8ylp4420fl66mri";
       revision = "1";
-      editedCabalFile = "04991mhi13b95iy665s59r4z9qsh68wykkgch5dqlnlm1dd6fzdw";
+      editedCabalFile = "0l1gns3cr7rqqyh175wlx5r1yrja7kyb7b6cr652czby8hzyj677";
       libraryHaskellDepends = [
         aeson
         attoparsec
@@ -139379,7 +138420,7 @@ self: {
     }
   ) { };
 
-  "chs-cabal_0_1_1_4" = callPackage (
+  "chs-cabal_1_0_0_0" = callPackage (
     {
       mkDerivation,
       base,
@@ -139388,8 +138429,8 @@ self: {
     }:
     mkDerivation {
       pname = "chs-cabal";
-      version = "0.1.1.4";
-      sha256 = "1y9z3ymvsldl4kjjdzagx0p3i7s5lyrsipd29bx2nqv05ldgrkip";
+      version = "1.0.0.0";
+      sha256 = "0n8ybcs7l8llh7641nkw5bd7pwhx563ip9srdy5vpqijnijsfxkq";
       libraryHaskellDepends = [
         base
         Cabal
@@ -139899,8 +138940,8 @@ self: {
     }:
     mkDerivation {
       pname = "cimple";
-      version = "0.0.22";
-      sha256 = "0dp62wqcrdf16mrs10ij59y2ncrbm3nplp3h8qszmq4csiq8scfi";
+      version = "0.0.25";
+      sha256 = "089nysm2745kpvalcrjww750dy1yqm0ymaikf1k33fkxapkm5cgy";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -140887,81 +139928,6 @@ self: {
     }:
     mkDerivation {
       pname = "citeproc";
-      version = "0.8.1.1";
-      sha256 = "0hgkxgd1wmyrryv2ahavia6r5z9331i9557mnblq922lkdi0bs2g";
-      revision = "1";
-      editedCabalFile = "091gm0cbjsqvad3fhd2fx4bgsylv3gfakq3fhki3z40aywri8992";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        aeson
-        attoparsec
-        base
-        bytestring
-        case-insensitive
-        containers
-        data-default
-        file-embed
-        filepath
-        pandoc-types
-        safe
-        scientific
-        text
-        transformers
-        unicode-collation
-        uniplate
-        vector
-        xml-conduit
-      ];
-      testHaskellDepends = [
-        aeson
-        base
-        bytestring
-        containers
-        Diff
-        directory
-        filepath
-        mtl
-        pretty
-        text
-        timeit
-        transformers
-      ];
-      description = "Generates citations and bibliography from CSL styles";
-      license = lib.licenses.bsd2;
-      maintainers = [ lib.maintainers.sternenseemann ];
-    }
-  ) { };
-
-  "citeproc_0_9_0_1" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      attoparsec,
-      base,
-      bytestring,
-      case-insensitive,
-      containers,
-      data-default,
-      Diff,
-      directory,
-      file-embed,
-      filepath,
-      mtl,
-      pandoc-types,
-      pretty,
-      safe,
-      scientific,
-      text,
-      timeit,
-      transformers,
-      unicode-collation,
-      uniplate,
-      vector,
-      xml-conduit,
-    }:
-    mkDerivation {
-      pname = "citeproc";
       version = "0.9.0.1";
       sha256 = "1s1gdd7piwssp5b6bwbfyp9sfna052v3rayav7di44yapm5dazmr";
       isLibrary = true;
@@ -141002,7 +139968,6 @@ self: {
       ];
       description = "Generates citations and bibliography from CSL styles";
       license = lib.licenses.bsd2;
-      hydraPlatforms = lib.platforms.none;
       maintainers = [ lib.maintainers.sternenseemann ];
     }
   ) { };
@@ -143155,39 +142120,6 @@ self: {
     }:
     mkDerivation {
       pname = "clay";
-      version = "0.15.0";
-      sha256 = "1gp7x76cw15jmd3ahqf1q0bc2p6ix182x6s2pzyh8yr4b29b9r3v";
-      revision = "2";
-      editedCabalFile = "174jkyq4yjk022msd2rq0wlp4myy9fa92w28d4nwd7jrwghw5qki";
-      libraryHaskellDepends = [
-        base
-        mtl
-        text
-      ];
-      testHaskellDepends = [
-        base
-        hspec
-        hspec-discover
-        mtl
-        text
-      ];
-      testToolDepends = [ hspec-discover ];
-      description = "CSS preprocessor as embedded Haskell";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "clay_0_16_0" = callPackage (
-    {
-      mkDerivation,
-      base,
-      hspec,
-      hspec-discover,
-      mtl,
-      text,
-    }:
-    mkDerivation {
-      pname = "clay";
       version = "0.16.0";
       sha256 = "0746w54gcpck0sj493bh2wlfdgknxbpwgr7q3b6l9m8djs7j8q41";
       libraryHaskellDepends = [
@@ -143205,7 +142137,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "CSS preprocessor as embedded Haskell";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -147593,73 +146524,6 @@ self: {
       ansi-terminal,
       base,
       bytestring,
-      chronos,
-      co-log-core,
-      containers,
-      contravariant,
-      dependent-map,
-      dependent-sum,
-      directory,
-      doctest,
-      exceptions,
-      filepath,
-      Glob,
-      hedgehog,
-      mtl,
-      text,
-      transformers,
-      unliftio-core,
-      vector,
-    }:
-    mkDerivation {
-      pname = "co-log";
-      version = "0.6.1.2";
-      sha256 = "0qq3zad2pq6y37ll0hdz3481grng6ms0rb9vkf66663p2qbkngqh";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        ansi-terminal
-        base
-        bytestring
-        chronos
-        co-log-core
-        containers
-        contravariant
-        dependent-map
-        dependent-sum
-        directory
-        exceptions
-        filepath
-        mtl
-        text
-        transformers
-        unliftio-core
-        vector
-      ];
-      executableHaskellDepends = [
-        base
-        bytestring
-        dependent-map
-        mtl
-      ];
-      testHaskellDepends = [
-        base
-        co-log-core
-        doctest
-        Glob
-        hedgehog
-      ];
-      description = "Composable Contravariant Comonadic Logging Library";
-      license = lib.licenses.mpl20;
-    }
-  ) { };
-
-  "co-log_0_7_0_0" = callPackage (
-    {
-      mkDerivation,
-      ansi-terminal,
-      base,
-      bytestring,
       co-log-core,
       containers,
       contravariant,
@@ -147718,7 +146582,6 @@ self: {
       ];
       description = "Composable Contravariant Comonadic Logging Library";
       license = lib.licenses.mpl20;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -148272,37 +147135,6 @@ self: {
     }:
     mkDerivation {
       pname = "code-conjure";
-      version = "0.5.16";
-      sha256 = "1payg71xcb6p6vzdn4cr2b8lm6xd8fwln55kq0w0kmf77252xxla";
-      libraryHaskellDepends = [
-        base
-        express
-        leancheck
-        speculate
-        template-haskell
-      ];
-      testHaskellDepends = [
-        base
-        express
-        leancheck
-        speculate
-      ];
-      description = "synthesize Haskell functions out of partial definitions";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "code-conjure_0_7_4" = callPackage (
-    {
-      mkDerivation,
-      base,
-      express,
-      leancheck,
-      speculate,
-      template-haskell,
-    }:
-    mkDerivation {
-      pname = "code-conjure";
       version = "0.7.4";
       sha256 = "19ynxnzwfyspr22dgnrs3h6zb7a64lig59xhfir4m055y1wp6qvx";
       libraryHaskellDepends = [
@@ -148320,7 +147152,6 @@ self: {
       ];
       description = "synthesize Haskell functions out of partial definitions";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -149060,6 +147891,18 @@ self: {
       libraryHaskellDepends = [ base ];
       description = "utils for Data.Coerce";
       license = lib.licenses.mit;
+    }
+  ) { };
+
+  "coerce-with-substitution" = callPackage (
+    { mkDerivation, base }:
+    mkDerivation {
+      pname = "coerce-with-substitution";
+      version = "0.0.0.0";
+      sha256 = "1g2a723xlbj2blpyfgcr6jg6a2yyca7pa5dgw9jnpip98hssmhsa";
+      libraryHaskellDepends = [ base ];
+      description = "Coercions with improved type inference";
+      license = lib.licenses.bsd3;
     }
   ) { };
 
@@ -161239,52 +160082,6 @@ self: {
     }:
     mkDerivation {
       pname = "contiguous";
-      version = "0.6.4.2";
-      sha256 = "0ay0hrdi2gj3b2z81cswmcaphkyy57w532svyc5mm3mncd0ddsm8";
-      libraryHaskellDepends = [
-        base
-        deepseq
-        primitive
-        primitive-unlifted
-        run-st
-      ];
-      testHaskellDepends = [
-        base
-        primitive
-        QuickCheck
-        quickcheck-classes
-        quickcheck-instances
-        vector
-      ];
-      benchmarkHaskellDepends = [
-        base
-        random
-        random-shuffle
-        weigh
-      ];
-      description = "Unified interface for primitive arrays";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "contiguous_0_6_5_0" = callPackage (
-    {
-      mkDerivation,
-      base,
-      deepseq,
-      primitive,
-      primitive-unlifted,
-      QuickCheck,
-      quickcheck-classes,
-      quickcheck-instances,
-      random,
-      random-shuffle,
-      run-st,
-      vector,
-      weigh,
-    }:
-    mkDerivation {
-      pname = "contiguous";
       version = "0.6.5.0";
       sha256 = "1ml7a8gcx89jmd7l96amcwkfyq23h4z6gwn377iaw6nbi1hia0lm";
       libraryHaskellDepends = [
@@ -161310,7 +160107,6 @@ self: {
       ];
       description = "Unified interface for primitive arrays";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -162478,8 +161274,8 @@ self: {
     }:
     mkDerivation {
       pname = "convex-schema-parser";
-      version = "0.1.3.0";
-      sha256 = "01z32fdxzwqbn8i7izh4amqa3jv4zfkxjn2zcy3fmyc7js72az68";
+      version = "0.1.8.0";
+      sha256 = "15czjgcva7h6c73z863ywpk2gb3l3c2kj8vhhcx95rxzgfzrc1mv";
       isLibrary = false;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -162762,8 +161558,8 @@ self: {
     }:
     mkDerivation {
       pname = "copilot";
-      version = "4.1";
-      sha256 = "04zhqkkp66alvk6b2mhgdvdg2d9yjyyzmv7vp7caj13cyqrifflz";
+      version = "4.5";
+      sha256 = "11wjcl5lcmaxwb08hl6351j5kq24n7vy1323wxac40b1gmbmrhcb";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -162780,44 +161576,6 @@ self: {
       ];
       description = "A stream DSL for writing embedded C programs";
       license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "copilot_4_4" = callPackage (
-    {
-      mkDerivation,
-      base,
-      copilot-c99,
-      copilot-core,
-      copilot-language,
-      copilot-libraries,
-      copilot-prettyprinter,
-      copilot-theorem,
-      directory,
-      filepath,
-      optparse-applicative,
-    }:
-    mkDerivation {
-      pname = "copilot";
-      version = "4.4";
-      sha256 = "1fazwy4wnbf7jvs793kwhpc6hjnxf0ak9fhpnlvmdcwryz35nfbw";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        base
-        copilot-c99
-        copilot-core
-        copilot-language
-        copilot-libraries
-        copilot-prettyprinter
-        copilot-theorem
-        directory
-        filepath
-        optparse-applicative
-      ];
-      description = "A stream DSL for writing embedded C programs";
-      license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -162843,8 +161601,8 @@ self: {
     }:
     mkDerivation {
       pname = "copilot-bluespec";
-      version = "4.4";
-      sha256 = "1iw53mmq7hn8a1zy1i8zhjapfdaccvg1l0xwgpkr53b761srbpni";
+      version = "4.5";
+      sha256 = "0xlgaai6yavnqpxrviyipnbaczsdjkkw48mrhjckv4ml4g1bv5zx";
       libraryHaskellDepends = [
         base
         copilot-core
@@ -162898,8 +161656,8 @@ self: {
     }:
     mkDerivation {
       pname = "copilot-c99";
-      version = "4.1";
-      sha256 = "0lqjqji6v7bxavqlg367837n7qvdlba11y0x24pkl6djdwq4rx5p";
+      version = "4.5";
+      sha256 = "11rpzzj3q6bhxf8sj590qh21lq2cr8ifca60n459rm4dzv5bxr2h";
       libraryHaskellDepends = [
         base
         copilot-core
@@ -162926,60 +161684,6 @@ self: {
       ];
       description = "A compiler for Copilot targeting C99";
       license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "copilot-c99_4_4" = callPackage (
-    {
-      mkDerivation,
-      base,
-      copilot-core,
-      directory,
-      filepath,
-      HUnit,
-      language-c99,
-      language-c99-simple,
-      mtl,
-      pretty,
-      process,
-      QuickCheck,
-      random,
-      test-framework,
-      test-framework-hunit,
-      test-framework-quickcheck2,
-      unix,
-    }:
-    mkDerivation {
-      pname = "copilot-c99";
-      version = "4.4";
-      sha256 = "0wk3b1m9har25iwd0fg9pzcffk23gz0bf7xmfljr4fxlf16gqz0s";
-      libraryHaskellDepends = [
-        base
-        copilot-core
-        directory
-        filepath
-        language-c99
-        language-c99-simple
-        mtl
-        pretty
-      ];
-      testHaskellDepends = [
-        base
-        copilot-core
-        directory
-        HUnit
-        pretty
-        process
-        QuickCheck
-        random
-        test-framework
-        test-framework-hunit
-        test-framework-quickcheck2
-        unix
-      ];
-      description = "A compiler for Copilot targeting C99";
-      license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -163027,8 +161731,8 @@ self: {
     }:
     mkDerivation {
       pname = "copilot-core";
-      version = "4.1";
-      sha256 = "0w1bpf2sqmwjsk5pbf5wglmmgi26xa9ns497cs0dqz4v278v98yj";
+      version = "4.5";
+      sha256 = "00wqjb2jkn5m0vs1clawqkfadbwmd0fp2sglzwh1lyzpy17xn405";
       libraryHaskellDepends = [ base ];
       testHaskellDepends = [
         base
@@ -163040,35 +161744,6 @@ self: {
       ];
       description = "An intermediate representation for Copilot";
       license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "copilot-core_4_4" = callPackage (
-    {
-      mkDerivation,
-      base,
-      HUnit,
-      QuickCheck,
-      test-framework,
-      test-framework-hunit,
-      test-framework-quickcheck2,
-    }:
-    mkDerivation {
-      pname = "copilot-core";
-      version = "4.4";
-      sha256 = "0rdfz1q1g91jxack93lcl2bj1az53m1k8fs25xi6bqbrbb3w77f0";
-      libraryHaskellDepends = [ base ];
-      testHaskellDepends = [
-        base
-        HUnit
-        QuickCheck
-        test-framework
-        test-framework-hunit
-        test-framework-quickcheck2
-      ];
-      description = "An intermediate representation for Copilot";
-      license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -163122,8 +161797,8 @@ self: {
     }:
     mkDerivation {
       pname = "copilot-interpreter";
-      version = "4.1";
-      sha256 = "016qvssn4hp3nllv9xxsx2d6z4z5m4kq8js5k10dcnhxbkr2bngz";
+      version = "4.5";
+      sha256 = "0bdl6xi07bpgdl1cdhhanwl6iymmgi4jnij57jnim22891qn7lkn";
       libraryHaskellDepends = [
         base
         copilot-core
@@ -163140,41 +161815,6 @@ self: {
       ];
       description = "Interpreter for Copilot";
       license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "copilot-interpreter_4_4" = callPackage (
-    {
-      mkDerivation,
-      base,
-      copilot-core,
-      copilot-prettyprinter,
-      pretty,
-      QuickCheck,
-      test-framework,
-      test-framework-quickcheck2,
-    }:
-    mkDerivation {
-      pname = "copilot-interpreter";
-      version = "4.4";
-      sha256 = "02l48zpj8c51h3hs50j1q1fwglgsn8xdipdz5gha9kghvrkbl7p5";
-      libraryHaskellDepends = [
-        base
-        copilot-core
-        pretty
-      ];
-      testHaskellDepends = [
-        base
-        copilot-core
-        copilot-prettyprinter
-        pretty
-        QuickCheck
-        test-framework
-        test-framework-quickcheck2
-      ];
-      description = "Interpreter for Copilot";
-      license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -163198,8 +161838,8 @@ self: {
     }:
     mkDerivation {
       pname = "copilot-language";
-      version = "4.1";
-      sha256 = "04qa8i4gyvvv3la5qhdqbam0g8kxny6miv4z65g6crwdp9x7bdyv";
+      version = "4.5";
+      sha256 = "11g3bw8r4kp4danqshf76ab1hyibhva0aakv261iyi66jd7kfzmj";
       libraryHaskellDepends = [
         array
         base
@@ -163223,55 +161863,6 @@ self: {
       ];
       description = "A Haskell-embedded DSL for monitoring hard real-time distributed systems";
       license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "copilot-language_4_4" = callPackage (
-    {
-      mkDerivation,
-      array,
-      base,
-      containers,
-      copilot-core,
-      copilot-interpreter,
-      copilot-theorem,
-      data-reify,
-      HUnit,
-      mtl,
-      pretty,
-      QuickCheck,
-      test-framework,
-      test-framework-hunit,
-      test-framework-quickcheck2,
-    }:
-    mkDerivation {
-      pname = "copilot-language";
-      version = "4.4";
-      sha256 = "12jzx9sfzpvrbahha3mydpa5bzg2d5biar4cnn9rwxpw4i7vpnzy";
-      libraryHaskellDepends = [
-        array
-        base
-        containers
-        copilot-core
-        copilot-interpreter
-        copilot-theorem
-        data-reify
-        mtl
-      ];
-      testHaskellDepends = [
-        base
-        copilot-core
-        copilot-interpreter
-        HUnit
-        pretty
-        QuickCheck
-        test-framework
-        test-framework-hunit
-        test-framework-quickcheck2
-      ];
-      description = "A Haskell-embedded DSL for monitoring hard real-time distributed systems";
-      license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -163291,8 +161882,8 @@ self: {
     }:
     mkDerivation {
       pname = "copilot-libraries";
-      version = "4.1";
-      sha256 = "04vgskgq20q62ybd1lm19bqgqabhfbb6v5vqj92gv9dk4861lahd";
+      version = "4.5";
+      sha256 = "0vfi7v6qi4034bf8zwi9gs4p2aicinyrj6zihwglvz90vf8zi1lz";
       libraryHaskellDepends = [
         base
         containers
@@ -163311,46 +161902,6 @@ self: {
       ];
       description = "Libraries for the Copilot language";
       license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "copilot-libraries_4_4" = callPackage (
-    {
-      mkDerivation,
-      base,
-      containers,
-      copilot-interpreter,
-      copilot-language,
-      copilot-theorem,
-      mtl,
-      parsec,
-      QuickCheck,
-      test-framework,
-      test-framework-quickcheck2,
-    }:
-    mkDerivation {
-      pname = "copilot-libraries";
-      version = "4.4";
-      sha256 = "0q1znmgjk4hbd6z25avw23la6ckn7117vv9q4kkn4gyjy7q2kpjc";
-      libraryHaskellDepends = [
-        base
-        containers
-        copilot-language
-        mtl
-        parsec
-      ];
-      testHaskellDepends = [
-        base
-        copilot-interpreter
-        copilot-language
-        copilot-theorem
-        QuickCheck
-        test-framework
-        test-framework-quickcheck2
-      ];
-      description = "Libraries for the Copilot language";
-      license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -163363,8 +161914,8 @@ self: {
     }:
     mkDerivation {
       pname = "copilot-prettyprinter";
-      version = "4.1";
-      sha256 = "0hd3dghc62wi1rj0ilwdgjw60kvbrqhcwdc502r0xny9ha9b6ws5";
+      version = "4.5";
+      sha256 = "03wnk8m4c06hslirrp6hw7yrziq0p412njrkima6ar9w5jzngqs0";
       libraryHaskellDepends = [
         base
         copilot-core
@@ -163372,28 +161923,6 @@ self: {
       ];
       description = "A prettyprinter of Copilot Specifications";
       license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "copilot-prettyprinter_4_4" = callPackage (
-    {
-      mkDerivation,
-      base,
-      copilot-core,
-      pretty,
-    }:
-    mkDerivation {
-      pname = "copilot-prettyprinter";
-      version = "4.4";
-      sha256 = "06134bgb2386mfcgqyka2ldwiwxskv6d2lmqqyvdwg21108kn59f";
-      libraryHaskellDepends = [
-        base
-        copilot-core
-        pretty
-      ];
-      description = "A prettyprinter of Copilot Specifications";
-      license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -163438,69 +161967,6 @@ self: {
       copilot-prettyprinter,
       data-default,
       directory,
-      libBF,
-      mtl,
-      panic,
-      parameterized-utils,
-      parsec,
-      pretty,
-      process,
-      QuickCheck,
-      random,
-      test-framework,
-      test-framework-quickcheck2,
-      transformers,
-      what4,
-      xml,
-    }:
-    mkDerivation {
-      pname = "copilot-theorem";
-      version = "4.1";
-      sha256 = "0jki4295p9z3a2n81pvzi1bs7i75ya9jf324cw4wiqk9r1zajdb2";
-      libraryHaskellDepends = [
-        base
-        bimap
-        bv-sized
-        containers
-        copilot-core
-        copilot-prettyprinter
-        data-default
-        directory
-        libBF
-        mtl
-        panic
-        parameterized-utils
-        parsec
-        pretty
-        process
-        random
-        transformers
-        what4
-        xml
-      ];
-      testHaskellDepends = [
-        base
-        copilot-core
-        QuickCheck
-        test-framework
-        test-framework-quickcheck2
-      ];
-      description = "k-induction for Copilot";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "copilot-theorem_4_4" = callPackage (
-    {
-      mkDerivation,
-      base,
-      bimap,
-      bv-sized,
-      containers,
-      copilot-core,
-      copilot-prettyprinter,
-      data-default,
-      directory,
       HUnit,
       libBF,
       mtl,
@@ -163519,8 +161985,8 @@ self: {
     }:
     mkDerivation {
       pname = "copilot-theorem";
-      version = "4.4";
-      sha256 = "0v1b9nn783w9xc4mqq7ns0wn09rkfzl5vhy6x0icsidyp1h9kcdh";
+      version = "4.5";
+      sha256 = "0v4cy199r7hpzmnsf0lfkm6cj9vwb4l8wki06ljni5rx0c6fqb8i";
       libraryHaskellDepends = [
         base
         bimap
@@ -163552,7 +162018,6 @@ self: {
       ];
       description = "k-induction for Copilot";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -163595,8 +162060,8 @@ self: {
     }:
     mkDerivation {
       pname = "copilot-verifier";
-      version = "4.4";
-      sha256 = "02kwvq3h04xq988zgvkhghfz4g00fj3s3bjfsp9962mw4dir3mbf";
+      version = "4.5";
+      sha256 = "1iayxxl2l61bp5bnidmqvl3vp3bskas4bdd1hpvhccjrh9jnw6k8";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -163692,6 +162157,48 @@ self: {
       hydraPlatforms = lib.platforms.none;
       mainProgram = "verify-examples";
       broken = true;
+    }
+  ) { };
+
+  "copilot-visualizer" = callPackage (
+    {
+      mkDerivation,
+      aeson,
+      base,
+      copilot,
+      copilot-core,
+      copilot-interpreter,
+      copilot-language,
+      filepath,
+      hint,
+      ogma-extra,
+      pretty,
+      text,
+      websockets,
+    }:
+    mkDerivation {
+      pname = "copilot-visualizer";
+      version = "4.5";
+      sha256 = "190j66sv6xrqlwjvgi75hbh5m9pcvi00a0akdi1ihskry52nxv4l";
+      isLibrary = true;
+      isExecutable = true;
+      enableSeparateDataOutput = true;
+      libraryHaskellDepends = [
+        aeson
+        base
+        copilot
+        copilot-core
+        copilot-interpreter
+        copilot-language
+        filepath
+        hint
+        ogma-extra
+        pretty
+        text
+        websockets
+      ];
+      description = "Visualizer for Copilot";
+      license = lib.licenses.bsd3;
     }
   ) { };
 
@@ -167468,6 +165975,46 @@ self: {
     }
   ) { };
 
+  "creditmonad" = callPackage (
+    {
+      mkDerivation,
+      base,
+      containers,
+      mtl,
+      prettyprinter,
+      QuickCheck,
+      STMonadTrans,
+      unliftio,
+    }:
+    mkDerivation {
+      pname = "creditmonad";
+      version = "1.0.0";
+      sha256 = "176bzh9v4cwmpp60rq5ng8mwacc41cdarg4sb126dgzv9i1pyb49";
+      isLibrary = true;
+      isExecutable = true;
+      libraryHaskellDepends = [
+        base
+        containers
+        mtl
+        prettyprinter
+        QuickCheck
+        STMonadTrans
+      ];
+      executableHaskellDepends = [
+        base
+        containers
+        mtl
+        prettyprinter
+        QuickCheck
+        STMonadTrans
+        unliftio
+      ];
+      description = "Reasoning about amortized time complexity";
+      license = lib.licenses.bsd3;
+      mainProgram = "creditmonad";
+    }
+  ) { };
+
   "crem" = callPackage (
     {
       mkDerivation,
@@ -170421,10 +168968,8 @@ self: {
     }:
     mkDerivation {
       pname = "cryptoids";
-      version = "0.5.1.0";
-      sha256 = "0ai7hg4r944hck9vq2ffwwjsxp3mjfvxwhfr8b8765n1bh86i466";
-      revision = "5";
-      editedCabalFile = "1g2p5519rrbiizry5izdmqn47sayv7v7kqmj0w7abdn6b68di73j";
+      version = "0.5.1.1";
+      sha256 = "1n2za35fkazg6510mg2g3pqg56hshy5yvi21g1ixn030d4jc5020";
       libraryHaskellDepends = [
         base
         binary
@@ -170452,10 +168997,8 @@ self: {
     }:
     mkDerivation {
       pname = "cryptoids-class";
-      version = "0.0.0";
-      sha256 = "0zp0d815r0dv2xqdi6drq846zz2a82gpqp6nvap3b5dnx2q3hbjy";
-      revision = "4";
-      editedCabalFile = "0c3cq648sh5cpj0isknhayamzgzv8avixxfpzr4riags70jr28ld";
+      version = "0.0.0.1";
+      sha256 = "0l33wc3ki93i7ckj8y0haidxvg66mq2jas138ikagw3qgb91dv71";
       libraryHaskellDepends = [
         base
         cryptoids-types
@@ -170480,10 +169023,8 @@ self: {
     }:
     mkDerivation {
       pname = "cryptoids-types";
-      version = "1.0.0";
-      sha256 = "0dhv92hdydhhgwgdihl3wpiyxl10szrgfnb68ygn07xxhmmfc3hf";
-      revision = "2";
-      editedCabalFile = "0nszxjdf9zd7dh4ar2vbnjs8a5awbqh2m3p0pvsypgiflcrlp9wn";
+      version = "1.0.0.1";
+      sha256 = "05qfmbh4bdx69m925p9818n7fj8rxyr2knkkx9lkwq5ikjmv3q8p";
       libraryHaskellDepends = [
         aeson
         base
@@ -170715,6 +169256,85 @@ self: {
     }
   ) { };
 
+  "crypton-asn1-encoding" = callPackage (
+    {
+      mkDerivation,
+      base,
+      bytestring,
+      crypton-asn1-types,
+      hourglass,
+      mtl,
+      tasty,
+      tasty-quickcheck,
+    }:
+    mkDerivation {
+      pname = "crypton-asn1-encoding";
+      version = "0.9.7";
+      sha256 = "1ggvs9szrsff5j9np6fcfdj2fc3p5cnrs4smlp2gmplylh7fargz";
+      libraryHaskellDepends = [
+        base
+        bytestring
+        crypton-asn1-types
+        hourglass
+      ];
+      testHaskellDepends = [
+        base
+        bytestring
+        crypton-asn1-types
+        hourglass
+        mtl
+        tasty
+        tasty-quickcheck
+      ];
+      description = "ASN.1 data (raw, BER or DER) readers and writers";
+      license = lib.licenses.bsd3;
+    }
+  ) { };
+
+  "crypton-asn1-parse" = callPackage (
+    {
+      mkDerivation,
+      base,
+      bytestring,
+      crypton-asn1-types,
+    }:
+    mkDerivation {
+      pname = "crypton-asn1-parse";
+      version = "0.9.6";
+      sha256 = "19smvd1yadibwn2hz0r3khc4arrkv08b0c2blj9x6xmasnms7snh";
+      libraryHaskellDepends = [
+        base
+        bytestring
+        crypton-asn1-types
+      ];
+      description = "A monadic parser combinator for a ASN.1 stream.";
+      license = lib.licenses.bsd3;
+    }
+  ) { };
+
+  "crypton-asn1-types" = callPackage (
+    {
+      mkDerivation,
+      base,
+      base16,
+      bytestring,
+      hourglass,
+    }:
+    mkDerivation {
+      pname = "crypton-asn1-types";
+      version = "0.3.6";
+      sha256 = "0c7a7p2h5s9a8wryy09m5igr2ypbx4mjf9hjz452kcbyqi4grf65";
+      libraryHaskellDepends = [
+        base
+        base16
+        bytestring
+        hourglass
+      ];
+      description = "ASN.1 types";
+      license = lib.licenses.bsd3;
+    }
+  ) { };
+
   "crypton-box" = callPackage (
     {
       mkDerivation,
@@ -170804,29 +169424,93 @@ self: {
       base,
       bytestring,
       containers,
+      crypton-socks,
       crypton-x509-store,
       crypton-x509-system,
       data-default,
       network,
-      socks,
       tls,
     }:
     mkDerivation {
       pname = "crypton-connection";
-      version = "0.4.4";
-      sha256 = "14d47klwmmf7zdm66161rbrbwy58qjzrkmd8mmkfrzm54b16hw14";
+      version = "0.4.5";
+      sha256 = "1pi56aw3yr4zjfvdrcp6q4vwggml040c5m6bdd916zzbjpqbkpdw";
       libraryHaskellDepends = [
         base
         bytestring
         containers
+        crypton-socks
         crypton-x509-store
         crypton-x509-system
         data-default
         network
-        socks
         tls
       ];
       description = "Simple and easy network connection API";
+      license = lib.licenses.bsd3;
+    }
+  ) { };
+
+  "crypton-pem" = callPackage (
+    {
+      mkDerivation,
+      base,
+      base64,
+      bytestring,
+      deepseq,
+      HUnit,
+      QuickCheck,
+      test-framework,
+      test-framework-hunit,
+      test-framework-quickcheck2,
+      text,
+    }:
+    mkDerivation {
+      pname = "crypton-pem";
+      version = "0.3.0";
+      sha256 = "0h05hg2hxsvvg8hjad5l2r5wi9x2nhan9w3k93bsriklpa6apb8z";
+      libraryHaskellDepends = [
+        base
+        base64
+        bytestring
+        deepseq
+        text
+      ];
+      testHaskellDepends = [
+        base
+        bytestring
+        HUnit
+        QuickCheck
+        test-framework
+        test-framework-hunit
+        test-framework-quickcheck2
+      ];
+      description = "Privacy Enhanced Mail (PEM) file format reader and writer";
+      license = lib.licenses.bsd3;
+    }
+  ) { };
+
+  "crypton-socks" = callPackage (
+    {
+      mkDerivation,
+      base,
+      bytestring,
+      cereal,
+      network,
+    }:
+    mkDerivation {
+      pname = "crypton-socks";
+      version = "0.6.2";
+      sha256 = "0fwzlvndyxjwhxambxdjzzm63yvb6jzsg53dkv3i6x17biz0hdm8";
+      isLibrary = true;
+      isExecutable = true;
+      libraryHaskellDepends = [
+        base
+        bytestring
+        cereal
+        network
+      ];
+      description = "SOCKS Protocol Version 5";
       license = lib.licenses.bsd3;
     }
   ) { };
@@ -170900,8 +169584,8 @@ self: {
     }:
     mkDerivation {
       pname = "crypton-x509-store";
-      version = "1.6.10";
-      sha256 = "1c1q8bz42vcwxlij42zx9cgrmpp763q404g5hhws975d1lf67w6f";
+      version = "1.6.11";
+      sha256 = "07vq7f883cm5krqz2kc0qkh9ks54jknrwdqvfqsk91s12b693a83";
       libraryHaskellDepends = [
         asn1-encoding
         asn1-types
@@ -173523,6 +172207,7 @@ self: {
     {
       mkDerivation,
       base,
+      file-embed,
       filepath,
       hspec,
       hspec-core,
@@ -173536,12 +172221,14 @@ self: {
     }:
     mkDerivation {
       pname = "currycarbon";
-      version = "0.3.0.1";
-      sha256 = "0bgak5yamhqprrjqjslr0w7acmzgz65scm67nnqmga1yf6klz5jk";
+      version = "0.4.0.1";
+      sha256 = "1qjgm413qxvr99zikd6jvc9znm163x2jr1spp32ig892hqbzcpdw";
       isLibrary = true;
       isExecutable = true;
+      enableSeparateDataOutput = true;
       libraryHaskellDepends = [
         base
+        file-embed
         filepath
         math-functions
         MonadRandom
@@ -173566,7 +172253,7 @@ self: {
     }
   ) { };
 
-  "currycarbon_0_4_0_1" = callPackage (
+  "currycarbon_0_5_0_0" = callPackage (
     {
       mkDerivation,
       base,
@@ -173584,8 +172271,8 @@ self: {
     }:
     mkDerivation {
       pname = "currycarbon";
-      version = "0.4.0.1";
-      sha256 = "1qjgm413qxvr99zikd6jvc9znm163x2jr1spp32ig892hqbzcpdw";
+      version = "0.5.0.0";
+      sha256 = "0d5rc0qj8j92abphfrxgcd2011f7mgxb2b5qsrqds0pmy3abkh94";
       isLibrary = true;
       isExecutable = true;
       enableSeparateDataOutput = true;
@@ -174030,10 +172717,8 @@ self: {
     }:
     mkDerivation {
       pname = "curve25519";
-      version = "0.2.8";
-      sha256 = "1v621hk9lkz7p8p521jvsa9hi7ssynj9fy1x16lhfnr18gzi789i";
-      revision = "1";
-      editedCabalFile = "1z9wl41rrwyf45jyb8640d3rs65s919vianyk6hmf1r6wxv0v8zn";
+      version = "0.2.8.1";
+      sha256 = "0p2rxad477cxbpxryvp78v8nrrf5gm35106jbqrj5cjgksappkdj";
       libraryHaskellDepends = [
         base
         bytestring
@@ -174429,8 +173114,8 @@ self: {
     }:
     mkDerivation {
       pname = "cvss";
-      version = "0.1";
-      sha256 = "02ldb650d053hisyb7fdd19x77k8sxvz4y939hj649pjl75b7qdr";
+      version = "0.2.0.1";
+      sha256 = "174f32cll6r8ks5qpaivgiid0diypj9pckbjvxd575m7kxs60v66";
       libraryHaskellDepends = [
         base
         text
@@ -176914,8 +175599,8 @@ self: {
       pname = "data-array-byte";
       version = "0.1.0.1";
       sha256 = "002n0af7q08q3fmgsc5b47s1clirxy0lrqglwxzhabg0nfhfrdhv";
-      revision = "4";
-      editedCabalFile = "1yr2pa9ghmlhy28dfbch7snsmab6y8vvml7ch7pvx44gil0l0h1s";
+      revision = "5";
+      editedCabalFile = "06xfi70zgpv77nqrrnk649vdzji6cgp40a69i41kw05p7xaa1whc";
       libraryHaskellDepends = [
         base
         deepseq
@@ -177414,40 +176099,6 @@ self: {
       mkDerivation,
       base,
       containers,
-      data-default-class,
-      data-default-instances-containers,
-      data-default-instances-dlist,
-      data-default-instances-old-locale,
-      mtl,
-      old-locale,
-    }:
-    mkDerivation {
-      pname = "data-default";
-      version = "0.7.1.3";
-      sha256 = "0456mjxg803fzmsy5gm6nc2l1gygkw4rdwg304kn7m710110f13n";
-      libraryHaskellDepends = [
-        base
-        data-default-class
-        data-default-instances-containers
-        data-default-instances-dlist
-        data-default-instances-old-locale
-      ];
-      testHaskellDepends = [
-        base
-        containers
-        mtl
-        old-locale
-      ];
-      description = "A class for types with a default value";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "data-default_0_8_0_1" = callPackage (
-    {
-      mkDerivation,
-      base,
-      containers,
       mtl,
     }:
     mkDerivation {
@@ -177465,23 +176116,10 @@ self: {
       ];
       description = "A class for types with a default value";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
   "data-default-class" = callPackage (
-    { mkDerivation, base }:
-    mkDerivation {
-      pname = "data-default-class";
-      version = "0.1.2.2";
-      sha256 = "1qxfyxdddl0rzigp81p36i1dgddw2yhqskyz8ngkcy6zbq0w407l";
-      libraryHaskellDepends = [ base ];
-      description = "A class for types with a default value";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "data-default-class_0_2_0_0" = callPackage (
     { mkDerivation, data-default }:
     mkDerivation {
       pname = "data-default-class";
@@ -177490,7 +176128,6 @@ self: {
       libraryHaskellDepends = [ data-default ];
       description = "A class for types with a default value (compatibility shim)";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -178009,48 +176646,6 @@ self: {
     {
       mkDerivation,
       base,
-      data-default,
-      data-effects-core,
-      data-effects-th,
-      infinite-list,
-      lens,
-      tasty,
-      tasty-discover,
-      tasty-hunit,
-      text,
-      these,
-      time,
-    }:
-    mkDerivation {
-      pname = "data-effects";
-      version = "0.3.0.1";
-      sha256 = "0xglskzbh7hfl48hx4674ci4p0k8wk9kj2gcw2skpi39pqy2qiwm";
-      libraryHaskellDepends = [
-        base
-        data-default
-        data-effects-core
-        data-effects-th
-        infinite-list
-        lens
-        text
-        these
-        time
-      ];
-      testHaskellDepends = [
-        base
-        tasty
-        tasty-hunit
-      ];
-      testToolDepends = [ tasty-discover ];
-      description = "A basic framework for effect systems based on effects represented by GADTs";
-      license = lib.licenses.mpl20;
-    }
-  ) { };
-
-  "data-effects_0_4_2_0" = callPackage (
-    {
-      mkDerivation,
-      base,
       co-log-core,
       containers,
       data-default,
@@ -178094,41 +176689,10 @@ self: {
       testToolDepends = [ tasty-discover ];
       description = "A basic framework for effect systems based on effects represented by GADTs";
       license = lib.licenses.mpl20;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
   "data-effects-core" = callPackage (
-    {
-      mkDerivation,
-      base,
-      compdata,
-      mtl,
-      tasty,
-      tasty-discover,
-      tasty-hunit,
-    }:
-    mkDerivation {
-      pname = "data-effects-core";
-      version = "0.2.0.0";
-      sha256 = "1cxagw2h0987k3s1h3wbhqsydjk0yvz4nda5d6yvz2w3jlm1fnqg";
-      libraryHaskellDepends = [
-        base
-        compdata
-        mtl
-      ];
-      testHaskellDepends = [
-        base
-        tasty
-        tasty-hunit
-      ];
-      testToolDepends = [ tasty-discover ];
-      description = "A basic framework for effect systems based on effects represented by GADTs";
-      license = lib.licenses.mpl20;
-    }
-  ) { };
-
-  "data-effects-core_0_4_3_0" = callPackage (
     {
       mkDerivation,
       base,
@@ -178163,66 +176727,10 @@ self: {
       testToolDepends = [ tasty-discover ];
       description = "A basic framework for effect systems based on effects represented by GADTs";
       license = lib.licenses.mpl20;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
   "data-effects-th" = callPackage (
-    {
-      mkDerivation,
-      base,
-      containers,
-      data-default,
-      data-effects-core,
-      either,
-      extra,
-      formatting,
-      infinite-list,
-      lens,
-      mtl,
-      tasty,
-      tasty-discover,
-      tasty-hunit,
-      template-haskell,
-      text,
-      th-abstraction,
-    }:
-    mkDerivation {
-      pname = "data-effects-th";
-      version = "0.2.0.0";
-      sha256 = "0b6hwhh7hc7b81xsm1khrjda737gjwg0q48c8v9ai48q5nsnb646";
-      revision = "2";
-      editedCabalFile = "1zrl8m2w1hlpdhagbhrmq2slf22yfn1am3kw8v68nh2lqp2v9b0x";
-      libraryHaskellDepends = [
-        base
-        containers
-        data-default
-        data-effects-core
-        either
-        extra
-        formatting
-        infinite-list
-        lens
-        mtl
-        template-haskell
-        text
-        th-abstraction
-      ];
-      testHaskellDepends = [
-        base
-        data-default
-        data-effects-core
-        infinite-list
-        tasty
-        tasty-hunit
-      ];
-      testToolDepends = [ tasty-discover ];
-      description = "Template Haskell utilities for the data-effects library";
-      license = "MPL-2.0 AND BSD-3-Clause";
-    }
-  ) { };
-
-  "data-effects-th_0_4_2_1" = callPackage (
     {
       mkDerivation,
       base,
@@ -178270,7 +176778,6 @@ self: {
       testToolDepends = [ tasty-discover ];
       description = "Template Haskell utilities for the data-effects library";
       license = lib.licenses.mpl20;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -181303,20 +179810,23 @@ self: {
       containers,
       criterion,
       directory,
+      filepath,
       hashable,
       HUnit,
       random,
       random-shuffle,
+      snappy,
       statistics,
       text,
       time,
       vector,
       vector-algorithms,
+      zstd,
     }:
     mkDerivation {
       pname = "dataframe";
-      version = "0.2.0.1";
-      sha256 = "1qgdlmyz4mlvqb1qicspv7yiddyla8kxczx7018myryws9861f52";
+      version = "0.2.0.2";
+      sha256 = "0h4p5lbcka15zn5iqzvjsq2bwc3c1ivia5jf6p2gns8d0di9swbd";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -181326,12 +179836,15 @@ self: {
         bytestring
         containers
         directory
+        filepath
         hashable
+        snappy
         statistics
         text
         time
         vector
         vector-algorithms
+        zstd
       ];
       executableHaskellDepends = [
         array
@@ -181341,11 +179854,13 @@ self: {
         containers
         directory
         hashable
+        snappy
         statistics
         text
         time
         vector
         vector-algorithms
+        zstd
       ];
       testHaskellDepends = [
         base
@@ -181366,6 +179881,97 @@ self: {
       description = "An intuitive, dynamically-typed DataFrame library";
       license = lib.licenses.gpl3Plus;
       mainProgram = "dataframe";
+    }
+  ) { };
+
+  "dataframe_0_3_0_0" = callPackage (
+    {
+      mkDerivation,
+      array,
+      attoparsec,
+      base,
+      bytestring,
+      containers,
+      criterion,
+      directory,
+      filepath,
+      hashable,
+      HUnit,
+      process,
+      random,
+      random-shuffle,
+      snappy,
+      statistics,
+      template-haskell,
+      text,
+      time,
+      vector,
+      vector-algorithms,
+      zstd,
+    }:
+    mkDerivation {
+      pname = "dataframe";
+      version = "0.3.0.0";
+      sha256 = "0icw716d72ashjrx8z20lvahlddg56jzvqpq7xf0ny9lvjy54las";
+      isLibrary = true;
+      isExecutable = true;
+      libraryHaskellDepends = [
+        array
+        attoparsec
+        base
+        bytestring
+        containers
+        directory
+        filepath
+        hashable
+        snappy
+        statistics
+        template-haskell
+        text
+        time
+        vector
+        vector-algorithms
+        zstd
+      ];
+      executableHaskellDepends = [
+        array
+        attoparsec
+        base
+        bytestring
+        containers
+        directory
+        hashable
+        random
+        snappy
+        statistics
+        template-haskell
+        text
+        time
+        vector
+        vector-algorithms
+        zstd
+      ];
+      testHaskellDepends = [
+        base
+        HUnit
+        random
+        random-shuffle
+        text
+        time
+        vector
+      ];
+      benchmarkHaskellDepends = [
+        base
+        criterion
+        process
+        random
+        text
+        time
+        vector
+      ];
+      description = "A fast, safe, and intuitive DataFrame library";
+      license = lib.licenses.gpl3Plus;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -182452,96 +181058,6 @@ self: {
     }:
     mkDerivation {
       pname = "dbus";
-      version = "1.3.11";
-      sha256 = "19py6nx9461vhf6dd5q1j4zvraqyd5060vic5hnv2g6sf7c2s0kj";
-      libraryHaskellDepends = [
-        base
-        bytestring
-        cereal
-        conduit
-        containers
-        deepseq
-        exceptions
-        filepath
-        lens
-        network
-        parsec
-        random
-        split
-        template-haskell
-        text
-        th-lift
-        transformers
-        unix
-        vector
-        xml-conduit
-        xml-types
-      ];
-      testHaskellDepends = [
-        base
-        bytestring
-        cereal
-        containers
-        directory
-        extra
-        filepath
-        network
-        parsec
-        process
-        QuickCheck
-        random
-        resourcet
-        tasty
-        tasty-hunit
-        tasty-quickcheck
-        temporary
-        text
-        transformers
-        unix
-        vector
-      ];
-      doCheck = false;
-      description = "A client library for the D-Bus IPC system";
-      license = lib.licenses.asl20;
-    }
-  ) { };
-
-  "dbus_1_4_1" = callPackage (
-    {
-      mkDerivation,
-      base,
-      bytestring,
-      cereal,
-      conduit,
-      containers,
-      deepseq,
-      directory,
-      exceptions,
-      extra,
-      filepath,
-      lens,
-      network,
-      parsec,
-      process,
-      QuickCheck,
-      random,
-      resourcet,
-      split,
-      tasty,
-      tasty-hunit,
-      tasty-quickcheck,
-      template-haskell,
-      temporary,
-      text,
-      th-lift,
-      transformers,
-      unix,
-      vector,
-      xml-conduit,
-      xml-types,
-    }:
-    mkDerivation {
-      pname = "dbus";
       version = "1.4.1";
       sha256 = "016xrx8gnvldpwgalpsxzvkwagavpzw9m7j65w5msskaxk474ln7";
       libraryHaskellDepends = [
@@ -182593,7 +181109,6 @@ self: {
       doCheck = false;
       description = "A client library for the D-Bus IPC system";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -187598,8 +186113,8 @@ self: {
     }:
     mkDerivation {
       pname = "derive-has-field";
-      version = "0.1.1.0";
-      sha256 = "17jvz6w3d806zh80dpgiq7lpxa9qjdj06c1h2x4la1cq0gixj9km";
+      version = "0.1.2.0";
+      sha256 = "1ccsg6x0isnqgnxdl53y18jciwlv4nvbjb7g4vpdw60s9p0z86xw";
       libraryHaskellDepends = [
         base
         template-haskell
@@ -191359,65 +189874,6 @@ self: {
       cairo,
       colour,
       containers,
-      data-default-class,
-      diagrams-core,
-      diagrams-lib,
-      filepath,
-      hashable,
-      JuicyPixels,
-      lens,
-      mtl,
-      optparse-applicative,
-      pango,
-      split,
-      statestack,
-      transformers,
-      unix,
-      vector,
-    }:
-    mkDerivation {
-      pname = "diagrams-cairo";
-      version = "1.4.2.1";
-      sha256 = "0fqma8m4xrqha079aqqynk23y252x47xfzvb0gss4bvgdmwa0lzc";
-      revision = "3";
-      editedCabalFile = "1qdx7k5z6bw70y6rmjs5pkwdypsmrl0gmp7qdjmsbkjv2sah7hq4";
-      libraryHaskellDepends = [
-        array
-        base
-        bytestring
-        cairo
-        colour
-        containers
-        data-default-class
-        diagrams-core
-        diagrams-lib
-        filepath
-        hashable
-        JuicyPixels
-        lens
-        mtl
-        optparse-applicative
-        pango
-        split
-        statestack
-        transformers
-        unix
-        vector
-      ];
-      description = "Cairo backend for diagrams drawing EDSL";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "diagrams-cairo_1_5" = callPackage (
-    {
-      mkDerivation,
-      array,
-      base,
-      bytestring,
-      cairo,
-      colour,
-      containers,
       data-default,
       diagrams-core,
       diagrams-lib,
@@ -191465,54 +189921,10 @@ self: {
       ];
       description = "Cairo backend for diagrams drawing EDSL";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
   "diagrams-canvas" = callPackage (
-    {
-      mkDerivation,
-      base,
-      blank-canvas,
-      cmdargs,
-      containers,
-      data-default-class,
-      diagrams-core,
-      diagrams-lib,
-      lens,
-      mtl,
-      NumInstances,
-      optparse-applicative,
-      statestack,
-      text,
-    }:
-    mkDerivation {
-      pname = "diagrams-canvas";
-      version = "1.4.1.2";
-      sha256 = "165iwjvx17ym5qsrxsj7va4kmmifg8nay1qq7mbyp3crvfvkfgv2";
-      revision = "2";
-      editedCabalFile = "1hmbcr20pwdfd26xr9dx6gdcmzsw1p7k8avgjcvqa4n9p8ykcrqp";
-      libraryHaskellDepends = [
-        base
-        blank-canvas
-        cmdargs
-        containers
-        data-default-class
-        diagrams-core
-        diagrams-lib
-        lens
-        mtl
-        NumInstances
-        optparse-applicative
-        statestack
-        text
-      ];
-      description = "HTML5 canvas backend for diagrams drawing EDSL";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "diagrams-canvas_1_4_2" = callPackage (
     {
       mkDerivation,
       base,
@@ -191552,91 +189964,10 @@ self: {
       ];
       description = "HTML5 canvas backend for diagrams drawing EDSL";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
   "diagrams-contrib" = callPackage (
-    {
-      mkDerivation,
-      base,
-      circle-packing,
-      colour,
-      containers,
-      cubicbezier,
-      data-default,
-      data-default-class,
-      diagrams-core,
-      diagrams-lib,
-      diagrams-solve,
-      force-layout,
-      hashable,
-      HUnit,
-      lens,
-      linear,
-      mfsolve,
-      MonadRandom,
-      monoid-extras,
-      mtl,
-      mtl-compat,
-      parsec,
-      QuickCheck,
-      random,
-      semigroups,
-      split,
-      test-framework,
-      test-framework-hunit,
-      test-framework-quickcheck2,
-      text,
-    }:
-    mkDerivation {
-      pname = "diagrams-contrib";
-      version = "1.4.5.1";
-      sha256 = "0whp2p9m7pcb2sgyr8rvhf518f18w5i0vxziganw7qj6ijn9kdyb";
-      revision = "2";
-      editedCabalFile = "000ybzwi9cj7p6j21xhkby1sg13ph55qmc6j05cw8j5n1a6c1mv5";
-      libraryHaskellDepends = [
-        base
-        circle-packing
-        colour
-        containers
-        cubicbezier
-        data-default
-        data-default-class
-        diagrams-core
-        diagrams-lib
-        diagrams-solve
-        force-layout
-        hashable
-        lens
-        linear
-        mfsolve
-        MonadRandom
-        monoid-extras
-        mtl
-        mtl-compat
-        parsec
-        random
-        semigroups
-        split
-        text
-      ];
-      testHaskellDepends = [
-        base
-        containers
-        diagrams-lib
-        HUnit
-        QuickCheck
-        test-framework
-        test-framework-hunit
-        test-framework-quickcheck2
-      ];
-      description = "Collection of user contributions to diagrams EDSL";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "diagrams-contrib_1_4_6" = callPackage (
     {
       mkDerivation,
       base,
@@ -191711,7 +190042,6 @@ self: {
       ];
       description = "Collection of user contributions to diagrams EDSL";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -192195,115 +190525,6 @@ self: {
       colour,
       containers,
       criterion,
-      data-default-class,
-      deepseq,
-      diagrams-core,
-      diagrams-solve,
-      directory,
-      distributive,
-      dual-tree,
-      exceptions,
-      fail,
-      filepath,
-      fingertree,
-      fsnotify,
-      hashable,
-      intervals,
-      JuicyPixels,
-      lens,
-      linear,
-      monoid-extras,
-      mtl,
-      numeric-extras,
-      optparse-applicative,
-      process,
-      profunctors,
-      QuickCheck,
-      semigroups,
-      tagged,
-      tasty,
-      tasty-hunit,
-      tasty-quickcheck,
-      text,
-      transformers,
-      unordered-containers,
-    }:
-    mkDerivation {
-      pname = "diagrams-lib";
-      version = "1.4.6.2";
-      sha256 = "0qz5yrrg4k4f72fg20b1rq5mk7n7q531qmj0irpg9lmrr596bdh9";
-      revision = "3";
-      editedCabalFile = "0sffvdkbxm1lsl2b7sd6psrrnc4lcc1c5ipvc2hhpmzzmfyc49fc";
-      libraryHaskellDepends = [
-        active
-        adjunctions
-        array
-        base
-        bytestring
-        cereal
-        colour
-        containers
-        data-default-class
-        diagrams-core
-        diagrams-solve
-        directory
-        distributive
-        dual-tree
-        exceptions
-        fail
-        filepath
-        fingertree
-        fsnotify
-        hashable
-        intervals
-        JuicyPixels
-        lens
-        linear
-        monoid-extras
-        mtl
-        optparse-applicative
-        process
-        profunctors
-        semigroups
-        tagged
-        text
-        transformers
-        unordered-containers
-      ];
-      testHaskellDepends = [
-        base
-        deepseq
-        diagrams-solve
-        distributive
-        lens
-        numeric-extras
-        QuickCheck
-        tasty
-        tasty-hunit
-        tasty-quickcheck
-      ];
-      benchmarkHaskellDepends = [
-        base
-        criterion
-        diagrams-core
-      ];
-      description = "Embedded domain-specific language for declarative graphics";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "diagrams-lib_1_5" = callPackage (
-    {
-      mkDerivation,
-      active,
-      adjunctions,
-      array,
-      base,
-      bytestring,
-      cereal,
-      colour,
-      containers,
-      criterion,
       data-default,
       deepseq,
       diagrams-core,
@@ -192396,7 +190617,6 @@ self: {
       ];
       description = "Embedded domain-specific language for declarative graphics";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -192579,49 +190799,6 @@ self: {
       base,
       bytestring,
       containers,
-      data-default-class,
-      diagrams-core,
-      diagrams-lib,
-      hashable,
-      lens,
-      monoid-extras,
-      mtl,
-      semigroups,
-      split,
-      statestack,
-    }:
-    mkDerivation {
-      pname = "diagrams-postscript";
-      version = "1.5.1.1";
-      sha256 = "1kwb100k3qif9gc8kgvglya5by61522128cxsjrxk5a8dzpgwal4";
-      revision = "4";
-      editedCabalFile = "1wm9y3dj5bg6k2jm1ycy8sdg54pzgy2lrhdv9wm2n8jhhk3884qy";
-      libraryHaskellDepends = [
-        base
-        bytestring
-        containers
-        data-default-class
-        diagrams-core
-        diagrams-lib
-        hashable
-        lens
-        monoid-extras
-        mtl
-        semigroups
-        split
-        statestack
-      ];
-      description = "Postscript backend for diagrams drawing EDSL";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "diagrams-postscript_1_5_2" = callPackage (
-    {
-      mkDerivation,
-      base,
-      bytestring,
-      containers,
       data-default,
       diagrams-core,
       diagrams-lib,
@@ -192656,7 +190833,6 @@ self: {
       ];
       description = "Postscript backend for diagrams drawing EDSL";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -192688,58 +190864,6 @@ self: {
   ) { };
 
   "diagrams-rasterific" = callPackage (
-    {
-      mkDerivation,
-      base,
-      bytestring,
-      containers,
-      data-default-class,
-      diagrams-core,
-      diagrams-lib,
-      file-embed,
-      filepath,
-      FontyFruity,
-      hashable,
-      JuicyPixels,
-      lens,
-      mtl,
-      optparse-applicative,
-      Rasterific,
-    }:
-    mkDerivation {
-      pname = "diagrams-rasterific";
-      version = "1.4.2.3";
-      sha256 = "0n46scybjs8mnhrnh5z3nkrah6f8v1rv4cca8k8mqzsf8ss30q5l";
-      revision = "3";
-      editedCabalFile = "0yz8vkxp8vi3di8wli6m8090vs56mngv3wr9riam896n1z0xqzg7";
-      libraryHaskellDepends = [
-        base
-        bytestring
-        containers
-        data-default-class
-        diagrams-core
-        diagrams-lib
-        file-embed
-        filepath
-        FontyFruity
-        hashable
-        JuicyPixels
-        lens
-        mtl
-        optparse-applicative
-        Rasterific
-      ];
-      testHaskellDepends = [
-        base
-        diagrams-core
-        diagrams-lib
-      ];
-      description = "Rasterific backend for diagrams";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "diagrams-rasterific_1_5" = callPackage (
     {
       mkDerivation,
       base,
@@ -192788,7 +190912,6 @@ self: {
       ];
       description = "Rasterific backend for diagrams";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -192908,57 +191031,6 @@ self: {
     }:
     mkDerivation {
       pname = "diagrams-svg";
-      version = "1.4.4";
-      sha256 = "1h55yvpbrdjfn9512m8sbsyz2zjw6ssi3mh0f3w8dw34f8vlz5b1";
-      libraryHaskellDepends = [
-        base
-        base64-bytestring
-        bytestring
-        colour
-        containers
-        diagrams-core
-        diagrams-lib
-        filepath
-        hashable
-        JuicyPixels
-        lens
-        monoid-extras
-        mtl
-        optparse-applicative
-        semigroups
-        split
-        svg-builder
-        text
-      ];
-      description = "SVG backend for diagrams drawing EDSL";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "diagrams-svg_1_5" = callPackage (
-    {
-      mkDerivation,
-      base,
-      base64-bytestring,
-      bytestring,
-      colour,
-      containers,
-      diagrams-core,
-      diagrams-lib,
-      filepath,
-      hashable,
-      JuicyPixels,
-      lens,
-      monoid-extras,
-      mtl,
-      optparse-applicative,
-      semigroups,
-      split,
-      svg-builder,
-      text,
-    }:
-    mkDerivation {
-      pname = "diagrams-svg";
       version = "1.5";
       sha256 = "1g11fvcgx99xg71c9sd6m7pfclnzcfx72alcx3avlb4qzz56wn52";
       revision = "2";
@@ -192985,7 +191057,6 @@ self: {
       ];
       description = "SVG backend for diagrams drawing EDSL";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -195630,43 +193701,6 @@ self: {
   "directory-ospath-streaming" = callPackage (
     {
       mkDerivation,
-      base,
-      directory,
-      filepath,
-      os-string,
-      random,
-      tasty,
-      tasty-hunit,
-      unix,
-    }:
-    mkDerivation {
-      pname = "directory-ospath-streaming";
-      version = "0.1.0.3";
-      sha256 = "0zj49n8w5130pwnc799may0ps9dmda3dcg0hpcsj3ac08jhy79bg";
-      libraryHaskellDepends = [
-        base
-        filepath
-        os-string
-        unix
-      ];
-      testHaskellDepends = [
-        base
-        directory
-        filepath
-        os-string
-        random
-        tasty
-        tasty-hunit
-        unix
-      ];
-      description = "Stream directory entries in constant memory in vanilla IO";
-      license = lib.licenses.asl20;
-    }
-  ) { };
-
-  "directory-ospath-streaming_0_2_2" = callPackage (
-    {
-      mkDerivation,
       atomic-counter,
       base,
       deepseq,
@@ -195702,7 +193736,6 @@ self: {
       ];
       description = "Stream directory entries in constant memory in vanilla IO";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -196303,6 +194336,8 @@ self: {
       pname = "discord-haskell-voice";
       version = "3.0.0";
       sha256 = "0nac7m0szs0lajgg27h8hpx4q1m6v1nl6y3mzmz9aqhb1zwi0162";
+      revision = "1";
+      editedCabalFile = "0fj2lvpdaz7mgqz3nk2cvwlx6ddwzpsm7dilaj6r25fy7ljb2f0p";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -198596,14 +196631,16 @@ self: {
       mtl,
       profunctors,
       tagged,
+      template-haskell,
       text,
+      th-abstraction,
       vector,
       witherable,
     }:
     mkDerivation {
       pname = "distributors";
-      version = "0.1.0.3";
-      sha256 = "1xisl64gmzmbgqqv3dnk1jdymq67zcxd4v7lx1fzxvxwr2z8ky5w";
+      version = "0.2.0.1";
+      sha256 = "11qdcaj1fa5zvxdy85bqc1qm6pnlv4cwym1i8zi1mxcvcmc38fci";
       libraryHaskellDepends = [
         adjunctions
         base
@@ -198616,7 +196653,9 @@ self: {
         mtl
         profunctors
         tagged
+        template-haskell
         text
+        th-abstraction
         vector
         witherable
       ];
@@ -198633,7 +196672,9 @@ self: {
         mtl
         profunctors
         tagged
+        template-haskell
         text
+        th-abstraction
         vector
         witherable
       ];
@@ -199064,67 +197105,6 @@ self: {
   ) { };
 
   "dl-fedora" = callPackage (
-    {
-      mkDerivation,
-      ansi-wl-pprint,
-      base,
-      bytestring,
-      directory,
-      extra,
-      filepath,
-      http-client,
-      http-client-tls,
-      http-directory,
-      http-types,
-      optparse-applicative,
-      regex-posix,
-      simple-cmd,
-      simple-cmd-args,
-      simple-prompt,
-      text,
-      time,
-      unix,
-      xdg-userdirs,
-    }:
-    mkDerivation {
-      pname = "dl-fedora";
-      version = "1.2.1";
-      sha256 = "1pd6wzr9nsvplb200c2bk8gyhv89lcgc2df86rfzklb6z68dqy7z";
-      isLibrary = false;
-      isExecutable = true;
-      executableHaskellDepends = [
-        ansi-wl-pprint
-        base
-        bytestring
-        directory
-        extra
-        filepath
-        http-client
-        http-client-tls
-        http-directory
-        http-types
-        optparse-applicative
-        regex-posix
-        simple-cmd
-        simple-cmd-args
-        simple-prompt
-        text
-        time
-        unix
-        xdg-userdirs
-      ];
-      testHaskellDepends = [
-        base
-        simple-cmd
-      ];
-      description = "Fedora image download tool";
-      license = lib.licenses.gpl3Only;
-      hydraPlatforms = lib.platforms.none;
-      mainProgram = "dl-fedora";
-    }
-  ) { };
-
-  "dl-fedora_2_0_1" = callPackage (
     {
       mkDerivation,
       ansi-wl-pprint,
@@ -200986,79 +198966,6 @@ self: {
       silently,
       stringbuilder,
       syb,
-      transformers,
-    }:
-    mkDerivation {
-      pname = "doctest";
-      version = "0.22.6";
-      sha256 = "02g4iy57xcqs3p5w6hw1rzcbszh3b8c132a4zdfi4qf65pml6b0a";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        base
-        code-page
-        containers
-        deepseq
-        directory
-        exceptions
-        filepath
-        ghc
-        ghc-paths
-        process
-        syb
-        transformers
-      ];
-      executableHaskellDepends = [ base ];
-      testHaskellDepends = [
-        base
-        code-page
-        containers
-        deepseq
-        directory
-        exceptions
-        filepath
-        ghc
-        ghc-paths
-        hspec
-        hspec-core
-        HUnit
-        mockery
-        process
-        QuickCheck
-        silently
-        stringbuilder
-        syb
-        transformers
-      ];
-      testToolDepends = [ hspec-discover ];
-      description = "Test interactive Haskell examples";
-      license = lib.licenses.mit;
-      mainProgram = "doctest";
-    }
-  ) { };
-
-  "doctest_0_24_2" = callPackage (
-    {
-      mkDerivation,
-      base,
-      code-page,
-      containers,
-      deepseq,
-      directory,
-      exceptions,
-      filepath,
-      ghc,
-      ghc-paths,
-      hspec,
-      hspec-core,
-      hspec-discover,
-      HUnit,
-      mockery,
-      process,
-      QuickCheck,
-      silently,
-      stringbuilder,
-      syb,
       temporary,
       transformers,
     }:
@@ -201109,7 +199016,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Test interactive Haskell examples";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "doctest";
     }
   ) { };
@@ -201317,91 +199223,6 @@ self: {
       exceptions,
       filepath,
       ghc,
-      ghc-paths,
-      Glob,
-      hspec,
-      hspec-core,
-      HUnit,
-      mockery,
-      process,
-      QuickCheck,
-      random,
-      setenv,
-      silently,
-      stringbuilder,
-      syb,
-      template-haskell,
-      transformers,
-      unordered-containers,
-    }:
-    mkDerivation {
-      pname = "doctest-parallel";
-      version = "0.3.1.1";
-      sha256 = "1xpk020024vsqh27sp225hx50i1hn5fkhxiyww6wqnhrkxypjkwa";
-      revision = "2";
-      editedCabalFile = "1s9dibzwnl281ggp507gj1d0h26jczr537wlcr5ks5axwfb0262c";
-      libraryHaskellDepends = [
-        base
-        base-compat
-        Cabal
-        code-page
-        containers
-        deepseq
-        directory
-        exceptions
-        filepath
-        ghc
-        ghc-paths
-        Glob
-        process
-        random
-        syb
-        template-haskell
-        transformers
-        unordered-containers
-      ];
-      testHaskellDepends = [
-        base
-        base-compat
-        code-page
-        containers
-        deepseq
-        directory
-        exceptions
-        filepath
-        ghc
-        ghc-paths
-        hspec
-        hspec-core
-        HUnit
-        mockery
-        process
-        QuickCheck
-        setenv
-        silently
-        stringbuilder
-        syb
-        transformers
-      ];
-      doHaddock = false;
-      description = "Test interactive Haskell examples";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "doctest-parallel_0_4" = callPackage (
-    {
-      mkDerivation,
-      base,
-      base-compat,
-      Cabal,
-      code-page,
-      containers,
-      deepseq,
-      directory,
-      exceptions,
-      filepath,
-      ghc,
       ghc-exactprint,
       ghc-paths,
       Glob,
@@ -201471,7 +199292,6 @@ self: {
       doHaddock = false;
       description = "Test interactive Haskell examples";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -203102,8 +200922,8 @@ self: {
     }:
     mkDerivation {
       pname = "dotparse";
-      version = "0.1.2.2";
-      sha256 = "0zn8vhq76jihraq8brq1h4klx99wsp4qd3ylzr0dzrv1rsiby6vx";
+      version = "0.1.2.3";
+      sha256 = "0r5dzf30shd2piisn8a1z0i8y31h0xlr55is4dyj7zg7l87i16g4";
       libraryHaskellDepends = [
         algebraic-graphs
         base
@@ -205504,28 +203324,36 @@ self: {
     {
       mkDerivation,
       base,
-      bifunctors,
-      comonad,
+      Cabal,
+      cabal-doctest,
       containers,
+      doctest,
       lens,
       template-haskell,
       transformers,
     }:
     mkDerivation {
       pname = "dualizer";
-      version = "0.1.0.1";
-      sha256 = "022wiqvy2lxfc9zqibrd3av994r6hi9pkqi3b3m53h6zaphpnwl7";
+      version = "0.2.0.0";
+      sha256 = "0ahfrn988gddfsdyi6sib338ln1ji4lmhvgr6m20j4z0i3q88f7n";
+      setupHaskellDepends = [
+        base
+        Cabal
+        cabal-doctest
+      ];
       libraryHaskellDepends = [
         base
-        bifunctors
-        comonad
         containers
         lens
         template-haskell
         transformers
       ];
+      testHaskellDepends = [
+        base
+        doctest
+      ];
       description = "Automatically generate dual constructions";
-      license = "AGPL";
+      license = lib.licenses.agpl3Plus;
       hydraPlatforms = lib.platforms.none;
       maintainers = [ lib.maintainers.sellout ];
       broken = true;
@@ -205999,8 +203827,8 @@ self: {
       pname = "dupIO";
       version = "0.1.0";
       sha256 = "1j2xi1hskmgkknmg01fbkfa3ry2a1f7mzkvjhkqlsz27v3f3q4lm";
-      revision = "1";
-      editedCabalFile = "0hpph3a26q0jj0bhvxkngj02m5s3amibjgbazd7aq91phrhykz6z";
+      revision = "2";
+      editedCabalFile = "0r19v7zfz18z68xhpajajjzmz4kfnz4pjj788ld3yhbnggb6y0gi";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -210042,72 +207870,6 @@ self: {
     }:
     mkDerivation {
       pname = "effectful";
-      version = "2.5.1.0";
-      sha256 = "040figskafk9b8gwvphhq1s5mdq2p6fmrwd5yipl36vpdmc350fy";
-      libraryHaskellDepends = [
-        async
-        base
-        bytestring
-        directory
-        effectful-core
-        process
-        stm
-        strict-mutable-base
-        time
-        unliftio
-      ];
-      testHaskellDepends = [
-        base
-        containers
-        effectful-core
-        exceptions
-        lifted-base
-        primitive
-        safe-exceptions
-        strict-mutable-base
-        tasty
-        tasty-hunit
-        unliftio
-      ];
-      benchmarkHaskellDepends = [
-        async
-        base
-        tasty-bench
-        text
-        unix
-        unliftio
-      ];
-      description = "An easy to use, performant extensible effects library";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "effectful_2_6_0_0" = callPackage (
-    {
-      mkDerivation,
-      async,
-      base,
-      bytestring,
-      containers,
-      directory,
-      effectful-core,
-      exceptions,
-      lifted-base,
-      primitive,
-      process,
-      safe-exceptions,
-      stm,
-      strict-mutable-base,
-      tasty,
-      tasty-bench,
-      tasty-hunit,
-      text,
-      time,
-      unix,
-      unliftio,
-    }:
-    mkDerivation {
-      pname = "effectful";
       version = "2.6.0.0";
       sha256 = "1k850pgslnfdhfwqcwr4hv2ymab4cszklrh4rxmwhwixrbb7m3l8";
       libraryHaskellDepends = [
@@ -210145,44 +207907,10 @@ self: {
       ];
       description = "An easy to use, performant extensible effects library";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
   "effectful-core" = callPackage (
-    {
-      mkDerivation,
-      base,
-      containers,
-      deepseq,
-      exceptions,
-      monad-control,
-      primitive,
-      strict-mutable-base,
-      transformers-base,
-      unliftio-core,
-    }:
-    mkDerivation {
-      pname = "effectful-core";
-      version = "2.5.1.0";
-      sha256 = "1mn2f6kv8vnccsdq20fhb4q7xiqh5w0v9bp72ianpyyjyvljbi3a";
-      libraryHaskellDepends = [
-        base
-        containers
-        deepseq
-        exceptions
-        monad-control
-        primitive
-        strict-mutable-base
-        transformers-base
-        unliftio-core
-      ];
-      description = "An easy to use, performant extensible effects library";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "effectful-core_2_6_0_0" = callPackage (
     {
       mkDerivation,
       base,
@@ -210212,40 +207940,39 @@ self: {
       ];
       description = "An easy to use, performant extensible effects library";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
-  "effectful-plugin" = callPackage (
+  "effectful-opaleye" = callPackage (
     {
       mkDerivation,
       base,
-      containers,
       effectful-core,
-      ghc,
+      effectful-postgresql,
+      effectful-th,
+      opaleye,
+      postgresql-simple,
+      product-profunctors,
     }:
     mkDerivation {
-      pname = "effectful-plugin";
-      version = "1.1.0.4";
-      sha256 = "0c401ni8ajig5da4dgkk2xbajbkzghrjll8ccfh7pbbiknf7si7j";
-      revision = "1";
-      editedCabalFile = "1d1ih6q1fapizqw2gzm0jvyhlwgni1sffvghhmcw2dhdbbagmr4g";
+      pname = "effectful-opaleye";
+      version = "0.1.0.0";
+      sha256 = "12ndwpzpg04acgqmkah9kndc83c8qjh3vdk0n17i8zqn6qsc2nn2";
       libraryHaskellDepends = [
         base
-        containers
         effectful-core
-        ghc
+        effectful-postgresql
+        effectful-th
+        opaleye
+        postgresql-simple
+        product-profunctors
       ];
-      testHaskellDepends = [
-        base
-        effectful-core
-      ];
-      description = "A GHC plugin for improving disambiguation of effects";
+      description = "effectful support for high-level PostgreSQL operations via Opaleye";
       license = lib.licenses.bsd3;
     }
   ) { };
 
-  "effectful-plugin_2_0_0_0" = callPackage (
+  "effectful-plugin" = callPackage (
     {
       mkDerivation,
       base,
@@ -210269,7 +207996,31 @@ self: {
       ];
       description = "A GHC plugin for improving disambiguation of effects";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
+    }
+  ) { };
+
+  "effectful-postgresql" = callPackage (
+    {
+      mkDerivation,
+      base,
+      effectful-core,
+      effectful-th,
+      postgresql-simple,
+      unliftio-pool,
+    }:
+    mkDerivation {
+      pname = "effectful-postgresql";
+      version = "0.1.0.0";
+      sha256 = "0mb9wy9hcjasb3bjn4355zsvvpdn459jhg7fdc662wnzw15li0bv";
+      libraryHaskellDepends = [
+        base
+        effectful-core
+        effectful-th
+        postgresql-simple
+        unliftio-pool
+      ];
+      description = "effectful support for mid-level PostgreSQL operations";
+      license = lib.licenses.bsd3;
     }
   ) { };
 
@@ -212261,10 +210012,10 @@ self: {
     }:
     mkDerivation {
       pname = "eliminators";
-      version = "0.9.4";
-      sha256 = "1qr02xlmb6nfd505z0iw7bj7kpha8wyvcr31rm92r1a78pwvysaf";
+      version = "0.9.5";
+      sha256 = "17pl2mg9bpagzkw50mydls883bj4mm7glmgnm59r57prky9h55gs";
       revision = "1";
-      editedCabalFile = "1rd0qixjgsm5dk9r8dmdk31i0dvsd57mg212k2c0pxh553lggq1q";
+      editedCabalFile = "0dzyskd0av2rdq9bk0y0d2605a65p9xailbbchvmaqjvqf4cqvpm";
       libraryHaskellDepends = [
         base
         extra
@@ -213938,10 +211689,7 @@ self: {
       aeson,
       async,
       base,
-      constraints-extras,
       data-default,
-      dependent-sum,
-      dependent-sum-template,
       directory,
       file-embed,
       filepath,
@@ -213967,17 +211715,14 @@ self: {
     }:
     mkDerivation {
       pname = "ema";
-      version = "0.10.2.0";
-      sha256 = "197rdjsxmwxairp09jviy0h51j89n3da291bgfh8wg3xfs618vqh";
+      version = "0.12.0.0";
+      sha256 = "1mv149j0b77y9z89a1izs686ijjg8yl8v4ghj63rpay5yzqkbvwf";
       enableSeparateDataOutput = true;
       libraryHaskellDepends = [
         aeson
         async
         base
-        constraints-extras
         data-default
-        dependent-sum
-        dependent-sum-template
         directory
         file-embed
         filepath
@@ -214152,57 +211897,6 @@ self: {
       monad-control,
       monad-interleave,
       mtl,
-      prettyprinter,
-      prettyprinter-combinators,
-      primitive,
-      template-haskell,
-      text,
-      transformers-base,
-      tuples-homogenous-h98,
-      vector,
-      void,
-    }:
-    mkDerivation {
-      pname = "emacs-module";
-      version = "0.2.1";
-      sha256 = "0xmydwd9b78943cqxwx3pk71lp9chr879rpkf2fhfl2g6xvhrf86";
-      revision = "1";
-      editedCabalFile = "0m616p4mli1785yqr5qq52bi6cwgsqkapam75xq27d1dni0nc7h9";
-      libraryHaskellDepends = [
-        base
-        bytestring
-        deepseq
-        exceptions
-        filepath
-        monad-control
-        monad-interleave
-        mtl
-        prettyprinter
-        prettyprinter-combinators
-        primitive
-        template-haskell
-        text
-        transformers-base
-        tuples-homogenous-h98
-        vector
-        void
-      ];
-      description = "Utilities to write Emacs dynamic modules";
-      license = lib.licenses.asl20;
-    }
-  ) { };
-
-  "emacs-module_0_2_1_1" = callPackage (
-    {
-      mkDerivation,
-      base,
-      bytestring,
-      deepseq,
-      exceptions,
-      filepath,
-      monad-control,
-      monad-interleave,
-      mtl,
       os-string,
       prettyprinter,
       prettyprinter-combinators,
@@ -214240,7 +211934,6 @@ self: {
       ];
       description = "Utilities to write Emacs dynamic modules";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -215331,58 +213024,6 @@ self: {
       base,
       binary,
       bytestring,
-      Cabal,
-      containers,
-      extensible-exceptions,
-      filepath,
-      ghc-prim,
-      HaXml,
-      HUnit,
-      mtl,
-      QuickCheck,
-      regex-compat,
-    }:
-    mkDerivation {
-      pname = "encoding";
-      version = "0.8.10";
-      sha256 = "0ccysrrpdg97g6ihlk0dh57nja7y3lf4n6ygkz1rff5r2r0z6v80";
-      setupHaskellDepends = [
-        base
-        Cabal
-        containers
-        filepath
-        ghc-prim
-        HaXml
-      ];
-      libraryHaskellDepends = [
-        array
-        base
-        binary
-        bytestring
-        containers
-        extensible-exceptions
-        ghc-prim
-        mtl
-        regex-compat
-      ];
-      testHaskellDepends = [
-        base
-        bytestring
-        HUnit
-        QuickCheck
-      ];
-      description = "A library for various character encodings";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "encoding_0_10_2" = callPackage (
-    {
-      mkDerivation,
-      array,
-      base,
-      binary,
-      bytestring,
       containers,
       extensible-exceptions,
       ghc-prim,
@@ -215416,7 +213057,6 @@ self: {
       ];
       description = "A library for various character encodings";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -216584,22 +214224,12 @@ self: {
   ) { };
 
   "env-guard" = callPackage (
-    {
-      mkDerivation,
-      base,
-      doctest,
-    }:
+    { mkDerivation, base }:
     mkDerivation {
       pname = "env-guard";
-      version = "0.2";
-      sha256 = "0chgskm1893i17b7r704wh44b7wh0ig2jz7y43vznhnmchrc80al";
-      revision = "6";
-      editedCabalFile = "0ydizcy5mz73wc4835l5cn6c82lc7hllnzrhpmky4jbmvqxm0la2";
+      version = "0.2.1";
+      sha256 = "0xm9638nkikfy62abims10jmmr9y3rm2vb22aqh4qmjcj4r37ibq";
       libraryHaskellDepends = [ base ];
-      testHaskellDepends = [
-        base
-        doctest
-      ];
       description = "Conditionally running IO actions based on environment variables";
       license = lib.licenses.mit;
     }
@@ -217729,8 +215359,8 @@ self: {
     }:
     mkDerivation {
       pname = "erebos";
-      version = "0.1.8.1";
-      sha256 = "04lw5xr1nxra0i6m6882rhv06lm892rvhaczacbhynrhnblq96dm";
+      version = "0.1.9";
+      sha256 = "16dh0qxbgp16vwq5q90pffs5bx5rxwkjcw33pjx4lkbd0xd3aws9";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -218657,80 +216287,6 @@ self: {
       containers,
       data-default,
       fail,
-      HUnit,
-      lens,
-      mtl,
-      parsec,
-      process,
-      semigroups,
-      streams,
-      temporary,
-      test-framework,
-      test-framework-hunit,
-      transformers,
-      unordered-containers,
-    }:
-    mkDerivation {
-      pname = "ersatz";
-      version = "0.5";
-      sha256 = "1fzaany3mzzmizfzdglwqni3q842ip5z86apgdla2ynhq0hlmh3m";
-      revision = "3";
-      editedCabalFile = "11sbymicw1npij9fzrzkn1h47si9bv9nknjvqwny074vnryxy4bq";
-      isLibrary = true;
-      isExecutable = true;
-      enableSeparateDataOutput = true;
-      libraryHaskellDepends = [
-        array
-        attoparsec
-        base
-        bytestring
-        containers
-        data-default
-        lens
-        mtl
-        process
-        semigroups
-        streams
-        temporary
-        transformers
-        unordered-containers
-      ];
-      executableHaskellDepends = [
-        array
-        base
-        containers
-        fail
-        lens
-        mtl
-        parsec
-        semigroups
-      ];
-      testHaskellDepends = [
-        array
-        base
-        containers
-        data-default
-        HUnit
-        test-framework
-        test-framework-hunit
-      ];
-      description = "A monad for expressing SAT or QSAT problems using observable sharing";
-      license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
-    }
-  ) { };
-
-  "ersatz_0_6" = callPackage (
-    {
-      mkDerivation,
-      array,
-      attoparsec,
-      base,
-      bytestring,
-      containers,
-      data-default,
-      fail,
       lens,
       mtl,
       optparse-applicative,
@@ -219369,96 +216925,6 @@ self: {
     }:
     mkDerivation {
       pname = "esqueleto";
-      version = "3.5.14.0";
-      sha256 = "1k285dv55r2s222kpk398bync0s89p4j1r9z4ybl325mlix86x56";
-      libraryHaskellDepends = [
-        aeson
-        attoparsec
-        base
-        blaze-html
-        bytestring
-        conduit
-        containers
-        monad-logger
-        persistent
-        resourcet
-        tagged
-        template-haskell
-        text
-        time
-        transformers
-        unliftio
-        unordered-containers
-      ];
-      testHaskellDepends = [
-        aeson
-        attoparsec
-        base
-        blaze-html
-        bytestring
-        conduit
-        containers
-        exceptions
-        hspec
-        hspec-core
-        monad-logger
-        mtl
-        mysql
-        mysql-simple
-        persistent
-        persistent-mysql
-        persistent-postgresql
-        persistent-sqlite
-        postgresql-simple
-        QuickCheck
-        resourcet
-        tagged
-        template-haskell
-        text
-        time
-        transformers
-        unliftio
-        unordered-containers
-      ];
-      description = "Type-safe EDSL for SQL queries on persistent backends";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "esqueleto_3_6_0_0" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      attoparsec,
-      base,
-      blaze-html,
-      bytestring,
-      conduit,
-      containers,
-      exceptions,
-      hspec,
-      hspec-core,
-      monad-logger,
-      mtl,
-      mysql,
-      mysql-simple,
-      persistent,
-      persistent-mysql,
-      persistent-postgresql,
-      persistent-sqlite,
-      postgresql-simple,
-      QuickCheck,
-      resourcet,
-      tagged,
-      template-haskell,
-      text,
-      time,
-      transformers,
-      unliftio,
-      unordered-containers,
-    }:
-    mkDerivation {
-      pname = "esqueleto";
       version = "3.6.0.0";
       sha256 = "1x7bd4l7ax6d47mhkbfdqsfjay0qn362is393cnbbm0395v2ijlh";
       revision = "1";
@@ -219514,7 +216980,6 @@ self: {
       ];
       description = "Type-safe EDSL for SQL queries on persistent backends";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -226349,47 +223814,6 @@ self: {
     }:
     mkDerivation {
       pname = "extra";
-      version = "1.7.16";
-      sha256 = "0w3wwwnf96ax70lrb0fkfich7b23kvk112j9rzr72b0bqd1ns315";
-      revision = "1";
-      editedCabalFile = "0xb2xd6qw664rz0d1pa7g4cd58ixqfhpxh7q6gz9lhc10afqw62g";
-      libraryHaskellDepends = [
-        base
-        clock
-        directory
-        filepath
-        process
-        time
-        unix
-      ];
-      testHaskellDepends = [
-        base
-        directory
-        filepath
-        QuickCheck
-        quickcheck-instances
-        unix
-      ];
-      description = "Extra functions I use";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "extra_1_8" = callPackage (
-    {
-      mkDerivation,
-      base,
-      clock,
-      directory,
-      filepath,
-      process,
-      QuickCheck,
-      quickcheck-instances,
-      time,
-      unix,
-    }:
-    mkDerivation {
-      pname = "extra";
       version = "1.8";
       sha256 = "18c9ad7wjf6q4yp0sagxhwyjpm9frw9kk27ih2x0nmjhmrgcx91g";
       libraryHaskellDepends = [
@@ -226411,7 +223835,6 @@ self: {
       ];
       description = "Extra functions I use";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -228045,6 +225468,8 @@ self: {
       pname = "fast-digits";
       version = "0.3.2.0";
       sha256 = "1kwgqxfsm4y7f8cr4zzbwyd9fk6v10hykgqc271k41zf0h6k0pq8";
+      revision = "1";
+      editedCabalFile = "1rp001n3i9i0xgvi1p0rzsinxmsj89x5xn541vfd0y09ihcl8yyc";
       libraryHaskellDepends = [
         base
         ghc-bignum
@@ -229311,6 +226736,7 @@ self: {
           fb-stubs,
           filepath,
           fmt,
+          folly-clib,
           gflags,
           ghc,
           ghci,
@@ -229352,8 +226778,8 @@ self: {
         }:
         mkDerivation {
           pname = "fb-util";
-          version = "0.1.0.1";
-          sha256 = "16n38c1vi99rhvzv61lah6krplf4sgfz74nwngmjn90vm5ah6r4h";
+          version = "0.2.0.0";
+          sha256 = "0618nh92kmsx4gfw37lspaiqsz4g8vcsfchax46bw172z8yg7mim";
           libraryHaskellDepends = [
             aeson
             aeson-pretty
@@ -229376,6 +226802,7 @@ self: {
             exceptions
             extra
             filepath
+            folly-clib
             ghc
             ghci
             hashable
@@ -230622,33 +228049,6 @@ self: {
     }:
     mkDerivation {
       pname = "fedora-releases";
-      version = "0.2.1";
-      sha256 = "1dn5ngl6disgpc8vlfc2p4p9gxm318viwi78lalc5y0yrwyczxb1";
-      libraryHaskellDepends = [
-        aeson
-        base
-        bodhi
-        cached-json-file
-        extra
-        safe
-      ];
-      description = "Library for Fedora release versions";
-      license = lib.licenses.gpl3Only;
-    }
-  ) { };
-
-  "fedora-releases_0_3_0" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      base,
-      bodhi,
-      cached-json-file,
-      extra,
-      safe,
-    }:
-    mkDerivation {
-      pname = "fedora-releases";
       version = "0.3.0";
       sha256 = "1lipp022kxj72i9d25f8if4dppa706zvb1a62lx3gw1xw1p55j8b";
       libraryHaskellDepends = [
@@ -230661,7 +228061,6 @@ self: {
       ];
       description = "Library for Fedora release versions";
       license = lib.licenses.gpl3Only;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -233600,6 +230999,7 @@ self: {
     {
       mkDerivation,
       base,
+      base32,
       binary,
       bytestring,
       case-insensitive,
@@ -233608,17 +231008,15 @@ self: {
       cryptoids-types,
       exceptions,
       filepath,
-      sandi,
       template-haskell,
     }:
     mkDerivation {
       pname = "filepath-crypto";
-      version = "0.1.0.0";
-      sha256 = "1bj9haa4ignmk6c6gdiqb4rnwy395pwqdyfy4kgg0z16w0l39mw0";
-      revision = "9";
-      editedCabalFile = "09a1y0m7jgchi8bmly49amzjrs25insvaf4ag3wys1ngb1cc2az0";
+      version = "0.1.0.1";
+      sha256 = "1bbi3w5iziywf45p1y96k58hdv5y6fwlpnv2f6gj30jxqasj2x2v";
       libraryHaskellDepends = [
         base
+        base32
         binary
         bytestring
         case-insensitive
@@ -233627,7 +231025,6 @@ self: {
         cryptoids-types
         exceptions
         filepath
-        sandi
         template-haskell
       ];
       description = "Reversable and secure encoding of object ids as filepaths";
@@ -234463,8 +231860,8 @@ self: {
     }:
     mkDerivation {
       pname = "fingertree";
-      version = "0.1.6.1";
-      sha256 = "0kx2nv9cddghcx4i413iq8078gqa20yrgpja6js4dl3wpsq47yzm";
+      version = "0.1.6.2";
+      sha256 = "1aww2c2alnkaaigh0xx2cvx6s8qddzlfy1xcwf0fddnf9p2psqgj";
       libraryHaskellDepends = [
         base
         deepseq
@@ -235923,11 +233320,14 @@ self: {
       doctest,
       filemanip,
       primitive,
+      tasty,
+      tasty-inspection-testing,
+      template-haskell,
     }:
     mkDerivation {
       pname = "fixed-vector";
-      version = "1.2.3.0";
-      sha256 = "0cbz734dccsy3jvhszszyrnls6bbys4gaq326dksaabwv6mn58vc";
+      version = "2.0.0.0";
+      sha256 = "1ymrnab5kcmwwjlshyryjdysfvig7ikglpc7fqid8g2pyzqsvz5h";
       libraryHaskellDepends = [
         base
         deepseq
@@ -235938,8 +233338,55 @@ self: {
         doctest
         filemanip
         primitive
+        tasty
+        tasty-inspection-testing
+        template-haskell
       ];
       description = "Generic vectors with statically known size";
+      license = lib.licenses.bsd3;
+    }
+  ) { };
+
+  "fixed-vector-QC" = callPackage (
+    {
+      mkDerivation,
+      base,
+      fixed-vector,
+      QuickCheck,
+    }:
+    mkDerivation {
+      pname = "fixed-vector-QC";
+      version = "2.0.0.0";
+      sha256 = "0yv4r93i26ak98h6qmd7crllbz33ys63yp5kigb9745271pi5ip7";
+      libraryHaskellDepends = [
+        base
+        fixed-vector
+        QuickCheck
+      ];
+      description = "QuickCheck instances for fixed-vector";
+      license = lib.licenses.bsd3;
+    }
+  ) { };
+
+  "fixed-vector-aeson" = callPackage (
+    {
+      mkDerivation,
+      aeson,
+      base,
+      fixed-vector,
+      vector,
+    }:
+    mkDerivation {
+      pname = "fixed-vector-aeson";
+      version = "2.0.0.0";
+      sha256 = "0cdhdy0ay5044vxal8dhx9gqv07x8dd358n21vlas6s0kb6jxmvy";
+      libraryHaskellDepends = [
+        aeson
+        base
+        fixed-vector
+        vector
+      ];
+      description = "Aeson instances for fixed-vector";
       license = lib.licenses.bsd3;
     }
   ) { };
@@ -235950,24 +233397,15 @@ self: {
       base,
       binary,
       fixed-vector,
-      tasty,
-      tasty-quickcheck,
     }:
     mkDerivation {
       pname = "fixed-vector-binary";
-      version = "1.0.0.2";
-      sha256 = "1cqy2zrc8c4p6vpy5bl5cr51qi335lkwjhwwrmwam66frp5p5lrl";
+      version = "2.0.0.0";
+      sha256 = "04fxpi7x7psfwdfr398l3y7x17qkm5hfjr444p29b0wbg89ldwwm";
       libraryHaskellDepends = [
         base
         binary
         fixed-vector
-      ];
-      testHaskellDepends = [
-        base
-        binary
-        fixed-vector
-        tasty
-        tasty-quickcheck
       ];
       description = "Binary instances for fixed-vector";
       license = lib.licenses.bsd3;
@@ -236012,24 +233450,15 @@ self: {
       base,
       cereal,
       fixed-vector,
-      tasty,
-      tasty-quickcheck,
     }:
     mkDerivation {
       pname = "fixed-vector-cereal";
-      version = "1.0.0.2";
-      sha256 = "0ivfpnkh76dxjxcvdv1c4m9blp237g1h071217yj5gjk3vigyf54";
+      version = "2.0.0.0";
+      sha256 = "0pac616jkz2385yqzmrb71c4sqr4cvabw8rr9k316zygc89xy2jx";
       libraryHaskellDepends = [
         base
         cereal
         fixed-vector
-      ];
-      testHaskellDepends = [
-        base
-        cereal
-        fixed-vector
-        tasty
-        tasty-quickcheck
       ];
       description = "Cereal instances for fixed-vector";
       license = lib.licenses.bsd3;
@@ -236047,8 +233476,8 @@ self: {
     }:
     mkDerivation {
       pname = "fixed-vector-hetero";
-      version = "0.6.2.0";
-      sha256 = "1flqm18gcwc4f54y3b5axyfhdq9wn4069y64nbsmh064d23bln5s";
+      version = "0.7.0.0";
+      sha256 = "199ginhsll6b30kljxhbibdg97fjp0x1x5jx3bzxg1v8gvj2lwnm";
       libraryHaskellDepends = [
         base
         deepseq
@@ -240350,6 +237779,52 @@ self: {
     }
   ) { };
 
+  "folly-clib" =
+    callPackage
+      (
+        {
+          mkDerivation,
+          boost,
+          boost_filesystem,
+          boost_program_options,
+          fmt,
+          libglog,
+          libunwind,
+          openssl,
+          snappy,
+        }:
+        mkDerivation {
+          pname = "folly-clib";
+          version = "20250713.1537";
+          sha256 = "1qwznpx922gcy17nzvv249dq4f6f2lvh7y055cpd6kzqk03a984j";
+          librarySystemDepends = [
+            boost
+            boost_filesystem
+            boost_program_options
+          ];
+          libraryPkgconfigDepends = [
+            fmt
+            libglog
+            libunwind
+            openssl
+            snappy
+          ];
+          doHaddock = false;
+          description = "The folly C++ library from Meta";
+          license = lib.licenses.asl20;
+        }
+      )
+      {
+        inherit (pkgs) boost;
+        boost_filesystem = null;
+        boost_program_options = null;
+        inherit (pkgs) fmt;
+        libglog = null;
+        inherit (pkgs) libunwind;
+        inherit (pkgs) openssl;
+        inherit (pkgs) snappy;
+      };
+
   "foma" = callPackage (
     {
       mkDerivation,
@@ -240593,33 +238068,6 @@ self: {
       mkDerivation,
       base,
       containers,
-      data-default-class,
-      lens,
-      linear,
-    }:
-    mkDerivation {
-      pname = "force-layout";
-      version = "0.4.0.6";
-      sha256 = "17956k3mab2xhrmfy7fj5gh08h43yjlsryi5acjhnkmin5arhwpp";
-      revision = "13";
-      editedCabalFile = "07p1rlal8fjbyd4hm0p3a3cp3b67a86qdls88yl3f0xcgrnxxmkq";
-      libraryHaskellDepends = [
-        base
-        containers
-        data-default-class
-        lens
-        linear
-      ];
-      description = "Simple force-directed layout";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "force-layout_0_4_1" = callPackage (
-    {
-      mkDerivation,
-      base,
-      containers,
       data-default,
       lens,
       linear,
@@ -240639,7 +238087,6 @@ self: {
       ];
       description = "Simple force-directed layout";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -241153,8 +238600,8 @@ self: {
     }:
     mkDerivation {
       pname = "formatn";
-      version = "0.3.1.0";
-      sha256 = "0xh78ckdsih2p984qr170f6l4yfz5fnq7xni6gjzapcilfxzvky9";
+      version = "0.3.2.0";
+      sha256 = "082cakp1wwndb02ig387sc5r6dji27r6ahdbsvxvwmxfg52rqa2l";
       libraryHaskellDepends = [
         base
         containers
@@ -242258,113 +239705,6 @@ self: {
     }
   ) { };
 
-  "fourmolu" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      ansi-terminal,
-      array,
-      base,
-      binary,
-      bytestring,
-      Cabal-syntax,
-      containers,
-      deepseq,
-      Diff,
-      directory,
-      file-embed,
-      filepath,
-      ghc-lib-parser,
-      hspec,
-      hspec-discover,
-      hspec-megaparsec,
-      megaparsec,
-      MemoTrie,
-      mtl,
-      optparse-applicative,
-      path,
-      path-io,
-      pretty,
-      process,
-      QuickCheck,
-      scientific,
-      syb,
-      temporary,
-      text,
-      th-env,
-      yaml,
-    }:
-    mkDerivation {
-      pname = "fourmolu";
-      version = "0.15.0.0";
-      sha256 = "11xy0k5zkhd0dz7ify0m466l90j8sblm9rzzwkc0nn0d8pxyizfq";
-      revision = "1";
-      editedCabalFile = "1a0wnrvygipxivjzjbbvl1vm4pc45p5p239z741xj9jj5kipjh9c";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        aeson
-        ansi-terminal
-        array
-        base
-        binary
-        bytestring
-        Cabal-syntax
-        containers
-        deepseq
-        Diff
-        directory
-        file-embed
-        filepath
-        ghc-lib-parser
-        megaparsec
-        MemoTrie
-        mtl
-        scientific
-        syb
-        text
-        yaml
-      ];
-      executableHaskellDepends = [
-        base
-        Cabal-syntax
-        containers
-        directory
-        filepath
-        ghc-lib-parser
-        optparse-applicative
-        text
-        th-env
-        yaml
-      ];
-      testHaskellDepends = [
-        base
-        bytestring
-        Cabal-syntax
-        containers
-        Diff
-        directory
-        filepath
-        ghc-lib-parser
-        hspec
-        hspec-megaparsec
-        megaparsec
-        path
-        path-io
-        pretty
-        process
-        QuickCheck
-        temporary
-        text
-        yaml
-      ];
-      testToolDepends = [ hspec-discover ];
-      description = "A formatter for Haskell source code";
-      license = lib.licenses.bsd3;
-      mainProgram = "fourmolu";
-    }
-  ) { };
-
   "fourmolu_0_16_0_0" = callPackage (
     {
       mkDerivation,
@@ -242472,7 +239812,7 @@ self: {
     }
   ) { };
 
-  "fourmolu_0_18_0_0" = callPackage (
+  "fourmolu" = callPackage (
     {
       mkDerivation,
       aeson,
@@ -242577,7 +239917,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "A formatter for Haskell source code";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "fourmolu";
     }
   ) { };
@@ -245949,18 +243288,16 @@ self: {
     {
       mkDerivation,
       base,
-      bifunctors,
       optparse-applicative,
     }:
     mkDerivation {
       pname = "friendly";
-      version = "0.1.0.4";
-      sha256 = "0nk48ly13mcrishi4xz9djh0n9k4q68lbgkr1p3ls5cf902nsn3i";
+      version = "0.1.1";
+      sha256 = "16bivgrpvb9yxpy9nv8kx5pnwbqjfpr33ik3ijhzvlh804zjpf5a";
       isLibrary = false;
       isExecutable = true;
       executableHaskellDepends = [
         base
-        bifunctors
         optparse-applicative
       ];
       description = "Attempt to pretty-print any input";
@@ -246534,6 +243871,8 @@ self: {
       pname = "fs-sim";
       version = "0.4.0.0";
       sha256 = "0wirx3mk2dmjw13adbf4d9qpgx7b9kk0y5my7s3yx1lsm2z9m4pw";
+      revision = "1";
+      editedCabalFile = "1lz7jaq5qp1pdc8dvahc3nl8csgpp0qplriqfnmrryn22dyqfi4s";
       libraryHaskellDepends = [
         base
         base16-bytestring
@@ -249141,6 +246480,7 @@ self: {
       cmark-gfm,
       co-log-core,
       containers,
+      criterion,
       cryptohash-md5,
       Diff,
       directory,
@@ -249191,8 +246531,8 @@ self: {
     }:
     mkDerivation {
       pname = "futhark";
-      version = "0.25.31";
-      sha256 = "0sbbc296gzxfib1i0390ipasy4k8dbxkv3nn4615vmg99njdz84p";
+      version = "0.25.32";
+      sha256 = "17wwvflv1y6bkkj01kd1fqin0c08yj6d005c8f6h1jcrjrmnqqp6";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -249210,6 +246550,7 @@ self: {
         cmark-gfm
         co-log-core
         containers
+        criterion
         cryptohash-md5
         Diff
         directory
@@ -249239,10 +246580,14 @@ self: {
         prettyprinter
         prettyprinter-ansi-terminal
         process-extras
+        QuickCheck
         random
         regex-tdfa
         srcloc
         statistics
+        tasty
+        tasty-hunit
+        tasty-quickcheck
         template-haskell
         temporary
         terminal-size
@@ -249260,16 +246605,13 @@ self: {
       executableHaskellDepends = [ base ];
       testHaskellDepends = [
         base
-        containers
-        free
-        megaparsec
-        mtl
-        QuickCheck
         tasty
-        tasty-hunit
-        tasty-quickcheck
-        text
       ];
+      benchmarkHaskellDepends = [
+        base
+        criterion
+      ];
+      doHaddock = false;
       description = "An optimising compiler for a functional, array-oriented language";
       license = lib.licenses.isc;
       mainProgram = "futhark";
@@ -249560,8 +246902,8 @@ self: {
     }:
     mkDerivation {
       pname = "fuzzily";
-      version = "0.2.0.0";
-      sha256 = "10xa34441fwjk4pabw98lgrfi3iw4yb03rxnjlir0lp38cfxgqvi";
+      version = "0.2.1.0";
+      sha256 = "1yna3f5ny5krqw1vvczh35m5lhmqfaymdshnhqymbcxn4v0niwdc";
       libraryHaskellDepends = [
         base
         monoid-subclasses
@@ -249689,8 +247031,8 @@ self: {
     }:
     mkDerivation {
       pname = "fuzzy-time";
-      version = "0.3.0.0";
-      sha256 = "00283a009wcgzmg86mq4rbxzpycrjy0cvjnn2nc3yfy92lq1j9ad";
+      version = "0.3.0.1";
+      sha256 = "1zcpmp3zknpy6vw4q3l373s70vjc63rwq6if4418x0d786sd54kg";
       libraryHaskellDepends = [
         base
         containers
@@ -256733,47 +254075,6 @@ self: {
       array,
       base,
       checkers,
-      dimensional,
-      HUnit,
-      QuickCheck,
-      semigroups,
-      test-framework,
-      test-framework-hunit,
-      test-framework-quickcheck2,
-    }:
-    mkDerivation {
-      pname = "geodetics";
-      version = "0.1.2";
-      sha256 = "18jjq4z16v6mkmm4as67srrwzk75cl32jlph3qbm106gms54vska";
-      enableSeparateDataOutput = true;
-      libraryHaskellDepends = [
-        array
-        base
-        dimensional
-        semigroups
-      ];
-      testHaskellDepends = [
-        array
-        base
-        checkers
-        dimensional
-        HUnit
-        QuickCheck
-        test-framework
-        test-framework-hunit
-        test-framework-quickcheck2
-      ];
-      description = "Terrestrial coordinate systems and geodetic calculations";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "geodetics_1_1_0" = callPackage (
-    {
-      mkDerivation,
-      array,
-      base,
-      checkers,
       hspec,
       HUnit,
       parsec,
@@ -256799,7 +254100,6 @@ self: {
       ];
       description = "Terrestrial coordinate systems and geodetic calculations";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -257757,9 +255057,8 @@ self: {
       description = "Shared functionality between GHC and its boot libraries";
       license = lib.licenses.bsd3;
       hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
-  ) { ghc-platform = null; };
+  ) { };
 
   "ghc-boot-th_9_10_2" = callPackage (
     { mkDerivation, base }:
@@ -258535,9 +255834,8 @@ self: {
   "ghc-events-analyze" = callPackage (
     {
       mkDerivation,
+      async,
       base,
-      blaze-svg,
-      bytestring,
       containers,
       diagrams-lib,
       diagrams-svg,
@@ -258548,7 +255846,6 @@ self: {
       mtl,
       optparse-applicative,
       parsec,
-      regex-base,
       regex-pcre-builtin,
       SVGFonts,
       template-haskell,
@@ -258560,16 +255857,12 @@ self: {
     }:
     mkDerivation {
       pname = "ghc-events-analyze";
-      version = "0.2.8";
-      sha256 = "1aam80l76dy76b8wbkjnbmxkmbgvczs591yjnbb9rm5bv9ggcb29";
-      revision = "1";
-      editedCabalFile = "12p15xrlqfjwz2izp39b2yyvdjhsvpv89djskym9f6fpcki8ij4y";
+      version = "0.2.9";
+      sha256 = "0gzzhf369b8f5j870rx1sai60khrd6k2ryxikngv4a3nwh75p151";
       isLibrary = false;
       isExecutable = true;
       executableHaskellDepends = [
         base
-        blaze-svg
-        bytestring
         containers
         diagrams-lib
         diagrams-svg
@@ -258580,7 +255873,6 @@ self: {
         mtl
         optparse-applicative
         parsec
-        regex-base
         regex-pcre-builtin
         SVGFonts
         template-haskell
@@ -258589,6 +255881,10 @@ self: {
         th-lift-instances
         transformers
         unordered-containers
+      ];
+      testHaskellDepends = [
+        async
+        base
       ];
       description = "Analyze and visualize event logs";
       license = lib.licenses.bsd3;
@@ -258919,7 +256215,7 @@ self: {
     }
   ) { };
 
-  "ghc-exactprint" = callPackage (
+  "ghc-exactprint_1_8_0_0" = callPackage (
     {
       mkDerivation,
       base,
@@ -258982,20 +256278,108 @@ self: {
       ];
       description = "ExactPrint for GHC";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
   "ghc-exactprint_1_9_0_0" = callPackage (
-    { mkDerivation }:
+    {
+      mkDerivation,
+      base,
+      containers,
+      Diff,
+      directory,
+      extra,
+      filepath,
+      ghc,
+      ghc-boot,
+      ghc-paths,
+      HUnit,
+      mtl,
+      silently,
+      syb,
+    }:
     mkDerivation {
       pname = "ghc-exactprint";
       version = "1.9.0.0";
       sha256 = "195y3yy7bjrx3b21nqrhxrnbxidaydb9g28i37wqx5glv8y65v51";
       isLibrary = true;
       isExecutable = true;
+      libraryHaskellDepends = [
+        base
+        containers
+        ghc
+        ghc-boot
+        mtl
+        syb
+      ];
+      testHaskellDepends = [
+        base
+        containers
+        Diff
+        directory
+        extra
+        filepath
+        ghc
+        ghc-boot
+        ghc-paths
+        HUnit
+        silently
+        syb
+      ];
       description = "ExactPrint for GHC";
       license = lib.licenses.bsd3;
       hydraPlatforms = lib.platforms.none;
+    }
+  ) { };
+
+  "ghc-exactprint" = callPackage (
+    {
+      mkDerivation,
+      base,
+      containers,
+      Diff,
+      directory,
+      extra,
+      filepath,
+      ghc,
+      ghc-boot,
+      ghc-paths,
+      HUnit,
+      mtl,
+      silently,
+      syb,
+    }:
+    mkDerivation {
+      pname = "ghc-exactprint";
+      version = "1.10.0.0";
+      sha256 = "14jwkx0q2bidcv5ss7zmkvl41z264k7siy9fh7py27h7azb539v0";
+      isLibrary = true;
+      isExecutable = true;
+      libraryHaskellDepends = [
+        base
+        containers
+        ghc
+        ghc-boot
+        mtl
+        syb
+      ];
+      testHaskellDepends = [
+        base
+        containers
+        Diff
+        directory
+        extra
+        filepath
+        ghc
+        ghc-boot
+        ghc-paths
+        HUnit
+        silently
+        syb
+      ];
+      description = "ExactPrint for GHC";
+      license = lib.licenses.bsd3;
     }
   ) { };
 
@@ -259013,7 +256397,7 @@ self: {
     }
   ) { };
 
-  "ghc-experimental" = callPackage (
+  "ghc-experimental_9_1201_0" = callPackage (
     {
       mkDerivation,
       base,
@@ -259113,6 +256497,7 @@ self: {
       mkDerivation,
       base,
       containers,
+      ghc-internal,
       ghc-prim,
       rts,
     }:
@@ -259123,6 +256508,7 @@ self: {
       libraryHaskellDepends = [
         base
         containers
+        ghc-internal
         ghc-prim
         rts
       ];
@@ -259465,7 +256851,7 @@ self: {
     }
   ) { };
 
-  "ghc-internal" = callPackage (
+  "ghc-internal_9_1201_0" = callPackage (
     {
       mkDerivation,
       ghc-bignum,
@@ -259640,70 +257026,6 @@ self: {
     }
   ) { };
 
-  "ghc-lib" = callPackage (
-    {
-      mkDerivation,
-      alex,
-      array,
-      base,
-      binary,
-      bytestring,
-      containers,
-      deepseq,
-      directory,
-      exceptions,
-      filepath,
-      ghc-lib-parser,
-      ghc-prim,
-      happy,
-      hpc,
-      parsec,
-      pretty,
-      process,
-      rts,
-      semaphore-compat,
-      stm,
-      time,
-      transformers,
-      unix,
-    }:
-    mkDerivation {
-      pname = "ghc-lib";
-      version = "9.8.5.20250214";
-      sha256 = "1f0q8y22k8qwqjax4bvn1cbg2whxmcnfydp6izw54rk4yqyx5b0c";
-      enableSeparateDataOutput = true;
-      libraryHaskellDepends = [
-        array
-        base
-        binary
-        bytestring
-        containers
-        deepseq
-        directory
-        exceptions
-        filepath
-        ghc-lib-parser
-        ghc-prim
-        hpc
-        parsec
-        pretty
-        process
-        rts
-        semaphore-compat
-        stm
-        time
-        transformers
-        unix
-      ];
-      libraryToolDepends = [
-        alex
-        happy
-      ];
-      description = "The GHC API, decoupled from GHC versions";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
   "ghc-lib_9_10_2_20250515" = callPackage (
     {
       mkDerivation,
@@ -259769,7 +257091,7 @@ self: {
     }
   ) { };
 
-  "ghc-lib_9_12_2_20250421" = callPackage (
+  "ghc-lib" = callPackage (
     {
       mkDerivation,
       alex,
@@ -259832,7 +257154,6 @@ self: {
       ];
       description = "The GHC API, decoupled from GHC versions";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -259904,6 +257225,7 @@ self: {
       directory,
       exceptions,
       filepath,
+      ghc-internal,
       ghc-prim,
       happy,
       parsec,
@@ -259928,6 +257250,64 @@ self: {
         directory
         exceptions
         filepath
+        ghc-internal
+        ghc-prim
+        parsec
+        pretty
+        process
+        time
+        transformers
+        unix
+      ];
+      libraryToolDepends = [
+        alex
+        happy
+      ];
+      description = "The GHC API, decoupled from GHC versions";
+      license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+    }
+  ) { };
+
+  "ghc-lib-parser_9_10_2_20250515" = callPackage (
+    {
+      mkDerivation,
+      alex,
+      array,
+      base,
+      binary,
+      bytestring,
+      containers,
+      deepseq,
+      directory,
+      exceptions,
+      filepath,
+      ghc-internal,
+      ghc-prim,
+      happy,
+      parsec,
+      pretty,
+      process,
+      time,
+      transformers,
+      unix,
+    }:
+    mkDerivation {
+      pname = "ghc-lib-parser";
+      version = "9.10.2.20250515";
+      sha256 = "1wlwgm6596dnsc60j40byw9d1krb3gmvapglz3g8ampjy8scadvb";
+      enableSeparateDataOutput = true;
+      libraryHaskellDepends = [
+        array
+        base
+        binary
+        bytestring
+        containers
+        deepseq
+        directory
+        exceptions
+        filepath
+        ghc-internal
         ghc-prim
         parsec
         pretty
@@ -259959,115 +257339,7 @@ self: {
       directory,
       exceptions,
       filepath,
-      ghc-prim,
-      happy,
-      parsec,
-      pretty,
-      process,
-      time,
-      transformers,
-      unix,
-    }:
-    mkDerivation {
-      pname = "ghc-lib-parser";
-      version = "9.8.5.20250214";
-      sha256 = "1l07lkc4d9ryxy26fr7mry4691m0f3p0wi6b6l1jzr968hrs06cb";
-      enableSeparateDataOutput = true;
-      libraryHaskellDepends = [
-        array
-        base
-        binary
-        bytestring
-        containers
-        deepseq
-        directory
-        exceptions
-        filepath
-        ghc-prim
-        parsec
-        pretty
-        process
-        time
-        transformers
-        unix
-      ];
-      libraryToolDepends = [
-        alex
-        happy
-      ];
-      description = "The GHC API, decoupled from GHC versions";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "ghc-lib-parser_9_10_2_20250515" = callPackage (
-    {
-      mkDerivation,
-      alex,
-      array,
-      base,
-      binary,
-      bytestring,
-      containers,
-      deepseq,
-      directory,
-      exceptions,
-      filepath,
-      ghc-prim,
-      happy,
-      parsec,
-      pretty,
-      process,
-      time,
-      transformers,
-      unix,
-    }:
-    mkDerivation {
-      pname = "ghc-lib-parser";
-      version = "9.10.2.20250515";
-      sha256 = "1wlwgm6596dnsc60j40byw9d1krb3gmvapglz3g8ampjy8scadvb";
-      enableSeparateDataOutput = true;
-      libraryHaskellDepends = [
-        array
-        base
-        binary
-        bytestring
-        containers
-        deepseq
-        directory
-        exceptions
-        filepath
-        ghc-prim
-        parsec
-        pretty
-        process
-        time
-        transformers
-        unix
-      ];
-      libraryToolDepends = [
-        alex
-        happy
-      ];
-      description = "The GHC API, decoupled from GHC versions";
-      license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-    }
-  ) { };
-
-  "ghc-lib-parser_9_12_2_20250421" = callPackage (
-    {
-      mkDerivation,
-      alex,
-      array,
-      base,
-      binary,
-      bytestring,
-      containers,
-      deepseq,
-      directory,
-      exceptions,
-      filepath,
+      ghc-internal,
       ghc-prim,
       happy,
       os-string,
@@ -260093,6 +257365,7 @@ self: {
         directory
         exceptions
         filepath
+        ghc-internal
         ghc-prim
         os-string
         parsec
@@ -260108,7 +257381,6 @@ self: {
       ];
       description = "The GHC API, decoupled from GHC versions";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -260194,46 +257466,6 @@ self: {
     }
   ) { };
 
-  "ghc-lib-parser-ex" = callPackage (
-    {
-      mkDerivation,
-      base,
-      bytestring,
-      containers,
-      directory,
-      extra,
-      filepath,
-      ghc-lib-parser,
-      tasty,
-      tasty-hunit,
-      uniplate,
-    }:
-    mkDerivation {
-      pname = "ghc-lib-parser-ex";
-      version = "9.8.0.2";
-      sha256 = "1s4ibjdzrflb2r88srmdnslj09h78xqwdn6djcnirmnka7qrf09v";
-      libraryHaskellDepends = [
-        base
-        bytestring
-        containers
-        ghc-lib-parser
-        uniplate
-      ];
-      testHaskellDepends = [
-        base
-        directory
-        extra
-        filepath
-        ghc-lib-parser
-        tasty
-        tasty-hunit
-        uniplate
-      ];
-      description = "Algorithms on GHC parse trees";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
   "ghc-lib-parser-ex_9_10_0_0" = callPackage (
     {
       mkDerivation,
@@ -260277,7 +257509,7 @@ self: {
     }
   ) { };
 
-  "ghc-lib-parser-ex_9_12_0_0" = callPackage (
+  "ghc-lib-parser-ex" = callPackage (
     {
       mkDerivation,
       base,
@@ -260328,7 +257560,6 @@ self: {
       ];
       description = "Programming with GHC parse trees";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "ghc-lib-parser-ex-build-tool";
     }
   ) { };
@@ -261356,36 +258587,6 @@ self: {
     }:
     mkDerivation {
       pname = "ghc-syntax-highlighter";
-      version = "0.0.11.0";
-      sha256 = "0y2vhw6damddry3prvd5lcs3hak7r9ixv0mf1wvx8g276gs9frxs";
-      enableSeparateDataOutput = true;
-      libraryHaskellDepends = [
-        base
-        ghc-lib-parser
-        text
-      ];
-      testHaskellDepends = [
-        base
-        hspec
-        text
-      ];
-      testToolDepends = [ hspec-discover ];
-      description = "Syntax highlighter for Haskell using the lexer of GHC";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "ghc-syntax-highlighter_0_0_13_0" = callPackage (
-    {
-      mkDerivation,
-      base,
-      ghc-lib-parser,
-      hspec,
-      hspec-discover,
-      text,
-    }:
-    mkDerivation {
-      pname = "ghc-syntax-highlighter";
       version = "0.0.13.0";
       sha256 = "1smlyk3yx7nvdaik3bfpg1qv17xy045lyck8wbjgwaiz8kz29830";
       enableSeparateDataOutput = true;
@@ -261402,7 +258603,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Syntax highlighter for Haskell using the lexer of GHC";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -261534,8 +258734,7 @@ self: {
       deepseq,
       directory,
       filepath,
-      ghc,
-      ghc-boot,
+      ghc-lib,
       ghc-paths,
       optparse-applicative,
       process,
@@ -261564,8 +258763,7 @@ self: {
         deepseq
         directory
         filepath
-        ghc
-        ghc-boot
+        ghc-lib
         ghc-paths
         optparse-applicative
         process
@@ -261595,7 +258793,8 @@ self: {
       deepseq,
       directory,
       filepath,
-      ghc-lib,
+      ghc,
+      ghc-boot,
       ghc-paths,
       optparse-applicative,
       process,
@@ -261624,7 +258823,8 @@ self: {
         deepseq
         directory
         filepath
-        ghc-lib
+        ghc
+        ghc-boot
         ghc-paths
         optparse-applicative
         process
@@ -261767,8 +258967,8 @@ self: {
     }:
     mkDerivation {
       pname = "ghc-tcplugin-api";
-      version = "0.15.0.0";
-      sha256 = "024gwhs575rirrizlriigxvz0b9az2c63vbbdfm3dd4qa5ln3jmq";
+      version = "0.16.1.0";
+      sha256 = "0paim12vmk8ak7gqybazahc4za01a5zbfrf4aj6zflmhf80wxyhk";
       libraryHaskellDepends = [
         base
         containers
@@ -262088,8 +259288,8 @@ self: {
     }:
     mkDerivation {
       pname = "ghc-typelits-presburger";
-      version = "0.7.4.1";
-      sha256 = "0n9jzw319cmf0a0pa90y133rmbjx0109ddwzndvpfqrhj6bf27cw";
+      version = "0.7.4.2";
+      sha256 = "1vnhhz8vb0v0ym9wq82xx324c310bjl51y0igggy77z94fhm0q0n";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -262616,8 +259816,8 @@ self: {
     }:
     mkDerivation {
       pname = "ghci4luatex";
-      version = "0.1";
-      sha256 = "1x3kdwxcallnyvssbxaj4scf6rc0f5yx3js1bzzwmi9p3imxj4x8";
+      version = "0.1.2";
+      sha256 = "12k0j92j65n3qidczx088xr47xbj86srria1859bw0qm8f1zzy2j";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -262807,6 +260007,8 @@ self: {
       pname = "ghcide";
       version = "2.11.0.0";
       sha256 = "0d9rvh6xxw8y64f1pdivwdkmi9wqknl4m2n2h3x4rjmqj2al92vs";
+      revision = "1";
+      editedCabalFile = "1bbq5p529qpwihrc7wd595g2f5scg15s3hvyq5lql3bp0ks2l6k1";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -264672,35 +261874,6 @@ self: {
       mkDerivation,
       base,
       Cabal,
-      gi-gdk3,
-      haskell-gi,
-    }:
-    mkDerivation {
-      pname = "gi-gdk";
-      version = "3.0.30";
-      sha256 = "0fq77cryf9njdxxh7ywhv3dinpn5hy5p7ppfsaf6163zw2qjshz3";
-      revision = "1";
-      editedCabalFile = "1pf2dxjr47hhxkxhv9wy7w8d0w7zbszindja2xqi3ss8imsljpxl";
-      setupHaskellDepends = [
-        base
-        Cabal
-        gi-gdk3
-        haskell-gi
-      ];
-      libraryHaskellDepends = [
-        base
-        gi-gdk3
-      ];
-      description = "Gdk 3.x bindings (compatibility layer)";
-      license = lib.licenses.lgpl21Only;
-    }
-  ) { };
-
-  "gi-gdk_4_0_10" = callPackage (
-    {
-      mkDerivation,
-      base,
-      Cabal,
       gi-gdk4,
       haskell-gi,
     }:
@@ -264722,7 +261895,6 @@ self: {
       ];
       description = "Gdk bindings (compatibility layer)";
       license = lib.licenses.lgpl21Only;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -264896,36 +262068,6 @@ self: {
       mkDerivation,
       base,
       Cabal,
-      gi-gdkx113,
-      haskell-gi,
-    }:
-    mkDerivation {
-      pname = "gi-gdkx11";
-      version = "3.0.17";
-      sha256 = "03jyplzw32w8lyasbq4njjw1jyixa83hyggpk3z9n5w0d6l2xwz3";
-      revision = "1";
-      editedCabalFile = "04xjy6apyn6yk63q04bnh36gryrcz0r1id0hnp9bblf7jpr0jqxk";
-      setupHaskellDepends = [
-        base
-        Cabal
-        gi-gdkx113
-        haskell-gi
-      ];
-      libraryHaskellDepends = [
-        base
-        gi-gdkx113
-      ];
-      doHaddock = false;
-      description = "GdkX11 3.x bindings (compatibility layer)";
-      license = lib.licenses.lgpl21Only;
-    }
-  ) { };
-
-  "gi-gdkx11_4_0_9" = callPackage (
-    {
-      mkDerivation,
-      base,
-      Cabal,
       gi-gdkx114,
       haskell-gi,
     }:
@@ -264948,7 +262090,6 @@ self: {
       doHaddock = false;
       description = "GdkX11 4.x bindings (compatibility layer)";
       license = lib.licenses.lgpl21Only;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -265876,35 +263017,6 @@ self: {
       mkDerivation,
       base,
       Cabal,
-      gi-gtk3,
-      haskell-gi,
-    }:
-    mkDerivation {
-      pname = "gi-gtk";
-      version = "3.0.44";
-      sha256 = "19rj31plyr8syx0g0f5q7p0g8ay4i38cfnmqdkvzbx7zczv7hlck";
-      revision = "1";
-      editedCabalFile = "18yxy4h72rc13qjqzkr3jqpk19fvahmj9hhyllc4hy3z3s7zp0zp";
-      setupHaskellDepends = [
-        base
-        Cabal
-        gi-gtk3
-        haskell-gi
-      ];
-      libraryHaskellDepends = [
-        base
-        gi-gtk3
-      ];
-      description = "Gtk 3.x bindings (compatibility layer)";
-      license = lib.licenses.lgpl21Only;
-    }
-  ) { };
-
-  "gi-gtk_4_0_12" = callPackage (
-    {
-      mkDerivation,
-      base,
-      Cabal,
       gi-gtk4,
       haskell-gi,
     }:
@@ -265926,7 +263038,6 @@ self: {
       ];
       description = "Gtk 4.x bindings (compatibility layer)";
       license = lib.licenses.lgpl21Only;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -266420,36 +263531,6 @@ self: {
       mkDerivation,
       base,
       Cabal,
-      gi-gtksource3,
-      haskell-gi,
-    }:
-    mkDerivation {
-      pname = "gi-gtksource";
-      version = "3.0.30";
-      sha256 = "1iiqhfjgsis14wbchr0xnqsrplzlp2whp7c23ji59zf4s24ylx3r";
-      revision = "1";
-      editedCabalFile = "015v8janqmilydq3xv6wd26fglnrc6vl7226y6lnflnc9zi2fvll";
-      setupHaskellDepends = [
-        base
-        Cabal
-        gi-gtksource3
-        haskell-gi
-      ];
-      libraryHaskellDepends = [
-        base
-        gi-gtksource3
-      ];
-      doHaddock = false;
-      description = "GtkSource 3.x bindings (compatibility layer)";
-      license = lib.licenses.lgpl21Only;
-    }
-  ) { };
-
-  "gi-gtksource_5_0_2" = callPackage (
-    {
-      mkDerivation,
-      base,
-      Cabal,
       gi-gtksource5,
       haskell-gi,
     }:
@@ -266472,7 +263553,6 @@ self: {
       doHaddock = false;
       description = "GtkSource 5.x bindings (compatibility layer)";
       license = lib.licenses.lgpl21Only;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -267425,36 +264505,6 @@ self: {
       mkDerivation,
       base,
       Cabal,
-      gi-soup2,
-      haskell-gi,
-    }:
-    mkDerivation {
-      pname = "gi-soup";
-      version = "2.4.30";
-      sha256 = "1c9cnxiwi722gizhm4z0mlwy6dwis11nw2dppx04k8v34qxqskaa";
-      revision = "1";
-      editedCabalFile = "040rszg07azivvyb4z5szxj4kk4fyhx9hfb7x3y8i30d7isfsvhw";
-      setupHaskellDepends = [
-        base
-        Cabal
-        gi-soup2
-        haskell-gi
-      ];
-      libraryHaskellDepends = [
-        base
-        gi-soup2
-      ];
-      doHaddock = false;
-      description = "Libsoup 2.4.x bindings (compatibility layer)";
-      license = lib.licenses.lgpl21Only;
-    }
-  ) { };
-
-  "gi-soup_3_0_4" = callPackage (
-    {
-      mkDerivation,
-      base,
-      Cabal,
       gi-soup3,
       haskell-gi,
     }:
@@ -267477,7 +264527,6 @@ self: {
       doHaddock = false;
       description = "Libsoup 3.x bindings (compatibility layer)";
       license = lib.licenses.lgpl21Only;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -268996,8 +266045,8 @@ self: {
     }:
     mkDerivation {
       pname = "git-annex";
-      version = "10.20250630";
-      sha256 = "1varfir2vmnr29kfsjpqc5vd6msansch6xiag1d0s4bj5wpn1pq3";
+      version = "10.20250416";
+      sha256 = "02d4dw7mc72y4lb34nhg4lv0wjns9p8hzx80wqbf2vgsyq7q6zk5";
       configureFlags = [
         "-fassistant"
         "-f-benchmark"
@@ -269131,6 +266180,260 @@ self: {
       ];
       description = "manage files with git, without checking their contents into git";
       license = lib.licenses.agpl3Only;
+      mainProgram = "git-annex";
+      maintainers = [
+        lib.maintainers.peti
+        lib.maintainers.roosemberth
+      ];
+    }
+  ) { };
+
+  "git-annex_10_20250721" = callPackage (
+    {
+      mkDerivation,
+      aeson,
+      ansi-terminal,
+      async,
+      attoparsec,
+      aws,
+      base,
+      blaze-builder,
+      bloomfilter,
+      byteable,
+      bytestring,
+      Cabal,
+      case-insensitive,
+      clientsession,
+      clock,
+      concurrent-output,
+      conduit,
+      containers,
+      crypto-api,
+      crypton,
+      data-default,
+      DAV,
+      dbus,
+      deepseq,
+      directory,
+      disk-free-space,
+      dlist,
+      edit-distance,
+      exceptions,
+      fdo-notify,
+      feed,
+      file-io,
+      filepath,
+      filepath-bytestring,
+      free,
+      git-lfs,
+      hinotify,
+      http-client,
+      http-client-restricted,
+      http-client-tls,
+      http-conduit,
+      http-types,
+      IfElse,
+      magic,
+      memory,
+      microlens,
+      monad-control,
+      monad-logger,
+      mountpoints,
+      mtl,
+      network,
+      network-bsd,
+      network-info,
+      network-multicast,
+      network-uri,
+      old-locale,
+      optparse-applicative,
+      os-string,
+      path-pieces,
+      persistent,
+      persistent-sqlite,
+      persistent-template,
+      process,
+      QuickCheck,
+      random,
+      regex-tdfa,
+      resourcet,
+      SafeSemaphore,
+      sandi,
+      securemem,
+      servant,
+      servant-client,
+      servant-client-core,
+      servant-server,
+      shakespeare,
+      socks,
+      split,
+      stm,
+      stm-chans,
+      tagsoup,
+      tasty,
+      tasty-hunit,
+      tasty-quickcheck,
+      tasty-rerun,
+      template-haskell,
+      text,
+      time,
+      torrent,
+      transformers,
+      unbounded-delays,
+      unix,
+      unix-compat,
+      unliftio-core,
+      unordered-containers,
+      utf8-string,
+      uuid,
+      vector,
+      wai,
+      wai-extra,
+      warp,
+      warp-tls,
+      yesod,
+      yesod-core,
+      yesod-form,
+      yesod-static,
+    }:
+    mkDerivation {
+      pname = "git-annex";
+      version = "10.20250721";
+      sha256 = "1b4ah9s9i3aj92l1zc4vz6j2nvsrmm8pk2yh6hkwhvx9vdsxczr1";
+      configureFlags = [
+        "-fassistant"
+        "-f-benchmark"
+        "-fcrypton"
+        "-fdbus"
+        "-f-debuglocks"
+        "-fmagicmime"
+        "-fpairing"
+        "-fproduction"
+        "-ftorrentparser"
+      ];
+      isLibrary = false;
+      isExecutable = true;
+      setupHaskellDepends = [
+        async
+        base
+        bytestring
+        Cabal
+        directory
+        exceptions
+        filepath
+        filepath-bytestring
+        process
+        split
+        time
+        utf8-string
+      ];
+      executableHaskellDepends = [
+        aeson
+        ansi-terminal
+        async
+        attoparsec
+        aws
+        base
+        blaze-builder
+        bloomfilter
+        byteable
+        bytestring
+        case-insensitive
+        clientsession
+        clock
+        concurrent-output
+        conduit
+        containers
+        crypto-api
+        crypton
+        data-default
+        DAV
+        dbus
+        deepseq
+        directory
+        disk-free-space
+        dlist
+        edit-distance
+        exceptions
+        fdo-notify
+        feed
+        file-io
+        filepath
+        free
+        git-lfs
+        hinotify
+        http-client
+        http-client-restricted
+        http-client-tls
+        http-conduit
+        http-types
+        IfElse
+        magic
+        memory
+        microlens
+        monad-control
+        monad-logger
+        mountpoints
+        mtl
+        network
+        network-bsd
+        network-info
+        network-multicast
+        network-uri
+        old-locale
+        optparse-applicative
+        os-string
+        path-pieces
+        persistent
+        persistent-sqlite
+        persistent-template
+        process
+        QuickCheck
+        random
+        regex-tdfa
+        resourcet
+        SafeSemaphore
+        sandi
+        securemem
+        servant
+        servant-client
+        servant-client-core
+        servant-server
+        shakespeare
+        socks
+        split
+        stm
+        stm-chans
+        tagsoup
+        tasty
+        tasty-hunit
+        tasty-quickcheck
+        tasty-rerun
+        template-haskell
+        text
+        time
+        torrent
+        transformers
+        unbounded-delays
+        unix
+        unix-compat
+        unliftio-core
+        unordered-containers
+        utf8-string
+        uuid
+        vector
+        wai
+        wai-extra
+        warp
+        warp-tls
+        yesod
+        yesod-core
+        yesod-form
+        yesod-static
+      ];
+      description = "manage files with git, without checking their contents into git";
+      license = lib.licenses.agpl3Only;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "git-annex";
       maintainers = [
         lib.maintainers.peti
@@ -269720,6 +267023,104 @@ self: {
     }
   ) { };
 
+  "git-phoenix" = callPackage (
+    {
+      mkDerivation,
+      base,
+      binary,
+      bytestring,
+      conduit,
+      containers,
+      cryptohash-sha1,
+      deepseq,
+      directory,
+      extra,
+      filepath,
+      lazy-scope,
+      lens,
+      memory,
+      optparse-applicative,
+      pretty-hex,
+      QuickCheck,
+      regex-tdfa,
+      relude,
+      tagged,
+      tasty,
+      tasty-discover,
+      tasty-hunit,
+      tasty-quickcheck,
+      template-haskell,
+      time,
+      trace-embrace,
+      unliftio,
+      wl-pprint-text,
+      word8,
+      zlib,
+    }:
+    mkDerivation {
+      pname = "git-phoenix";
+      version = "0.0.2";
+      sha256 = "0nkpa6nw1a9cnr1zhb92h6c8ykf92744c2pn2gnqx4nl89rx1w2g";
+      isLibrary = true;
+      isExecutable = true;
+      libraryHaskellDepends = [
+        base
+        binary
+        bytestring
+        conduit
+        containers
+        cryptohash-sha1
+        deepseq
+        directory
+        extra
+        filepath
+        lazy-scope
+        lens
+        memory
+        optparse-applicative
+        pretty-hex
+        regex-tdfa
+        relude
+        tagged
+        template-haskell
+        time
+        trace-embrace
+        unliftio
+        wl-pprint-text
+        word8
+        zlib
+      ];
+      executableHaskellDepends = [
+        base
+        bytestring
+        directory
+        optparse-applicative
+        relude
+        tagged
+        unliftio
+      ];
+      testHaskellDepends = [
+        base
+        bytestring
+        directory
+        optparse-applicative
+        QuickCheck
+        relude
+        tagged
+        tasty
+        tasty-discover
+        tasty-hunit
+        tasty-quickcheck
+        time
+        unliftio
+      ];
+      testToolDepends = [ tasty-discover ];
+      description = "Recover Git repositories from disk recovery tool output (photorec)";
+      license = lib.licenses.bsd3;
+      mainProgram = "git-phoenix";
+    }
+  ) { };
+
   "git-remote-ipfs" = callPackage (
     {
       mkDerivation,
@@ -270302,95 +267703,6 @@ self: {
       network-uri,
       tagged,
       text,
-      time-compat,
-      tls,
-      transformers,
-      transformers-compat,
-      unordered-containers,
-      vector,
-    }:
-    mkDerivation {
-      pname = "github";
-      version = "0.29";
-      sha256 = "1hki9lvf5vcq980ky98vwc7rh86rgf3z8pvqfgpb6jinc7jylcpx";
-      revision = "6";
-      editedCabalFile = "0ylwq4jzsng513pi98b3hxnn9lbjvjv5sgq1r7kfbd8nxgdcrbmw";
-      libraryHaskellDepends = [
-        aeson
-        base
-        base-compat
-        base16-bytestring
-        binary
-        binary-instances
-        bytestring
-        containers
-        cryptohash-sha1
-        deepseq
-        deepseq-generics
-        exceptions
-        hashable
-        http-client
-        http-client-tls
-        http-link-header
-        http-types
-        iso8601-time
-        mtl
-        network-uri
-        tagged
-        text
-        time-compat
-        tls
-        transformers
-        transformers-compat
-        unordered-containers
-        vector
-      ];
-      testHaskellDepends = [
-        aeson
-        base
-        base-compat
-        bytestring
-        file-embed
-        hspec
-        tagged
-        text
-        unordered-containers
-        vector
-      ];
-      testToolDepends = [ hspec-discover ];
-      description = "Access to the GitHub API, v3";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "github_0_30" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      base,
-      base-compat,
-      base16-bytestring,
-      binary,
-      binary-instances,
-      bytestring,
-      containers,
-      cryptohash-sha1,
-      deepseq,
-      deepseq-generics,
-      exceptions,
-      file-embed,
-      hashable,
-      hspec,
-      hspec-discover,
-      http-client,
-      http-client-tls,
-      http-link-header,
-      http-types,
-      iso8601-time,
-      mtl,
-      network-uri,
-      tagged,
-      text,
       time,
       tls,
       transformers,
@@ -270448,7 +267760,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Access to the GitHub API, v3";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -270476,10 +267787,8 @@ self: {
     }:
     mkDerivation {
       pname = "github-actions";
-      version = "0.1.0.0";
-      sha256 = "0aa4j8cbij6ags49pmdlfjgwfhj4w1960cjijfhncjm1dr5gij1z";
-      revision = "1";
-      editedCabalFile = "13n5nxpqgak96fqyywp1kx0yvzp7m2r19fn84z0khb5bq5nglv01";
+      version = "0.1.1.0";
+      sha256 = "1nxph5yypjqjcwwr7r397pdgnk7ad7y144dgmapzvrbz3xbzkz2d";
       libraryHaskellDepends = [
         aeson
         base
@@ -271134,52 +268443,6 @@ self: {
     }:
     mkDerivation {
       pname = "github-webhooks";
-      version = "0.17.0";
-      sha256 = "06dh28yqhjmh4gks0r20x6cn1974a0cx1yr3n55l3slr1w9j46bv";
-      libraryHaskellDepends = [
-        aeson
-        base
-        base16-bytestring
-        bytestring
-        cryptonite
-        deepseq
-        deepseq-generics
-        memory
-        text
-        time
-        vector
-      ];
-      testHaskellDepends = [
-        aeson
-        base
-        bytestring
-        hspec
-        text
-        vector
-      ];
-      description = "Aeson instances for GitHub Webhook payloads";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "github-webhooks_0_18_0" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      base,
-      base16-bytestring,
-      bytestring,
-      cryptonite,
-      deepseq,
-      deepseq-generics,
-      hspec,
-      memory,
-      text,
-      time,
-      vector,
-    }:
-    mkDerivation {
-      pname = "github-webhooks";
       version = "0.18.0";
       sha256 = "0j1ykqmcz5bwr0ksvcan0p5rhsmgbvynp540vn6flmnscq45hhmb";
       libraryHaskellDepends = [
@@ -271205,7 +268468,6 @@ self: {
       ];
       description = "Aeson instances for GitHub webhook payloads";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -271533,68 +268795,6 @@ self: {
       base,
       bytestring,
       crypton-connection,
-      data-default-class,
-      http-client,
-      http-conduit,
-      http-types,
-      mtl,
-      tasty,
-      tasty-hunit,
-      temporary,
-      text,
-      time,
-      transformers,
-      tree-diff,
-      unix-compat,
-      unordered-containers,
-      vector,
-    }:
-    mkDerivation {
-      pname = "gitlab-haskell";
-      version = "1.0.2.2";
-      sha256 = "11pck9gqlnjp7759kdy3qk3xq6wcnj6acyxgdhx40190d1h3sid9";
-      enableSeparateDataOutput = true;
-      libraryHaskellDepends = [
-        aeson
-        base
-        bytestring
-        crypton-connection
-        data-default-class
-        http-client
-        http-conduit
-        http-types
-        mtl
-        temporary
-        text
-        time
-        transformers
-        unix-compat
-      ];
-      testHaskellDepends = [
-        aeson
-        ansi-wl-pprint
-        base
-        bytestring
-        tasty
-        tasty-hunit
-        text
-        tree-diff
-        unordered-containers
-        vector
-      ];
-      description = "A Haskell library for the GitLab web API";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "gitlab-haskell_1_1_0_0" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      ansi-wl-pprint,
-      base,
-      bytestring,
-      crypton-connection,
       data-default,
       http-client,
       http-conduit,
@@ -271646,7 +268846,6 @@ self: {
       ];
       description = "A Haskell library for the GitLab web API";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -272975,6 +270174,352 @@ self: {
     }
   ) { };
 
+  "glean" =
+    callPackage
+      (
+        {
+          mkDerivation,
+          aeson,
+          aeson-pretty,
+          alex,
+          ansi-terminal,
+          array,
+          async,
+          atomic,
+          attoparsec,
+          attoparsec-aeson,
+          base,
+          binary,
+          bytestring,
+          clock,
+          containers,
+          contravariant,
+          criterion,
+          data-default,
+          deepseq,
+          directory,
+          exceptions,
+          extra,
+          fb-util,
+          filepath,
+          fmt,
+          fuzzy,
+          gflags,
+          ghc,
+          ghc-compact,
+          ghc-prim,
+          Glob,
+          gtest_main,
+          happy,
+          hashable,
+          haskeline,
+          haxl,
+          hie-compat,
+          hiedb,
+          hinotify,
+          http-types,
+          HUnit,
+          icu,
+          IntervalMap,
+          json,
+          libfolly,
+          libglog,
+          libunwind,
+          libxxhash,
+          mangle,
+          microlens,
+          monad-control,
+          mtl,
+          network,
+          network-uri,
+          optparse-applicative,
+          parsec,
+          pretty,
+          prettyprinter,
+          prettyprinter-ansi-terminal,
+          primitive,
+          process,
+          process-extras,
+          proto-lens,
+          proto-lens-runtime,
+          QuickCheck,
+          quickcheck-io,
+          quickcheck-text,
+          random,
+          regex-base,
+          regex-pcre,
+          rocksdb,
+          safe,
+          safe-exceptions,
+          scientific,
+          SHA,
+          split,
+          stm,
+          STMonadTrans,
+          tar,
+          tasty,
+          tasty-hunit-adapter,
+          template-haskell,
+          temporary,
+          text,
+          text-show,
+          thrift-haxl,
+          thrift-http,
+          thrift-lib,
+          time,
+          transformers,
+          unix,
+          unordered-containers,
+          uri-encode,
+          utf8-string,
+          uuid,
+          vector,
+          vector-algorithms,
+          wai,
+          warp,
+          yaml,
+        }:
+        mkDerivation {
+          pname = "glean";
+          version = "0.1.0.0";
+          sha256 = "0x8k1h1g75j90kdl9hdk0sb1yl237a89s21zah14igvrnamjhyn1";
+          isLibrary = false;
+          isExecutable = true;
+          enableSeparateDataOutput = true;
+          libraryHaskellDepends = [
+            aeson
+            aeson-pretty
+            ansi-terminal
+            array
+            async
+            attoparsec
+            attoparsec-aeson
+            base
+            binary
+            bytestring
+            clock
+            containers
+            contravariant
+            criterion
+            data-default
+            deepseq
+            directory
+            exceptions
+            extra
+            fb-util
+            filepath
+            ghc
+            ghc-compact
+            ghc-prim
+            hashable
+            haskeline
+            haxl
+            hinotify
+            HUnit
+            IntervalMap
+            json
+            mangle
+            microlens
+            monad-control
+            mtl
+            network
+            network-uri
+            optparse-applicative
+            parsec
+            pretty
+            prettyprinter
+            prettyprinter-ansi-terminal
+            primitive
+            process
+            process-extras
+            proto-lens
+            proto-lens-runtime
+            random
+            regex-base
+            regex-pcre
+            safe
+            safe-exceptions
+            scientific
+            SHA
+            split
+            stm
+            STMonadTrans
+            tar
+            tasty
+            tasty-hunit-adapter
+            template-haskell
+            temporary
+            text
+            text-show
+            thrift-haxl
+            thrift-http
+            thrift-lib
+            time
+            transformers
+            unix
+            unordered-containers
+            uri-encode
+            utf8-string
+            uuid
+            vector
+            vector-algorithms
+            yaml
+          ];
+          librarySystemDepends = [ atomic ];
+          libraryPkgconfigDepends = [
+            fmt
+            gflags
+            icu
+            libfolly
+            libglog
+            libunwind
+            libxxhash
+            rocksdb
+          ];
+          libraryToolDepends = [
+            alex
+            happy
+          ];
+          executableHaskellDepends = [
+            aeson
+            aeson-pretty
+            ansi-terminal
+            array
+            async
+            attoparsec
+            attoparsec-aeson
+            base
+            binary
+            bytestring
+            clock
+            containers
+            contravariant
+            data-default
+            deepseq
+            directory
+            exceptions
+            extra
+            fb-util
+            filepath
+            fuzzy
+            ghc
+            ghc-prim
+            Glob
+            hashable
+            haskeline
+            haxl
+            hie-compat
+            hiedb
+            hinotify
+            http-types
+            HUnit
+            json
+            mtl
+            network-uri
+            optparse-applicative
+            parsec
+            prettyprinter
+            process
+            random
+            regex-base
+            regex-pcre
+            safe
+            safe-exceptions
+            scientific
+            split
+            stm
+            STMonadTrans
+            tar
+            temporary
+            text
+            text-show
+            thrift-http
+            thrift-lib
+            time
+            transformers
+            unix
+            unordered-containers
+            utf8-string
+            uuid
+            vector
+            wai
+            warp
+          ];
+          testHaskellDepends = [
+            aeson
+            ansi-terminal
+            array
+            async
+            attoparsec
+            attoparsec-aeson
+            base
+            binary
+            bytestring
+            clock
+            containers
+            contravariant
+            data-default
+            deepseq
+            directory
+            exceptions
+            extra
+            fb-util
+            filepath
+            ghc-prim
+            hashable
+            haxl
+            hinotify
+            HUnit
+            json
+            mtl
+            network-uri
+            optparse-applicative
+            parsec
+            prettyprinter
+            process
+            QuickCheck
+            quickcheck-io
+            quickcheck-text
+            random
+            regex-base
+            regex-pcre
+            safe
+            safe-exceptions
+            scientific
+            stm
+            STMonadTrans
+            tar
+            temporary
+            text
+            text-show
+            thrift-lib
+            time
+            transformers
+            unix
+            unordered-containers
+            utf8-string
+            uuid
+            vector
+          ];
+          testPkgconfigDepends = [ gtest_main ];
+          doHaddock = false;
+          description = "A system for collecting, deriving and working with facts about source code";
+          license = lib.licenses.bsd3;
+        }
+      )
+      {
+        atomic = null;
+        inherit (pkgs) fmt;
+        inherit (pkgs) gflags;
+        gtest_main = null;
+        inherit (pkgs) icu;
+        libfolly = null;
+        libglog = null;
+        inherit (pkgs) libunwind;
+        libxxhash = null;
+        inherit (pkgs) rocksdb;
+      };
+
   "glfw-group" = callPackage (
     {
       mkDerivation,
@@ -273264,6 +270809,8 @@ self: {
       pname = "glirc";
       version = "2.41";
       sha256 = "1sigh9154jxsisszj4sm3zbjja0mgqk9hrv7a4rr2c976pqri9yb";
+      revision = "1";
+      editedCabalFile = "1inwjbag35qfyndmb05gpyc3ws1acmzp4qfq6g1jv2j1fjm3cc7v";
       isLibrary = true;
       isExecutable = true;
       setupHaskellDepends = [
@@ -278298,8 +275845,8 @@ self: {
       pname = "goldplate";
       version = "0.2.2.1";
       sha256 = "09z937azq3n736gn1sgdy7bxw4nvgsrqicgxdh7x79qng7ks035w";
-      revision = "1";
-      editedCabalFile = "1ghf2j3hn0gfb4abbb8nk95wfwqx9sn349pchfvad0h07qv2ligf";
+      revision = "2";
+      editedCabalFile = "04wn6sj57v3xc01000pg41zq0dqjnsahif6hh7kwksayzrbyrx6s";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -281466,8 +279013,8 @@ self: {
     }:
     mkDerivation {
       pname = "grapesy";
-      version = "1.0.1";
-      sha256 = "1iplb4pvbqrpqdd6vbafd01drxyfinbrjq0w74w8rjzs4h7ag9wp";
+      version = "1.1.0";
+      sha256 = "1zr9x487l6aw872sdfdhcl7wl70nwfbdm8f3jrp7naayamxl2hzf";
       enableSeparateDataOutput = true;
       libraryHaskellDepends = [
         aeson
@@ -281518,6 +279065,7 @@ self: {
         mtl
         network
         optparse-applicative
+        proto-lens
         proto-lens-protobuf-types
         proto-lens-runtime
         QuickCheck
@@ -281544,6 +279092,7 @@ self: {
         deepseq
         hashable
         optparse-applicative
+        proto-lens
         proto-lens-runtime
         splitmix
         text
@@ -284387,123 +281936,8 @@ self: {
     }:
     mkDerivation {
       pname = "grisette";
-      version = "0.9.0.0";
-      sha256 = "1j9aqdi8lx4i65dqj68hsjaq95kddk7bnk8mzznga7vspczlarsx";
-      libraryHaskellDepends = [
-        array
-        async
-        atomic-primops
-        base
-        binary
-        bytes
-        bytestring
-        cereal
-        cereal-text
-        containers
-        deepseq
-        generic-deriving
-        hashable
-        libBF
-        loch-th
-        mtl
-        parallel
-        prettyprinter
-        QuickCheck
-        sbv
-        stm
-        template-haskell
-        text
-        th-abstraction
-        th-compat
-        th-lift-instances
-        transformers
-        unordered-containers
-        vector
-      ];
-      testHaskellDepends = [
-        array
-        async
-        atomic-primops
-        base
-        binary
-        bytes
-        bytestring
-        cereal
-        cereal-text
-        containers
-        deepseq
-        doctest
-        generic-deriving
-        hashable
-        HUnit
-        libBF
-        loch-th
-        mtl
-        parallel
-        prettyprinter
-        QuickCheck
-        sbv
-        stm
-        template-haskell
-        test-framework
-        test-framework-hunit
-        test-framework-quickcheck2
-        text
-        th-abstraction
-        th-compat
-        th-lift-instances
-        transformers
-        unordered-containers
-        vector
-      ];
-      description = "Symbolic evaluation as a library";
-      license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-    }
-  ) { };
-
-  "grisette_0_13_0_0" = callPackage (
-    {
-      mkDerivation,
-      array,
-      async,
-      atomic-primops,
-      base,
-      binary,
-      bytes,
-      bytestring,
-      cereal,
-      cereal-text,
-      containers,
-      deepseq,
-      doctest,
-      generic-deriving,
-      hashable,
-      HUnit,
-      libBF,
-      loch-th,
-      mtl,
-      parallel,
-      prettyprinter,
-      QuickCheck,
-      sbv,
-      stm,
-      template-haskell,
-      test-framework,
-      test-framework-hunit,
-      test-framework-quickcheck2,
-      text,
-      th-abstraction,
-      th-compat,
-      th-lift-instances,
-      transformers,
-      unordered-containers,
-      vector,
-    }:
-    mkDerivation {
-      pname = "grisette";
-      version = "0.13.0.0";
-      sha256 = "0115al5kw0vfsp11cndra6qrjiakm2w0gpi8ai4g47fysn8xbx6p";
+      version = "0.13.0.1";
+      sha256 = "0lid92s0si7l0phmba23m5yrsf1gjyxp7sbpzbwi3cbxqsapjid5";
       libraryHaskellDepends = [
         array
         async
@@ -287813,6 +285247,66 @@ self: {
     }
   ) { };
 
+  "gym-hs" = callPackage (
+    {
+      mkDerivation,
+      aeson,
+      base,
+      bytestring,
+      containers,
+      hspec,
+      process,
+      scientific,
+      text,
+      unordered-containers,
+      vector,
+    }:
+    mkDerivation {
+      pname = "gym-hs";
+      version = "0.1.0.1";
+      sha256 = "1njgq9bhb1pq0prih9siwcj6y5aigz4w4k8vld7z96cr18hqzam3";
+      isLibrary = true;
+      isExecutable = true;
+      libraryHaskellDepends = [
+        aeson
+        base
+        bytestring
+        containers
+        process
+        scientific
+        text
+        unordered-containers
+        vector
+      ];
+      executableHaskellDepends = [
+        aeson
+        base
+        bytestring
+        containers
+        process
+        scientific
+        text
+        unordered-containers
+        vector
+      ];
+      testHaskellDepends = [
+        aeson
+        base
+        bytestring
+        containers
+        hspec
+        process
+        scientific
+        text
+        unordered-containers
+        vector
+      ];
+      description = "Haskell bindings for OpenAI Gymnasium";
+      license = lib.licenses.mit;
+      mainProgram = "gym-hs-example";
+    }
+  ) { };
+
   "gym-http-api" = callPackage (
     {
       mkDerivation,
@@ -290977,6 +288471,56 @@ self: {
       base,
       bytestring,
       Cabal,
+      cabal-install-parsers,
+      containers,
+      filepath,
+      optparse-applicative,
+      tar,
+      text,
+      time,
+    }:
+    mkDerivation {
+      pname = "hackage-revdeps";
+      version = "0.1";
+      sha256 = "1rc6k7cjcc581cx7nx7q0p5qdfzpc010bacx4w524j6bw1qb2kp1";
+      revision = "1";
+      editedCabalFile = "1x0rslnwk818wv37qxjfk8nmv1ld5an6ca402zhgmq0i94gd39h3";
+      isLibrary = true;
+      isExecutable = true;
+      libraryHaskellDepends = [
+        alfred-margaret
+        base
+        bytestring
+        Cabal
+        containers
+        filepath
+        tar
+        text
+        time
+      ];
+      executableHaskellDepends = [
+        ansi-terminal
+        base
+        bytestring
+        Cabal
+        cabal-install-parsers
+        containers
+        optparse-applicative
+        time
+      ];
+      description = "List Hackage reverse dependencies";
+      license = lib.licenses.bsd3;
+    }
+  ) { };
+
+  "hackage-revdeps_0_1_1" = callPackage (
+    {
+      mkDerivation,
+      alfred-margaret,
+      ansi-terminal,
+      base,
+      bytestring,
+      Cabal,
       cabal-install,
       Cabal-syntax,
       containers,
@@ -290990,8 +288534,8 @@ self: {
       pname = "hackage-revdeps";
       version = "0.1.1";
       sha256 = "0ckkcp2ndzv219hpl42vfzw0hvb5vblsx2bvdsa98wikkxnmn47j";
-      revision = "1";
-      editedCabalFile = "078lhc7lzs24qqizplyf4ipggxkqqsfmgq6vnrgbyhxiia2smc4b";
+      revision = "2";
+      editedCabalFile = "14dazng4j77c4alp8z749qn0sfrpv8x4fzg36ryv5fyj5myc0vnj";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -291019,6 +288563,7 @@ self: {
       ];
       description = "List Hackage reverse dependencies";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -298051,8 +295596,8 @@ self: {
     }:
     mkDerivation {
       pname = "happy";
-      version = "2.0.2";
-      sha256 = "0gp8fwn0k4vdz4g3s00jrh0n4g1arvpp6ps4f5xljqd1x1sjxxgp";
+      version = "2.1.6";
+      sha256 = "06avy3dn56axanjy9bvan5kxcnlx9f8ks4zl20sngd8c05hkjiwv";
       isLibrary = false;
       isExecutable = true;
       executableHaskellDepends = [
@@ -298068,40 +295613,6 @@ self: {
       ];
       description = "Happy is a parser generator for Haskell";
       license = lib.licenses.bsd2;
-      mainProgram = "happy";
-    }
-  ) { };
-
-  "happy_2_1_5" = callPackage (
-    {
-      mkDerivation,
-      array,
-      base,
-      containers,
-      happy-lib,
-      mtl,
-      process,
-    }:
-    mkDerivation {
-      pname = "happy";
-      version = "2.1.5";
-      sha256 = "1i21bklax7fjh5l2a2yw1va0wx8ww1pf3f8082r53yavyqj2zy3s";
-      isLibrary = false;
-      isExecutable = true;
-      executableHaskellDepends = [
-        array
-        base
-        containers
-        happy-lib
-        mtl
-      ];
-      testHaskellDepends = [
-        base
-        process
-      ];
-      description = "Happy is a parser generator for Haskell";
-      license = lib.licenses.bsd2;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "happy";
     }
   ) { };
@@ -298242,8 +295753,8 @@ self: {
     }:
     mkDerivation {
       pname = "happy-lib";
-      version = "2.0.2";
-      sha256 = "0ki1yn2m7fadsj1vjfskc2py7s6sgkhhzbs4l3ykbmgxkskvza29";
+      version = "2.1.6";
+      sha256 = "1kf2naamk4x81c5w6l8g615r3vcarl4bbddficrjpzb22n8318dh";
       enableSeparateDataOutput = true;
       libraryHaskellDepends = [
         array
@@ -298255,34 +295766,6 @@ self: {
       doHaddock = false;
       description = "Happy is a parser generator for Haskell implemented using this library";
       license = lib.licenses.bsd2;
-    }
-  ) { };
-
-  "happy-lib_2_1_5" = callPackage (
-    {
-      mkDerivation,
-      array,
-      base,
-      containers,
-      mtl,
-      transformers,
-    }:
-    mkDerivation {
-      pname = "happy-lib";
-      version = "2.1.5";
-      sha256 = "1swlva1h9shz8vwvi12b0dr66xrg627087n9p3scll5i5md6qnm2";
-      enableSeparateDataOutput = true;
-      libraryHaskellDepends = [
-        array
-        base
-        containers
-        mtl
-        transformers
-      ];
-      doHaddock = false;
-      description = "Happy is a parser generator for Haskell implemented using this library";
-      license = lib.licenses.bsd2;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -298947,46 +296430,6 @@ self: {
     }:
     mkDerivation {
       pname = "harpie";
-      version = "0.1.2.0";
-      sha256 = "1dmga5rqhz7p1hxl9lyig3w3l3x3921av1n0zvd3ci40dbl6nsi9";
-      libraryHaskellDepends = [
-        adjunctions
-        base
-        distributive
-        first-class-families
-        prettyprinter
-        QuickCheck
-        quickcheck-instances
-        random
-        vector
-        vector-algorithms
-      ];
-      testHaskellDepends = [
-        base
-        doctest-parallel
-      ];
-      description = "Haskell array programming";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "harpie_0_1_3_0" = callPackage (
-    {
-      mkDerivation,
-      adjunctions,
-      base,
-      distributive,
-      doctest-parallel,
-      first-class-families,
-      prettyprinter,
-      QuickCheck,
-      quickcheck-instances,
-      random,
-      vector,
-      vector-algorithms,
-    }:
-    mkDerivation {
-      pname = "harpie";
       version = "0.1.3.0";
       sha256 = "1agkp62rcgk705hp8hlppfiidv5vsz0ps6pq3pvlnn1g73vv5ivr";
       isLibrary = true;
@@ -299014,7 +296457,6 @@ self: {
       ];
       description = "Haskell array programming";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "harpie-bug-issue1";
     }
   ) { };
@@ -299032,8 +296474,8 @@ self: {
     }:
     mkDerivation {
       pname = "harpie-numhask";
-      version = "0.1.0.1";
-      sha256 = "1688gkwabg3ijnqq65j3nwrwdx2r6qb38dpchkm6wckycpy7i8f2";
+      version = "0.1.0.2";
+      sha256 = "1vf21nbqrgws4lk6k1rhw00wccdskjl5cqdc9w0psgcdrq8xvprm";
       libraryHaskellDepends = [
         adjunctions
         base
@@ -300104,63 +297546,6 @@ self: {
     }:
     mkDerivation {
       pname = "hashable";
-      version = "1.4.7.0";
-      sha256 = "1np8y26pbwhfg136shp8w52yc7a7q35j9icf2h6q623s0b4y9biv";
-      libraryHaskellDepends = [
-        base
-        bytestring
-        containers
-        deepseq
-        filepath
-        ghc-bignum
-        ghc-prim
-        os-string
-        text
-      ];
-      testHaskellDepends = [
-        base
-        bytestring
-        filepath
-        ghc-prim
-        HUnit
-        os-string
-        primitive
-        QuickCheck
-        random
-        tasty
-        tasty-hunit
-        tasty-quickcheck
-        text
-        unix
-      ];
-      description = "A class for types that can be converted to a hash value";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "hashable_1_5_0_0" = callPackage (
-    {
-      mkDerivation,
-      base,
-      bytestring,
-      containers,
-      deepseq,
-      filepath,
-      ghc-bignum,
-      ghc-prim,
-      HUnit,
-      os-string,
-      primitive,
-      QuickCheck,
-      random,
-      tasty,
-      tasty-hunit,
-      tasty-quickcheck,
-      text,
-      unix,
-    }:
-    mkDerivation {
-      pname = "hashable";
       version = "1.5.0.0";
       sha256 = "0snvrnh9q4arjwk6hdvb4zwb22sh7rlgvr9px7bnqpys3273m2z5";
       revision = "1";
@@ -300194,7 +297579,6 @@ self: {
       ];
       description = "A class for types that can be converted to a hash value";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -300806,52 +298190,6 @@ self: {
       base,
       ghc-prim,
       hashable,
-      HUnit,
-      mwc-random,
-      primitive,
-      QuickCheck,
-      test-framework,
-      test-framework-hunit,
-      test-framework-quickcheck2,
-      vector,
-    }:
-    mkDerivation {
-      pname = "hashtables";
-      version = "1.3.1";
-      sha256 = "1hsrihk948xfpy14qrhar50b41kp60i1rx8bkadjg1xb4bml0gbg";
-      revision = "1";
-      editedCabalFile = "1xskh7v0wnnrm1gc6haihahq4gqrk38bzsf2v35aj0gr16sa9g3i";
-      libraryHaskellDepends = [
-        base
-        ghc-prim
-        hashable
-        primitive
-        vector
-      ];
-      testHaskellDepends = [
-        base
-        ghc-prim
-        hashable
-        HUnit
-        mwc-random
-        primitive
-        QuickCheck
-        test-framework
-        test-framework-hunit
-        test-framework-quickcheck2
-        vector
-      ];
-      description = "Mutable hash tables in the ST monad";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "hashtables_1_4_2" = callPackage (
-    {
-      mkDerivation,
-      base,
-      ghc-prim,
-      hashable,
       mwc-random,
       primitive,
       QuickCheck,
@@ -300885,7 +298223,6 @@ self: {
       ];
       description = "Mutable hash tables in the ST monad";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -303431,81 +300768,6 @@ self: {
         }:
         mkDerivation {
           pname = "haskell-gi";
-          version = "0.26.16";
-          sha256 = "0v5pjysap2v5a9njc1z9c6by2sv18p9kkqcpzpxwqjs9hh4mxq5q";
-          setupHaskellDepends = [
-            base
-            Cabal
-            cabal-doctest
-          ];
-          libraryHaskellDepends = [
-            ansi-terminal
-            attoparsec
-            base
-            bytestring
-            Cabal
-            containers
-            directory
-            filepath
-            haskell-gi-base
-            mtl
-            pretty-show
-            process
-            regex-tdfa
-            safe
-            text
-            transformers
-            xdg-basedir
-            xml-conduit
-          ];
-          libraryPkgconfigDepends = [
-            glib
-            gobject-introspection
-          ];
-          testHaskellDepends = [
-            base
-            doctest
-            process
-          ];
-          description = "Generate Haskell bindings for GObject Introspection capable libraries";
-          license = lib.licenses.lgpl21Only;
-        }
-      )
-      {
-        inherit (pkgs) glib;
-        inherit (pkgs) gobject-introspection;
-      };
-
-  "haskell-gi_0_26_17" =
-    callPackage
-      (
-        {
-          mkDerivation,
-          ansi-terminal,
-          attoparsec,
-          base,
-          bytestring,
-          Cabal,
-          cabal-doctest,
-          containers,
-          directory,
-          doctest,
-          filepath,
-          glib,
-          gobject-introspection,
-          haskell-gi-base,
-          mtl,
-          pretty-show,
-          process,
-          regex-tdfa,
-          safe,
-          text,
-          transformers,
-          xdg-basedir,
-          xml-conduit,
-        }:
-        mkDerivation {
-          pname = "haskell-gi";
           version = "0.26.17";
           sha256 = "0vg75z5qgf0km59gv6dvpzckyxdli3i5d8lk8xck55smaf9h6f6i";
           setupHaskellDepends = [
@@ -303544,7 +300806,6 @@ self: {
           ];
           description = "Generate Haskell bindings for GObject Introspection capable libraries";
           license = lib.licenses.lgpl21Only;
-          hydraPlatforms = lib.platforms.none;
         }
       )
       {
@@ -304049,7 +301310,6 @@ self: {
       mkDerivation,
       aeson,
       aeson-pretty,
-      apply-refact,
       array,
       async,
       base,
@@ -304068,23 +301328,18 @@ self: {
       eventlog2html,
       extra,
       filepath,
-      floskell,
-      foldl,
       fourmolu,
       fuzzy,
       ghc,
       ghc-boot,
       ghc-boot-th,
       ghc-exactprint,
-      ghc-lib-parser,
-      ghc-lib-parser-ex,
       ghcide,
       githash,
       hashable,
       hie-bios,
       hie-compat,
       hiedb,
-      hlint,
       hls-graph,
       hls-plugin-api,
       hls-test-utils,
@@ -304109,10 +301364,8 @@ self: {
       process-extras,
       QuickCheck,
       random,
-      refact,
       regex-applicative,
       regex-tdfa,
-      retrie,
       row-types,
       safe-exceptions,
       semigroupoids,
@@ -304130,7 +301383,6 @@ self: {
       tasty-quickcheck,
       tasty-rerun,
       template-haskell,
-      temporary,
       text,
       text-rope,
       time,
@@ -304154,7 +301406,6 @@ self: {
       libraryHaskellDepends = [
         aeson
         aeson-pretty
-        apply-refact
         array
         async
         base
@@ -304171,23 +301422,18 @@ self: {
         dlist
         extra
         filepath
-        floskell
-        foldl
         fourmolu
         fuzzy
         ghc
         ghc-boot
         ghc-boot-th
         ghc-exactprint
-        ghc-lib-parser
-        ghc-lib-parser-ex
         ghcide
         githash
         hashable
         hie-bios
         hie-compat
         hiedb
-        hlint
         hls-graph
         hls-plugin-api
         hls-test-utils
@@ -304207,10 +301453,8 @@ self: {
         prettyprinter
         process
         process-extras
-        refact
         regex-applicative
         regex-tdfa
-        retrie
         row-types
         safe-exceptions
         semigroupoids
@@ -304222,14 +301466,12 @@ self: {
         stylish-haskell
         syb
         template-haskell
-        temporary
         text
         text-rope
         time
         transformers
         trial
         unliftio
-        unliftio-core
         unordered-containers
         vector
         yaml
@@ -304341,24 +301583,11 @@ self: {
     { mkDerivation, base }:
     mkDerivation {
       pname = "haskell-lexer";
-      version = "1.1.2";
-      sha256 = "07b8vij3x90px9zm3zmfy55f8zja8wcy8m0kpbpa94gdzxmmpagk";
-      libraryHaskellDepends = [ base ];
-      description = "A fully compliant Haskell 98 lexer";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "haskell-lexer_1_2_1" = callPackage (
-    { mkDerivation, base }:
-    mkDerivation {
-      pname = "haskell-lexer";
       version = "1.2.1";
       sha256 = "0h8s19j2flby3qrvb93j1d2lpjl1jgin8lj6dqpb7c86h59f2xlx";
       libraryHaskellDepends = [ base ];
       description = "A fully compliant Haskell 98 lexer";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -308931,126 +306160,6 @@ self: {
       cereal,
       conduit,
       containers,
-      cryptonite,
-      data-default,
-      deepseq,
-      entropy,
-      hashable,
-      hspec,
-      hspec-discover,
-      HUnit,
-      lens,
-      lens-aeson,
-      memory,
-      mtl,
-      murmur3,
-      network,
-      QuickCheck,
-      safe,
-      scientific,
-      secp256k1-haskell,
-      split,
-      string-conversions,
-      text,
-      time,
-      transformers,
-      unordered-containers,
-      vector,
-    }:
-    mkDerivation {
-      pname = "haskoin-core";
-      version = "1.1.0";
-      sha256 = "09ic5fcs1j0snbwgcvsn4bkr9d9a6sn537ll93nd5rim6nkbx09n";
-      libraryHaskellDepends = [
-        aeson
-        array
-        base
-        base16
-        binary
-        bytes
-        bytestring
-        cereal
-        conduit
-        containers
-        cryptonite
-        data-default
-        deepseq
-        entropy
-        hashable
-        hspec
-        memory
-        mtl
-        murmur3
-        network
-        QuickCheck
-        safe
-        scientific
-        secp256k1-haskell
-        split
-        string-conversions
-        text
-        time
-        transformers
-        unordered-containers
-        vector
-      ];
-      testHaskellDepends = [
-        aeson
-        array
-        base
-        base16
-        base64
-        binary
-        bytes
-        bytestring
-        cereal
-        conduit
-        containers
-        cryptonite
-        data-default
-        deepseq
-        entropy
-        hashable
-        hspec
-        HUnit
-        lens
-        lens-aeson
-        memory
-        mtl
-        murmur3
-        network
-        QuickCheck
-        safe
-        scientific
-        secp256k1-haskell
-        split
-        string-conversions
-        text
-        time
-        transformers
-        unordered-containers
-        vector
-      ];
-      testToolDepends = [ hspec-discover ];
-      description = "Bitcoin & Bitcoin Cash library for Haskell";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "haskoin-core_1_2_2" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      array,
-      base,
-      base16,
-      base64,
-      binary,
-      bytes,
-      bytestring,
-      cereal,
-      conduit,
-      containers,
       crypton,
       data-default,
       deepseq,
@@ -309154,7 +306263,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Bitcoin & Bitcoin Cash library for Haskell";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -309641,98 +306749,6 @@ self: {
     }:
     mkDerivation {
       pname = "haskoin-store-data";
-      version = "1.4.0";
-      sha256 = "00az0j07f9xj9af502i7b6zkmz43f9c45z80y1znhlvf66as25vi";
-      libraryHaskellDepends = [
-        aeson
-        base
-        binary
-        bytes
-        bytestring
-        cereal
-        containers
-        data-default
-        deepseq
-        hashable
-        haskoin-core
-        http-client
-        http-types
-        lens
-        mtl
-        network
-        scotty
-        string-conversions
-        text
-        time
-        unordered-containers
-        vector
-        wreq
-      ];
-      testHaskellDepends = [
-        aeson
-        base
-        binary
-        bytes
-        bytestring
-        cereal
-        containers
-        data-default
-        deepseq
-        hashable
-        haskoin-core
-        hspec
-        http-client
-        http-types
-        lens
-        mtl
-        network
-        QuickCheck
-        scotty
-        string-conversions
-        text
-        time
-        unordered-containers
-        vector
-        wreq
-      ];
-      testToolDepends = [ hspec-discover ];
-      description = "Data for Haskoin Store";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "haskoin-store-data_1_5_16" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      base,
-      binary,
-      bytes,
-      bytestring,
-      cereal,
-      containers,
-      data-default,
-      deepseq,
-      hashable,
-      haskoin-core,
-      hspec,
-      hspec-discover,
-      http-client,
-      http-types,
-      lens,
-      mtl,
-      network,
-      QuickCheck,
-      scotty,
-      string-conversions,
-      text,
-      time,
-      unordered-containers,
-      vector,
-      wreq,
-    }:
-    mkDerivation {
-      pname = "haskoin-store-data";
       version = "1.5.16";
       sha256 = "0qbka5arcr32vrw08hx0xwfi2nmy5hm078j3r2x41cg7d7mvbhvi";
       libraryHaskellDepends = [
@@ -309790,7 +306806,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Data for Haskoin Store";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -311910,6 +308925,7 @@ self: {
       base,
       bytestring,
       bytestring-strict-builder,
+      containers,
       contravariant,
       contravariant-extras,
       criterion,
@@ -311935,17 +308951,19 @@ self: {
       transformers,
       uuid,
       vector,
+      witherable,
     }:
     mkDerivation {
       pname = "hasql";
-      version = "1.8.1.4";
-      sha256 = "0m2micp6g9kc1dq7sy3j8lba5iw7p0zn669613bs3an3ni4a7f03";
+      version = "1.9.1.2";
+      sha256 = "0z8hadc22nx2yxbp9m5yvlz72rsbagwx676h29nh3cagaz7a9swi";
       libraryHaskellDepends = [
         aeson
         attoparsec
         base
         bytestring
         bytestring-strict-builder
+        containers
         contravariant
         dlist
         hashable
@@ -311962,6 +308980,7 @@ self: {
         transformers
         uuid
         vector
+        witherable
       ];
       testHaskellDepends = [
         contravariant-extras
@@ -311983,7 +309002,7 @@ self: {
     }
   ) { };
 
-  "hasql_1_9_1_2" = callPackage (
+  "hasql_1_9_2" = callPackage (
     {
       mkDerivation,
       aeson,
@@ -312021,8 +309040,8 @@ self: {
     }:
     mkDerivation {
       pname = "hasql";
-      version = "1.9.1.2";
-      sha256 = "0z8hadc22nx2yxbp9m5yvlz72rsbagwx676h29nh3cagaz7a9swi";
+      version = "1.9.2";
+      sha256 = "1m3d7246bp5fs1hw5xhlnba2nzcgrdjadwn8jjjim3isr8q2zl0h";
       libraryHaskellDepends = [
         aeson
         attoparsec
@@ -312796,37 +309815,6 @@ self: {
       hasql,
       hasql-pool,
       optparse-applicative,
-      time,
-    }:
-    mkDerivation {
-      pname = "hasql-optparse-applicative";
-      version = "0.8.0.1";
-      sha256 = "0xxli8ln3kpwci7iksy6za3pmnds6blw0y349c76ibfjb69d412k";
-      libraryHaskellDepends = [
-        attoparsec
-        attoparsec-time
-        base
-        bytestring
-        hasql
-        hasql-pool
-        optparse-applicative
-        time
-      ];
-      description = "\"optparse-applicative\" parsers for \"hasql\"";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "hasql-optparse-applicative_0_9" = callPackage (
-    {
-      mkDerivation,
-      attoparsec,
-      attoparsec-time,
-      base,
-      bytestring,
-      hasql,
-      hasql-pool,
-      optparse-applicative,
       text,
       time,
     }:
@@ -312847,7 +309835,6 @@ self: {
       ];
       description = "\"optparse-applicative\" parsers for \"hasql\"";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -312938,8 +309925,8 @@ self: {
     }:
     mkDerivation {
       pname = "hasql-pool";
-      version = "1.2.0.3";
-      sha256 = "1jjr5wmign12m05f7p3cssmd9qfindv3q9q37j28jk8y74lnqxvy";
+      version = "1.3.0.3";
+      sha256 = "1r59bn50klalw3g9fal8xpbv86fzzw77nqbymhdvq11wslhpyrm3";
       libraryHaskellDepends = [
         base
         bytestring
@@ -312958,47 +309945,6 @@ self: {
       ];
       description = "Pool of connections for Hasql";
       license = lib.licenses.mit;
-    }
-  ) { };
-
-  "hasql-pool_1_3_0_2" = callPackage (
-    {
-      mkDerivation,
-      async,
-      base,
-      bytestring,
-      hasql,
-      hspec,
-      random,
-      rerebase,
-      stm,
-      text,
-      time,
-      uuid,
-    }:
-    mkDerivation {
-      pname = "hasql-pool";
-      version = "1.3.0.2";
-      sha256 = "1adx703q4vx2qpmp2hl3zaa48h79px2py9p04ikwixd1aq300wrh";
-      libraryHaskellDepends = [
-        base
-        bytestring
-        hasql
-        stm
-        text
-        time
-        uuid
-      ];
-      testHaskellDepends = [
-        async
-        hasql
-        hspec
-        random
-        rerebase
-      ];
-      description = "Pool of connections for Hasql";
-      license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -313605,8 +310551,8 @@ self: {
     }:
     mkDerivation {
       pname = "hasql-transaction";
-      version = "1.1.1.2";
-      sha256 = "159dd3v9cz2kz1ph770w54nr25md6fncng86mfiphrh7823vfj4w";
+      version = "1.2.1";
+      sha256 = "0mvk0g92hmjcv6yjcbm0jlrn8h6raj05lmmsi2jd1l1vqlqgip3l";
       libraryHaskellDepends = [
         base
         bytestring
@@ -313623,43 +310569,6 @@ self: {
       ];
       description = "Composable abstraction over retryable transactions for Hasql";
       license = lib.licenses.mit;
-    }
-  ) { };
-
-  "hasql-transaction_1_2_0_1" = callPackage (
-    {
-      mkDerivation,
-      async,
-      base,
-      bytestring,
-      bytestring-tree-builder,
-      contravariant,
-      hasql,
-      mtl,
-      rerebase,
-      transformers,
-    }:
-    mkDerivation {
-      pname = "hasql-transaction";
-      version = "1.2.0.1";
-      sha256 = "18dvw4vd91r74ljqysf8b3ww4ld9pg4cgrqxph59hlgkl7dxw330";
-      libraryHaskellDepends = [
-        base
-        bytestring
-        bytestring-tree-builder
-        contravariant
-        hasql
-        mtl
-        transformers
-      ];
-      testHaskellDepends = [
-        async
-        hasql
-        rerebase
-      ];
-      description = "Composable abstraction over retryable transactions for Hasql";
-      license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -319528,8 +316437,8 @@ self: {
       pname = "hedgehog-quickcheck";
       version = "0.1.1";
       sha256 = "1z2ja63wqz83qhwzh0zs98k502v8fjdpnsnhqk3srypx2nw5vdlp";
-      revision = "8";
-      editedCabalFile = "162j9h6khlavyi51847s71znig1l7shj12pgp8pv76i9jr8dpm1m";
+      revision = "9";
+      editedCabalFile = "1grw0vh1n3nbhpypb4v4rhmidm5n2hjbr4wiyvwj79bl12bd1x49";
       libraryHaskellDepends = [
         base
         hedgehog
@@ -320062,38 +316971,6 @@ self: {
     }:
     mkDerivation {
       pname = "heftia";
-      version = "0.5.0.0";
-      sha256 = "0y906qlpz903gk08gvgzav02adhxqz561aqy9jbrpn5wh3jqshrn";
-      libraryHaskellDepends = [
-        base
-        data-effects
-        mtl
-        unliftio
-      ];
-      testHaskellDepends = [
-        base
-        tasty
-        tasty-hunit
-      ];
-      testToolDepends = [ tasty-discover ];
-      description = "higher-order algebraic effects done right";
-      license = lib.licenses.mpl20;
-    }
-  ) { };
-
-  "heftia_0_7_0_0" = callPackage (
-    {
-      mkDerivation,
-      base,
-      data-effects,
-      mtl,
-      tasty,
-      tasty-discover,
-      tasty-hunit,
-      unliftio,
-    }:
-    mkDerivation {
-      pname = "heftia";
       version = "0.7.0.0";
       sha256 = "12nc03y7x3sclxihvn3936rqh9dw018z25whsqkgm9m5z51y7fij";
       libraryHaskellDepends = [
@@ -320110,7 +316987,6 @@ self: {
       testToolDepends = [ tasty-discover ];
       description = "higher-order algebraic effects done right";
       license = lib.licenses.mpl20;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -320122,127 +316998,8 @@ self: {
       co-log-core,
       containers,
       data-effects,
-      eff,
-      effectful,
-      eveff,
-      extra,
-      filepath,
-      freer-simple,
-      fused-effects,
-      ghc-typelits-knownnat,
-      heftia,
-      hspec,
-      logict,
-      mpeff,
-      mtl,
-      polysemy,
-      process,
-      tasty,
-      tasty-bench,
-      tasty-discover,
-      tasty-hspec,
-      text,
-      time,
-      unbounded-delays,
-      unliftio,
-    }:
-    mkDerivation {
-      pname = "heftia-effects";
-      version = "0.5.0.0";
-      sha256 = "0bhjj3hhvhid4vk1vfzgqpy2wpb725nwlgkc5xqy6y1ihqkf65r5";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        base
-        bytestring
-        co-log-core
-        containers
-        data-effects
-        ghc-typelits-knownnat
-        heftia
-        process
-        text
-        time
-        unbounded-delays
-        unliftio
-      ];
-      executableHaskellDepends = [
-        base
-        bytestring
-        co-log-core
-        containers
-        data-effects
-        extra
-        filepath
-        ghc-typelits-knownnat
-        heftia
-        process
-        text
-        time
-        unbounded-delays
-        unliftio
-      ];
-      testHaskellDepends = [
-        base
-        bytestring
-        co-log-core
-        containers
-        data-effects
-        ghc-typelits-knownnat
-        heftia
-        hspec
-        process
-        tasty
-        tasty-hspec
-        text
-        time
-        unbounded-delays
-        unliftio
-      ];
-      testToolDepends = [ tasty-discover ];
-      benchmarkHaskellDepends = [
-        base
-        bytestring
-        co-log-core
-        containers
-        data-effects
-        eff
-        effectful
-        eveff
-        freer-simple
-        fused-effects
-        ghc-typelits-knownnat
-        heftia
-        logict
-        mpeff
-        mtl
-        polysemy
-        process
-        tasty-bench
-        text
-        time
-        unbounded-delays
-        unliftio
-      ];
-      description = "higher-order algebraic effects done right";
-      license = lib.licenses.mpl20;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
-    }
-  ) { eff = null; };
-
-  "heftia-effects_0_7_0_0" = callPackage (
-    {
-      mkDerivation,
-      base,
-      bytestring,
-      co-log-core,
-      containers,
-      data-effects,
-      eff,
       effectful,
       filepath,
-      freer-simple,
       fused-effects,
       heftia,
       hspec,
@@ -320316,9 +317073,7 @@ self: {
         co-log-core
         containers
         data-effects
-        eff
         effectful
-        freer-simple
         fused-effects
         heftia
         logict
@@ -320334,10 +317089,8 @@ self: {
       ];
       description = "higher-order algebraic effects done right";
       license = lib.licenses.mpl20;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
-  ) { eff = null; };
+  ) { };
 
   "hegg" = callPackage (
     {
@@ -320353,8 +317106,8 @@ self: {
     }:
     mkDerivation {
       pname = "hegg";
-      version = "0.5.0.0";
-      sha256 = "0xwxmkkvx0aj8h2vqxv3n1vi94sp1kyh02yrh3mwr24d7xjq1qzs";
+      version = "0.6.0.0";
+      sha256 = "0xld2r3arba3lgjc4rz4gpfnvpxhhkf8cihsnb2a88a8ydjhlnav";
       libraryHaskellDepends = [
         base
         containers
@@ -322127,8 +318880,8 @@ self: {
         }:
         mkDerivation {
           pname = "hercules-ci-agent";
-          version = "0.10.6";
-          sha256 = "1mkgh544f5zxgbm6gx5dl8pnw3kpvj08b3qzh2k8vd4hlgnwhlam";
+          version = "0.10.7";
+          sha256 = "1d2hmhh2r0drg37cm9f3jwv5k8gjmg3mnsrsvfip0m49n09bmpqi";
           isLibrary = true;
           isExecutable = true;
           setupHaskellDepends = [
@@ -322662,8 +319415,8 @@ self: {
     }:
     mkDerivation {
       pname = "hercules-ci-cli";
-      version = "0.3.7";
-      sha256 = "1h4y8jkviiahshvky20jdda8sfmlbzpkpx313ddg9bvfqafps2mz";
+      version = "0.3.8";
+      sha256 = "1dkb2njp9agmawfyfsyy3sz3kx42jlv0zmbrr2b4r6zmv8v9q97h";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -322761,6 +319514,7 @@ self: {
           inline-c,
           inline-c-cpp,
           nix,
+          nix-flake,
           process,
           protolude,
           QuickCheck,
@@ -322773,8 +319527,8 @@ self: {
         }:
         mkDerivation {
           pname = "hercules-ci-cnix-expr";
-          version = "0.4.0.0";
-          sha256 = "1v96q27x66cdrd1mibb2cpnqiwly408ac67h1mw5dr0l1bdasvds";
+          version = "0.5.0.0";
+          sha256 = "0dlci548d4kpi3za59fdfd5y5p8h08rfyyvhi0a0vm4zz4jip249";
           setupHaskellDepends = [
             base
             Cabal
@@ -322800,7 +319554,10 @@ self: {
             vector
           ];
           librarySystemDepends = [ boost ];
-          libraryPkgconfigDepends = [ nix ];
+          libraryPkgconfigDepends = [
+            nix
+            nix-flake
+          ];
           testHaskellDepends = [
             aeson
             base
@@ -322827,6 +319584,7 @@ self: {
       {
         inherit (pkgs) boost;
         inherit (pkgs) nix;
+        nix-flake = null;
       };
 
   "hercules-ci-cnix-store" =
@@ -322857,8 +319615,8 @@ self: {
         }:
         mkDerivation {
           pname = "hercules-ci-cnix-store";
-          version = "0.3.7.0";
-          sha256 = "1cfkfp8n61v7wssgs4f466pb241mm9pfsqkrnrlvqrx2w6ka5svg";
+          version = "0.4.0.0";
+          sha256 = "0jrln90r7yg2gdd5xiwfqz8wsmzx21pfvi8bn23p30hfv5flpha8";
           setupHaskellDepends = [
             base
             Cabal
@@ -323070,8 +319828,8 @@ self: {
     }:
     mkDerivation {
       pname = "hermes-json";
-      version = "0.6.1.0";
-      sha256 = "05xxc3r9gbicrdc2jfhxv556n3y46alafkcfks7dz31kq9mz619g";
+      version = "0.7.0.0";
+      sha256 = "1261sm969kwji4gwk474l41rk0f3i8isb5x4zd77l3y4d5hgz85b";
       libraryHaskellDepends = [
         base
         bytestring
@@ -323934,6 +320692,7 @@ self: {
           githash,
           gmp,
           here,
+          hspec,
           libff,
           megaparsec,
           memory,
@@ -323942,6 +320701,7 @@ self: {
           optics-core,
           optics-extra,
           optics-th,
+          optparse-applicative,
           optparse-generic,
           pretty-hex,
           process,
@@ -323971,16 +320731,16 @@ self: {
           tree-view,
           unliftio-core,
           unordered-containers,
+          utf8-string,
           vector,
           witch,
-          with-utf8,
           witherable,
           wreq,
         }:
         mkDerivation {
           pname = "hevm";
-          version = "0.54.2";
-          sha256 = "0hbivn9008wml61bm8dchqwywc8fk0jmb4ffr18ks2qsscf2kph7";
+          version = "0.55.1";
+          sha256 = "15yrqf0z0phjgvr4d91qkcxh5zzhvk12nlf723hdj2qda9d3cim9";
           isLibrary = true;
           isExecutable = true;
           libraryHaskellDepends = [
@@ -324053,11 +320813,12 @@ self: {
             filepath
             githash
             optics-core
+            optparse-applicative
             optparse-generic
+            split
             text
             unliftio-core
             witch
-            with-utf8
           ];
           testHaskellDepends = [
             aeson
@@ -324073,6 +320834,7 @@ self: {
             filemanip
             filepath
             here
+            hspec
             mtl
             operational
             optics-core
@@ -324081,6 +320843,7 @@ self: {
             QuickCheck
             quickcheck-instances
             regex
+            split
             tasty
             tasty-expected-failure
             tasty-hunit
@@ -324099,10 +320862,13 @@ self: {
             containers
             filemanip
             filepath
+            here
+            mtl
             tasty
             tasty-bench
             text
             unliftio-core
+            utf8-string
           ];
           doHaddock = false;
           description = "Symbolic EVM Evaluator";
@@ -327207,10 +323973,10 @@ self: {
     }:
     mkDerivation {
       pname = "hie-bios";
-      version = "0.15.0";
-      sha256 = "1lih0gab4r33vyjmrfd7dq6fzwy6bzgkr2xw4cf3yxvxk3m1czaj";
+      version = "0.16.0";
+      sha256 = "1sc8x0bp52hs7nhli6r68iljpjfs7v9933acs146pv6n73iz1brh";
       revision = "1";
-      editedCabalFile = "1rcvcsz97y4b242mdjxlxmgv05bhb56hss1sqf4w07i9a6bjhnba";
+      editedCabalFile = "13csx879qap1hh21y7pzm9bi2c49j6p34rdvqimdswgda352r4gq";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -331740,184 +328506,6 @@ self: {
       hashable,
       haskeline,
       hledger-lib,
-      lucid,
-      math-functions,
-      megaparsec,
-      microlens,
-      mtl,
-      process,
-      regex-tdfa,
-      safe,
-      shakespeare,
-      split,
-      tabular,
-      tasty,
-      temporary,
-      terminfo,
-      text,
-      text-ansi,
-      time,
-      timeit,
-      transformers,
-      unordered-containers,
-      utf8-string,
-      utility-ht,
-      wizards,
-    }:
-    mkDerivation {
-      pname = "hledger";
-      version = "1.40";
-      sha256 = "189lbp9dmg9kxik5zg7nk6jm8h5p8hpq1z01zsj8c29x8b8md7b7";
-      revision = "1";
-      editedCabalFile = "00vyxy5airrh388m1zvb3sq0jdqpfdzqiq3zdin8zq0r1jdyhzxc";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        aeson
-        ansi-terminal
-        base
-        bytestring
-        cmdargs
-        containers
-        data-default
-        Decimal
-        Diff
-        directory
-        extra
-        filepath
-        githash
-        hashable
-        haskeline
-        hledger-lib
-        lucid
-        math-functions
-        megaparsec
-        microlens
-        mtl
-        process
-        regex-tdfa
-        safe
-        shakespeare
-        split
-        tabular
-        tasty
-        temporary
-        terminfo
-        text
-        text-ansi
-        time
-        timeit
-        transformers
-        unordered-containers
-        utf8-string
-        utility-ht
-        wizards
-      ];
-      executableHaskellDepends = [
-        aeson
-        ansi-terminal
-        base
-        bytestring
-        cmdargs
-        containers
-        data-default
-        Decimal
-        directory
-        extra
-        filepath
-        githash
-        haskeline
-        hledger-lib
-        math-functions
-        megaparsec
-        microlens
-        mtl
-        process
-        regex-tdfa
-        safe
-        shakespeare
-        split
-        tabular
-        tasty
-        temporary
-        terminfo
-        text
-        text-ansi
-        time
-        timeit
-        transformers
-        unordered-containers
-        utf8-string
-        utility-ht
-        wizards
-      ];
-      testHaskellDepends = [
-        aeson
-        ansi-terminal
-        base
-        bytestring
-        cmdargs
-        containers
-        data-default
-        Decimal
-        directory
-        extra
-        filepath
-        githash
-        haskeline
-        hledger-lib
-        math-functions
-        megaparsec
-        microlens
-        mtl
-        process
-        regex-tdfa
-        safe
-        shakespeare
-        split
-        tabular
-        tasty
-        temporary
-        terminfo
-        text
-        text-ansi
-        time
-        timeit
-        transformers
-        unordered-containers
-        utf8-string
-        utility-ht
-        wizards
-      ];
-      description = "Command-line interface for the hledger accounting system";
-      license = lib.licenses.gpl3Only;
-      mainProgram = "hledger";
-      maintainers = [
-        lib.maintainers.maralorn
-        lib.maintainers.sternenseemann
-      ];
-    }
-  ) { };
-
-  "hledger_1_43_2" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      ansi-terminal,
-      base,
-      bytestring,
-      cmdargs,
-      containers,
-      data-default,
-      Decimal,
-      Diff,
-      directory,
-      extra,
-      filepath,
-      githash,
-      hashable,
-      haskeline,
-      hledger-lib,
       http-client,
       http-types,
       lucid,
@@ -332077,7 +328665,6 @@ self: {
       ];
       description = "Command-line interface for the hledger accounting system";
       license = lib.licenses.gpl3Plus;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "hledger";
       maintainers = [
         lib.maintainers.maralorn
@@ -332458,168 +329045,6 @@ self: {
       ansi-terminal,
       array,
       base,
-      base-compat,
-      blaze-markup,
-      bytestring,
-      call-stack,
-      cassava,
-      cassava-megaparsec,
-      cmdargs,
-      colour,
-      containers,
-      data-default,
-      Decimal,
-      deepseq,
-      directory,
-      doclayout,
-      doctest,
-      extra,
-      file-embed,
-      filepath,
-      Glob,
-      hashtables,
-      lucid,
-      megaparsec,
-      microlens,
-      microlens-th,
-      mtl,
-      pager,
-      parser-combinators,
-      pretty-simple,
-      regex-tdfa,
-      safe,
-      tabular,
-      tasty,
-      tasty-hunit,
-      template-haskell,
-      terminal-size,
-      text,
-      text-ansi,
-      time,
-      timeit,
-      transformers,
-      uglymemo,
-      unordered-containers,
-      utf8-string,
-    }:
-    mkDerivation {
-      pname = "hledger-lib";
-      version = "1.40";
-      sha256 = "05kap7kgjlh3y7j6ld0jqih21ad7acxd9cv18h0gb7kbwn7qm8vi";
-      revision = "1";
-      editedCabalFile = "0j7z1ji5az5lmcxd3bqdv9pfkphvvl3wja2vqhhja1jf63bhml57";
-      libraryHaskellDepends = [
-        aeson
-        aeson-pretty
-        ansi-terminal
-        array
-        base
-        base-compat
-        blaze-markup
-        bytestring
-        call-stack
-        cassava
-        cassava-megaparsec
-        cmdargs
-        colour
-        containers
-        data-default
-        Decimal
-        deepseq
-        directory
-        doclayout
-        extra
-        file-embed
-        filepath
-        Glob
-        hashtables
-        lucid
-        megaparsec
-        microlens
-        microlens-th
-        mtl
-        pager
-        parser-combinators
-        pretty-simple
-        regex-tdfa
-        safe
-        tabular
-        tasty
-        tasty-hunit
-        template-haskell
-        terminal-size
-        text
-        text-ansi
-        time
-        timeit
-        transformers
-        uglymemo
-        unordered-containers
-        utf8-string
-      ];
-      testHaskellDepends = [
-        aeson
-        aeson-pretty
-        ansi-terminal
-        array
-        base
-        base-compat
-        blaze-markup
-        bytestring
-        call-stack
-        cassava
-        cassava-megaparsec
-        cmdargs
-        colour
-        containers
-        data-default
-        Decimal
-        deepseq
-        directory
-        doclayout
-        doctest
-        extra
-        file-embed
-        filepath
-        Glob
-        hashtables
-        lucid
-        megaparsec
-        microlens
-        microlens-th
-        mtl
-        pager
-        parser-combinators
-        pretty-simple
-        regex-tdfa
-        safe
-        tabular
-        tasty
-        tasty-hunit
-        template-haskell
-        terminal-size
-        text
-        text-ansi
-        time
-        timeit
-        transformers
-        uglymemo
-        unordered-containers
-        utf8-string
-      ];
-      description = "A library providing the core functionality of hledger";
-      license = lib.licenses.gpl3Only;
-    }
-  ) { };
-
-  "hledger-lib_1_43_2" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      aeson-pretty,
-      ansi-terminal,
-      array,
-      base,
       blaze-html,
       blaze-markup,
       bytestring,
@@ -332769,7 +329194,6 @@ self: {
       ];
       description = "A library providing the core functionality of hledger";
       license = lib.licenses.gpl3Plus;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -332931,88 +329355,6 @@ self: {
     }:
     mkDerivation {
       pname = "hledger-ui";
-      version = "1.40";
-      sha256 = "0rvijrnmkc21nllqcbkn6fh51ifp1n1p8qgmckfp5pngqg40vvnz";
-      revision = "1";
-      editedCabalFile = "1sj141sr23j1xajy6c9r9aqxy8gr98c9qcgx5myn78nh3420kxsm";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        ansi-terminal
-        async
-        base
-        brick
-        cmdargs
-        containers
-        data-default
-        directory
-        doclayout
-        extra
-        filepath
-        fsnotify
-        githash
-        hledger
-        hledger-lib
-        megaparsec
-        microlens
-        microlens-platform
-        mtl
-        process
-        safe
-        split
-        text
-        text-zipper
-        time
-        transformers
-        unix
-        vector
-        vty
-        vty-crossplatform
-      ];
-      executableHaskellDepends = [ base ];
-      description = "Terminal interface for the hledger accounting system";
-      license = lib.licenses.gpl3Only;
-      mainProgram = "hledger-ui";
-      maintainers = [ lib.maintainers.maralorn ];
-    }
-  ) { };
-
-  "hledger-ui_1_43_2" = callPackage (
-    {
-      mkDerivation,
-      ansi-terminal,
-      async,
-      base,
-      brick,
-      cmdargs,
-      containers,
-      data-default,
-      directory,
-      doclayout,
-      extra,
-      filepath,
-      fsnotify,
-      githash,
-      hledger,
-      hledger-lib,
-      megaparsec,
-      microlens,
-      microlens-platform,
-      mtl,
-      process,
-      safe,
-      split,
-      text,
-      text-zipper,
-      time,
-      transformers,
-      unix,
-      vector,
-      vty,
-      vty-crossplatform,
-    }:
-    mkDerivation {
-      pname = "hledger-ui";
       version = "1.43.2";
       sha256 = "1xz5ndkg5mci689n82dnmwhhr8a08qw12czsf4b82ha7zlmbkmnv";
       isLibrary = true;
@@ -333052,7 +329394,6 @@ self: {
       executableHaskellDepends = [ base ];
       description = "Terminal interface for the hledger accounting system";
       license = lib.licenses.gpl3Plus;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "hledger-ui";
       maintainers = [ lib.maintainers.maralorn ];
     }
@@ -333095,125 +329436,6 @@ self: {
   ) { };
 
   "hledger-web" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      base,
-      base64,
-      blaze-html,
-      blaze-markup,
-      bytestring,
-      case-insensitive,
-      clientsession,
-      cmdargs,
-      conduit,
-      conduit-extra,
-      containers,
-      data-default,
-      Decimal,
-      directory,
-      extra,
-      filepath,
-      githash,
-      hjsmin,
-      hledger,
-      hledger-lib,
-      hspec,
-      http-client,
-      http-conduit,
-      http-types,
-      megaparsec,
-      mtl,
-      network,
-      safe,
-      shakespeare,
-      template-haskell,
-      text,
-      time,
-      transformers,
-      unix-compat,
-      unordered-containers,
-      utf8-string,
-      wai,
-      wai-cors,
-      wai-extra,
-      wai-handler-launch,
-      warp,
-      yaml,
-      yesod,
-      yesod-core,
-      yesod-form,
-      yesod-static,
-      yesod-test,
-    }:
-    mkDerivation {
-      pname = "hledger-web";
-      version = "1.40";
-      sha256 = "1dsvsgdan7f8zc0z9x4zri2q6ccajvqpjpv18zj488ihknshiwgq";
-      revision = "1";
-      editedCabalFile = "18aginmx6wlqk0zpf8jvisgl4hrlqd1g83wgfnqj3lrj66p0x4bd";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        aeson
-        base
-        base64
-        blaze-html
-        blaze-markup
-        bytestring
-        case-insensitive
-        clientsession
-        cmdargs
-        conduit
-        conduit-extra
-        containers
-        data-default
-        Decimal
-        directory
-        extra
-        filepath
-        githash
-        hjsmin
-        hledger
-        hledger-lib
-        hspec
-        http-client
-        http-conduit
-        http-types
-        megaparsec
-        mtl
-        network
-        safe
-        shakespeare
-        template-haskell
-        text
-        time
-        transformers
-        unix-compat
-        unordered-containers
-        utf8-string
-        wai
-        wai-cors
-        wai-extra
-        wai-handler-launch
-        warp
-        yaml
-        yesod
-        yesod-core
-        yesod-form
-        yesod-static
-        yesod-test
-      ];
-      executableHaskellDepends = [ base ];
-      testHaskellDepends = [ base ];
-      description = "Web user interface for the hledger accounting system";
-      license = lib.licenses.gpl3Only;
-      mainProgram = "hledger-web";
-      maintainers = [ lib.maintainers.maralorn ];
-    }
-  ) { };
-
-  "hledger-web_1_43_2" = callPackage (
     {
       mkDerivation,
       aeson,
@@ -333327,7 +329549,6 @@ self: {
       testHaskellDepends = [ base ];
       description = "Web user interface for the hledger accounting system";
       license = lib.licenses.gpl3Plus;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "hledger-web";
       maintainers = [ lib.maintainers.maralorn ];
     }
@@ -333695,79 +329916,6 @@ self: {
     }:
     mkDerivation {
       pname = "hlint";
-      version = "3.8";
-      sha256 = "0x5xkd8n9idmg334kj1kky6bcl4wl8ks4i87j3r8zwp75fv3dwm8";
-      isLibrary = true;
-      isExecutable = true;
-      enableSeparateDataOutput = true;
-      libraryHaskellDepends = [
-        aeson
-        ansi-terminal
-        base
-        bytestring
-        cmdargs
-        containers
-        cpphs
-        data-default
-        deriving-aeson
-        directory
-        extra
-        file-embed
-        filepath
-        filepattern
-        ghc-lib-parser
-        ghc-lib-parser-ex
-        hscolour
-        process
-        refact
-        text
-        transformers
-        uniplate
-        unordered-containers
-        utf8-string
-        vector
-        yaml
-      ];
-      executableHaskellDepends = [ base ];
-      description = "Source code suggestions";
-      license = lib.licenses.bsd3;
-      mainProgram = "hlint";
-      maintainers = [ lib.maintainers.maralorn ];
-    }
-  ) { };
-
-  "hlint_3_10" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      ansi-terminal,
-      base,
-      bytestring,
-      cmdargs,
-      containers,
-      cpphs,
-      data-default,
-      deriving-aeson,
-      directory,
-      extra,
-      file-embed,
-      filepath,
-      filepattern,
-      ghc-lib-parser,
-      ghc-lib-parser-ex,
-      hscolour,
-      process,
-      refact,
-      text,
-      transformers,
-      uniplate,
-      unordered-containers,
-      utf8-string,
-      vector,
-      yaml,
-    }:
-    mkDerivation {
-      pname = "hlint";
       version = "3.10";
       sha256 = "0dzy7spc45v88yplczhd3la464bhcbaihi619a45bd06ghrp55nr";
       isLibrary = true;
@@ -333804,7 +329952,6 @@ self: {
       executableHaskellDepends = [ base ];
       description = "Source code suggestions";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "hlint";
       maintainers = [ lib.maintainers.maralorn ];
     }
@@ -335574,62 +331721,11 @@ self: {
   ) { };
 
   "hls-stan-plugin" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      base,
-      containers,
-      data-default,
-      deepseq,
-      directory,
-      filepath,
-      ghc,
-      ghcide,
-      hashable,
-      hie-compat,
-      hls-plugin-api,
-      hls-test-utils,
-      lens,
-      lsp-types,
-      stan,
-      text,
-      transformers,
-      trial,
-      unordered-containers,
-    }:
+    { mkDerivation }:
     mkDerivation {
       pname = "hls-stan-plugin";
       version = "2.6.0.0";
       sha256 = "1zhw2ysf5ccsrz1vahff6hr683b581v4py2pyf9xfnjfay5gl0id";
-      libraryHaskellDepends = [
-        base
-        containers
-        data-default
-        deepseq
-        directory
-        ghc
-        ghcide
-        hashable
-        hie-compat
-        hls-plugin-api
-        lsp-types
-        stan
-        text
-        transformers
-        trial
-        unordered-containers
-      ];
-      testHaskellDepends = [
-        aeson
-        base
-        containers
-        filepath
-        hls-plugin-api
-        hls-test-utils
-        lens
-        lsp-types
-        text
-      ];
       description = "Stan integration plugin with Haskell Language Server";
       license = lib.licenses.asl20;
       hydraPlatforms = lib.platforms.none;
@@ -338405,64 +334501,6 @@ self: {
       base,
       base64,
       binary,
-      bytestring,
-      containers,
-      crypton,
-      data-default,
-      exceptions,
-      hspec,
-      hspec-discover,
-      http-conduit,
-      http-types,
-      memory,
-      microlens,
-      text,
-      transformers,
-      uri-bytestring,
-      uri-bytestring-aeson,
-    }:
-    mkDerivation {
-      pname = "hoauth2";
-      version = "2.14.0";
-      sha256 = "1gbdb01iinhcfc91iw2ld4lpvmpcvy6d9r1zl5a58jg16z5v6j8k";
-      libraryHaskellDepends = [
-        aeson
-        base
-        base64
-        binary
-        bytestring
-        containers
-        crypton
-        data-default
-        exceptions
-        http-conduit
-        http-types
-        memory
-        microlens
-        text
-        transformers
-        uri-bytestring
-        uri-bytestring-aeson
-      ];
-      testHaskellDepends = [
-        aeson
-        base
-        hspec
-        uri-bytestring
-      ];
-      testToolDepends = [ hspec-discover ];
-      description = "Haskell OAuth2 authentication client";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "hoauth2_2_14_3" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      base,
-      base64,
-      binary,
       binary-instances,
       bytestring,
       containers,
@@ -338514,7 +334552,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Haskell OAuth2 authentication client";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -341878,6 +337915,84 @@ self: {
     }
   ) { };
 
+  "horde-ad" = callPackage (
+    {
+      mkDerivation,
+      assert-failure,
+      atomic-counter,
+      base,
+      Boolean,
+      bytestring,
+      containers,
+      criterion,
+      data-default,
+      deepseq,
+      dependent-enummap,
+      dependent-sum,
+      enummapset,
+      ghc-typelits-knownnat,
+      ghc-typelits-natnormalise,
+      indexed-traversable,
+      inspection-testing,
+      mnist-idx,
+      orthotope,
+      ox-arrays,
+      random,
+      some,
+      tasty,
+      tasty-hunit,
+      tasty-quickcheck,
+      vector,
+      zlib,
+    }:
+    mkDerivation {
+      pname = "horde-ad";
+      version = "0.2.0.0";
+      sha256 = "0sjhczkfmjv8hcma7sm27b1qzfgzb8kxxh4vd8ybaa6pdn374yjr";
+      libraryHaskellDepends = [
+        assert-failure
+        atomic-counter
+        base
+        Boolean
+        bytestring
+        containers
+        criterion
+        data-default
+        deepseq
+        dependent-enummap
+        dependent-sum
+        enummapset
+        ghc-typelits-knownnat
+        ghc-typelits-natnormalise
+        indexed-traversable
+        inspection-testing
+        mnist-idx
+        orthotope
+        ox-arrays
+        random
+        some
+        tasty
+        tasty-hunit
+        tasty-quickcheck
+        vector
+        zlib
+      ];
+      testHaskellDepends = [
+        base
+        tasty
+      ];
+      benchmarkHaskellDepends = [
+        base
+        criterion
+        deepseq
+        random
+      ];
+      doHaddock = false;
+      description = "Higher Order Reverse Derivatives Efficiently - Automatic Differentiation";
+      license = lib.licenses.bsd3;
+    }
+  ) { };
+
   "horizon" = callPackage (
     {
       mkDerivation,
@@ -342166,40 +338281,6 @@ self: {
       binary,
       blaze-builder,
       bytestring,
-      data-binary-ieee754,
-      network,
-      parsec,
-      time,
-      transformers,
-    }:
-    mkDerivation {
-      pname = "hosc";
-      version = "0.20";
-      sha256 = "17pvv6rgl74ymq7pazxqia19smsga53kkg5h1i1dgfpikrmq7fz9";
-      enableSeparateDataOutput = true;
-      libraryHaskellDepends = [
-        base
-        binary
-        blaze-builder
-        bytestring
-        data-binary-ieee754
-        network
-        parsec
-        time
-        transformers
-      ];
-      description = "Haskell Open Sound Control";
-      license = lib.licenses.gpl3Only;
-    }
-  ) { };
-
-  "hosc_0_21_1" = callPackage (
-    {
-      mkDerivation,
-      base,
-      binary,
-      blaze-builder,
-      bytestring,
       network,
       parsec,
       safe,
@@ -342224,7 +338305,6 @@ self: {
       ];
       description = "Haskell Open Sound Control";
       license = lib.licenses.gpl3Only;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -343033,136 +339113,6 @@ self: {
       text,
       transformers,
       unordered-containers,
-      vector,
-      yaml,
-    }:
-    mkDerivation {
-      pname = "hpack";
-      version = "0.37.0";
-      sha256 = "0wrc3h93gxs7mkl6pdshyg1slayivglxzw2f0hkmzyyfbqip6x54";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        aeson
-        base
-        bifunctors
-        bytestring
-        Cabal
-        containers
-        crypton
-        deepseq
-        directory
-        filepath
-        Glob
-        http-client
-        http-client-tls
-        http-types
-        infer-license
-        mtl
-        pretty
-        scientific
-        text
-        transformers
-        unordered-containers
-        vector
-        yaml
-      ];
-      executableHaskellDepends = [
-        aeson
-        base
-        bifunctors
-        bytestring
-        Cabal
-        containers
-        crypton
-        deepseq
-        directory
-        filepath
-        Glob
-        http-client
-        http-client-tls
-        http-types
-        infer-license
-        mtl
-        pretty
-        scientific
-        text
-        transformers
-        unordered-containers
-        vector
-        yaml
-      ];
-      testHaskellDepends = [
-        aeson
-        base
-        bifunctors
-        bytestring
-        Cabal
-        containers
-        crypton
-        deepseq
-        directory
-        filepath
-        Glob
-        hspec
-        http-client
-        http-client-tls
-        http-types
-        HUnit
-        infer-license
-        interpolate
-        mockery
-        mtl
-        pretty
-        QuickCheck
-        scientific
-        template-haskell
-        temporary
-        text
-        transformers
-        unordered-containers
-        vector
-        yaml
-      ];
-      testToolDepends = [ hspec-discover ];
-      description = "A modern format for Haskell packages";
-      license = lib.licenses.mit;
-      mainProgram = "hpack";
-    }
-  ) { };
-
-  "hpack_0_38_1" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      base,
-      bifunctors,
-      bytestring,
-      Cabal,
-      containers,
-      crypton,
-      deepseq,
-      directory,
-      filepath,
-      Glob,
-      hspec,
-      hspec-discover,
-      http-client,
-      http-client-tls,
-      http-types,
-      HUnit,
-      infer-license,
-      interpolate,
-      mockery,
-      mtl,
-      pretty,
-      QuickCheck,
-      scientific,
-      template-haskell,
-      temporary,
-      text,
-      transformers,
-      unordered-containers,
       vcr,
       vector,
       yaml,
@@ -343259,7 +339209,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "A modern format for Haskell packages";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "hpack";
     }
   ) { };
@@ -343967,8 +339916,8 @@ self: {
     }:
     mkDerivation {
       pname = "hpc-codecov";
-      version = "0.6.2.0";
-      sha256 = "193aqvdqh730wa362l617vs8dwsan5f631477akkz4mmighf6zv6";
+      version = "0.6.3.0";
+      sha256 = "0ilra8ijfsk4jrh7v36g9qq22s2rs0w4islg88wcd66m95ff1djq";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -344097,65 +340046,6 @@ self: {
     }:
     mkDerivation {
       pname = "hpc-lcov";
-      version = "1.1.2";
-      sha256 = "1bmm0nq1m6xmi5g5zyycrfi8xlxh6ip2mi32z8bp9pyjrn7jy9pv";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        base
-        containers
-        hpc
-      ];
-      executableHaskellDepends = [
-        aeson
-        base
-        containers
-        hpc
-        optparse-applicative
-        path
-        path-io
-        process
-        text
-        unordered-containers
-        yaml
-      ];
-      testHaskellDepends = [
-        base
-        containers
-        hpc
-        tasty
-        tasty-discover
-        tasty-golden
-        tasty-hunit
-      ];
-      testToolDepends = [ tasty-discover ];
-      description = "Convert HPC output into LCOV format";
-      license = lib.licenses.bsd3;
-      mainProgram = "hpc-lcov";
-    }
-  ) { };
-
-  "hpc-lcov_1_2_0" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      base,
-      containers,
-      hpc,
-      optparse-applicative,
-      path,
-      path-io,
-      process,
-      tasty,
-      tasty-discover,
-      tasty-golden,
-      tasty-hunit,
-      text,
-      unordered-containers,
-      yaml,
-    }:
-    mkDerivation {
-      pname = "hpc-lcov";
       version = "1.2.0";
       sha256 = "1v4cacn1qwhrdr2szsgqfrghjs8jdwqnr5qvqh5qd3qcn3hc7l56";
       isLibrary = true;
@@ -344190,7 +340080,6 @@ self: {
       testToolDepends = [ tasty-discover ];
       description = "Convert HPC output into LCOV format";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "hpc-lcov";
     }
   ) { };
@@ -344769,69 +340658,6 @@ self: {
   ) { };
 
   "hpqtypes-extras" = callPackage (
-    {
-      mkDerivation,
-      base,
-      base16-bytestring,
-      bytestring,
-      containers,
-      crypton,
-      deepseq,
-      exceptions,
-      extra,
-      hpqtypes,
-      log-base,
-      memory,
-      mtl,
-      tasty,
-      tasty-bench,
-      tasty-hunit,
-      text,
-      text-show,
-      uuid-types,
-    }:
-    mkDerivation {
-      pname = "hpqtypes-extras";
-      version = "1.16.4.4";
-      sha256 = "1qi17ssciafb341ihhf1nkk3xb8vh6h3f0ymx3y409w8ckfm3kg5";
-      libraryHaskellDepends = [
-        base
-        base16-bytestring
-        bytestring
-        containers
-        crypton
-        exceptions
-        extra
-        hpqtypes
-        log-base
-        memory
-        mtl
-        text
-        text-show
-      ];
-      testHaskellDepends = [
-        base
-        containers
-        exceptions
-        hpqtypes
-        log-base
-        tasty
-        tasty-hunit
-        text
-        uuid-types
-      ];
-      benchmarkHaskellDepends = [
-        base
-        deepseq
-        tasty-bench
-      ];
-      description = "Extra utilities for hpqtypes library";
-      license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-    }
-  ) { };
-
-  "hpqtypes-extras_1_18_0_0" = callPackage (
     {
       mkDerivation,
       base,
@@ -345562,25 +341388,6 @@ self: {
     }:
     mkDerivation {
       pname = "hquantlib-time";
-      version = "0.1.1";
-      sha256 = "06ixjf69aadb9lpcaqz4nsaznbzazp9ym02kkkxrg382zya47h68";
-      libraryHaskellDepends = [
-        base
-        time
-      ];
-      description = "HQuantLib Time is a business calendar functions extracted from HQuantLib";
-      license = "LGPL";
-    }
-  ) { };
-
-  "hquantlib-time_0_1_2" = callPackage (
-    {
-      mkDerivation,
-      base,
-      time,
-    }:
-    mkDerivation {
-      pname = "hquantlib-time";
       version = "0.1.2";
       sha256 = "0i0klg4l4vipw8802ghb2ddd1fpn7wrg027pqfh1yf6x1m1r2k8z";
       libraryHaskellDepends = [
@@ -345589,7 +341396,6 @@ self: {
       ];
       description = "HQuantLib Time is a business calendar functions extracted from HQuantLib";
       license = lib.licenses.lgpl3Plus;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -347256,6 +343062,33 @@ self: {
     }
   ) { };
 
+  "hs-onnxruntime-capi" = callPackage (
+    {
+      mkDerivation,
+      base,
+      base-compat-constptr,
+      bytestring,
+      libonnxruntime,
+      vector,
+    }:
+    mkDerivation {
+      pname = "hs-onnxruntime-capi";
+      version = "0.1.0.0";
+      sha256 = "1sij7bpw82xg5djk0p96jlahfmdcp4spwwa1nsman8bn4i9nzkli";
+      revision = "1";
+      editedCabalFile = "17qqrxf3mkwmx5lwn9m0hbffjqwj8wxb9pmgj0pv8hfq8pidmwzf";
+      libraryHaskellDepends = [
+        base
+        base-compat-constptr
+        bytestring
+        vector
+      ];
+      libraryPkgconfigDepends = [ libonnxruntime ];
+      description = "Low-level bindings for ONNX Runtime";
+      license = lib.licenses.agpl3Only;
+    }
+  ) { libonnxruntime = null; };
+
   "hs-openmoji-data" = callPackage (
     {
       mkDerivation,
@@ -348878,6 +344711,65 @@ self: {
       broken = true;
     }
   ) { };
+
+  "hs-tree-sitter" = callPackage (
+    {
+      mkDerivation,
+      base,
+      base-compat-constptr,
+      bytestring,
+      hs-tree-sitter-capi,
+    }:
+    mkDerivation {
+      pname = "hs-tree-sitter";
+      version = "13.0.14.0";
+      sha256 = "0mqxln8ci9lp1i8xpn4dp1dix0ksvqkn9fccggrgnxrwgzkydd97";
+      revision = "1";
+      editedCabalFile = "14ix57r4lvbx9xgvisnvvsxxdwm5fx8crknimpp6vp0pl2p5ncih";
+      libraryHaskellDepends = [
+        base
+        base-compat-constptr
+        bytestring
+        hs-tree-sitter-capi
+      ];
+      doHaddock = false;
+      description = "High-level bindings for tree-sitter";
+      license = lib.licenses.agpl3Only;
+    }
+  ) { };
+
+  "hs-tree-sitter-capi" = callPackage (
+    {
+      mkDerivation,
+      base,
+      base-compat-constptr,
+      tasty,
+      tasty-hunit,
+      tree-sitter-while,
+    }:
+    mkDerivation {
+      pname = "hs-tree-sitter-capi";
+      version = "13.0.14.0";
+      sha256 = "0ncw6y1gcqqf4ig3calb0k6rf4rflp1a70x2231lhzbm0jn0r3pm";
+      revision = "1";
+      editedCabalFile = "096224gn8gi1k1l5yc0hx7hjsw772n7gjgqasnd3jbfrgw50dsfq";
+      libraryHaskellDepends = [
+        base
+        base-compat-constptr
+      ];
+      testHaskellDepends = [
+        base
+        base-compat-constptr
+        tasty
+        tasty-hunit
+        tree-sitter-while
+      ];
+      description = "Low-level bindings for tree-sitter";
+      license = lib.licenses.agpl3Only;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
+    }
+  ) { tree-sitter-while = null; };
 
   "hs-twitter" = callPackage (
     {
@@ -352001,8 +347893,8 @@ self: {
     }:
     mkDerivation {
       pname = "hsec-core";
-      version = "0.1.0.0";
-      sha256 = "0yf6vdv1v3r52i92pcjh7jpnxwxlax9vpchy0f2ixs0ddgsk6v83";
+      version = "0.2.0.2";
+      sha256 = "0aj2mv8b59vqp220b5dm1jx5xac9rhv7axj7dbmmfxgcqks3rvfz";
       libraryHaskellDepends = [
         base
         Cabal-syntax
@@ -352033,14 +347925,14 @@ self: {
       base,
       bytestring,
       directory,
+      either,
       extra,
-      feed,
       filepath,
       hsec-core,
       http-client,
       lens,
       optparse-applicative,
-      process,
+      tar,
       tasty,
       tasty-hunit,
       temporary,
@@ -352048,29 +347940,32 @@ self: {
       time,
       transformers,
       wreq,
+      zlib,
     }:
     mkDerivation {
       pname = "hsec-sync";
-      version = "0.1.0.0";
-      sha256 = "0svk3rvsf6svhy2vqr5bpxxgngjmxb9zxwj9ljx4n56yq2gvqdp9";
-      revision = "1";
-      editedCabalFile = "1xk4f5yh720d16gxark20cbdywg9jrlrhd20x153a74p2gka44rm";
+      version = "0.2.0.2";
+      sha256 = "0dcyas96pikg3zp671wcizm1n9amr6rxpxwh2pmgj1ivpa9v714j";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
+        aeson
         base
+        bytestring
         directory
+        either
         extra
-        feed
         filepath
         hsec-core
         http-client
         lens
-        process
+        tar
+        temporary
         text
         time
         transformers
         wreq
+        zlib
       ];
       executableHaskellDepends = [
         aeson
@@ -352084,7 +347979,6 @@ self: {
         base
         directory
         filepath
-        process
         tasty
         tasty-hunit
         temporary
@@ -352104,67 +347998,95 @@ self: {
       mkDerivation,
       aeson,
       aeson-pretty,
+      atom-conduit,
       base,
       bytestring,
       Cabal-syntax,
       commonmark,
       commonmark-pandoc,
+      conduit,
+      conduit-extra,
       containers,
       cvss,
+      data-default,
       directory,
       extra,
-      feed,
+      file-embed,
       filepath,
+      hedgehog,
       hsec-core,
       lucid,
       mtl,
       optparse-applicative,
       osv,
+      pandoc,
       pandoc-types,
       parsec,
       pathwalk,
+      pretty,
       pretty-simple,
+      prettyprinter,
       process,
+      refined,
+      resourcet,
       safe,
       tasty,
       tasty-golden,
+      tasty-hedgehog,
       tasty-hunit,
+      template-haskell,
       text,
       time,
       toml-parser,
+      transformers,
+      uri-bytestring,
       validation-selective,
+      xml-conduit,
     }:
     mkDerivation {
       pname = "hsec-tools";
-      version = "0.1.0.0";
-      sha256 = "1q48ygbw463jm77cv3sznbncr496rqzqrablj02s1vdwihkv3h86";
+      version = "0.2.0.2";
+      sha256 = "02vnhw6dlp5iq7pznnljlw6ilbvf4zhz6hn96m4y6y5naxafv1iy";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
         aeson
+        atom-conduit
         base
+        bytestring
         Cabal-syntax
         commonmark
         commonmark-pandoc
+        conduit
+        conduit-extra
         containers
         cvss
+        data-default
         directory
         extra
-        feed
+        file-embed
         filepath
         hsec-core
         lucid
         mtl
         osv
+        pandoc
         pandoc-types
         parsec
         pathwalk
+        pretty
+        prettyprinter
         process
+        refined
+        resourcet
         safe
+        template-haskell
         text
         time
         toml-parser
+        uri-bytestring
         validation-selective
+        xml-conduit
       ];
       executableHaskellDepends = [
         aeson
@@ -352175,21 +348097,28 @@ self: {
         hsec-core
         optparse-applicative
         text
+        transformers
         validation-selective
       ];
       testHaskellDepends = [
         aeson-pretty
         base
         Cabal-syntax
+        containers
         cvss
         directory
+        hedgehog
         hsec-core
+        osv
         pretty-simple
+        prettyprinter
         tasty
         tasty-golden
+        tasty-hedgehog
         tasty-hunit
         text
         time
+        toml-parser
       ];
       description = "Tools for working with the Haskell security advisory database";
       license = lib.licenses.bsd3;
@@ -354016,7 +349945,7 @@ self: {
     }
   ) { };
 
-  "hslua-module-system_1_2_0" = callPackage (
+  "hslua-module-system_1_2_1_1" = callPackage (
     {
       mkDerivation,
       base,
@@ -354036,8 +349965,8 @@ self: {
     }:
     mkDerivation {
       pname = "hslua-module-system";
-      version = "1.2.0";
-      sha256 = "0wbbz0h33wrhdpxz40gqgijkra19jg0zyy4snmj75qxcq2cc9dw2";
+      version = "1.2.1.1";
+      sha256 = "0ck8c44randld4gqhsbw0i51xfa44yfwrw90klj9bppx8cac16ys";
       libraryHaskellDepends = [
         base
         bytestring
@@ -364084,8 +360013,8 @@ self: {
     }:
     mkDerivation {
       pname = "http2-tls";
-      version = "0.4.8";
-      sha256 = "1sy2q6zyc68fjk03fc9pnd6sshjwr6djbyw45gningpfcrw41qv6";
+      version = "0.4.9";
+      sha256 = "180l7fqddgrxjvqikrg1q2s5p3s2h4a4fsf23l3bn9fvirnswf4d";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -364821,6 +360750,56 @@ self: {
       description = "Hugs Front-end to Yhc Core";
       license = lib.licenses.bsd3;
       hydraPlatforms = lib.platforms.none;
+    }
+  ) { };
+
+  "huihua" = callPackage (
+    {
+      mkDerivation,
+      adjunctions,
+      base,
+      bytestring,
+      containers,
+      deepseq,
+      distributive,
+      doctest-parallel,
+      flatparse,
+      harpie,
+      markup-parse,
+      prettyprinter,
+      random,
+      string-interpolate,
+      text,
+      these,
+      vector,
+    }:
+    mkDerivation {
+      pname = "huihua";
+      version = "0.1.0.1";
+      sha256 = "0jmwqd2hnd2cpv2vhykjyyba6fz15734m1fxxqz32mqmhh6zj7zw";
+      libraryHaskellDepends = [
+        adjunctions
+        base
+        bytestring
+        containers
+        deepseq
+        distributive
+        flatparse
+        harpie
+        markup-parse
+        prettyprinter
+        random
+        string-interpolate
+        text
+        these
+        vector
+      ];
+      testHaskellDepends = [
+        base
+        doctest-parallel
+      ];
+      description = "uiua port";
+      license = lib.licenses.bsd3;
     }
   ) { };
 
@@ -366422,8 +362401,8 @@ self: {
       pname = "hw-balancedparens";
       version = "0.4.1.3";
       sha256 = "0cp8nzm99ap0j8qzsn15rxcvxa3k6bywqx0y5ccflpvqysd88wfc";
-      revision = "1";
-      editedCabalFile = "1q8kckqqnw434vaq0mx0q3ayhrzc30v8a7m758747yis8vqxrvjb";
+      revision = "3";
+      editedCabalFile = "1qkci3bwjd3c1kn3l9mgxvzqg0q89xmw6x7rlp1kh1qpv9vwg9d7";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -367424,8 +363403,8 @@ self: {
     }:
     mkDerivation {
       pname = "hw-json";
-      version = "1.3.3.0";
-      sha256 = "1kqwz2wh0bqq91amqwljilb6grmq943z874b1avq6z1mxvxmaf9a";
+      version = "1.3.3.1";
+      sha256 = "06arzyxh3xrn3avd1s7fndqgg1pd99yf6syr5ha0icmwhsy9byjz";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -367657,10 +363636,8 @@ self: {
     }:
     mkDerivation {
       pname = "hw-json-simd";
-      version = "0.1.1.2";
-      sha256 = "03g2gwmkp6v7b0vf4x8bh4qk91ghr0av5x3c9paj3rp3igycccd6";
-      revision = "1";
-      editedCabalFile = "1s06mj022lggx28hqdsd181xhbbxadqmbzrafxh4nf5q212dwkzb";
+      version = "0.1.1.3";
+      sha256 = "1rcmb4zpfgmxh5x04vb68lj1prgiwl5wpa4mn6w7kp7sccd4f9mi";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -368637,8 +364614,8 @@ self: {
       pname = "hw-rankselect";
       version = "0.13.4.1";
       sha256 = "03nf8jwr1qpbfa20y3zlb3z6cxy8ylpdbsy0fvxdjs8q35f7bmx5";
-      revision = "3";
-      editedCabalFile = "1fwgjhy3wm1bbyqcq62vcf9nvha17bwzb34g2rd6z1v5qr8dm1gi";
+      revision = "5";
+      editedCabalFile = "0g15p5dlnfk2ggqsww8gvp877j3vz5x3vc3xvfgwqp3640sgax6j";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -368812,8 +364789,8 @@ self: {
       pname = "hw-simd";
       version = "0.1.2.2";
       sha256 = "0ipcrv19xwmq6znbmwmzrjahmymmcmpbs7hpx0183hrwbx2hyhqx";
-      revision = "1";
-      editedCabalFile = "0c0wv09q98inana4n70qnv6226506fdw4ghbw1pxqglj0ccallib";
+      revision = "2";
+      editedCabalFile = "05sfkgcfl94wighx2nfrp6rsvkvbch7wn701i669r88b900w56yv";
       libraryHaskellDepends = [
         base
         bits-extra
@@ -369324,6 +365301,8 @@ self: {
       pname = "hw-xml";
       version = "0.5.1.2";
       sha256 = "0zv5dwi4vbacjz3rw62g320p0iy0xya3z2xd4mf238gd9v5fnhd5";
+      revision = "1";
+      editedCabalFile = "1jrj3lpy76aly7pm4j7ys35s75a8rgf4mqlifasx61k1rvsiiv0s";
       isLibrary = true;
       isExecutable = true;
       enableSeparateDataOutput = true;
@@ -371766,61 +367745,6 @@ self: {
       cpu,
       deepseq,
       distributive,
-      hashable,
-      lens,
-      reflection,
-      semigroupoids,
-      semigroups,
-      tagged,
-      vector,
-    }:
-    mkDerivation {
-      pname = "hyperloglog";
-      version = "0.4.6";
-      sha256 = "0zwg4dhgasa9sx7pbjjjb9kz2bnhb3r2daij2b572cszv65l91nv";
-      revision = "5";
-      editedCabalFile = "1acq3rhj3x019ckvvhpl4vg8islr53il9ngxd5p5k1is90hcyx97";
-      libraryHaskellDepends = [
-        approximate
-        base
-        binary
-        bits
-        bytes
-        bytestring
-        cereal
-        cereal-vector
-        comonad
-        cpu
-        deepseq
-        distributive
-        hashable
-        lens
-        reflection
-        semigroupoids
-        semigroups
-        tagged
-        vector
-      ];
-      description = "An approximate streaming (constant space) unique object counter";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "hyperloglog_0_5" = callPackage (
-    {
-      mkDerivation,
-      approximate,
-      base,
-      binary,
-      bits,
-      bytes,
-      bytestring,
-      cereal,
-      cereal-vector,
-      comonad,
-      cpu,
-      deepseq,
-      distributive,
       entropy,
       ghc-prim,
       hashable,
@@ -371860,7 +367784,6 @@ self: {
       ];
       description = "An approximate streaming (constant space) unique object counter";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -374642,128 +370565,6 @@ self: {
     }:
     mkDerivation {
       pname = "ihaskell";
-      version = "0.11.0.0";
-      sha256 = "1mjjsmjvapkmj69qzp9sskgxi04fymacvy0la7lr1rcrl9z5x5hd";
-      isLibrary = true;
-      isExecutable = true;
-      enableSeparateDataOutput = true;
-      libraryHaskellDepends = [
-        aeson
-        base
-        base64-bytestring
-        binary
-        bytestring
-        cmdargs
-        containers
-        directory
-        exceptions
-        filepath
-        ghc
-        ghc-boot
-        ghc-parser
-        ghc-paths
-        ghc-syntax-highlighter
-        haskeline
-        hlint
-        http-client
-        http-client-tls
-        ipython-kernel
-        parsec
-        process
-        random
-        shelly
-        split
-        stm
-        strict
-        text
-        time
-        transformers
-        unix
-        unordered-containers
-        utf8-string
-        vector
-      ];
-      executableHaskellDepends = [
-        aeson
-        base
-        bytestring
-        containers
-        directory
-        ghc
-        ipython-kernel
-        process
-        strict
-        text
-        transformers
-        unix
-        unordered-containers
-      ];
-      testHaskellDepends = [
-        aeson
-        base
-        directory
-        ghc
-        ghc-paths
-        hspec
-        hspec-contrib
-        HUnit
-        raw-strings-qq
-        setenv
-        shelly
-        text
-        transformers
-      ];
-      description = "A Haskell backend kernel for the Jupyter project";
-      license = lib.licenses.mit;
-      mainProgram = "ihaskell";
-    }
-  ) { };
-
-  "ihaskell_0_12_0_0" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      base,
-      base64-bytestring,
-      binary,
-      bytestring,
-      cmdargs,
-      containers,
-      directory,
-      exceptions,
-      filepath,
-      ghc,
-      ghc-boot,
-      ghc-parser,
-      ghc-paths,
-      ghc-syntax-highlighter,
-      haskeline,
-      hlint,
-      hspec,
-      hspec-contrib,
-      http-client,
-      http-client-tls,
-      HUnit,
-      ipython-kernel,
-      parsec,
-      process,
-      random,
-      raw-strings-qq,
-      setenv,
-      shelly,
-      split,
-      stm,
-      strict,
-      text,
-      time,
-      transformers,
-      unix,
-      unordered-containers,
-      utf8-string,
-      vector,
-    }:
-    mkDerivation {
-      pname = "ihaskell";
       version = "0.12.0.0";
       sha256 = "0syydbzws1gb9xsrfxwxsczskywm91mr7m6qljqhh2vwi1x4v0ch";
       isLibrary = true;
@@ -374837,7 +370638,6 @@ self: {
       ];
       description = "A Haskell backend kernel for the Jupyter project";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "ihaskell";
     }
   ) { };
@@ -376481,8 +372281,8 @@ self: {
     }:
     mkDerivation {
       pname = "immutaball-core";
-      version = "0.1.0.4.1";
-      sha256 = "136vbcyywfyl2kafpygz1iwv5yahlzxhj9y07wsz3dch90x0lail";
+      version = "0.1.0.5.1";
+      sha256 = "12i9vxhxsmka4rlmkj4ip930h4clcbn031il39x6clj2dflj5807";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -376577,7 +372377,7 @@ self: {
         unbounded-delays
         wires
       ];
-      description = "Immutaball platformer game";
+      description = "Immutaball platformer game (prototype version)";
       license = lib.licenses.bsd0;
       hydraPlatforms = lib.platforms.none;
     }
@@ -380348,7 +376148,6 @@ self: {
       ieee754,
       inline-c,
       mtl,
-      pretty,
       primitive,
       process,
       quickcheck-assertions,
@@ -380358,25 +376157,20 @@ self: {
       silently,
       singletons,
       singletons-th,
-      strict,
       tasty,
       tasty-expected-failure,
-      tasty-golden,
       tasty-hunit,
       tasty-quickcheck,
       template-haskell,
       temporary,
       text,
-      th-lift,
-      th-orphans,
-      transformers,
       unix,
       vector,
     }:
     mkDerivation {
       pname = "inline-r";
-      version = "1.0.1";
-      sha256 = "0wndjyp5y08f8m01rbcxs1dn721dp2wfcfa19k1i443r0f1wc3mf";
+      version = "1.0.2";
+      sha256 = "01frm1ibdpaxdpi0rik469xjcyj9nnvxjjkmf7bjfgss4slz06fd";
       libraryHaskellDepends = [
         aeson
         base
@@ -380388,7 +376182,6 @@ self: {
         heredoc
         inline-c
         mtl
-        pretty
         primitive
         process
         reflection
@@ -380398,9 +376191,6 @@ self: {
         template-haskell
         temporary
         text
-        th-lift
-        th-orphans
-        transformers
         unix
         vector
       ];
@@ -380417,10 +376207,8 @@ self: {
         quickcheck-assertions
         silently
         singletons
-        strict
         tasty
         tasty-expected-failure
-        tasty-golden
         tasty-hunit
         tasty-quickcheck
         template-haskell
@@ -380434,10 +376222,8 @@ self: {
         criterion
         filepath
         primitive
-        process
         singletons
         template-haskell
-        vector
       ];
       description = "Seamlessly call R from Haskell and vice versa. No FFI required.";
       license = lib.licenses.bsd3;
@@ -380674,36 +376460,6 @@ self: {
     }:
     mkDerivation {
       pname = "inspection-testing";
-      version = "0.5.0.3";
-      sha256 = "1kh6lrcdyfnj0c8fqrllb21hfmnlsrllw6jkkg4hya0f9lqf4mgi";
-      revision = "3";
-      editedCabalFile = "1b66i5h8vbj3d3dn99wy6sffppfz8iywpwwdivxnxvn645crywa8";
-      libraryHaskellDepends = [
-        base
-        containers
-        ghc
-        mtl
-        template-haskell
-        transformers
-      ];
-      testHaskellDepends = [ base ];
-      description = "GHC plugin to do inspection testing";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "inspection-testing_0_6_2" = callPackage (
-    {
-      mkDerivation,
-      base,
-      containers,
-      ghc,
-      mtl,
-      template-haskell,
-      transformers,
-    }:
-    mkDerivation {
-      pname = "inspection-testing";
       version = "0.6.2";
       sha256 = "0zi1q86sd9jy5dpqfs2j71acdl7kvik0ps78xirpdhyldhwwyqws";
       libraryHaskellDepends = [
@@ -380717,7 +376473,6 @@ self: {
       testHaskellDepends = [ base ];
       description = "GHC plugin to do inspection testing";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -381712,7 +377467,6 @@ self: {
     {
       mkDerivation,
       base,
-      doctest,
       ghc-bignum,
       smallcheck,
       tasty,
@@ -381722,17 +377476,14 @@ self: {
     }:
     mkDerivation {
       pname = "integer-roots";
-      version = "1.0.2.0";
-      sha256 = "15sn3jgm8axm8f9z02aj3xdf318qwwc5qfc8b4r0n7hfr1jgrqs5";
-      revision = "1";
-      editedCabalFile = "1ff3w9ygyw5shshknyrcl4j7g3gbaz3dyfm8a6gwndrkg1nb7a37";
+      version = "1.0.3.0";
+      sha256 = "0l6pygfrlyvrbxshz6s1zd6w3q2hl1dc18y08mg0a334ky87za9k";
       libraryHaskellDepends = [
         base
         ghc-bignum
       ];
       testHaskellDepends = [
         base
-        doctest
         smallcheck
         tasty
         tasty-hunit
@@ -383918,6 +379669,7 @@ self: {
       base,
       bytestring,
       deepseq,
+      ghc-internal,
       nothunks,
       primitive,
       QuickCheck,
@@ -383936,6 +379688,7 @@ self: {
         base
         bytestring
         deepseq
+        ghc-internal
         nothunks
         primitive
         QuickCheck
@@ -389906,8 +385659,8 @@ self: {
     }:
     mkDerivation {
       pname = "javelin-frames";
-      version = "0.1.0.1";
-      sha256 = "1gw9db2jqwbnkyyxpd4wj238n34c6vd7psr909wi918d79mmlc2g";
+      version = "0.1.0.2";
+      sha256 = "0g4vw1qb5m8ypyjr72hh0f1dmba0r43ggkvx4zpwcv7ij3qd25bl";
       libraryHaskellDepends = [
         base
         containers
@@ -392064,28 +387817,6 @@ self: {
     }:
     mkDerivation {
       pname = "js-jquery";
-      version = "3.3.1";
-      sha256 = "16q68jzbs7kp07dnq8cprdcc8fd41rim38039vg0w4x11lgniq70";
-      enableSeparateDataOutput = true;
-      libraryHaskellDepends = [ base ];
-      testHaskellDepends = [
-        base
-        HTTP
-      ];
-      doCheck = false;
-      description = "Obtain minified jQuery code";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "js-jquery_3_7_1" = callPackage (
-    {
-      mkDerivation,
-      base,
-      HTTP,
-    }:
-    mkDerivation {
-      pname = "js-jquery";
       version = "3.7.1";
       sha256 = "01mizq5s0nkbss800wjkdfss9ia193v5alrzsj356by5l40zm1x0";
       enableSeparateDataOutput = true;
@@ -392097,7 +387828,6 @@ self: {
       doCheck = false;
       description = "Obtain minified jQuery code";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -392340,8 +388070,8 @@ self: {
     }:
     mkDerivation {
       pname = "jsaddle-wasm";
-      version = "0.1.2.0";
-      sha256 = "1anr6gg5900mcywwkx8s5j4wpq7hs0zgxc8b2mxf9nlagjjparfz";
+      version = "0.1.2.1";
+      sha256 = "1a87wi5drdvjcs621wdhmbpgqmnf6s0sd6rcik0hkmyvbhlxv37v";
       libraryHaskellDepends = [
         base
         bytestring
@@ -393601,7 +389331,6 @@ self: {
   "json-query" = callPackage (
     {
       mkDerivation,
-      array-chunks,
       base,
       bytebuild,
       byteslice,
@@ -393623,12 +389352,9 @@ self: {
     }:
     mkDerivation {
       pname = "json-query";
-      version = "0.2.3.1";
-      sha256 = "06j1004is5y5fji89ns9h93qayqmgmjlv9aqlq66xxvp3ijvqzmn";
-      revision = "1";
-      editedCabalFile = "16pkhyxyr1pmk8g22kydqakv0a2nv7lgx3b6gvvr58xwh3alrzvp";
+      version = "0.3.0.0";
+      sha256 = "1w1nzl4p4q3qs2b53b6kb8mp4jdc22q02q097bi97a0x0ab4avrq";
       libraryHaskellDepends = [
-        array-chunks
         base
         bytebuild
         bytestring
@@ -393638,13 +389364,12 @@ self: {
         primitive-unlifted
         profunctors
         scientific-notation
+        text
         text-short
         transformers
       ];
       testHaskellDepends = [
-        array-chunks
         base
-        bytebuild
         byteslice
         bytestring
         hspec
@@ -393656,7 +389381,6 @@ self: {
         tasty-hspec
         tasty-hunit
         text
-        text-short
       ];
       description = "Kitchen sink for querying JSON";
       license = lib.licenses.bsd3;
@@ -394123,82 +389847,6 @@ self: {
     }:
     mkDerivation {
       pname = "json-spec-elm-servant";
-      version = "0.4.3.0";
-      sha256 = "05vvm8ivpnp4f3sx7p1sxp2ywqlnii3mjalcwfv6fimsyjlk638w";
-      libraryHaskellDepends = [
-        base
-        bound
-        containers
-        directory
-        elm-syntax
-        filepath
-        http-types
-        json-spec
-        json-spec-elm
-        mtl
-        prettyprinter
-        process
-        servant
-        text
-        unordered-containers
-      ];
-      testHaskellDepends = [
-        aeson
-        base
-        binary
-        bound
-        bytestring
-        containers
-        cookie
-        directory
-        elm-syntax
-        filepath
-        hspec
-        http-types
-        json-spec
-        json-spec-elm
-        mtl
-        prettyprinter
-        process
-        servant
-        text
-        time
-        unordered-containers
-        uuid
-      ];
-      description = "Generated elm code for servant APIs";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "json-spec-elm-servant_0_4_4_1" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      base,
-      binary,
-      bound,
-      bytestring,
-      containers,
-      cookie,
-      directory,
-      elm-syntax,
-      filepath,
-      hspec,
-      http-types,
-      json-spec,
-      json-spec-elm,
-      mtl,
-      prettyprinter,
-      process,
-      servant,
-      text,
-      time,
-      unordered-containers,
-      uuid,
-    }:
-    mkDerivation {
-      pname = "json-spec-elm-servant";
       version = "0.4.4.1";
       sha256 = "0236nyzixcj5z10kmmdxhdzb9gmaczjk0p9icgyh972zm6ql00l0";
       libraryHaskellDepends = [
@@ -394244,7 +389892,6 @@ self: {
       ];
       description = "Generated elm code for servant APIs";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -394263,8 +389910,8 @@ self: {
     }:
     mkDerivation {
       pname = "json-spec-openapi";
-      version = "1.0.1.1";
-      sha256 = "0vk9m76ga1706b9r4ggpfk7f11jpv22mhibqxd7vqfbi3iffm2ys";
+      version = "1.0.1.3";
+      sha256 = "04l5fwj5dr9rhb0b2qv2750gzc4gqvkh5dvf8vx5gh67i9skc384";
       libraryHaskellDepends = [
         aeson
         base
@@ -394397,13 +390044,12 @@ self: {
       text,
       text-short,
       transformers,
-      word-compat,
       zigzag,
     }:
     mkDerivation {
       pname = "json-syntax";
-      version = "0.2.7.2";
-      sha256 = "0niyi6vzrl9q4xlh0d5ygdm81zvbgglkmfq5p2a44y6avzqs1sq7";
+      version = "0.3.0.2";
+      sha256 = "0h9adxxacg5l5ggq97syy33cnnvq3nzma6xxcgff31p2h08i098w";
       libraryHaskellDepends = [
         array-builder
         array-chunks
@@ -394420,7 +390066,6 @@ self: {
         text
         text-short
         transformers
-        word-compat
         zigzag
       ];
       testHaskellDepends = [
@@ -400785,8 +396430,8 @@ self: {
     }:
     mkDerivation {
       pname = "keter";
-      version = "2.1.9";
-      sha256 = "06kn3xrzpqnlynzq12b511r0dqr8dinvbq8fliqvjrn5cyyl9sk5";
+      version = "2.1.10";
+      sha256 = "1ml0c6bhdivmp2r4n3bmridwls5ik7if28235866f5k17qr4b3c9";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -402607,6 +398252,8 @@ self: {
       pname = "knead";
       version = "1.0.1.1";
       sha256 = "1sd391wpnyzcyp2d7w4xfmmafsxkhcn7wfhpwdglvxzpv0sbixrd";
+      revision = "1";
+      editedCabalFile = "17gx9wzva1zl7i7fk4bhadv60x9la3ralh58iv1v4hi52hx5b7bg";
       libraryHaskellDepends = [
         base
         bool8
@@ -402975,67 +398622,6 @@ self: {
   ) { };
 
   "koji-tool" = callPackage (
-    {
-      mkDerivation,
-      base,
-      directory,
-      extra,
-      filepath,
-      formatting,
-      Glob,
-      http-conduit,
-      http-directory,
-      koji,
-      pretty-simple,
-      rpm-nvr,
-      safe,
-      simple-cmd,
-      simple-cmd-args,
-      simple-prompt,
-      text,
-      time,
-      utf8-string,
-      xdg-userdirs,
-    }:
-    mkDerivation {
-      pname = "koji-tool";
-      version = "1.2";
-      sha256 = "0kv1r4d4j9a5snj2g810b6fav3fbgw818dpzsvnfwys8xj792m6m";
-      isLibrary = false;
-      isExecutable = true;
-      executableHaskellDepends = [
-        base
-        directory
-        extra
-        filepath
-        formatting
-        Glob
-        http-conduit
-        http-directory
-        koji
-        pretty-simple
-        rpm-nvr
-        safe
-        simple-cmd
-        simple-cmd-args
-        simple-prompt
-        text
-        time
-        utf8-string
-        xdg-userdirs
-      ];
-      testHaskellDepends = [
-        base
-        simple-cmd
-      ];
-      description = "Koji CLI tool for querying tasks and installing builds";
-      license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      mainProgram = "koji-tool";
-    }
-  ) { };
-
-  "koji-tool_1_3" = callPackage (
     {
       mkDerivation,
       base,
@@ -408153,63 +403739,6 @@ self: {
     }:
     mkDerivation {
       pname = "language-docker";
-      version = "13.0.0";
-      sha256 = "16ywhy8bah81x9agckqbkad0h7k6gzxgds5frbj4nvs7x8xp6vh8";
-      libraryHaskellDepends = [
-        base
-        bytestring
-        containers
-        data-default
-        data-default-class
-        megaparsec
-        prettyprinter
-        split
-        text
-        time
-      ];
-      testHaskellDepends = [
-        base
-        bytestring
-        containers
-        data-default
-        data-default-class
-        hspec
-        hspec-megaparsec
-        HUnit
-        megaparsec
-        prettyprinter
-        QuickCheck
-        split
-        text
-        time
-      ];
-      testToolDepends = [ hspec-discover ];
-      description = "Dockerfile parser, pretty-printer and embedded DSL";
-      license = lib.licenses.gpl3Only;
-    }
-  ) { };
-
-  "language-docker_14_0_1" = callPackage (
-    {
-      mkDerivation,
-      base,
-      bytestring,
-      containers,
-      data-default,
-      data-default-class,
-      hspec,
-      hspec-discover,
-      hspec-megaparsec,
-      HUnit,
-      megaparsec,
-      prettyprinter,
-      QuickCheck,
-      split,
-      text,
-      time,
-    }:
-    mkDerivation {
-      pname = "language-docker";
       version = "14.0.1";
       sha256 = "0xjbrislw9izq5n9lgimlmwyd46l7pnf9pa9nl49shmp5nsapjjm";
       libraryHaskellDepends = [
@@ -408243,7 +403772,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Dockerfile parser, pretty-printer and embedded DSL";
       license = lib.licenses.gpl3Plus;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -410825,7 +406353,6 @@ self: {
       bytestring,
       containers,
       deepseq,
-      fourmolu,
       ghc,
       ghc-tcplugin-api,
       hashable,
@@ -410835,7 +406362,6 @@ self: {
       parsec,
       primitive,
       QuickCheck,
-      record-dot-preprocessor,
       record-hasfield,
       sop-core,
       Stream,
@@ -410850,10 +406376,8 @@ self: {
     }:
     mkDerivation {
       pname = "large-anon";
-      version = "0.3.2";
-      sha256 = "0lj23kv7p9ax8gs7mgb37cq1x4jd3zmbz4v6fvvd1mwnkrjsnvvd";
-      isLibrary = true;
-      isExecutable = true;
+      version = "0.3.3";
+      sha256 = "1xwl72d217i10va21cf61nfjvw85zdajhff57qhpbf15my187a3h";
       libraryHaskellDepends = [
         aeson
         base
@@ -410872,11 +406396,6 @@ self: {
         tagged
         typelet
       ];
-      executableHaskellDepends = [
-        base
-        fourmolu
-        text
-      ];
       testHaskellDepends = [
         aeson
         aeson-pretty
@@ -410889,7 +406408,6 @@ self: {
         optics-core
         parsec
         QuickCheck
-        record-dot-preprocessor
         record-hasfield
         sop-core
         Stream
@@ -410903,7 +406421,6 @@ self: {
       description = "Scalable anonymous records";
       license = lib.licenses.bsd3;
       hydraPlatforms = lib.platforms.none;
-      mainProgram = "large-anon-testsuite-fourmolu-preprocessor";
       broken = true;
     }
   ) { };
@@ -410927,10 +406444,8 @@ self: {
     }:
     mkDerivation {
       pname = "large-generics";
-      version = "0.2.2";
-      sha256 = "1mvlyhna4s0997pzfkbhgg3v4l5fqj7rpx5nqjpgy7af5zp2mdgn";
-      revision = "1";
-      editedCabalFile = "1ly8qwzy3myvfsdp0dlgr80mnys6mi6b17xgh457r642qhig9cc4";
+      version = "0.2.3";
+      sha256 = "0sxgw2aajh79sm9pd66i7ml7z9k7vs38aarpf39yh98bppci6sgk";
       libraryHaskellDepends = [
         aeson
         base
@@ -411076,8 +406591,8 @@ self: {
     }:
     mkDerivation {
       pname = "large-records";
-      version = "0.4.2";
-      sha256 = "1z61v8vi3ax2pjw0d4k3vznbiziwflgraralrkxv12s3s3kq0pm5";
+      version = "0.4.3";
+      sha256 = "0byhs4dr86l0shqhhj3nnwcfqb8a08363w212gjqnm3kbvh18nsy";
       libraryHaskellDepends = [
         base
         containers
@@ -412767,6 +408282,57 @@ self: {
       hydraPlatforms = lib.platforms.none;
       mainProgram = "Levenshtein";
       broken = true;
+    }
+  ) { };
+
+  "lazy-scope" = callPackage (
+    {
+      mkDerivation,
+      base,
+      bytestring,
+      deepseq,
+      directory,
+      filepath,
+      mtl,
+      relude,
+      tasty,
+      tasty-discover,
+      tasty-hunit,
+      tasty-quickcheck,
+      trace-embrace,
+      transformers,
+      unliftio,
+    }:
+    mkDerivation {
+      pname = "lazy-scope";
+      version = "0.0.1";
+      sha256 = "1mg61w6jlv8218d3ps5blidbdfwrybyb60qr6vnappla7yixbj9v";
+      libraryHaskellDepends = [
+        base
+        bytestring
+        deepseq
+        directory
+        filepath
+        mtl
+        relude
+        trace-embrace
+        transformers
+        unliftio
+      ];
+      testHaskellDepends = [
+        base
+        bytestring
+        directory
+        relude
+        tasty
+        tasty-discover
+        tasty-hunit
+        tasty-quickcheck
+        unliftio
+      ];
+      testToolDepends = [ tasty-discover ];
+      description = "Alternative lazy ByteString and ST-like IO Handle";
+      license = lib.licenses.bsd3;
     }
   ) { };
 
@@ -421131,81 +416697,6 @@ self: {
       base,
       containers,
       deepseq,
-      ghc-prim,
-      hashable,
-      hashtables,
-      hedgehog,
-      inspection-testing,
-      linear-generics,
-      mmorph,
-      MonadRandom,
-      primitive,
-      random,
-      random-shuffle,
-      storable-tuple,
-      tasty,
-      tasty-bench,
-      tasty-hedgehog,
-      tasty-inspection-testing,
-      text,
-      transformers,
-      unordered-containers,
-      vector,
-    }:
-    mkDerivation {
-      pname = "linear-base";
-      version = "0.4.0";
-      sha256 = "092xnbn29829zz1nq96h2fcw3qpkanzrhw09cjs90f19xhcs1vxw";
-      libraryHaskellDepends = [
-        base
-        containers
-        ghc-prim
-        hashable
-        linear-generics
-        primitive
-        storable-tuple
-        text
-        transformers
-        vector
-      ];
-      testHaskellDepends = [
-        base
-        containers
-        hedgehog
-        inspection-testing
-        linear-generics
-        mmorph
-        storable-tuple
-        tasty
-        tasty-hedgehog
-        tasty-inspection-testing
-        text
-        vector
-      ];
-      benchmarkHaskellDepends = [
-        base
-        containers
-        deepseq
-        hashable
-        hashtables
-        MonadRandom
-        random
-        random-shuffle
-        tasty-bench
-        unordered-containers
-        vector
-      ];
-      description = "Standard library for linear types";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "linear-base_0_5_0" = callPackage (
-    {
-      mkDerivation,
-      base,
-      containers,
-      deepseq,
       ghc-bignum,
       ghc-prim,
       hashable,
@@ -421273,7 +416764,6 @@ self: {
       doHaddock = false;
       description = "Standard library for linear types";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -421376,6 +416866,35 @@ self: {
       description = "A simple library for linear codes (coding theory, error correction)";
       license = lib.licenses.gpl3Only;
       hydraPlatforms = lib.platforms.none;
+    }
+  ) { };
+
+  "linear-free" = callPackage (
+    {
+      mkDerivation,
+      base,
+      containers,
+      hspec,
+      linear-base,
+      QuickCheck,
+    }:
+    mkDerivation {
+      pname = "linear-free";
+      version = "0.1.0.0";
+      sha256 = "1j0g3zc3gaiz93c1zirhkh1rgj14ym12z1z3w19fr7ilknn86aw4";
+      libraryHaskellDepends = [
+        base
+        linear-base
+      ];
+      testHaskellDepends = [
+        base
+        containers
+        hspec
+        linear-base
+        QuickCheck
+      ];
+      description = "Linear free monads";
+      license = lib.licenses.mit;
     }
   ) { };
 
@@ -422752,29 +418271,6 @@ self: {
     }:
     mkDerivation {
       pname = "linux-namespaces";
-      version = "0.1.3.1";
-      sha256 = "1h0ar1jqgip5k5b7c2v452jk62ig1pfgpw587faw8z0ai51yrl9a";
-      libraryHaskellDepends = [
-        base
-        bytestring
-        unix
-      ];
-      description = "Work with linux namespaces: create new or enter existing ones";
-      license = lib.licenses.bsd3;
-      platforms = lib.platforms.linux;
-      maintainers = [ lib.maintainers.alexfmpe ];
-    }
-  ) { };
-
-  "linux-namespaces_0_2_0_1" = callPackage (
-    {
-      mkDerivation,
-      base,
-      bytestring,
-      unix,
-    }:
-    mkDerivation {
-      pname = "linux-namespaces";
       version = "0.2.0.1";
       sha256 = "11giyfb1r7n8y4f2bvjycg4zv0c2dh9s64qcmvlr5akwvwjlzylb";
       libraryHaskellDepends = [
@@ -422785,7 +418281,6 @@ self: {
       description = "Work with linux namespaces: create new or enter existing ones";
       license = lib.licenses.bsd3;
       platforms = lib.platforms.linux;
-      hydraPlatforms = lib.platforms.none;
       maintainers = [ lib.maintainers.alexfmpe ];
     }
   ) { };
@@ -424840,59 +420335,6 @@ self: {
     }:
     mkDerivation {
       pname = "literatex";
-      version = "0.3.0.0";
-      sha256 = "0ph3s26hxvnkdqc3s09d3ka1p224zmgwc3k6zi7jmma0sgrmnm9x";
-      revision = "8";
-      editedCabalFile = "0wg9kshyn0s8f65pchyl69i97qdk39lr8fzp9c4zb7d2lv1cgn8c";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        base
-        bytestring
-        conduit
-        text
-        ttc
-        unliftio
-      ];
-      executableHaskellDepends = [
-        ansi-wl-pprint
-        base
-        optparse-applicative
-        ttc
-      ];
-      testHaskellDepends = [
-        base
-        bytestring
-        filepath
-        tasty
-        tasty-hunit
-        text
-        ttc
-        unliftio
-      ];
-      description = "transform literate source code to Markdown";
-      license = lib.licenses.mit;
-      mainProgram = "literatex";
-    }
-  ) { };
-
-  "literatex_0_4_0_0" = callPackage (
-    {
-      mkDerivation,
-      ansi-wl-pprint,
-      base,
-      bytestring,
-      conduit,
-      filepath,
-      optparse-applicative,
-      tasty,
-      tasty-hunit,
-      text,
-      ttc,
-      unliftio,
-    }:
-    mkDerivation {
-      pname = "literatex";
       version = "0.4.0.0";
       sha256 = "06whn0rx1gy2pzl4678z087pfragy2sjaw34ljx6sfvxg0wn03bx";
       revision = "1";
@@ -424925,7 +420367,6 @@ self: {
       ];
       description = "transform literate source code to Markdown";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "literatex";
     }
   ) { };
@@ -425685,6 +421126,8 @@ self: {
       pname = "llvm-dsl";
       version = "0.1.2";
       sha256 = "1ynldbzdlr5i08174s85nzi8iwaic0zr10x8zccvl127d9d3264q";
+      revision = "1";
+      editedCabalFile = "1jihb8c0jg7xby9ql3cxf7l7nkrppg5n5xhfdhfnqn53msb9bp9w";
       libraryHaskellDepends = [
         base
         bool8
@@ -425778,8 +421221,8 @@ self: {
     }:
     mkDerivation {
       pname = "llvm-extra";
-      version = "0.12.1";
-      sha256 = "0i8209qf00fbl1wmfin27ym0ampa4ijxr8ymhqvcvkq8xg1y2ayy";
+      version = "0.13";
+      sha256 = "0j87l1d6ypg1lm5bjfimgrnygr160rw7igr34kaj33mh0lry6jcr";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -425826,8 +421269,8 @@ self: {
     }:
     mkDerivation {
       pname = "llvm-ffi";
-      version = "21.0";
-      sha256 = "1dfl6zxcghhyyp49lgkknlq8nkvii7aag7y8b38ny93cpcczgx0g";
+      version = "21.0.0.1";
+      sha256 = "0zf77a26g1f4vii5lxa6ms92isrll70ridf6hi66n851rdps6j7c";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -431268,6 +426711,8 @@ self: {
       pname = "lsp";
       version = "2.7.0.1";
       sha256 = "1z3kc0vpgijzg56n70vmbi9draxzk02fifz83kgjq73rjc2scp7w";
+      revision = "1";
+      editedCabalFile = "1lq1gs8b47k3fv79lwz6a9zfkkywp95jy7xzxh0sb5k21x5yy7m9";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -433106,18 +428551,14 @@ self: {
     {
       mkDerivation,
       base,
-      containers,
-      relude,
       stm,
     }:
     mkDerivation {
       pname = "lvar";
-      version = "0.1.0.0";
-      sha256 = "1hllvr4nsjv3c3x5aybp05wr9pdvwlw101vq7c37ydnb91hbfdv4";
+      version = "0.2.0.0";
+      sha256 = "1wp4yi6c7d893hjgwnpdla8hwiqp7gg8190fmji5gn0vbihl6csb";
       libraryHaskellDepends = [
         base
-        containers
-        relude
         stm
       ];
       description = "TMVar that can be listened to";
@@ -437882,58 +433323,6 @@ self: {
     }:
     mkDerivation {
       pname = "mappings";
-      version = "0.3.1.0";
-      sha256 = "1yf6qvsipjfq8s9z9lk7q29m3dkpa5kgvjpkm4wap5vawp2rzqyd";
-      revision = "1";
-      editedCabalFile = "1xg13149rlb00gb8bmnwwy7hncsjsw961mwfffwj99a1ki2ym5qw";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        base
-        cond
-        containers
-        formatting
-        indexed-traversable
-        partialord
-      ];
-      executableHaskellDepends = [
-        base
-        cond
-        containers
-        formatting
-        indexed-traversable
-        partialord
-      ];
-      testHaskellDepends = [
-        base
-        cond
-        containers
-        formatting
-        hspec
-        indexed-traversable
-        partialord
-      ];
-      testToolDepends = [ hspec-discover ];
-      description = "Types which represent functions k -> v";
-      license = lib.licenses.bsd3;
-      mainProgram = "view";
-    }
-  ) { };
-
-  "mappings_0_3_2_0" = callPackage (
-    {
-      mkDerivation,
-      base,
-      cond,
-      containers,
-      formatting,
-      hspec,
-      hspec-discover,
-      indexed-traversable,
-      partialord,
-    }:
-    mkDerivation {
-      pname = "mappings";
       version = "0.3.2.0";
       sha256 = "0xmdcrc3bs0lvlp9jia5bfvppj0zcgdaic1zr7p5c3gnlw16d739";
       isLibrary = true;
@@ -437966,7 +433355,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Types which represent functions k -> v";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "view";
     }
   ) { };
@@ -438645,51 +434033,6 @@ self: {
       bytestring,
       containers,
       deepseq,
-      doctest-parallel,
-      flatparse,
-      string-interpolate,
-      tasty,
-      tasty-golden,
-      these,
-      tree-diff,
-    }:
-    mkDerivation {
-      pname = "markup-parse";
-      version = "0.1.1.1";
-      sha256 = "0k9ga485l7nvhny0kqjb6s4q407a1mnfpcsy90892qgj42dkkdb4";
-      libraryHaskellDepends = [
-        base
-        bytestring
-        containers
-        deepseq
-        flatparse
-        string-interpolate
-        tasty
-        tasty-golden
-        these
-        tree-diff
-      ];
-      testHaskellDepends = [
-        base
-        bytestring
-        doctest-parallel
-        string-interpolate
-        tasty
-        tasty-golden
-        tree-diff
-      ];
-      description = "A markup parser";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "markup-parse_0_2_0_0" = callPackage (
-    {
-      mkDerivation,
-      base,
-      bytestring,
-      containers,
-      deepseq,
       Diff,
       doctest-parallel,
       flatparse,
@@ -438700,8 +434043,8 @@ self: {
     }:
     mkDerivation {
       pname = "markup-parse";
-      version = "0.2.0.0";
-      sha256 = "1z08d3chvgl9zk9y2crfjih0crh5dv7pih6x0n7af38l6lhsgkhz";
+      version = "0.2.1.0";
+      sha256 = "0g80sx8naqbzk21pb8msz7sr9z09brkdr2nkwx1qc3b2g41j5fd9";
       libraryHaskellDepends = [
         base
         bytestring
@@ -438721,7 +434064,6 @@ self: {
       ];
       description = "A markup parser";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -439712,41 +435054,6 @@ self: {
     {
       mkDerivation,
       base,
-      containers,
-      hashable,
-      hspec,
-      tagged,
-      unordered-containers,
-      vector,
-    }:
-    mkDerivation {
-      pname = "matchable";
-      version = "0.1.2.1";
-      sha256 = "0vpjqw9hkx8ck1x56fbjmhhgmdmxzjbxiqdq1i3kqsh8p67dnshq";
-      revision = "1";
-      editedCabalFile = "0gawa35cnb7qv7fgjpxn1x8ljzx93blw9bnfmpzazlij61cw6lq4";
-      libraryHaskellDepends = [
-        base
-        containers
-        hashable
-        tagged
-        unordered-containers
-        vector
-      ];
-      testHaskellDepends = [
-        base
-        containers
-        hspec
-      ];
-      description = "A type class for Matchable Functors";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "matchable_0_2" = callPackage (
-    {
-      mkDerivation,
-      base,
       base-orphans,
       containers,
       generically,
@@ -439780,7 +435087,6 @@ self: {
       ];
       description = "A type class for Matchable Functors";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -442519,23 +437825,33 @@ self: {
       mkDerivation,
       adjunctions,
       base,
+      clock,
       containers,
+      deepseq,
       doctest-parallel,
+      formatn,
       harpie,
       harpie-numhask,
+      mtl,
       mwc-probability,
       numhask,
+      optics-core,
+      optparse-applicative,
+      perf,
       primitive,
       profunctors,
       tdigest,
       text,
+      time,
       vector,
       vector-algorithms,
     }:
     mkDerivation {
       pname = "mealy";
-      version = "0.5.0.0";
-      sha256 = "0cijjmi3wqi7z3vbhm0ya8va9397rlkr3wkri6kf94qqr1vimgxy";
+      version = "0.5.0.1";
+      sha256 = "095rqkb2skzj5sizj1f8l3d37brqmws4jx2pi004gkff2czawdzz";
+      isLibrary = true;
+      isExecutable = true;
       libraryHaskellDepends = [
         adjunctions
         base
@@ -442551,12 +437867,29 @@ self: {
         vector
         vector-algorithms
       ];
+      executableHaskellDepends = [
+        base
+        clock
+        containers
+        deepseq
+        formatn
+        harpie
+        harpie-numhask
+        mtl
+        optics-core
+        optparse-applicative
+        perf
+        tdigest
+        text
+        time
+      ];
       testHaskellDepends = [
         base
         doctest-parallel
       ];
       description = "Mealy machines for processing time-series and ordered data";
       license = lib.licenses.bsd3;
+      mainProgram = "mealy-perf";
     }
   ) { };
 
@@ -443397,52 +438730,6 @@ self: {
   "megaparsec" = callPackage (
     {
       mkDerivation,
-      base,
-      bytestring,
-      case-insensitive,
-      containers,
-      criterion,
-      deepseq,
-      mtl,
-      parser-combinators,
-      scientific,
-      text,
-      transformers,
-      weigh,
-    }:
-    mkDerivation {
-      pname = "megaparsec";
-      version = "9.6.1";
-      sha256 = "1zyb1mqa2mjjig5aggndifh6zqlwbw8sn4nm4an73gkxhjz5f8m3";
-      libraryHaskellDepends = [
-        base
-        bytestring
-        case-insensitive
-        containers
-        deepseq
-        mtl
-        parser-combinators
-        scientific
-        text
-        transformers
-      ];
-      benchmarkHaskellDepends = [
-        base
-        bytestring
-        containers
-        criterion
-        deepseq
-        text
-        weigh
-      ];
-      description = "Monadic parser combinators";
-      license = lib.licenses.bsd2;
-    }
-  ) { };
-
-  "megaparsec_9_7_0" = callPackage (
-    {
-      mkDerivation,
       array,
       base,
       bytestring,
@@ -443485,70 +438772,10 @@ self: {
       ];
       description = "Monadic parser combinators";
       license = lib.licenses.bsd2;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
   "megaparsec-tests" = callPackage (
-    {
-      mkDerivation,
-      base,
-      bytestring,
-      case-insensitive,
-      containers,
-      hspec,
-      hspec-discover,
-      hspec-megaparsec,
-      megaparsec,
-      mtl,
-      QuickCheck,
-      scientific,
-      temporary,
-      text,
-      transformers,
-    }:
-    mkDerivation {
-      pname = "megaparsec-tests";
-      version = "9.6.1";
-      sha256 = "1l3rmg4ymw4czqkkb3502g322ijdg11c1img9l4p6ipy7hdzw52n";
-      revision = "1";
-      editedCabalFile = "0vycmn3c32z1bk19612277df41in55rkyk23gk3m007drsaq3xdl";
-      libraryHaskellDepends = [
-        base
-        bytestring
-        containers
-        hspec
-        hspec-megaparsec
-        megaparsec
-        mtl
-        QuickCheck
-        text
-        transformers
-      ];
-      testHaskellDepends = [
-        base
-        bytestring
-        case-insensitive
-        containers
-        hspec
-        hspec-megaparsec
-        megaparsec
-        mtl
-        QuickCheck
-        scientific
-        temporary
-        text
-        transformers
-      ];
-      testToolDepends = [ hspec-discover ];
-      description = "Test utilities and the test suite of Megaparsec";
-      license = lib.licenses.bsd2;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
-    }
-  ) { };
-
-  "megaparsec-tests_9_7_0" = callPackage (
     {
       mkDerivation,
       base,
@@ -443604,6 +438831,41 @@ self: {
       license = lib.licenses.bsd2;
       hydraPlatforms = lib.platforms.none;
       broken = true;
+    }
+  ) { };
+
+  "megaparsec-time" = callPackage (
+    {
+      mkDerivation,
+      base,
+      hspec,
+      hspec-discover,
+      megaparsec,
+      parser-combinators,
+      QuickCheck,
+      time,
+    }:
+    mkDerivation {
+      pname = "megaparsec-time";
+      version = "0.0.1.0";
+      sha256 = "0s0spl16vpyi66s6w8x5hwx7d9g9b2147xr7xlqqx5h137d5rx8s";
+      libraryHaskellDepends = [
+        base
+        megaparsec
+        parser-combinators
+        time
+      ];
+      testHaskellDepends = [
+        base
+        hspec
+        megaparsec
+        parser-combinators
+        QuickCheck
+        time
+      ];
+      testToolDepends = [ hspec-discover ];
+      description = "Parsers and utilities for the Megaparsec library";
+      license = lib.licenses.gpl3Only;
     }
   ) { };
 
@@ -444071,67 +439333,6 @@ self: {
       genvalidity-text,
       hashable,
       hspec,
-      optparse-applicative,
-      QuickCheck,
-      text,
-      unix,
-      validity,
-      validity-text,
-    }:
-    mkDerivation {
-      pname = "mem-info";
-      version = "0.3.1.0";
-      sha256 = "032r34swgdmb6xh3ralcpb0223i2gqfixxgly7v9da0w76cj6g7y";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        base
-        bytestring
-        containers
-        directory
-        filepath
-        fmt
-        hashable
-        optparse-applicative
-        text
-        unix
-        validity
-        validity-text
-      ];
-      executableHaskellDepends = [ base ];
-      testHaskellDepends = [
-        base
-        fmt
-        genvalidity
-        genvalidity-hspec
-        genvalidity-text
-        hashable
-        hspec
-        optparse-applicative
-        QuickCheck
-        text
-        unix
-      ];
-      description = "Print the core memory usage of programs";
-      license = lib.licenses.bsd3;
-      mainProgram = "printmem";
-    }
-  ) { };
-
-  "mem-info_0_4_1_1" = callPackage (
-    {
-      mkDerivation,
-      base,
-      bytestring,
-      containers,
-      directory,
-      filepath,
-      fmt,
-      genvalidity,
-      genvalidity-hspec,
-      genvalidity-text,
-      hashable,
-      hspec,
       mtl,
       optparse-applicative,
       QuickCheck,
@@ -444182,7 +439383,6 @@ self: {
       ];
       description = "Print the core memory usage of programs";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "printmem";
     }
   ) { };
@@ -447164,26 +442364,11 @@ self: {
     { mkDerivation, base }:
     mkDerivation {
       pname = "microlens";
-      version = "0.4.13.1";
-      sha256 = "1z6ph89sgdhgdf8sqaw9g978mlnvlc4k8y50pssaxxplizpanm0a";
-      revision = "1";
-      editedCabalFile = "07d5lm0p98aly7wfm1ishm8dy6ccgg2mklrxkgry9s3qblmnw9gw";
-      libraryHaskellDepends = [ base ];
-      description = "A tiny lens library with no dependencies";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "microlens_0_4_14_0" = callPackage (
-    { mkDerivation, base }:
-    mkDerivation {
-      pname = "microlens";
       version = "0.4.14.0";
       sha256 = "0blj96kbgf0vivc8pv0gpvlaljxcffvxqm6zvr5n7c2g7rhjlyan";
       libraryHaskellDepends = [ base ];
       description = "A tiny lens library with no dependencies";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -447287,33 +442472,6 @@ self: {
     }:
     mkDerivation {
       pname = "microlens-ghc";
-      version = "0.4.14.3";
-      sha256 = "13sczn286n6yjjhnf3nsjq1l43rgxawr61ma1f4pmwd4aj1ihdcp";
-      libraryHaskellDepends = [
-        array
-        base
-        bytestring
-        containers
-        microlens
-        transformers
-      ];
-      description = "microlens + array, bytestring, containers, transformers";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "microlens-ghc_0_4_15_1" = callPackage (
-    {
-      mkDerivation,
-      array,
-      base,
-      bytestring,
-      containers,
-      microlens,
-      transformers,
-    }:
-    mkDerivation {
-      pname = "microlens-ghc";
       version = "0.4.15.1";
       sha256 = "0xdhlby2ygjdiwnmpd1d3rr74qv7syq356f6mmq3zj607ikkbv86";
       libraryHaskellDepends = [
@@ -447326,38 +442484,10 @@ self: {
       ];
       description = "microlens + array, bytestring, containers, transformers";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
   "microlens-mtl" = callPackage (
-    {
-      mkDerivation,
-      base,
-      microlens,
-      mtl,
-      transformers,
-      transformers-compat,
-    }:
-    mkDerivation {
-      pname = "microlens-mtl";
-      version = "0.2.0.3";
-      sha256 = "1ilz0zyyk9f6h97gjsaqq65njfs23fk3wxhigvj4z0brf7rnlssd";
-      revision = "1";
-      editedCabalFile = "0xw3hjsfdg0hz12bk9yh2zqs2xi4jxaspwkd968ajxq13rmygxlj";
-      libraryHaskellDepends = [
-        base
-        microlens
-        mtl
-        transformers
-        transformers-compat
-      ];
-      description = "microlens support for Reader/Writer/State from mtl";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "microlens-mtl_0_2_1_0" = callPackage (
     {
       mkDerivation,
       base,
@@ -447379,44 +442509,10 @@ self: {
       ];
       description = "microlens support for Reader/Writer/State from mtl";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
   "microlens-platform" = callPackage (
-    {
-      mkDerivation,
-      base,
-      hashable,
-      microlens,
-      microlens-ghc,
-      microlens-mtl,
-      microlens-th,
-      text,
-      unordered-containers,
-      vector,
-    }:
-    mkDerivation {
-      pname = "microlens-platform";
-      version = "0.4.3.6";
-      sha256 = "0bbskwm9lh2lmk54a0hwc4aq9fpw4zpq5089nd7w2w0m9rny9jka";
-      libraryHaskellDepends = [
-        base
-        hashable
-        microlens
-        microlens-ghc
-        microlens-mtl
-        microlens-th
-        text
-        unordered-containers
-        vector
-      ];
-      description = "microlens + all batteries included (best for apps)";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "microlens-platform_0_4_4_1" = callPackage (
     {
       mkDerivation,
       base,
@@ -447446,7 +442542,6 @@ self: {
       ];
       description = "microlens + all batteries included (best for apps)";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -450378,16 +445473,16 @@ self: {
       mkDerivation,
       async,
       base,
+      system-cxx-std-lib,
     }:
     mkDerivation {
       pname = "minisat";
-      version = "0.1.3";
-      sha256 = "172l1zn3ls0s55llnp4z1kgf388bs5vq4a8qys2x7dqk9zmgpbqb";
-      revision = "1";
-      editedCabalFile = "1h5p30fmkgn8d2rl9cjd7ggwph2bhhiziz9zdi5caasnklsr1cvk";
+      version = "0.1.4";
+      sha256 = "0v696v733hvllp2gfa9dp0nsw8d1836wjdirih912zap4igralfq";
       libraryHaskellDepends = [
         async
         base
+        system-cxx-std-lib
       ];
       description = "A Haskell bundle of the Minisat SAT solver";
       license = lib.licenses.bsd3;
@@ -453030,6 +448125,8 @@ self: {
       pname = "mod";
       version = "0.2.0.1";
       sha256 = "0wp8623f8i10l73yagnz0ivyfm35j08jkw3xsly0jic5x3jghqra";
+      revision = "1";
+      editedCabalFile = "05hqm25v3wg2arbh7s55r02kxxbfyma2r70b8qm14ana599mp8v0";
       libraryHaskellDepends = [
         base
         deepseq
@@ -454697,35 +449794,6 @@ self: {
     {
       mkDerivation,
       base,
-      data-default-class,
-      mtl,
-      semigroupoids,
-      these,
-      transformers,
-      transformers-compat,
-    }:
-    mkDerivation {
-      pname = "monad-chronicle";
-      version = "1.0.2";
-      sha256 = "1mmp2r75b3j9l0rvxjvl1znlr7x4d8baj6ykffdsbnf9v59h0dcx";
-      libraryHaskellDepends = [
-        base
-        data-default-class
-        mtl
-        semigroupoids
-        these
-        transformers
-        transformers-compat
-      ];
-      description = "These as a transformer, ChronicleT";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "monad-chronicle_1_1" = callPackage (
-    {
-      mkDerivation,
-      base,
       mtl,
       semigroupoids,
       these,
@@ -454746,7 +449814,6 @@ self: {
       ];
       description = "These as a transformer, ChronicleT";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -457583,43 +452650,6 @@ self: {
     }:
     mkDerivation {
       pname = "monadology";
-      version = "0.3";
-      sha256 = "1nfx9hl6vimqwr7dv3nlvf0c5brjppznjzrqr0kqdxjz7mvjmvy1";
-      libraryHaskellDepends = [
-        base
-        constraints
-        invariant
-        transformers
-        type-rig
-        witness
-      ];
-      testHaskellDepends = [
-        base
-        tasty
-        tasty-hunit
-        text
-        transformers
-      ];
-      description = "The best ideas in monad-related classes and types";
-      license = lib.licenses.bsd2;
-    }
-  ) { };
-
-  "monadology_0_4" = callPackage (
-    {
-      mkDerivation,
-      base,
-      constraints,
-      invariant,
-      tasty,
-      tasty-hunit,
-      text,
-      transformers,
-      type-rig,
-      witness,
-    }:
-    mkDerivation {
-      pname = "monadology";
       version = "0.4";
       sha256 = "0l1bxpws6r132g8baiich90x6sfrsyn66z1ca3akqkfk4p2qbj0r";
       libraryHaskellDepends = [
@@ -457638,7 +452668,6 @@ self: {
       ];
       description = "The best ideas in monad-related classes and types";
       license = lib.licenses.bsd2;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -458433,34 +453462,6 @@ self: {
     }:
     mkDerivation {
       pname = "monoid-extras";
-      version = "0.6.5";
-      sha256 = "00snvxpah65dx14652dljfz8xyv1dijm38yhx81pjzz8qzsnk14f";
-      libraryHaskellDepends = [
-        base
-        groups
-        semigroupoids
-      ];
-      benchmarkHaskellDepends = [
-        base
-        criterion
-        semigroups
-      ];
-      description = "Various extra monoid-related definitions and utilities";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "monoid-extras_0_7" = callPackage (
-    {
-      mkDerivation,
-      base,
-      criterion,
-      groups,
-      semigroupoids,
-      semigroups,
-    }:
-    mkDerivation {
-      pname = "monoid-extras";
       version = "0.7";
       sha256 = "0c25hcvsw6xqdgy6p8q5jdgxmnqhiq7z2hm43cn0yh9nk2y294ws";
       libraryHaskellDepends = [
@@ -458475,7 +453476,6 @@ self: {
       ];
       description = "Various extra monoid-related definitions and utilities";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -458758,69 +453758,6 @@ self: {
   ) { };
 
   "monoidmap" = callPackage (
-    {
-      mkDerivation,
-      base,
-      containers,
-      deepseq,
-      groups,
-      hspec,
-      hspec-discover,
-      monoid-subclasses,
-      nothunks,
-      pretty-show,
-      QuickCheck,
-      quickcheck-classes,
-      quickcheck-groups,
-      quickcheck-monoid-subclasses,
-      quickcheck-quid,
-      tasty-bench,
-      tasty-hunit,
-      text,
-    }:
-    mkDerivation {
-      pname = "monoidmap";
-      version = "0.0.4.3";
-      sha256 = "1f8fk22l1929ryb672db3z0jqgm7nkpm0mqk6a0g1wl5nm5swwmq";
-      libraryHaskellDepends = [
-        base
-        containers
-        deepseq
-        groups
-        monoid-subclasses
-        nothunks
-      ];
-      testHaskellDepends = [
-        base
-        containers
-        groups
-        hspec
-        monoid-subclasses
-        pretty-show
-        QuickCheck
-        quickcheck-classes
-        quickcheck-groups
-        quickcheck-monoid-subclasses
-        quickcheck-quid
-        text
-      ];
-      testToolDepends = [ hspec-discover ];
-      benchmarkHaskellDepends = [
-        base
-        containers
-        deepseq
-        tasty-bench
-        tasty-hunit
-      ];
-      doHaddock = false;
-      description = "Monoidal map type";
-      license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
-    }
-  ) { };
-
-  "monoidmap_0_0_4_4" = callPackage (
     {
       mkDerivation,
       base,
@@ -471271,17 +466208,14 @@ self: {
       criterion,
       nanomsg,
       QuickCheck,
-      test-framework,
-      test-framework-quickcheck2,
-      test-framework-th,
+      tasty,
+      tasty-quickcheck,
       zeromq4-haskell,
     }:
     mkDerivation {
       pname = "nanomsg-haskell";
-      version = "0.2.4";
-      sha256 = "00941a7vp6y4gzxpjlr4516ic96l5892w0akqajq3jyh5601jqg3";
-      revision = "1";
-      editedCabalFile = "02ahbmda51j7ayvda9nwvkbw8wnd1gm9kqa3lqdqh8s587wl4wm7";
+      version = "0.2.5";
+      sha256 = "17qqb9bqjzl8whylwc784ksv69zw5dyx5gvjjjfi68qnafx9fka5";
       libraryHaskellDepends = [
         base
         binary
@@ -471290,12 +466224,10 @@ self: {
       librarySystemDepends = [ nanomsg ];
       testHaskellDepends = [
         base
-        binary
         bytestring
         QuickCheck
-        test-framework
-        test-framework-quickcheck2
-        test-framework-th
+        tasty
+        tasty-quickcheck
       ];
       benchmarkHaskellDepends = [
         base
@@ -480338,6 +475270,8 @@ self: {
       pname = "nixfmt";
       version = "0.6.0";
       sha256 = "0jgg8cp2q6ip15cjw10zk2ff4avqc5nwd8amkrrqm0zka41pc0jz";
+      revision = "1";
+      editedCabalFile = "0bfc9pg4s6xhq2spm32xxg9ivmrcbang4pm62wwkq8rhby6yszwr";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -482103,12 +477037,16 @@ self: {
       hspec,
       hspec-core,
       hspec-discover,
+      template-haskell,
     }:
     mkDerivation {
       pname = "nonempty-wrapper";
-      version = "0.1.0.0";
-      sha256 = "057c0ry3p4z1x2br6v5gm4c044i0z868kk5jihyf8s0r821zfzxj";
-      libraryHaskellDepends = [ base ];
+      version = "0.1.1.0";
+      sha256 = "0pd8hid5a7m7v7vgcf0gvp2321aim03jq57pcgpj5v99lf3545cg";
+      libraryHaskellDepends = [
+        base
+        template-haskell
+      ];
       testHaskellDepends = [
         base
         hspec
@@ -482134,8 +477072,8 @@ self: {
     }:
     mkDerivation {
       pname = "nonempty-wrapper-aeson";
-      version = "0.1.0.0";
-      sha256 = "0qg0xl93vl4nkm2aqsfqnwgk7vsaxvbib302n4ap6m5vks84b8fg";
+      version = "0.1.0.1";
+      sha256 = "0rc78k8mig3l2s7xzr71rnsf795q0p3f2nmdi9gnf5s1v77rli5i";
       libraryHaskellDepends = [
         aeson
         base
@@ -482165,8 +477103,8 @@ self: {
     }:
     mkDerivation {
       pname = "nonempty-wrapper-quickcheck";
-      version = "0.1.0.0";
-      sha256 = "1k0bb0ir5k9cmgv261s1l86yd0sfrl0m9h0dfc2qhq9qzz9k2lvz";
+      version = "0.1.0.1";
+      sha256 = "1c86ggam7ay381cw5yhi74bbab5nmm0vjd0xg25m5as87agycj7k";
       libraryHaskellDepends = [
         base
         nonempty-wrapper
@@ -482187,8 +477125,8 @@ self: {
     }:
     mkDerivation {
       pname = "nonempty-wrapper-text";
-      version = "0.1.0.0";
-      sha256 = "1v2my0dcy7frmnnhf46rqsiqi5mfsk7d1fi28agcg9qva73qiw4q";
+      version = "0.1.1.0";
+      sha256 = "04g43biz6vc8d6b61p53xs02vs2jwk216sn2clzkaljzmljzcycl";
       libraryHaskellDepends = [
         base
         bytestring
@@ -485114,8 +480052,8 @@ self: {
     }:
     mkDerivation {
       pname = "numhask";
-      version = "0.12.1.0";
-      sha256 = "1709f96j4jk81cqadb2lngr35j7jv7rixjx1i7qcccqr80dxhbq6";
+      version = "0.13.1.0";
+      sha256 = "0l326qwhra12ryjq9xmssl6pphfa4c5rhhbg1rm47rklclahwcy5";
       libraryHaskellDepends = [ base ];
       testHaskellDepends = [
         base
@@ -485124,29 +480062,6 @@ self: {
       ];
       description = "A numeric class hierarchy";
       license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "numhask_0_13_0_0" = callPackage (
-    {
-      mkDerivation,
-      base,
-      doctest-parallel,
-      QuickCheck,
-    }:
-    mkDerivation {
-      pname = "numhask";
-      version = "0.13.0.0";
-      sha256 = "13174w30c9pmmfjc5gn9yfzvlyr6ljm0diyh0q0gysiq0wspx2ni";
-      libraryHaskellDepends = [ base ];
-      testHaskellDepends = [
-        base
-        doctest-parallel
-        QuickCheck
-      ];
-      description = "A numeric class hierarchy";
-      license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -485346,43 +480261,6 @@ self: {
       base,
       containers,
       distributive,
-      numhask,
-      random,
-      semigroupoids,
-      tdigest,
-      text,
-      time,
-      vector,
-    }:
-    mkDerivation {
-      pname = "numhask-space";
-      version = "0.11.1.0";
-      sha256 = "0hl6f91c86i0yv9pv97m4kqyx3mb6kzixcxianxvgmv10gbn2c82";
-      libraryHaskellDepends = [
-        adjunctions
-        base
-        containers
-        distributive
-        numhask
-        random
-        semigroupoids
-        tdigest
-        text
-        time
-        vector
-      ];
-      description = "Numerical spaces";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "numhask-space_0_13_0_0" = callPackage (
-    {
-      mkDerivation,
-      adjunctions,
-      base,
-      containers,
-      distributive,
       doctest-parallel,
       numhask,
       semigroupoids,
@@ -485393,8 +480271,8 @@ self: {
     }:
     mkDerivation {
       pname = "numhask-space";
-      version = "0.13.0.0";
-      sha256 = "0nhjj99b170axz8fncxvsshxvf9z57gyas2qnwyr53kawandl49j";
+      version = "0.13.1.0";
+      sha256 = "145jb3vcy1n1i0xfhsnz4bm9fl2wnvikrazavv6x5yxjnba1m24m";
       libraryHaskellDepends = [
         adjunctions
         base
@@ -485413,7 +480291,6 @@ self: {
       ];
       description = "Numerical spaces";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -487827,10 +482704,8 @@ self: {
     }:
     mkDerivation {
       pname = "ods2csv";
-      version = "0.1.0.1";
-      sha256 = "1a1qrknqh24hgv5v46vnxnaqcnx3n92rcwgh3b6h6k27kassx4xa";
-      revision = "1";
-      editedCabalFile = "0sb7k4sw64ld5jdsx1g522q911d4z9c92mh0vfjb0p7h4r1h71hm";
+      version = "0.1.0.2";
+      sha256 = "0smbbyn74khs1ldfh7cax7drhv383pyfq1j5ljwzlx3fj5b0hlh1";
       isLibrary = false;
       isExecutable = true;
       executableHaskellDepends = [
@@ -488027,6 +482902,50 @@ self: {
     }
   ) { };
 
+  "ogma-cli_1_8_0" = callPackage (
+    {
+      mkDerivation,
+      aeson,
+      base,
+      HUnit,
+      microstache,
+      ogma-core,
+      optparse-applicative,
+      process,
+      test-framework,
+      test-framework-hunit,
+      text,
+      unix,
+    }:
+    mkDerivation {
+      pname = "ogma-cli";
+      version = "1.8.0";
+      sha256 = "0zfqgzkhp3cc9k28ijj61iss76ljdfmnsh9h2lk65677nxaplia4";
+      isLibrary = false;
+      isExecutable = true;
+      executableHaskellDepends = [
+        aeson
+        base
+        microstache
+        ogma-core
+        optparse-applicative
+        text
+      ];
+      testHaskellDepends = [
+        base
+        HUnit
+        process
+        test-framework
+        test-framework-hunit
+        unix
+      ];
+      description = "Ogma: Helper tool to interoperate between Copilot and other languages";
+      license = "unknown";
+      hydraPlatforms = lib.platforms.none;
+      mainProgram = "ogma";
+    }
+  ) { };
+
   "ogma-core" = callPackage (
     {
       mkDerivation,
@@ -488099,6 +483018,79 @@ self: {
     }
   ) { };
 
+  "ogma-core_1_8_0" = callPackage (
+    {
+      mkDerivation,
+      aeson,
+      base,
+      bytestring,
+      containers,
+      directory,
+      filepath,
+      graphviz,
+      HUnit,
+      megaparsec,
+      mtl,
+      ogma-extra,
+      ogma-language-c,
+      ogma-language-copilot,
+      ogma-language-csv,
+      ogma-language-jsonspec,
+      ogma-language-lustre,
+      ogma-language-smv,
+      ogma-language-xlsx,
+      ogma-language-xmlspec,
+      ogma-spec,
+      process,
+      QuickCheck,
+      test-framework,
+      test-framework-hunit,
+      test-framework-quickcheck2,
+      text,
+    }:
+    mkDerivation {
+      pname = "ogma-core";
+      version = "1.8.0";
+      sha256 = "1xp5wxmspdqcndxfavxxkwd3nj975sdhjc472jr2bsm9xs9pbdmq";
+      enableSeparateDataOutput = true;
+      libraryHaskellDepends = [
+        aeson
+        base
+        bytestring
+        containers
+        directory
+        filepath
+        graphviz
+        megaparsec
+        mtl
+        ogma-extra
+        ogma-language-c
+        ogma-language-copilot
+        ogma-language-csv
+        ogma-language-jsonspec
+        ogma-language-lustre
+        ogma-language-smv
+        ogma-language-xlsx
+        ogma-language-xmlspec
+        ogma-spec
+        process
+        text
+      ];
+      testHaskellDepends = [
+        base
+        directory
+        HUnit
+        QuickCheck
+        test-framework
+        test-framework-hunit
+        test-framework-quickcheck2
+      ];
+      description = "Ogma: Helper tool to interoperate between Copilot and other languages";
+      license = "unknown";
+      hydraPlatforms = lib.platforms.none;
+    }
+  ) { };
+
   "ogma-extra" = callPackage (
     {
       mkDerivation,
@@ -488136,6 +483128,47 @@ self: {
       ];
       description = "Ogma: Helper tool to interoperate between Copilot and other languages";
       license = "unknown";
+    }
+  ) { };
+
+  "ogma-extra_1_8_0" = callPackage (
+    {
+      mkDerivation,
+      aeson,
+      base,
+      bytestring,
+      Cabal,
+      directory,
+      filepath,
+      microstache,
+      QuickCheck,
+      test-framework,
+      test-framework-quickcheck2,
+      text,
+    }:
+    mkDerivation {
+      pname = "ogma-extra";
+      version = "1.8.0";
+      sha256 = "1k78qqv5j2mm2vyfp5mnql4qg63vgd783kx538fv4g2il5vcskr4";
+      libraryHaskellDepends = [
+        aeson
+        base
+        bytestring
+        Cabal
+        directory
+        filepath
+        microstache
+        text
+      ];
+      testHaskellDepends = [
+        base
+        QuickCheck
+        test-framework
+        test-framework-quickcheck2
+      ];
+      description = "Ogma: Helper tool to interoperate between Copilot and other languages";
+      license = "unknown";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -488179,6 +483212,50 @@ self: {
       ];
       description = "Ogma: Runtime Monitor translator: C Language Frontend";
       license = "unknown";
+    }
+  ) { };
+
+  "ogma-language-c_1_8_0" = callPackage (
+    {
+      mkDerivation,
+      alex,
+      array,
+      base,
+      BNFC,
+      Cabal,
+      happy,
+      process,
+      QuickCheck,
+      test-framework,
+      test-framework-quickcheck2,
+    }:
+    mkDerivation {
+      pname = "ogma-language-c";
+      version = "1.8.0";
+      sha256 = "0qw5msprsnax5797a6ch0k7rmsx9xymsb4g57qmyhpswinn149s9";
+      setupHaskellDepends = [
+        base
+        Cabal
+        process
+      ];
+      libraryHaskellDepends = [
+        array
+        base
+      ];
+      libraryToolDepends = [
+        alex
+        BNFC
+        happy
+      ];
+      testHaskellDepends = [
+        base
+        QuickCheck
+        test-framework
+        test-framework-quickcheck2
+      ];
+      description = "Ogma: Runtime Monitor translator: C Language Frontend";
+      license = "unknown";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -488233,6 +483310,19 @@ self: {
     }
   ) { };
 
+  "ogma-language-copilot_1_8_0" = callPackage (
+    { mkDerivation, base }:
+    mkDerivation {
+      pname = "ogma-language-copilot";
+      version = "1.8.0";
+      sha256 = "0bqi40cgqzfjq3rwvy4i27srw5na44mp4vsqmldig1q6gfficfj7";
+      libraryHaskellDepends = [ base ];
+      description = "Ogma: Runtime Monitor translator: Copilot Language Endpoints";
+      license = "unknown";
+      hydraPlatforms = lib.platforms.none;
+    }
+  ) { };
+
   "ogma-language-csv" = callPackage (
     {
       mkDerivation,
@@ -488259,6 +483349,36 @@ self: {
       ];
       description = "Ogma: Runtime Monitor translator: CSV Frontend";
       license = "unknown";
+    }
+  ) { };
+
+  "ogma-language-csv_1_8_0" = callPackage (
+    {
+      mkDerivation,
+      base,
+      bytestring,
+      cassava,
+      mtl,
+      ogma-spec,
+      text,
+      vector,
+    }:
+    mkDerivation {
+      pname = "ogma-language-csv";
+      version = "1.8.0";
+      sha256 = "1ksbcc3xwwj2jf5qrp0igz374zxg1l1vwjqwnay7a4rzn6cv915m";
+      libraryHaskellDepends = [
+        base
+        bytestring
+        cassava
+        mtl
+        ogma-spec
+        text
+        vector
+      ];
+      description = "Ogma: Runtime Monitor translator: CSV Frontend";
+      license = "unknown";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -488367,6 +483487,38 @@ self: {
     }
   ) { };
 
+  "ogma-language-jsonspec_1_8_0" = callPackage (
+    {
+      mkDerivation,
+      aeson,
+      base,
+      bytestring,
+      jsonpath,
+      megaparsec,
+      mtl,
+      ogma-spec,
+      text,
+    }:
+    mkDerivation {
+      pname = "ogma-language-jsonspec";
+      version = "1.8.0";
+      sha256 = "14wazx0rp7qki40bpwakc0vrsx5n5wsfcm7knp4mzf4c9sqn81yf";
+      libraryHaskellDepends = [
+        aeson
+        base
+        bytestring
+        jsonpath
+        megaparsec
+        mtl
+        ogma-spec
+        text
+      ];
+      description = "Ogma: Runtime Monitor translator: JSON Frontend";
+      license = "unknown";
+      hydraPlatforms = lib.platforms.none;
+    }
+  ) { };
+
   "ogma-language-lustre" = callPackage (
     {
       mkDerivation,
@@ -488407,6 +483559,50 @@ self: {
       ];
       description = "Ogma: Runtime Monitor translator: Lustre Language Frontend";
       license = "unknown";
+    }
+  ) { };
+
+  "ogma-language-lustre_1_8_0" = callPackage (
+    {
+      mkDerivation,
+      alex,
+      array,
+      base,
+      BNFC,
+      Cabal,
+      happy,
+      process,
+      QuickCheck,
+      test-framework,
+      test-framework-quickcheck2,
+    }:
+    mkDerivation {
+      pname = "ogma-language-lustre";
+      version = "1.8.0";
+      sha256 = "0j2v4p2cx32bjclgjf0kjlsd1qjwp70r3kicw727wdrpwfp11pzl";
+      setupHaskellDepends = [
+        base
+        Cabal
+        process
+      ];
+      libraryHaskellDepends = [
+        array
+        base
+      ];
+      libraryToolDepends = [
+        alex
+        BNFC
+        happy
+      ];
+      testHaskellDepends = [
+        base
+        QuickCheck
+        test-framework
+        test-framework-quickcheck2
+      ];
+      description = "Ogma: Runtime Monitor translator: Lustre Language Frontend";
+      license = "unknown";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -488453,6 +483649,50 @@ self: {
     }
   ) { };
 
+  "ogma-language-smv_1_8_0" = callPackage (
+    {
+      mkDerivation,
+      alex,
+      array,
+      base,
+      BNFC,
+      Cabal,
+      happy,
+      process,
+      QuickCheck,
+      test-framework,
+      test-framework-quickcheck2,
+    }:
+    mkDerivation {
+      pname = "ogma-language-smv";
+      version = "1.8.0";
+      sha256 = "0xmvs30qch7vyz6awlxqsdplm1hj3x0088fngrkwizyl5schqjvv";
+      setupHaskellDepends = [
+        base
+        Cabal
+        process
+      ];
+      libraryHaskellDepends = [
+        array
+        base
+      ];
+      libraryToolDepends = [
+        alex
+        BNFC
+        happy
+      ];
+      testHaskellDepends = [
+        base
+        QuickCheck
+        test-framework
+        test-framework-quickcheck2
+      ];
+      description = "Ogma: Runtime Monitor translator: SMV Language Frontend";
+      license = "unknown";
+      hydraPlatforms = lib.platforms.none;
+    }
+  ) { };
+
   "ogma-language-xlsx" = callPackage (
     {
       mkDerivation,
@@ -488475,6 +483715,32 @@ self: {
       ];
       description = "Ogma: Runtime Monitor translator: XLSX Frontend";
       license = "unknown";
+    }
+  ) { };
+
+  "ogma-language-xlsx_1_8_0" = callPackage (
+    {
+      mkDerivation,
+      base,
+      bytestring,
+      ogma-spec,
+      text,
+      xlsx,
+    }:
+    mkDerivation {
+      pname = "ogma-language-xlsx";
+      version = "1.8.0";
+      sha256 = "1i21p3gryni27zar6kghd8hfrdqcpq4yrds50b8wi82f587kydgq";
+      libraryHaskellDepends = [
+        base
+        bytestring
+        ogma-spec
+        text
+        xlsx
+      ];
+      description = "Ogma: Runtime Monitor translator: XLSX Frontend";
+      license = "unknown";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -488507,6 +483773,36 @@ self: {
     }
   ) { };
 
+  "ogma-language-xmlspec_1_8_0" = callPackage (
+    {
+      mkDerivation,
+      base,
+      hxt,
+      hxt-regex-xmlschema,
+      hxt-xpath,
+      mtl,
+      ogma-spec,
+      pretty,
+    }:
+    mkDerivation {
+      pname = "ogma-language-xmlspec";
+      version = "1.8.0";
+      sha256 = "1dmnmqa3qbnijshk3hy9mj1mw1pqdcq4hbglhq92vf096cnm1xs5";
+      libraryHaskellDepends = [
+        base
+        hxt
+        hxt-regex-xmlschema
+        hxt-xpath
+        mtl
+        ogma-spec
+        pretty
+      ];
+      description = "Ogma: Runtime Monitor translator: XML Frontend";
+      license = "unknown";
+      hydraPlatforms = lib.platforms.none;
+    }
+  ) { };
+
   "ogma-spec" = callPackage (
     { mkDerivation, base }:
     mkDerivation {
@@ -488516,6 +483812,19 @@ self: {
       libraryHaskellDepends = [ base ];
       description = "Ogma: Runtime Monitor translator: JSON Frontend";
       license = "unknown";
+    }
+  ) { };
+
+  "ogma-spec_1_8_0" = callPackage (
+    { mkDerivation, base }:
+    mkDerivation {
+      pname = "ogma-spec";
+      version = "1.8.0";
+      sha256 = "1haqg4ci5j6gzxq721mndplmhrilq1va2zk2x6zl4mgf9wz9cy2d";
+      libraryHaskellDepends = [ base ];
+      description = "Ogma: Runtime Monitor translator: JSON Frontend";
+      license = "unknown";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -488920,64 +484229,6 @@ self: {
       directory,
       filepath,
       http-client,
-      http-types,
-      silently,
-      tasty,
-      tasty-hunit,
-      text,
-      time,
-    }:
-    mkDerivation {
-      pname = "ollama-haskell";
-      version = "0.1.3.0";
-      sha256 = "1ds9hkjhmkaw7mgxbpbq83df30iwjmnxi343f2sbm8xl8hhc8c1g";
-      libraryHaskellDepends = [
-        aeson
-        base
-        base64-bytestring
-        bytestring
-        containers
-        directory
-        filepath
-        http-client
-        http-types
-        text
-        time
-      ];
-      testHaskellDepends = [
-        aeson
-        base
-        base64-bytestring
-        bytestring
-        containers
-        directory
-        filepath
-        http-client
-        http-types
-        silently
-        tasty
-        tasty-hunit
-        text
-        time
-      ];
-      description = "Haskell bindings for ollama";
-      license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
-    }
-  ) { };
-
-  "ollama-haskell_0_2_0_0" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      base,
-      base64-bytestring,
-      bytestring,
-      containers,
-      directory,
-      filepath,
-      http-client,
       http-client-tls,
       http-types,
       mtl,
@@ -489160,8 +484411,8 @@ self: {
     }:
     mkDerivation {
       pname = "om-doh";
-      version = "0.1.0.3";
-      sha256 = "0zk87kycigpzycrr898xgn5lzazmfcqcghf7qacj0cgzqsw62xww";
+      version = "0.1.0.4";
+      sha256 = "12n3qap371fkwdkpm4fjr42xqnfs3kk3pmikzxxkx9zfvxk7zw58";
       libraryHaskellDepends = [
         base
         base64
@@ -490546,8 +485797,8 @@ self: {
     }:
     mkDerivation {
       pname = "opaleye";
-      version = "0.10.5.0";
-      sha256 = "0vp0k043a22l18hi54grn7drpp2486r43k90my59ymqyy79blh68";
+      version = "0.10.7.0";
+      sha256 = "0giy1g65lsvfhqqczxf0gqd4vbpb9n5van583jdlrd9w3vyf388b";
       libraryHaskellDepends = [
         aeson
         base
@@ -490924,27 +486175,6 @@ self: {
     }:
     mkDerivation {
       pname = "open-browser";
-      version = "0.2.1.1";
-      sha256 = "013qjlvx2rm1hr907ls3wqw3av0alw8q7gql05bb2ccf4g1h3ay2";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        base
-        process
-      ];
-      description = "Open a web browser from Haskell";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "open-browser_0_4_0_0" = callPackage (
-    {
-      mkDerivation,
-      base,
-      process,
-    }:
-    mkDerivation {
-      pname = "open-browser";
       version = "0.4.0.0";
       sha256 = "0pgqrdwmzw70yfqvbssc01b8n3aqw3l6a92j16vby9x0cv803zyy";
       isLibrary = true;
@@ -490955,7 +486185,6 @@ self: {
       ];
       description = "Open a web browser from Haskell";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -491164,45 +486393,6 @@ self: {
       base,
       constraints,
       hashable,
-      mtl,
-      random,
-      tasty,
-      tasty-hunit,
-      template-haskell,
-      transformers,
-      witness,
-    }:
-    mkDerivation {
-      pname = "open-witness";
-      version = "0.6";
-      sha256 = "0zysnzp7zdmv9d03xnlcqdsnwjrw934gkz6ngahwaqpbx4pp1zmb";
-      libraryHaskellDepends = [
-        base
-        constraints
-        hashable
-        random
-        template-haskell
-        transformers
-        witness
-      ];
-      testHaskellDepends = [
-        base
-        mtl
-        tasty
-        tasty-hunit
-        witness
-      ];
-      description = "open witnesses";
-      license = lib.licenses.bsd2;
-    }
-  ) { };
-
-  "open-witness_0_7" = callPackage (
-    {
-      mkDerivation,
-      base,
-      constraints,
-      hashable,
       random,
       tasty,
       tasty-hunit,
@@ -491231,7 +486421,6 @@ self: {
       ];
       description = "open witnesses";
       license = lib.licenses.bsd2;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -494543,57 +489732,6 @@ self: {
     }:
     mkDerivation {
       pname = "opt-env-conf";
-      version = "0.8.0.0";
-      sha256 = "0wfayv1k0xxl033knm4fjfc77ffijvh75xpg0g5f0bvc5i7kvgyc";
-      libraryHaskellDepends = [
-        aeson
-        autodocodec
-        autodocodec-nix
-        autodocodec-schema
-        autodocodec-yaml
-        base
-        containers
-        hashable
-        mtl
-        path
-        path-io
-        safe-coloured-text
-        safe-coloured-text-layout
-        safe-coloured-text-terminfo
-        selective
-        text
-        validity
-        validity-containers
-      ];
-      description = "Settings parsing for Haskell: command-line arguments, environment variables, and configuration values";
-      license = lib.licenses.lgpl3Only;
-    }
-  ) { };
-
-  "opt-env-conf_0_9_0_0" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      autodocodec,
-      autodocodec-nix,
-      autodocodec-schema,
-      autodocodec-yaml,
-      base,
-      containers,
-      hashable,
-      mtl,
-      path,
-      path-io,
-      safe-coloured-text,
-      safe-coloured-text-layout,
-      safe-coloured-text-terminfo,
-      selective,
-      text,
-      validity,
-      validity-containers,
-    }:
-    mkDerivation {
-      pname = "opt-env-conf";
       version = "0.9.0.0";
       sha256 = "151jppj1id7r3n32hjhgxbms17xs0wir9xd2fp5bcap19h57pbis";
       libraryHaskellDepends = [
@@ -494618,7 +489756,6 @@ self: {
       ];
       description = "Settings parsing for Haskell: command-line arguments, environment variables, and configuration values";
       license = lib.licenses.lgpl3Only;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -494939,38 +490076,6 @@ self: {
     }:
     mkDerivation {
       pname = "optima";
-      version = "0.4.0.5";
-      sha256 = "0wdlnfl39zaq9mv7xxaljxq851hp4xzmblkfpfvg4qdfhk4hn7k6";
-      libraryHaskellDepends = [
-        attoparsec
-        attoparsec-data
-        base
-        optparse-applicative
-        text
-        text-builder
-      ];
-      testHaskellDepends = [
-        attoparsec-data
-        rerebase
-      ];
-      description = "Simple command line interface arguments parser";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "optima_0_4_0_7" = callPackage (
-    {
-      mkDerivation,
-      attoparsec,
-      attoparsec-data,
-      base,
-      optparse-applicative,
-      rerebase,
-      text,
-      text-builder,
-    }:
-    mkDerivation {
-      pname = "optima";
       version = "0.4.0.7";
       sha256 = "0cqy4ifddmyjmp8hj5ksi7f1b2bvxlwljm6q2cjxfpp3ig6alzr6";
       libraryHaskellDepends = [
@@ -494987,7 +490092,6 @@ self: {
       ];
       description = "Simple command line interface arguments parser";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -496018,6 +491122,18 @@ self: {
         void
       ];
       description = "Creating Ord instances instantly";
+      license = lib.licenses.bsd3;
+    }
+  ) { };
+
+  "ord-axiomata" = callPackage (
+    { mkDerivation, base }:
+    mkDerivation {
+      pname = "ord-axiomata";
+      version = "0.1.0.0";
+      sha256 = "1fgzxlz2rynscnic1jawvrymhp70wxq04lpvp0ls84ky90zyzak8";
+      libraryHaskellDepends = [ base ];
+      description = "Axiomata & lemmata for easier use of Data.Type.Ord";
       license = lib.licenses.bsd3;
     }
   ) { };
@@ -497094,99 +492210,6 @@ self: {
     }
   ) { };
 
-  "ormolu" = callPackage (
-    {
-      mkDerivation,
-      ansi-terminal,
-      array,
-      base,
-      binary,
-      bytestring,
-      Cabal-syntax,
-      containers,
-      deepseq,
-      Diff,
-      directory,
-      file-embed,
-      filepath,
-      ghc-lib-parser,
-      hspec,
-      hspec-discover,
-      hspec-megaparsec,
-      megaparsec,
-      MemoTrie,
-      mtl,
-      optparse-applicative,
-      path,
-      path-io,
-      QuickCheck,
-      syb,
-      temporary,
-      text,
-      th-env,
-    }:
-    mkDerivation {
-      pname = "ormolu";
-      version = "0.7.4.0";
-      sha256 = "1s7a9crjhbsmjkdvpv8ycygpiikv96s96p3lmjik4pb3q7idir2z";
-      revision = "5";
-      editedCabalFile = "107p02xhq0gfacc6j8kackqn16a0wnayq7qpi26acvzqqyxhcjxy";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        ansi-terminal
-        array
-        base
-        binary
-        bytestring
-        Cabal-syntax
-        containers
-        deepseq
-        Diff
-        directory
-        file-embed
-        filepath
-        ghc-lib-parser
-        megaparsec
-        MemoTrie
-        mtl
-        syb
-        text
-      ];
-      executableHaskellDepends = [
-        base
-        Cabal-syntax
-        containers
-        directory
-        filepath
-        ghc-lib-parser
-        optparse-applicative
-        text
-        th-env
-      ];
-      testHaskellDepends = [
-        base
-        Cabal-syntax
-        containers
-        directory
-        filepath
-        ghc-lib-parser
-        hspec
-        hspec-megaparsec
-        megaparsec
-        path
-        path-io
-        QuickCheck
-        temporary
-        text
-      ];
-      testToolDepends = [ hspec-discover ];
-      description = "A formatter for Haskell source code";
-      license = lib.licenses.bsd3;
-      mainProgram = "ormolu";
-    }
-  ) { };
-
   "ormolu_0_7_7_0" = callPackage (
     {
       mkDerivation,
@@ -497284,7 +492307,7 @@ self: {
     }
   ) { };
 
-  "ormolu_0_8_0_0" = callPackage (
+  "ormolu" = callPackage (
     {
       mkDerivation,
       ansi-terminal,
@@ -497374,7 +492397,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "A formatter for Haskell source code";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "ormolu";
     }
   ) { };
@@ -497697,7 +492719,7 @@ self: {
     }
   ) { };
 
-  "os-string" = callPackage (
+  "os-string_2_0_7" = callPackage (
     {
       mkDerivation,
       base,
@@ -497739,6 +492761,7 @@ self: {
       ];
       description = "Library for manipulating Operating system strings";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -498049,6 +493072,7 @@ self: {
       aeson,
       base,
       cvss,
+      purl,
       tasty,
       tasty-hunit,
       text,
@@ -498056,12 +493080,13 @@ self: {
     }:
     mkDerivation {
       pname = "osv";
-      version = "0.1.0.0";
-      sha256 = "11w2x76ifx4sf6z5gz116pky4w4qv3l8nj2z57x61802l9ckrlqd";
+      version = "0.2.0.0";
+      sha256 = "09lbnl3piba0195b55pvl174l7lxnlimqwvi6mmv4c7kymzyrfgh";
       libraryHaskellDepends = [
         aeson
         base
         cvss
+        purl
         text
         time
       ];
@@ -499057,8 +494082,6 @@ self: {
       base,
       bytestring,
       deepseq,
-      doctest,
-      env-guard,
       hedgehog,
       tasty,
       tasty-hedgehog,
@@ -499068,10 +494091,8 @@ self: {
     }:
     mkDerivation {
       pname = "package-version";
-      version = "0.4";
-      sha256 = "00ack16vq6c1pqrnm5pl8m0p5dx0rgrzk2ylsl22l9fj70v730a6";
-      revision = "1";
-      editedCabalFile = "0yi88ilxyppyjpybladc5vf5kzvi1jhacpsgiw8y5xk634rwr6gn";
+      version = "0.4.1";
+      sha256 = "116r62wk0pyp1cqhsfjsp0jchyqf5638by6vl7k3c7ylac6ki45c";
       libraryHaskellDepends = [
         base
         bytestring
@@ -499081,8 +494102,6 @@ self: {
       ];
       testHaskellDepends = [
         base
-        doctest
-        env-guard
         hedgehog
         tasty
         tasty-hedgehog
@@ -500636,210 +495655,6 @@ self: {
     }:
     mkDerivation {
       pname = "pandoc";
-      version = "3.6";
-      sha256 = "1f7rjwgxlhhzpxcm29kgc1c4bzb827vidxh48qvd2bw597ykp5ns";
-      configureFlags = [ "-f-trypandoc" ];
-      enableSeparateDataOutput = true;
-      libraryHaskellDepends = [
-        aeson
-        aeson-pretty
-        array
-        attoparsec
-        base
-        base64-bytestring
-        binary
-        blaze-html
-        blaze-markup
-        bytestring
-        case-insensitive
-        citeproc
-        commonmark
-        commonmark-extensions
-        commonmark-pandoc
-        containers
-        crypton
-        crypton-connection
-        crypton-x509-system
-        data-default
-        deepseq
-        directory
-        djot
-        doclayout
-        doctemplates
-        emojis
-        exceptions
-        file-embed
-        filepath
-        Glob
-        gridtables
-        haddock-library
-        http-client
-        http-client-tls
-        http-types
-        ipynb
-        jira-wiki-markup
-        JuicyPixels
-        libyaml
-        mime-types
-        mtl
-        network
-        network-uri
-        pandoc-types
-        parsec
-        pretty
-        pretty-show
-        process
-        random
-        safe
-        scientific
-        skylighting
-        skylighting-core
-        split
-        syb
-        tagsoup
-        temporary
-        texmath
-        text
-        text-conversions
-        time
-        tls
-        typst
-        unicode-collation
-        unicode-transforms
-        unix
-        vector
-        xml
-        xml-conduit
-        xml-types
-        yaml
-        zip-archive
-        zlib
-      ];
-      testHaskellDepends = [
-        base
-        bytestring
-        containers
-        Diff
-        directory
-        doctemplates
-        filepath
-        Glob
-        mtl
-        pandoc-types
-        process
-        tasty
-        tasty-golden
-        tasty-hunit
-        tasty-quickcheck
-        temporary
-        text
-        time
-        xml
-        zip-archive
-      ];
-      benchmarkHaskellDepends = [
-        base
-        bytestring
-        deepseq
-        mtl
-        tasty-bench
-        text
-      ];
-      doHaddock = false;
-      description = "Conversion between markup formats";
-      license = lib.licenses.gpl2Plus;
-      maintainers = [
-        lib.maintainers.maralorn
-        lib.maintainers.sternenseemann
-      ];
-    }
-  ) { };
-
-  "pandoc_3_7_0_2" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      aeson-pretty,
-      array,
-      attoparsec,
-      base,
-      base64-bytestring,
-      binary,
-      blaze-html,
-      blaze-markup,
-      bytestring,
-      case-insensitive,
-      citeproc,
-      commonmark,
-      commonmark-extensions,
-      commonmark-pandoc,
-      containers,
-      crypton,
-      crypton-connection,
-      crypton-x509-system,
-      data-default,
-      deepseq,
-      Diff,
-      directory,
-      djot,
-      doclayout,
-      doctemplates,
-      emojis,
-      exceptions,
-      file-embed,
-      filepath,
-      Glob,
-      gridtables,
-      haddock-library,
-      http-client,
-      http-client-tls,
-      http-types,
-      ipynb,
-      jira-wiki-markup,
-      JuicyPixels,
-      libyaml,
-      mime-types,
-      mtl,
-      network,
-      network-uri,
-      pandoc-types,
-      parsec,
-      pretty,
-      pretty-show,
-      process,
-      random,
-      safe,
-      scientific,
-      skylighting,
-      skylighting-core,
-      split,
-      syb,
-      tagsoup,
-      tasty,
-      tasty-bench,
-      tasty-golden,
-      tasty-hunit,
-      tasty-quickcheck,
-      temporary,
-      texmath,
-      text,
-      text-conversions,
-      time,
-      tls,
-      typst,
-      unicode-collation,
-      unicode-transforms,
-      unix,
-      vector,
-      xml,
-      xml-conduit,
-      xml-types,
-      yaml,
-      zip-archive,
-      zlib,
-    }:
-    mkDerivation {
-      pname = "pandoc";
       version = "3.7.0.2";
       sha256 = "1l33amh5dkbxbgicvk4hh231b8x36fb90jlpxmgqwfqldk7j3lmz";
       configureFlags = [ "-f-trypandoc" ];
@@ -500952,7 +495767,6 @@ self: {
       doHaddock = false;
       description = "Conversion between markup formats";
       license = lib.licenses.gpl2Plus;
-      hydraPlatforms = lib.platforms.none;
       maintainers = [
         lib.maintainers.maralorn
         lib.maintainers.sternenseemann
@@ -501148,45 +495962,6 @@ self: {
     }:
     mkDerivation {
       pname = "pandoc-cli";
-      version = "3.6";
-      sha256 = "0crqm20rl95g557biqvlsm0yjgn31sfhm5sa9s65sbpzi81cvp07";
-      isLibrary = false;
-      isExecutable = true;
-      executableHaskellDepends = [
-        base
-        hslua-cli
-        pandoc
-        pandoc-lua-engine
-        pandoc-server
-        safe
-        temporary
-        text
-        wai-extra
-        warp
-      ];
-      description = "Conversion between documentation formats";
-      license = lib.licenses.gpl2Plus;
-      mainProgram = "pandoc";
-      maintainers = [ lib.maintainers.maralorn ];
-    }
-  ) { };
-
-  "pandoc-cli_3_7_0_2" = callPackage (
-    {
-      mkDerivation,
-      base,
-      hslua-cli,
-      pandoc,
-      pandoc-lua-engine,
-      pandoc-server,
-      safe,
-      temporary,
-      text,
-      wai-extra,
-      warp,
-    }:
-    mkDerivation {
-      pname = "pandoc-cli";
       version = "3.7.0.2";
       sha256 = "0g9x7h2aimiffnv03pcvai64kpwxykz18kd126x92lpsdjwclkgz";
       isLibrary = false;
@@ -501205,7 +495980,6 @@ self: {
       ];
       description = "Conversion between documentation formats";
       license = lib.licenses.gpl2Plus;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "pandoc";
       maintainers = [ lib.maintainers.maralorn ];
     }
@@ -502025,95 +496799,10 @@ self: {
     }:
     mkDerivation {
       pname = "pandoc-lua-engine";
-      version = "0.4.1.1";
-      sha256 = "1nxk3ban38bc4avqjjwisk40licxkr217dgjm991ny2kny28r4rf";
-      libraryHaskellDepends = [
-        aeson
-        base
-        bytestring
-        citeproc
-        containers
-        crypton
-        data-default
-        doclayout
-        doctemplates
-        exceptions
-        hslua
-        hslua-module-doclayout
-        hslua-module-path
-        hslua-module-system
-        hslua-module-text
-        hslua-module-version
-        hslua-module-zip
-        hslua-repl
-        lpeg
-        mtl
-        pandoc
-        pandoc-lua-marshal
-        pandoc-types
-        parsec
-        text
-      ];
-      testHaskellDepends = [
-        base
-        bytestring
-        data-default
-        directory
-        exceptions
-        filepath
-        hslua
-        pandoc
-        pandoc-types
-        tasty
-        tasty-golden
-        tasty-hunit
-        tasty-lua
-        text
-      ];
-      description = "Lua engine to power custom pandoc conversions";
-      license = lib.licenses.gpl2Plus;
-    }
-  ) { };
-
-  "pandoc-lua-engine_0_4_3" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      base,
-      bytestring,
-      citeproc,
-      containers,
-      crypton,
-      data-default,
-      directory,
-      doclayout,
-      doctemplates,
-      exceptions,
-      filepath,
-      hslua,
-      hslua-module-doclayout,
-      hslua-module-path,
-      hslua-module-system,
-      hslua-module-text,
-      hslua-module-version,
-      hslua-module-zip,
-      hslua-repl,
-      lpeg,
-      mtl,
-      pandoc,
-      pandoc-lua-marshal,
-      pandoc-types,
-      parsec,
-      tasty,
-      tasty-golden,
-      tasty-hunit,
-      tasty-lua,
-      text,
-    }:
-    mkDerivation {
-      pname = "pandoc-lua-engine";
       version = "0.4.3";
       sha256 = "1s5g1mvl13pa411kyd2jp5jz0lw8alxqpv984nnfnq17d2nj4mkw";
+      revision = "2";
+      editedCabalFile = "0a00gmr5ymp5jl6dp6f1qcmyxcqz1nqp2d4y6x1342zhqsi1zs8s";
       libraryHaskellDepends = [
         aeson
         base
@@ -502159,7 +496848,6 @@ self: {
       ];
       description = "Lua engine to power custom pandoc conversions";
       license = lib.licenses.gpl2Plus;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -507071,31 +501759,6 @@ self: {
     }:
     mkDerivation {
       pname = "partialord";
-      version = "0.0.2";
-      sha256 = "1cnsjn3s154ar439gcphblm1pwvqn6w88c1hyvin7xapnssrg32g";
-      libraryHaskellDepends = [
-        base
-        containers
-      ];
-      testHaskellDepends = [
-        base
-        containers
-        hspec
-      ];
-      description = "Data structure supporting partial orders";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "partialord_0_1_1" = callPackage (
-    {
-      mkDerivation,
-      base,
-      containers,
-      hspec,
-    }:
-    mkDerivation {
-      pname = "partialord";
       version = "0.1.1";
       sha256 = "0ibbjsm2rwm3s9vmg87lp1rv9dg50nndrklg379p226fz0lr630d";
       libraryHaskellDepends = [
@@ -507109,7 +501772,6 @@ self: {
       ];
       description = "Data structure supporting partial orders";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -507998,8 +502660,8 @@ self: {
       pname = "patch-image";
       version = "0.3.3.2";
       sha256 = "1kbd19vaizhbrpb4pa3py125kaw313yn3aq70yr7wygk1kk6v7ql";
-      revision = "3";
-      editedCabalFile = "1y3fv802jvnrc08qpmh4vvk2h83lbdkv12g6rckhcl4ppgrzc5lz";
+      revision = "4";
+      editedCabalFile = "0li4lra7d79vkmlzbgrdr19szvhdm5ifsszk54l5w3pkrijiqv5k";
       isLibrary = false;
       isExecutable = true;
       executableHaskellDepends = [
@@ -508087,59 +502749,6 @@ self: {
       filepath,
       genvalidity,
       genvalidity-hspec,
-      genvalidity-property,
-      hashable,
-      hspec,
-      mtl,
-      QuickCheck,
-      template-haskell,
-      text,
-      validity,
-    }:
-    mkDerivation {
-      pname = "path";
-      version = "0.9.5";
-      sha256 = "0cy4vilmhzhi5nfh4v2kyvizhjzjpjib3bvgm1sgmvjzj40dfgrd";
-      libraryHaskellDepends = [
-        aeson
-        base
-        deepseq
-        exceptions
-        filepath
-        hashable
-        template-haskell
-        text
-      ];
-      testHaskellDepends = [
-        aeson
-        base
-        bytestring
-        filepath
-        genvalidity
-        genvalidity-hspec
-        genvalidity-property
-        hspec
-        mtl
-        QuickCheck
-        template-haskell
-        validity
-      ];
-      description = "Support for well-typed paths";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "path_0_9_6" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      base,
-      bytestring,
-      deepseq,
-      exceptions,
-      filepath,
-      genvalidity,
-      genvalidity-hspec,
       hashable,
       hspec,
       QuickCheck,
@@ -508179,7 +502788,6 @@ self: {
       doHaddock = false;
       description = "Support for well-typed paths";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -508772,62 +503380,6 @@ self: {
     }:
     mkDerivation {
       pname = "patrol";
-      version = "1.0.1.0";
-      sha256 = "1yk90shi4idxdzf82mvxpsbgslx3psrwpxgwhnqpcl0kj4sdblf1";
-      libraryHaskellDepends = [
-        aeson
-        base
-        bytestring
-        case-insensitive
-        containers
-        exceptions
-        http-client
-        http-client-tls
-        http-types
-        network-uri
-        text
-        time
-        uuid
-      ];
-      testHaskellDepends = [
-        aeson
-        base
-        bytestring
-        case-insensitive
-        containers
-        hspec
-        http-client
-        http-types
-        network-uri
-        text
-        time
-        uuid
-      ];
-      description = "Sentry SDK";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "patrol_1_1_0_0" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      base,
-      bytestring,
-      case-insensitive,
-      containers,
-      exceptions,
-      hspec,
-      http-client,
-      http-client-tls,
-      http-types,
-      network-uri,
-      text,
-      time,
-      uuid,
-    }:
-    mkDerivation {
-      pname = "patrol";
       version = "1.1.0.0";
       sha256 = "0ijfflc9gv3ks5y3irng0mpsbcfwx41v59xgm8840310sz6kj4p1";
       libraryHaskellDepends = [
@@ -508862,7 +503414,6 @@ self: {
       ];
       description = "Sentry SDK";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -511750,57 +506301,6 @@ self: {
     {
       mkDerivation,
       base,
-      clock,
-      containers,
-      deepseq,
-      formatn,
-      mtl,
-      numhask-space,
-      optparse-applicative,
-      recursion-schemes,
-      text,
-      vector,
-    }:
-    mkDerivation {
-      pname = "perf";
-      version = "0.13.0.0";
-      sha256 = "0xqwg42cl9f1s9niyc2r9py75w26bp7rlax04ifjjbbq5y9aw2gb";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        base
-        clock
-        containers
-        deepseq
-        formatn
-        mtl
-        numhask-space
-        optparse-applicative
-        recursion-schemes
-        text
-        vector
-      ];
-      executableHaskellDepends = [
-        base
-        clock
-        containers
-        deepseq
-        formatn
-        mtl
-        optparse-applicative
-        text
-      ];
-      benchmarkHaskellDepends = [ base ];
-      description = "Performance methods and monad";
-      license = lib.licenses.bsd3;
-      mainProgram = "perf-explore";
-    }
-  ) { };
-
-  "perf_0_14_0_2" = callPackage (
-    {
-      mkDerivation,
-      base,
       boxes,
       chart-svg,
       clock,
@@ -511821,8 +506321,8 @@ self: {
     }:
     mkDerivation {
       pname = "perf";
-      version = "0.14.0.2";
-      sha256 = "0xwfny9y389v9kalzj0dshbmzv6nyacxa7vvdwp2ax12vl0pnp00";
+      version = "0.14.0.3";
+      sha256 = "1w8svzwgxmspaigys1pkr6ba7xr0cl158c1gsw244jda0zr47qjj";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -511857,7 +506357,6 @@ self: {
       benchmarkHaskellDepends = [ base ];
       description = "Performance methods and monad";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "perf-explore";
     }
   ) { };
@@ -512607,8 +507106,8 @@ self: {
     }:
     mkDerivation {
       pname = "persist";
-      version = "0.1.1.5";
-      sha256 = "19s0jpbcas6c64lzl9plhp1b3qk89g3jrqhj2ljxvkzk81dbr2r3";
+      version = "1.0.0.0";
+      sha256 = "1waqnc96f8bnrlkcqk79b28p75pyczbbgw3nfbkb2n5bgwq62mc0";
       libraryHaskellDepends = [
         base
         bytestring
@@ -512800,131 +507299,6 @@ self: {
       hspec,
       http-api-data,
       lift-type,
-      monad-logger,
-      mtl,
-      path-pieces,
-      QuickCheck,
-      quickcheck-instances,
-      resource-pool,
-      resourcet,
-      scientific,
-      shakespeare,
-      silently,
-      template-haskell,
-      text,
-      th-lift-instances,
-      time,
-      transformers,
-      unliftio,
-      unliftio-core,
-      unordered-containers,
-      vault,
-      vector,
-    }:
-    mkDerivation {
-      pname = "persistent";
-      version = "2.14.6.3";
-      sha256 = "1nqmd1ml1s4cm9hwfz9cz5qj4i9zm8ip69gmgysfgbs0h64f7w2d";
-      revision = "1";
-      editedCabalFile = "1rx07qblwxaq9fcl8z66lvmqd48widnlqcg3hgdd8ni9yrvwfmxi";
-      libraryHaskellDepends = [
-        aeson
-        attoparsec
-        attoparsec-aeson
-        base
-        base64-bytestring
-        blaze-html
-        bytestring
-        conduit
-        containers
-        deepseq
-        fast-logger
-        http-api-data
-        lift-type
-        monad-logger
-        mtl
-        path-pieces
-        resource-pool
-        resourcet
-        scientific
-        silently
-        template-haskell
-        text
-        th-lift-instances
-        time
-        transformers
-        unliftio
-        unliftio-core
-        unordered-containers
-        vault
-        vector
-      ];
-      testHaskellDepends = [
-        aeson
-        attoparsec
-        base
-        base64-bytestring
-        blaze-html
-        bytestring
-        conduit
-        containers
-        deepseq
-        fast-logger
-        hspec
-        http-api-data
-        monad-logger
-        mtl
-        path-pieces
-        QuickCheck
-        quickcheck-instances
-        resource-pool
-        resourcet
-        scientific
-        shakespeare
-        silently
-        template-haskell
-        text
-        th-lift-instances
-        time
-        transformers
-        unliftio
-        unliftio-core
-        unordered-containers
-        vector
-      ];
-      benchmarkHaskellDepends = [
-        base
-        criterion
-        deepseq
-        file-embed
-        template-haskell
-        text
-      ];
-      description = "Type-safe, multi-backend data serialization";
-      license = lib.licenses.mit;
-      maintainers = [ lib.maintainers.psibi ];
-    }
-  ) { };
-
-  "persistent_2_17_0_0" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      attoparsec,
-      attoparsec-aeson,
-      base,
-      base64-bytestring,
-      blaze-html,
-      bytestring,
-      conduit,
-      containers,
-      criterion,
-      deepseq,
-      fast-logger,
-      file-embed,
-      hspec,
-      http-api-data,
-      lift-type,
       megaparsec,
       monad-logger,
       mtl,
@@ -512951,8 +507325,8 @@ self: {
     }:
     mkDerivation {
       pname = "persistent";
-      version = "2.17.0.0";
-      sha256 = "0y0rmg4xfqmkndckz2a8ndl8djmdc9zab36qb56g9as1zpm91wfn";
+      version = "2.17.1.0";
+      sha256 = "0c3kz36nv9n8xd21z7hgk8djj2ldvzfmy3qrmxhr8p617s18182g";
       libraryHaskellDepends = [
         aeson
         attoparsec
@@ -513032,7 +507406,6 @@ self: {
       ];
       description = "Type-safe, multi-backend data serialization";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
       maintainers = [ lib.maintainers.psibi ];
     }
   ) { };
@@ -513753,83 +508126,6 @@ self: {
       containers,
       esqueleto,
       exceptions,
-      explainable-predicates,
-      monad-logger,
-      mtl,
-      persistent,
-      persistent-postgresql,
-      persistent-sqlite,
-      resource-pool,
-      resourcet,
-      tasty,
-      tasty-autocollect,
-      tasty-golden,
-      tasty-hunit,
-      text,
-      transformers,
-      unliftio,
-      unliftio-core,
-      unliftio-pool,
-    }:
-    mkDerivation {
-      pname = "persistent-mtl";
-      version = "0.5.1";
-      sha256 = "13sz2j3g5vyvfhs97xzmzcb5a83lg4wlzmqnbmwg6l419jpj23fq";
-      revision = "1";
-      editedCabalFile = "0frfp7hifii11sk85j44rbd4ic0inp2gzzpfdylkbrbpfw32s54d";
-      libraryHaskellDepends = [
-        base
-        conduit
-        containers
-        exceptions
-        monad-logger
-        mtl
-        persistent
-        resource-pool
-        resourcet
-        text
-        transformers
-        unliftio
-        unliftio-core
-        unliftio-pool
-      ];
-      testHaskellDepends = [
-        base
-        bytestring
-        conduit
-        containers
-        esqueleto
-        explainable-predicates
-        monad-logger
-        persistent
-        persistent-postgresql
-        persistent-sqlite
-        resource-pool
-        resourcet
-        tasty
-        tasty-autocollect
-        tasty-golden
-        tasty-hunit
-        text
-        unliftio
-      ];
-      testToolDepends = [ tasty-autocollect ];
-      description = "Monad transformer for the persistent API";
-      license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
-    }
-  ) { };
-
-  "persistent-mtl_0_5_2" = callPackage (
-    {
-      mkDerivation,
-      base,
-      bytestring,
-      conduit,
-      containers,
-      esqueleto,
-      exceptions,
       monad-logger,
       mtl,
       persistent,
@@ -514316,106 +508612,6 @@ self: {
     }:
     mkDerivation {
       pname = "persistent-postgresql";
-      version = "2.13.6.2";
-      sha256 = "1z6cy54qnxpml86b6dr67kin6ww0dfn9vg3bzb3iw5s9srf7zwn2";
-      revision = "1";
-      editedCabalFile = "1a58a602nnwrb3s72q12piw18r458w3ha9nfjmpz5na566ndqmgl";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        aeson
-        attoparsec
-        base
-        blaze-builder
-        bytestring
-        conduit
-        containers
-        monad-logger
-        mtl
-        persistent
-        postgresql-libpq
-        postgresql-simple
-        resource-pool
-        resourcet
-        string-conversions
-        text
-        time
-        transformers
-        unliftio-core
-        vault
-      ];
-      testHaskellDepends = [
-        aeson
-        base
-        bytestring
-        containers
-        fast-logger
-        hspec
-        hspec-expectations
-        hspec-expectations-lifted
-        http-api-data
-        HUnit
-        monad-logger
-        path-pieces
-        persistent
-        persistent-qq
-        persistent-test
-        QuickCheck
-        quickcheck-instances
-        resourcet
-        text
-        time
-        transformers
-        unliftio
-        unliftio-core
-        unordered-containers
-        vector
-      ];
-      description = "Backend for the persistent library using postgresql";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "persistent-postgresql_2_13_7_0" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      attoparsec,
-      base,
-      blaze-builder,
-      bytestring,
-      conduit,
-      containers,
-      fast-logger,
-      hspec,
-      hspec-expectations,
-      hspec-expectations-lifted,
-      http-api-data,
-      HUnit,
-      monad-logger,
-      mtl,
-      path-pieces,
-      persistent,
-      persistent-qq,
-      persistent-test,
-      postgresql-libpq,
-      postgresql-simple,
-      QuickCheck,
-      quickcheck-instances,
-      resource-pool,
-      resourcet,
-      string-conversions,
-      text,
-      time,
-      transformers,
-      unliftio,
-      unliftio-core,
-      unordered-containers,
-      vault,
-      vector,
-    }:
-    mkDerivation {
-      pname = "persistent-postgresql";
       version = "2.13.7.0";
       sha256 = "1774fh28jls2r692164ln66ipa6gl3sqj8pb04nf3sl1m498qjd7";
       isLibrary = true;
@@ -514471,7 +508667,6 @@ self: {
       ];
       description = "Backend for the persistent library using postgresql";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -514563,8 +508758,8 @@ self: {
     }:
     mkDerivation {
       pname = "persistent-qq";
-      version = "2.12.0.6";
-      sha256 = "1z017xb7mq3npbz1jw7d9b2x8ylwr4qcpi7d87pi6dw89nwqcwwd";
+      version = "2.12.0.7";
+      sha256 = "1swbhc1gqn2njc4ycpizqbkl77xrz7a8sizlcb6lcizb9zaakkf4";
       libraryHaskellDepends = [
         base
         haskell-src-meta
@@ -514878,93 +509073,6 @@ self: {
     }:
     mkDerivation {
       pname = "persistent-sqlite";
-      version = "2.13.3.0";
-      sha256 = "014ibary358yq2shi72ry56xfqzqj173al33nsmcp5z13j8m5hdx";
-      configureFlags = [ "-fsystemlib" ];
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        aeson
-        base
-        bytestring
-        conduit
-        containers
-        microlens-th
-        monad-logger
-        mtl
-        persistent
-        resource-pool
-        resourcet
-        text
-        time
-        transformers
-        unliftio-core
-        unordered-containers
-      ];
-      librarySystemDepends = [ sqlite ];
-      testHaskellDepends = [
-        base
-        bytestring
-        conduit
-        containers
-        exceptions
-        fast-logger
-        hspec
-        HUnit
-        microlens
-        monad-logger
-        mtl
-        persistent
-        persistent-test
-        QuickCheck
-        resourcet
-        system-fileio
-        system-filepath
-        temporary
-        text
-        time
-        transformers
-        unliftio-core
-      ];
-      description = "Backend for the persistent library using sqlite3";
-      license = lib.licenses.mit;
-      maintainers = [ lib.maintainers.psibi ];
-    }
-  ) { inherit (pkgs) sqlite; };
-
-  "persistent-sqlite_2_13_3_1" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      base,
-      bytestring,
-      conduit,
-      containers,
-      exceptions,
-      fast-logger,
-      hspec,
-      HUnit,
-      microlens,
-      microlens-th,
-      monad-logger,
-      mtl,
-      persistent,
-      persistent-test,
-      QuickCheck,
-      resource-pool,
-      resourcet,
-      sqlite,
-      system-fileio,
-      system-filepath,
-      temporary,
-      text,
-      time,
-      transformers,
-      unliftio-core,
-      unordered-containers,
-    }:
-    mkDerivation {
-      pname = "persistent-sqlite";
       version = "2.13.3.1";
       sha256 = "14yn3a5nqjq1b7ss6xl2455nwq92kbwc94q675jiyi4gzh85xfd0";
       configureFlags = [ "-fsystemlib" ];
@@ -515015,7 +509123,6 @@ self: {
       ];
       description = "Backend for the persistent library using sqlite3";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
       maintainers = [ lib.maintainers.psibi ];
     }
   ) { inherit (pkgs) sqlite; };
@@ -515154,8 +509261,8 @@ self: {
     }:
     mkDerivation {
       pname = "persistent-test";
-      version = "2.13.1.3";
-      sha256 = "0qqv00nlqpnfx4h3kkd8k0y41a8dfmgj0rc0smdf6p4kl2g1hrdl";
+      version = "2.13.2.0";
+      sha256 = "0mzj2k07yhbx8674c1yh6brl8clncqc7ci8295hjazrmr528rc2x";
       libraryHaskellDepends = [
         aeson
         base
@@ -515187,78 +509294,6 @@ self: {
       ];
       description = "Tests for Persistent";
       license = lib.licenses.mit;
-    }
-  ) { };
-
-  "persistent-test_2_13_1_4" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      base,
-      blaze-html,
-      bytestring,
-      conduit,
-      containers,
-      exceptions,
-      hspec,
-      hspec-expectations,
-      http-api-data,
-      HUnit,
-      monad-control,
-      monad-logger,
-      mtl,
-      path-pieces,
-      persistent,
-      QuickCheck,
-      quickcheck-instances,
-      random,
-      resourcet,
-      text,
-      time,
-      transformers,
-      transformers-base,
-      unliftio,
-      unliftio-core,
-      unordered-containers,
-    }:
-    mkDerivation {
-      pname = "persistent-test";
-      version = "2.13.1.4";
-      sha256 = "1k2wq6ag4jvqr1krdjfx84mmx0mg09hy38w569zxwdrd03ffcjpy";
-      revision = "1";
-      editedCabalFile = "1kzqhvs4h8xpx2x153gh64rc006mvjxv6fzsyxvnfknmqcx8xn19";
-      libraryHaskellDepends = [
-        aeson
-        base
-        blaze-html
-        bytestring
-        conduit
-        containers
-        exceptions
-        hspec
-        hspec-expectations
-        http-api-data
-        HUnit
-        monad-control
-        monad-logger
-        mtl
-        path-pieces
-        persistent
-        QuickCheck
-        quickcheck-instances
-        random
-        resourcet
-        text
-        time
-        transformers
-        transformers-base
-        unliftio
-        unliftio-core
-        unordered-containers
-      ];
-      description = "Tests for Persistent";
-      license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -516741,6 +510776,7 @@ self: {
     {
       mkDerivation,
       aeson,
+      array,
       base,
       binary-ieee754,
       bytestring,
@@ -516756,10 +510792,12 @@ self: {
       prettyprinter,
       process,
       random,
+      regex-pcre-builtin,
       scientific,
       silently,
       text,
       time,
+      transformers,
       utf8-string,
       vector,
       xml-conduit,
@@ -516767,12 +510805,13 @@ self: {
     }:
     mkDerivation {
       pname = "phino";
-      version = "0.0.0.14";
-      sha256 = "1nl2n0y636bdppxc29p4zyxlyra2zjiy3a1s6xw2yin64q3gqrim";
+      version = "0.0.0.29";
+      sha256 = "04ihvadfrd7snz3r0j3f05wrcxba6plh88swpsm2ndqk52q2v71k";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
         aeson
+        array
         base
         binary-ieee754
         bytestring
@@ -516784,9 +510823,11 @@ self: {
         optparse-applicative
         prettyprinter
         random
+        regex-pcre-builtin
         scientific
         text
         time
+        transformers
         utf8-string
         vector
         xml-conduit
@@ -525193,7 +519234,9 @@ self: {
       async-pool,
       base,
       data-default,
+      directory,
       fast-logger,
+      filepath,
       hspec,
       hspec-discover,
       lens,
@@ -525208,15 +519251,17 @@ self: {
     }:
     mkDerivation {
       pname = "pms-application-service";
-      version = "0.0.4.0";
-      sha256 = "0a91pa5rs2vplixky8bap4gl8i8mm3j7454w7s4pihyf4h7wfhpl";
+      version = "0.0.7.0";
+      sha256 = "1g3100jqhv4wp0n1d5mmg5w5qdfm38jkrvvjibkmy6d5jq319p1b";
       libraryHaskellDepends = [
         aeson
         async
         async-pool
         base
         data-default
+        directory
         fast-logger
+        filepath
         lens
         monad-logger
         mtl
@@ -525268,8 +519313,8 @@ self: {
     }:
     mkDerivation {
       pname = "pms-domain-model";
-      version = "0.0.5.0";
-      sha256 = "0z0a04j6x4jrq6xpfdd6jnbq7q7p71y51gar6i6g0apfliiydq9w";
+      version = "0.0.8.0";
+      sha256 = "0da1pjishncbvd72aqky4bfsaccrdz4vb7vm5fskyxhi2nlvnvlp";
       libraryHaskellDepends = [
         aeson
         base
@@ -525336,8 +519381,8 @@ self: {
     }:
     mkDerivation {
       pname = "pms-domain-service";
-      version = "0.0.4.0";
-      sha256 = "1akacdrh2ngyvik46sjhag8kp9hyyr7rv9grswx7i3ngy6pk64yn";
+      version = "0.0.7.0";
+      sha256 = "0xlfmdr1cmkl0pr74zfpc9n14hj4nix0rc8gpm4zgrz36hcp2pp0";
       libraryHaskellDepends = [
         aeson
         base
@@ -525406,8 +519451,8 @@ self: {
     }:
     mkDerivation {
       pname = "pms-infra-cmdrun";
-      version = "0.0.2.0";
-      sha256 = "0c4jhci5im04ks49if7ncbqipbln2ixw2f262qw64ir5a5hdygzy";
+      version = "0.0.5.0";
+      sha256 = "0x92zhgky3rpldmn3hvy6g09ci6n38qbqpq60fqg0idxjcw2n374";
       libraryHaskellDepends = [
         aeson
         async
@@ -525474,8 +519519,8 @@ self: {
     }:
     mkDerivation {
       pname = "pms-infra-procspawn";
-      version = "0.0.1.0";
-      sha256 = "1wg0508h2svl0pk9yrwrnmssrqnm2vnlws9w9nm5ydqlqibdr282";
+      version = "0.0.4.0";
+      sha256 = "0fc12w4zw290sp38mjgwmx00kjd0xdxbzq1msprz1gw356pkpxbk";
       libraryHaskellDepends = [
         aeson
         async
@@ -525515,6 +519560,79 @@ self: {
     }
   ) { };
 
+  "pms-infra-serial" = callPackage (
+    {
+      mkDerivation,
+      aeson,
+      async,
+      base,
+      base16-bytestring,
+      bytestring,
+      conduit,
+      data-default,
+      directory,
+      fast-logger,
+      filepath,
+      hspec,
+      hspec-discover,
+      lens,
+      monad-logger,
+      mtl,
+      network,
+      pms-domain-model,
+      process,
+      safe-exceptions,
+      serialport,
+      stm,
+      text,
+      transformers,
+      unix,
+    }:
+    mkDerivation {
+      pname = "pms-infra-serial";
+      version = "0.0.2.0";
+      sha256 = "0hdj6k8i7b22gffq86lyvnnds7fcwrq2imffdbg0dzzig8qwydbj";
+      libraryHaskellDepends = [
+        aeson
+        async
+        base
+        base16-bytestring
+        bytestring
+        conduit
+        data-default
+        directory
+        fast-logger
+        filepath
+        lens
+        monad-logger
+        mtl
+        network
+        pms-domain-model
+        process
+        safe-exceptions
+        serialport
+        stm
+        text
+        transformers
+      ];
+      testHaskellDepends = [
+        async
+        base
+        data-default
+        hspec
+        hspec-discover
+        lens
+        monad-logger
+        pms-domain-model
+        stm
+        unix
+      ];
+      testToolDepends = [ hspec-discover ];
+      description = "pms-infra-serial";
+      license = lib.licenses.asl20;
+    }
+  ) { };
+
   "pms-infra-socket" = callPackage (
     {
       mkDerivation,
@@ -525544,8 +519662,8 @@ self: {
     }:
     mkDerivation {
       pname = "pms-infra-socket";
-      version = "0.0.1.0";
-      sha256 = "01iz8ws1wc04k52djy37wrlyrr8g33n7zvd03md06wjycahhrri5";
+      version = "0.0.4.0";
+      sha256 = "1vid9qxl69ls3hgjxy1a47iv0wfyy5ahpcj6k0zlcl5z7j3xxzwr";
       libraryHaskellDepends = [
         aeson
         async
@@ -525615,8 +519733,8 @@ self: {
     }:
     mkDerivation {
       pname = "pms-infra-watch";
-      version = "0.0.3.0";
-      sha256 = "0lwiydxf9p7pvri6s3p0wg0lya9imp6rpggb2mrpb49nqknnpxpx";
+      version = "0.0.5.0";
+      sha256 = "1y1gqi6mfx5v6j0syh4p2za3p7a2v402qj1zrq5z6r8c677b96jf";
       libraryHaskellDepends = [
         aeson
         async
@@ -525687,8 +519805,8 @@ self: {
     }:
     mkDerivation {
       pname = "pms-infrastructure";
-      version = "0.0.4.0";
-      sha256 = "1vawlgs6i1rpw2266zbzxwykjsf5p61w88vi2lyj69dgl3dd0kiz";
+      version = "0.0.6.0";
+      sha256 = "11ac6hxrakfwgzikrhnfshfg20538hdmnh83sxmv4k129y8diwcz";
       libraryHaskellDepends = [
         aeson
         async
@@ -525755,8 +519873,8 @@ self: {
     }:
     mkDerivation {
       pname = "pms-ui-notification";
-      version = "0.0.3.0";
-      sha256 = "1fq1kasqmghbic59v815032spcl9wahm9wqjyjmg93di92xz8mm3";
+      version = "0.0.4.0";
+      sha256 = "0nhsm3l15wi73mi1rqs1qwnrp18a773zv1z3pis2c9vx9bap6b66";
       libraryHaskellDepends = [
         aeson
         base
@@ -525816,8 +519934,8 @@ self: {
     }:
     mkDerivation {
       pname = "pms-ui-request";
-      version = "0.0.4.0";
-      sha256 = "1yg42dy0jrv0xhz657kys41i0prr2xn417ji2p6wahgnlfkiy6am";
+      version = "0.0.6.0";
+      sha256 = "1whhi2npja49xifkqhlfmm1j4snw3vhs4vw39205sypvp6irq8ny";
       libraryHaskellDepends = [
         aeson
         base
@@ -525877,8 +519995,8 @@ self: {
     }:
     mkDerivation {
       pname = "pms-ui-response";
-      version = "0.0.4.0";
-      sha256 = "0045ddj3v34aycvnh72fvy9159iv4vad1jghd1ndslhphav1d91b";
+      version = "0.0.5.0";
+      sha256 = "05p16wb90wlj15h442wqfmnypks9bk8pynmfhydyg0f2rbrn6dsa";
       libraryHaskellDepends = [
         aeson
         base
@@ -532300,6 +526418,73 @@ self: {
     }
   ) { };
 
+  "postgresql-binary_0_14_1" = callPackage (
+    {
+      mkDerivation,
+      aeson,
+      base,
+      binary-parser,
+      bytestring,
+      bytestring-strict-builder,
+      containers,
+      criterion,
+      iproute,
+      postgresql-libpq,
+      QuickCheck,
+      quickcheck-instances,
+      rerebase,
+      scientific,
+      tasty,
+      tasty-hunit,
+      tasty-quickcheck,
+      text,
+      time,
+      transformers,
+      unordered-containers,
+      uuid,
+      vector,
+    }:
+    mkDerivation {
+      pname = "postgresql-binary";
+      version = "0.14.1";
+      sha256 = "1kp7h3vdm2i38nszd8skb7xh512zjcqrg1l1m0hs6wwy72s5iix0";
+      libraryHaskellDepends = [
+        aeson
+        base
+        binary-parser
+        bytestring
+        bytestring-strict-builder
+        containers
+        iproute
+        scientific
+        text
+        time
+        transformers
+        unordered-containers
+        uuid
+        vector
+      ];
+      testHaskellDepends = [
+        aeson
+        iproute
+        postgresql-libpq
+        QuickCheck
+        quickcheck-instances
+        rerebase
+        tasty
+        tasty-hunit
+        tasty-quickcheck
+      ];
+      benchmarkHaskellDepends = [
+        criterion
+        rerebase
+      ];
+      description = "Encoders and decoders for the PostgreSQL's binary format";
+      license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+    }
+  ) { };
+
   "postgresql-common" = callPackage (
     {
       mkDerivation,
@@ -533400,6 +527585,44 @@ self: {
     }
   ) { };
 
+  "postgresql-simple-interval" = callPackage (
+    {
+      mkDerivation,
+      attoparsec,
+      base,
+      bytestring,
+      hspec,
+      persistent,
+      postgresql-simple,
+      scientific,
+      text,
+    }:
+    mkDerivation {
+      pname = "postgresql-simple-interval";
+      version = "0.2025.7.12";
+      sha256 = "1hcs6yfdijxnfpmi3knid7km7m4hw9h3y8pbhpxjq67cix1kmqxb";
+      libraryHaskellDepends = [
+        attoparsec
+        base
+        bytestring
+        persistent
+        postgresql-simple
+        scientific
+        text
+      ];
+      testHaskellDepends = [
+        attoparsec
+        base
+        bytestring
+        hspec
+        postgresql-simple
+        text
+      ];
+      description = "A simple interval type for PostgreSQL";
+      license = lib.licenses.bsd0;
+    }
+  ) { };
+
   "postgresql-simple-ltree" = callPackage (
     {
       mkDerivation,
@@ -533767,51 +527990,6 @@ self: {
     }:
     mkDerivation {
       pname = "postgresql-syntax";
-      version = "0.4.1.2";
-      sha256 = "0z2mnx8npickm5h208mqm76ybr37cmqqf3q1nfy3kh19xdgqhfy7";
-      libraryHaskellDepends = [
-        base
-        bytestring
-        case-insensitive
-        hashable
-        headed-megaparsec
-        megaparsec
-        parser-combinators
-        text
-        text-builder
-        unordered-containers
-      ];
-      testHaskellDepends = [
-        hedgehog
-        rerebase
-        tasty
-        tasty-hunit
-      ];
-      description = "PostgreSQL AST parsing and rendering";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "postgresql-syntax_0_4_1_3" = callPackage (
-    {
-      mkDerivation,
-      base,
-      bytestring,
-      case-insensitive,
-      hashable,
-      headed-megaparsec,
-      hedgehog,
-      megaparsec,
-      parser-combinators,
-      rerebase,
-      tasty,
-      tasty-hunit,
-      text,
-      text-builder,
-      unordered-containers,
-    }:
-    mkDerivation {
-      pname = "postgresql-syntax";
       version = "0.4.1.3";
       sha256 = "0fg4zicn3kwdvvpf3si9pi6pmnsm9k5ph3drqd57jp8xz16b1rzl";
       libraryHaskellDepends = [
@@ -533834,7 +528012,6 @@ self: {
       ];
       description = "PostgreSQL AST parsing and rendering";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -536253,42 +530430,6 @@ self: {
       base,
       constraints,
       containers,
-      hspec,
-      lens,
-      template-haskell,
-      text,
-    }:
-    mkDerivation {
-      pname = "prairie";
-      version = "0.0.4.0";
-      sha256 = "0d5bfci30ck6kx9pspv0d68lxgs700xv6y6067ki9yvlnrimrff2";
-      libraryHaskellDepends = [
-        aeson
-        base
-        constraints
-        containers
-        lens
-        template-haskell
-        text
-      ];
-      testHaskellDepends = [
-        aeson
-        base
-        hspec
-        lens
-      ];
-      description = "A first class record field library";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "prairie_0_1_0_0" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      base,
-      constraints,
-      containers,
       foldable1-classes-compat,
       hspec,
       lens,
@@ -536321,7 +530462,6 @@ self: {
       ];
       description = "A first class record field library";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -538295,50 +532435,6 @@ self: {
       chart-svg,
       containers,
       doctest-parallel,
-      markup-parse,
-      numhask-space,
-      optics-core,
-      text,
-      time,
-      web-rep,
-    }:
-    mkDerivation {
-      pname = "prettychart";
-      version = "0.2.2.0";
-      sha256 = "1mj20bhpjn7gf7kb123zmn27bfpk1zncqqg606xmdcyx225m43al";
-      libraryHaskellDepends = [
-        async
-        base
-        box
-        bytestring
-        chart-svg
-        containers
-        markup-parse
-        numhask-space
-        optics-core
-        text
-        time
-        web-rep
-      ];
-      testHaskellDepends = [
-        base
-        doctest-parallel
-      ];
-      description = "Pretty print charts from ghci";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "prettychart_0_3_0_1" = callPackage (
-    {
-      mkDerivation,
-      async,
-      base,
-      box,
-      bytestring,
-      chart-svg,
-      containers,
-      doctest-parallel,
       filepath,
       fsnotify,
       markup-parse,
@@ -538351,8 +532447,8 @@ self: {
     }:
     mkDerivation {
       pname = "prettychart";
-      version = "0.3.0.1";
-      sha256 = "0m1gc6vwywrihrwa6w204vyfsrisim1f7fznyvip48dzn7sh3c2v";
+      version = "0.3.0.2";
+      sha256 = "0qa4p1yx5ld2gbxymq2x5pd3y37hcqmjiyymxcwd8ndxh3f66llp";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -538385,7 +532481,6 @@ self: {
       ];
       description = "Pretty print charts from ghci";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "prettychart-watch";
     }
   ) { };
@@ -539844,47 +533939,6 @@ self: {
     }:
     mkDerivation {
       pname = "primitive-unlifted";
-      version = "2.1.0.0";
-      sha256 = "07ix39sraijgajprpzdbnl67m8ghixxbqg93k4m02k1gi83j2d31";
-      revision = "1";
-      editedCabalFile = "169j22x9xbw35pgsqixqbjhk5gbshbf1cvq2i84yz4b3g74164gg";
-      libraryHaskellDepends = [
-        array
-        base
-        bytestring
-        primitive
-        text-short
-      ];
-      testHaskellDepends = [
-        base
-        primitive
-        QuickCheck
-        quickcheck-classes-base
-        stm
-        tasty
-        tasty-quickcheck
-      ];
-      description = "Primitive GHC types with unlifted types inside";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "primitive-unlifted_2_2_0_0" = callPackage (
-    {
-      mkDerivation,
-      array,
-      base,
-      bytestring,
-      primitive,
-      QuickCheck,
-      quickcheck-classes-base,
-      stm,
-      tasty,
-      tasty-quickcheck,
-      text-short,
-    }:
-    mkDerivation {
-      pname = "primitive-unlifted";
       version = "2.2.0.0";
       sha256 = "06r10v5dp1a4zpvv8ffmjab8bjsn5gmkx7irr02xwahwb8q4dv69";
       libraryHaskellDepends = [
@@ -539905,7 +533959,6 @@ self: {
       ];
       description = "Primitive GHC types with unlifted types inside";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -543359,8 +537412,8 @@ self: {
     }:
     mkDerivation {
       pname = "prometheus-wai";
-      version = "0.0.0.0";
-      sha256 = "027i17zyxk3wgzw7161h57rnmgb5iqqnlnlcg129q28dw005wg9h";
+      version = "0.0.0.1";
+      sha256 = "1l1xab87n1ll5m8h439mcq7bcy0lf7sw8zf97ld6wy6jlq82ncin";
       libraryHaskellDepends = [
         base
         bytestring
@@ -543496,8 +537549,8 @@ self: {
     }:
     mkDerivation {
       pname = "prompt-hs";
-      version = "1.0.1.0";
-      sha256 = "1yarj087xyardxpf7ibv2bpfkaiyikzpzcpa1sf76lfd6v5rwr7s";
+      version = "1.0.3.1";
+      sha256 = "1amcnss78h93b1fxda1ng0ldn60ma6f456g32jaqhc129y3iqqzv";
       libraryHaskellDepends = [
         base
         microlens
@@ -543506,6 +537559,30 @@ self: {
       ];
       description = "A user-friendly, dependently-typed library for asking your users questions";
       license = lib.licenses.bsd3;
+    }
+  ) { };
+
+  "prompt-hs_1_1_0_1" = callPackage (
+    {
+      mkDerivation,
+      base,
+      microlens,
+      terminal,
+      text,
+    }:
+    mkDerivation {
+      pname = "prompt-hs";
+      version = "1.1.0.1";
+      sha256 = "1x6h8cahb6rwdmk2w155gq2mqk4gl11qrsi96h1l0i0a6nzma9wh";
+      libraryHaskellDepends = [
+        base
+        microlens
+        terminal
+        text
+      ];
+      description = "A user-friendly, dependently-typed library for asking your users questions";
+      license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -544577,44 +538654,6 @@ self: {
     }:
     mkDerivation {
       pname = "proto-lens-protobuf-types";
-      version = "0.7.2.1";
-      sha256 = "0622dfxc7s260fhb2hcjis5p0k7cidr7vvxicmhhk2n3zamngvrb";
-      setupHaskellDepends = [
-        base
-        Cabal
-        proto-lens-setup
-      ];
-      libraryHaskellDepends = [
-        base
-        lens-family
-        proto-lens
-        proto-lens-runtime
-        text
-      ];
-      libraryToolDepends = [
-        proto-lens-protoc
-        protobuf
-      ];
-      description = "Basic protocol buffer message types";
-      license = lib.licenses.bsd3;
-    }
-  ) { inherit (pkgs) protobuf; };
-
-  "proto-lens-protobuf-types_0_7_2_2" = callPackage (
-    {
-      mkDerivation,
-      base,
-      Cabal,
-      lens-family,
-      proto-lens,
-      proto-lens-protoc,
-      proto-lens-runtime,
-      proto-lens-setup,
-      protobuf,
-      text,
-    }:
-    mkDerivation {
-      pname = "proto-lens-protobuf-types";
       version = "0.7.2.2";
       sha256 = "1k0idwvscsbyrlfz1fz5zvhdbi7l7i1qa6qnh1clhgp04avkwsk4";
       setupHaskellDepends = [
@@ -544635,59 +538674,10 @@ self: {
       ];
       description = "Basic protocol buffer message types";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { inherit (pkgs) protobuf; };
 
   "proto-lens-protoc" = callPackage (
-    {
-      mkDerivation,
-      base,
-      bytestring,
-      containers,
-      filepath,
-      ghc,
-      ghc-paths,
-      ghc-source-gen,
-      lens-family,
-      pretty,
-      proto-lens,
-      proto-lens-runtime,
-      protobuf,
-      text,
-    }:
-    mkDerivation {
-      pname = "proto-lens-protoc";
-      version = "0.8.0.1";
-      sha256 = "0kyvcmvsjrj6mwi71k1rfpzvxjy379yb981fj8nacgv5ka1xmja6";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        base
-        filepath
-      ];
-      libraryToolDepends = [ protobuf ];
-      executableHaskellDepends = [
-        base
-        bytestring
-        containers
-        filepath
-        ghc
-        ghc-paths
-        ghc-source-gen
-        lens-family
-        pretty
-        proto-lens
-        proto-lens-runtime
-        text
-      ];
-      description = "Protocol buffer compiler for the proto-lens library";
-      license = lib.licenses.bsd3;
-      mainProgram = "proto-lens-protoc";
-    }
-  ) { inherit (pkgs) protobuf; };
-
-  "proto-lens-protoc_0_9_0_0" = callPackage (
     {
       mkDerivation,
       base,
@@ -544731,7 +538721,6 @@ self: {
       ];
       description = "Protocol buffer compiler for the proto-lens library";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "proto-lens-protoc";
     }
   ) { inherit (pkgs) protobuf; };
@@ -546664,6 +540653,7 @@ self: {
       pms-domain-service,
       pms-infra-cmdrun,
       pms-infra-procspawn,
+      pms-infra-serial,
       pms-infra-socket,
       pms-infra-watch,
       pms-infrastructure,
@@ -546674,8 +540664,8 @@ self: {
     }:
     mkDerivation {
       pname = "pty-mcp-server";
-      version = "0.0.5.0";
-      sha256 = "0vra3p8cfzijkz3m5aw3m97vf3awqfc5ga72ks7hmk4fbf7hiwkq";
+      version = "0.0.8.0";
+      sha256 = "1jv0ks4b6v3nc6x1gjap2ady3dsdyp46qhkx8qqmpq99bx2x0vp1";
       isLibrary = false;
       isExecutable = true;
       executableHaskellDepends = [
@@ -546686,6 +540676,7 @@ self: {
         pms-domain-service
         pms-infra-cmdrun
         pms-infra-procspawn
+        pms-infra-serial
         pms-infra-socket
         pms-infra-watch
         pms-infrastructure
@@ -548705,6 +542696,44 @@ self: {
       hydraPlatforms = lib.platforms.none;
       mainProgram = "purs-tsd-gen";
       broken = true;
+    }
+  ) { };
+
+  "purl" = callPackage (
+    {
+      mkDerivation,
+      aeson,
+      base,
+      case-insensitive,
+      containers,
+      http-types,
+      parsec,
+      tasty,
+      tasty-hunit,
+      text,
+    }:
+    mkDerivation {
+      pname = "purl";
+      version = "0.1.0.0";
+      sha256 = "07p3jn5ljj0b98hcmacz2yv735c2ywnqywpw2bnyzqxg9ld0c7bx";
+      libraryHaskellDepends = [
+        aeson
+        base
+        case-insensitive
+        containers
+        http-types
+        parsec
+        text
+      ];
+      testHaskellDepends = [
+        base
+        containers
+        tasty
+        tasty-hunit
+        text
+      ];
+      description = "Support for purl (mostly universal package url)";
+      license = lib.licenses.bsd3;
     }
   ) { };
 
@@ -551271,10 +545300,8 @@ self: {
     }:
     mkDerivation {
       pname = "quadratic-irrational";
-      version = "0.1.1";
-      sha256 = "11nksvr6wnbrphq3ymg93w2xpqw6in3j1qpgbl2f3x9bgiss2l7s";
-      revision = "3";
-      editedCabalFile = "0y272jnh73ww4768zm4h5vh6ir2l1pnrmk4sbnpvjcx49n83lgs2";
+      version = "0.1.2";
+      sha256 = "01n7kwg1diqdgid1ixc76c0rj2px1mvgrss0plf43w93dpj7apvn";
       libraryHaskellDepends = [
         arithmoi
         base
@@ -552191,8 +546218,8 @@ self: {
       pname = "queues";
       version = "1.0.0";
       sha256 = "0mnn6lgd7101lrmwqy4lf04ncq8ci2kfxydm1rlh879gjvzz3lsr";
-      revision = "4";
-      editedCabalFile = "19appf6z8aavky899wy93487zmjzfhz6jiw1imzm6903q65w4p6r";
+      revision = "5";
+      editedCabalFile = "00qbr5h2k6hkykfsw6qqqz8krfd06hvridpzijyvdskg97pggjv5";
       libraryHaskellDepends = [ base ];
       testHaskellDepends = [
         base
@@ -552289,8 +546316,8 @@ self: {
     }:
     mkDerivation {
       pname = "quic";
-      version = "0.2.17";
-      sha256 = "15fk5786rkryjixqiqk9y7zh5wazwakp6gkk5jr4ryckjdgjyyjj";
+      version = "0.2.18";
+      sha256 = "1jzddg0lfm6hcpxgj61vyk0ll201z4gk1q8kw0v99ws1v4q6r611";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -552863,8 +546890,8 @@ self: {
     }:
     mkDerivation {
       pname = "quickcheck-dynamic";
-      version = "4.0.0";
-      sha256 = "11cd2d1sx6qlyhc2ik20a7ppc0a8ggnf3zalbsj8i3vnj20240pa";
+      version = "4.0.1";
+      sha256 = "0i40k3ymgdx95w8f6gzn3jasxyqiqa38jjxm398jkrfnj45jxmph";
       libraryHaskellDepends = [
         base
         containers
@@ -553094,8 +547121,8 @@ self: {
     }:
     mkDerivation {
       pname = "quickcheck-lockstep";
-      version = "0.8.0";
-      sha256 = "1y3icjvd9qbv38q1cxkn48d6fp4b7c0j0j0l3mwkfi8ph8qjg2y6";
+      version = "0.8.1";
+      sha256 = "10x2yzr4pykgb8krassql1dl81vp78yx06ykswwy6cld46hq1d5h";
       libraryHaskellDepends = [
         base
         constraints
@@ -553546,8 +547573,8 @@ self: {
     }:
     mkDerivation {
       pname = "quickcheck-state-machine";
-      version = "0.10.1";
-      sha256 = "03ignyi3db1hciwjk03xvwd1ls53sszm4j3398vdw97s53d5li7l";
+      version = "0.10.2";
+      sha256 = "01cs422p7jqqgnhhm2lcdsm2ilz0hcakhm16vcdfgmxbmp0af15c";
       libraryHaskellDepends = [
         base
         base-compat
@@ -556603,7 +550630,6 @@ self: {
       tasty,
       tasty-bench,
       tasty-hunit,
-      tasty-inspection-testing,
       tasty-smallcheck,
       time,
       transformers,
@@ -556628,7 +550654,6 @@ self: {
         stm
         tasty
         tasty-hunit
-        tasty-inspection-testing
         tasty-smallcheck
         transformers
       ];
@@ -557467,32 +551492,6 @@ self: {
       mkDerivation,
       base,
       doctest,
-      typecheck-plugin-nat-simple,
-    }:
-    mkDerivation {
-      pname = "ranged-list";
-      version = "0.1.2.1";
-      sha256 = "0higq2v525f0i4fwckcq16lf0ig85hlkhiqz0cc3ipanwap8wr6n";
-      enableSeparateDataOutput = true;
-      libraryHaskellDepends = [
-        base
-        typecheck-plugin-nat-simple
-      ];
-      testHaskellDepends = [
-        base
-        doctest
-        typecheck-plugin-nat-simple
-      ];
-      description = "The list like structure whose length or range of length can be specified";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "ranged-list_0_1_2_3" = callPackage (
-    {
-      mkDerivation,
-      base,
-      doctest,
       ghc-internal,
       typecheck-plugin-nat-simple,
     }:
@@ -557514,7 +551513,6 @@ self: {
       ];
       description = "The list like structure whose length or range of length can be specified";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -559056,6 +553054,44 @@ self: {
       license = lib.licenses.asl20;
       hydraPlatforms = lib.platforms.none;
       broken = true;
+    }
+  ) { };
+
+  "raytrace" = callPackage (
+    {
+      mkDerivation,
+      base,
+      Color,
+      linear,
+      massiv,
+      massiv-io,
+      mtl,
+      random,
+    }:
+    mkDerivation {
+      pname = "raytrace";
+      version = "0.1.0.0";
+      sha256 = "1s6abazlpbpg1pbc0xm7b1d1h6lq2gxcz8my7dli4nm9mvaxpf3f";
+      libraryHaskellDepends = [
+        base
+        Color
+        linear
+        massiv
+        massiv-io
+        mtl
+        random
+      ];
+      testHaskellDepends = [
+        base
+        Color
+        linear
+        massiv
+        massiv-io
+        mtl
+        random
+      ];
+      description = "Ray tracing library";
+      license = lib.licenses.bsd3;
     }
   ) { };
 
@@ -562439,7 +556475,6 @@ self: {
       bytestring,
       containers,
       ghc-heap,
-      ghc-prim,
       mtl,
       primitive,
       QuickCheck,
@@ -562454,17 +556489,14 @@ self: {
     }:
     mkDerivation {
       pname = "recover-rtti";
-      version = "0.5.0";
-      sha256 = "17jx201m9x14d624agxx96wkscmlppilmdsjwnh9p930504f66mp";
-      revision = "1";
-      editedCabalFile = "1m39pwdlnk20lbp45zlgwwp931rhh98qba0rwvzs2789qw3ma57m";
+      version = "0.5.1";
+      sha256 = "1k8sxwgbbcx38hlkwvpxa44ifw0mr1k10b01a0pym4n0aha9wp90";
       libraryHaskellDepends = [
         aeson
         base
         bytestring
         containers
         ghc-heap
-        ghc-prim
         mtl
         primitive
         sop-core
@@ -562478,8 +556510,6 @@ self: {
         base
         bytestring
         containers
-        ghc-heap
-        ghc-prim
         mtl
         primitive
         QuickCheck
@@ -562892,54 +556922,6 @@ self: {
       mkDerivation,
       ansi-terminal,
       ansi-wl-pprint,
-      base,
-      directory,
-      explainable-predicates,
-      HMock,
-      optparse-applicative,
-      tasty,
-      tasty-hunit,
-      text,
-    }:
-    mkDerivation {
-      pname = "redact";
-      version = "0.5.0.0";
-      sha256 = "0f9nfkli9spbcidfwq81z4ryjnlyqf4snj1dmhsngpcp0x2am798";
-      revision = "3";
-      editedCabalFile = "05rf8wvc27fw9j8j75yx55v17vnwyr1gmqw5rqd1ph1zrqwykj2l";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        ansi-terminal
-        base
-        text
-      ];
-      executableHaskellDepends = [
-        ansi-terminal
-        ansi-wl-pprint
-        base
-        directory
-        optparse-applicative
-      ];
-      testHaskellDepends = [
-        ansi-terminal
-        base
-        explainable-predicates
-        HMock
-        tasty
-        tasty-hunit
-      ];
-      description = "hide secret text on the terminal";
-      license = lib.licenses.mit;
-      mainProgram = "redact";
-    }
-  ) { };
-
-  "redact_0_6_0_0" = callPackage (
-    {
-      mkDerivation,
-      ansi-terminal,
-      ansi-wl-pprint,
       array,
       base,
       constraints,
@@ -563001,7 +556983,6 @@ self: {
       ];
       description = "hide secret text on the terminal";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "redact";
     }
   ) { };
@@ -571867,14 +565848,15 @@ self: {
       base,
       bytestring,
       case-insensitive,
+      hspec,
       http-client,
       http-client-tls,
       http-types,
     }:
     mkDerivation {
       pname = "request";
-      version = "0.2.2.0";
-      sha256 = "057x980cs826j7yjhiph6m9j33zh0nlrshfdbq4i8g887scbqgnx";
+      version = "0.3.0.0";
+      sha256 = "1cankhlqmqcs1qnrqf2k53vdwdp3x2dh7gqz37cynvi7ndxzxavd";
       libraryHaskellDepends = [
         base
         bytestring
@@ -571882,6 +565864,11 @@ self: {
         http-client
         http-client-tls
         http-types
+      ];
+      testHaskellDepends = [
+        base
+        bytestring
+        hspec
       ];
       license = lib.licenses.bsd3;
       hydraPlatforms = lib.platforms.none;
@@ -577411,6 +571398,8 @@ self: {
       pname = "risc386";
       version = "0.0.20230928";
       sha256 = "139cxdvb9lg0p9nkqkrwicsiwlhq8vphq6l1dhv8s6aia556w6kw";
+      revision = "1";
+      editedCabalFile = "0wmj5b3bgdbqdl213z70zplvmxznz75kzg23idaca0nl6nx9jynf";
       isLibrary = false;
       isExecutable = true;
       executableHaskellDepends = [
@@ -585976,50 +579965,6 @@ self: {
       mkDerivation,
       base,
       free,
-      monad-control,
-      mtl,
-      QuickCheck,
-      safe-exceptions,
-      sandwich,
-      text,
-      time,
-    }:
-    mkDerivation {
-      pname = "sandwich-quickcheck";
-      version = "0.1.0.7";
-      sha256 = "10l3k71lhppss9fdckp4wm3wd16ljg9jy3vq4gsmkzccs66wy7x8";
-      libraryHaskellDepends = [
-        base
-        free
-        monad-control
-        mtl
-        QuickCheck
-        safe-exceptions
-        sandwich
-        text
-        time
-      ];
-      testHaskellDepends = [
-        base
-        free
-        monad-control
-        mtl
-        QuickCheck
-        safe-exceptions
-        sandwich
-        text
-        time
-      ];
-      description = "Sandwich integration with QuickCheck";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "sandwich-quickcheck_0_2_0_0" = callPackage (
-    {
-      mkDerivation,
-      base,
-      free,
       QuickCheck,
       sandwich,
       text,
@@ -586047,7 +579992,6 @@ self: {
       ];
       description = "Sandwich integration with QuickCheck";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -586765,8 +580709,8 @@ self: {
     }:
     mkDerivation {
       pname = "saturn";
-      version = "1.0.0.8";
-      sha256 = "00aakwr06ygbidbawr60lq07vk5gp74fp7wj71ndzc1ph6crivwp";
+      version = "1.0.0.9";
+      sha256 = "1c2z4ar1jiqgmkbrgxb7lg1xgcz4fappgd32xgdxl39q7qa4w1mn";
       libraryHaskellDepends = [
         base
         containers
@@ -587200,8 +581144,10 @@ self: {
       array,
       async,
       base,
+      base16-bytestring,
       bytestring,
       containers,
+      cryptohash-sha512,
       deepseq,
       directory,
       filepath,
@@ -587221,19 +581167,23 @@ self: {
       text,
       time,
       transformers,
+      tree-view,
       uniplate,
       z3,
     }:
     mkDerivation {
       pname = "sbv";
-      version = "11.0";
-      sha256 = "1pdyy3mrhyrqacs7snn4dc9drawqij28svn8qlqxx0wr1bwx86gp";
+      version = "11.7";
+      sha256 = "1nq1yjc4wfjmqhp0y61aqmva99vxnpj2mpksyai63ijmx9zq8yzs";
       enableSeparateDataOutput = true;
       libraryHaskellDepends = [
         array
         async
         base
+        base16-bytestring
+        bytestring
         containers
+        cryptohash-sha512
         deepseq
         directory
         filepath
@@ -587248,6 +581198,7 @@ self: {
         text
         time
         transformers
+        tree-view
         uniplate
       ];
       testHaskellDepends = [
@@ -587284,7 +581235,7 @@ self: {
     }
   ) { inherit (pkgs) z3; };
 
-  "sbv_12_0" = callPackage (
+  "sbv_12_1" = callPackage (
     {
       mkDerivation,
       array,
@@ -587321,8 +581272,8 @@ self: {
     }:
     mkDerivation {
       pname = "sbv";
-      version = "12.0";
-      sha256 = "14c9i9aa6rbm6kfxjcdbcy7vajh3v6bhsginhn1v6hg8430f93rp";
+      version = "12.1";
+      sha256 = "0k2c6ljq5i7wrnn2nyld3cxskkpan7ziqflkm9lbc7kzbp69jyq4";
       enableSeparateDataOutput = true;
       libraryHaskellDepends = [
         array
@@ -593455,41 +587406,6 @@ self: {
     }:
     mkDerivation {
       pname = "select-rpms";
-      version = "0.2.0";
-      sha256 = "14w9j0jdjsqqd75ppka418hjy0ns1cf30q65cakz8mv81ycdpslc";
-      libraryHaskellDepends = [
-        base
-        directory
-        extra
-        filepath
-        Glob
-        rpm-nvr
-        safe
-        simple-cmd
-        simple-cmd-args
-        simple-prompt
-      ];
-      description = "Select a subset of RPM packages";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "select-rpms_0_3_0" = callPackage (
-    {
-      mkDerivation,
-      base,
-      directory,
-      extra,
-      filepath,
-      Glob,
-      rpm-nvr,
-      safe,
-      simple-cmd,
-      simple-cmd-args,
-      simple-prompt,
-    }:
-    mkDerivation {
-      pname = "select-rpms";
       version = "0.3.0";
       sha256 = "0xzhhic205nvh8n2mdb85675x8kdvlgjy0d4xxyw1nq8p078cn51";
       libraryHaskellDepends = [
@@ -593506,7 +587422,6 @@ self: {
       ];
       description = "Select a subset of RPM packages";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -595556,70 +589471,6 @@ self: {
     }:
     mkDerivation {
       pname = "sequence-formats";
-      version = "1.10.0.0";
-      sha256 = "1hsmhhrd88r3wan6b1z1x5j9shy3qg36m27g9lks4fvs95hf76yg";
-      libraryHaskellDepends = [
-        attoparsec
-        base
-        bytestring
-        containers
-        errors
-        exceptions
-        foldl
-        lens-family
-        pipes
-        pipes-attoparsec
-        pipes-bytestring
-        pipes-safe
-        pipes-zlib
-        streaming-commons
-        transformers
-        vector
-      ];
-      testHaskellDepends = [
-        base
-        bytestring
-        containers
-        foldl
-        hspec
-        pipes
-        pipes-safe
-        pipes-zlib
-        tasty
-        tasty-hunit
-        transformers
-        vector
-      ];
-      description = "A package with basic parsing utilities for several Bioinformatic data formats";
-      license = lib.licenses.gpl3Only;
-    }
-  ) { };
-
-  "sequence-formats_1_11_0_2" = callPackage (
-    {
-      mkDerivation,
-      attoparsec,
-      base,
-      bytestring,
-      containers,
-      errors,
-      exceptions,
-      foldl,
-      hspec,
-      lens-family,
-      pipes,
-      pipes-attoparsec,
-      pipes-bytestring,
-      pipes-safe,
-      pipes-zlib,
-      streaming-commons,
-      tasty,
-      tasty-hunit,
-      transformers,
-      vector,
-    }:
-    mkDerivation {
-      pname = "sequence-formats";
       version = "1.11.0.2";
       sha256 = "1y6sv7xlzbkvlrihmkclv1hp5g3nsrnz37xika3jzksqv4grv412";
       libraryHaskellDepends = [
@@ -595657,76 +589508,10 @@ self: {
       ];
       description = "A package with basic parsing utilities for several Bioinformatic data formats";
       license = lib.licenses.gpl3Only;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
   "sequenceTools" = callPackage (
-    {
-      mkDerivation,
-      ansi-wl-pprint,
-      base,
-      bytestring,
-      foldl,
-      hspec,
-      lens-family,
-      optparse-applicative,
-      pipes,
-      pipes-group,
-      pipes-ordered-zip,
-      pipes-safe,
-      random,
-      sequence-formats,
-      split,
-      transformers,
-      vector,
-    }:
-    mkDerivation {
-      pname = "sequenceTools";
-      version = "1.5.3.1";
-      sha256 = "1h2bfapfqs03j46lx5lpyayajwicapycpyli6nkzs7h7cqiwri6f";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        base
-        bytestring
-        optparse-applicative
-        pipes
-        random
-        sequence-formats
-        vector
-      ];
-      executableHaskellDepends = [
-        ansi-wl-pprint
-        base
-        bytestring
-        foldl
-        lens-family
-        optparse-applicative
-        pipes
-        pipes-group
-        pipes-ordered-zip
-        pipes-safe
-        random
-        sequence-formats
-        split
-        transformers
-        vector
-      ];
-      testHaskellDepends = [
-        base
-        bytestring
-        hspec
-        pipes
-        sequence-formats
-        vector
-      ];
-      description = "A package with tools for processing DNA sequencing data";
-      license = lib.licenses.gpl3Only;
-    }
-  ) { };
-
-  "sequenceTools_1_6_0_0" = callPackage (
     {
       mkDerivation,
       base,
@@ -595790,7 +589575,6 @@ self: {
       ];
       description = "A package with tools for processing DNA sequencing data";
       license = lib.licenses.gpl3Only;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -596588,6 +590372,8 @@ self: {
       pname = "servant";
       version = "0.20.3.0";
       sha256 = "00k6pwqxpyjp5qm5pjl8qb75iqmpql5iv3ac43xdvikcixffcwzj";
+      revision = "2";
+      editedCabalFile = "0wvq6jj6js7sxq1rrn4v6749zfwkz3cl8dsypf5cvbpkz1qp4d7j";
       libraryHaskellDepends = [
         aeson
         attoparsec
@@ -596922,8 +590708,8 @@ self: {
       pname = "servant-auth-client";
       version = "0.4.2.0";
       sha256 = "1pvqiygnwnkj6y4mi03qnpjlp305cjmpzp7nrqmc2p6qwnl2l4q9";
-      revision = "1";
-      editedCabalFile = "0knqj557cxmjih4dxcyqgyraabsbgihlmf3p06x5rqav6ks2zr8n";
+      revision = "2";
+      editedCabalFile = "1cbsy3kpbwqliyc59fcwxgl5x31gigawl8zb4zhlv5afnq6inm3q";
       libraryHaskellDepends = [
         base
         bytestring
@@ -597067,8 +590853,8 @@ self: {
       pname = "servant-auth-docs";
       version = "0.2.11.0";
       sha256 = "127w2ggii2vqs60cnd5ir4azyrxnm7mhfydi156liykk2v8jkkaj";
-      revision = "1";
-      editedCabalFile = "0hnjh3ybc7x39sj4cy3m1c0zq5jwbkq5kz2zh4x1263nyddnxha9";
+      revision = "2";
+      editedCabalFile = "1afn8h6j7fljz5q6p2pml3xpdrbkapy14nb33fxsdasg4nmfzgzr";
       setupHaskellDepends = [
         base
         Cabal
@@ -597254,6 +591040,8 @@ self: {
       pname = "servant-auth-server";
       version = "0.4.9.1";
       sha256 = "04sy2g81pp0pr31xi6h1hqm199z6r4xv3fy2x307dlydxmdm8qb3";
+      revision = "1";
+      editedCabalFile = "0n29r1359vs9pl5rk7d7yh33i821qn9bcmrbfd4ddxl4n3sy27v1";
       libraryHaskellDepends = [
         aeson
         base
@@ -597329,8 +591117,8 @@ self: {
       pname = "servant-auth-swagger";
       version = "0.2.11.0";
       sha256 = "1h5ckkai4qxz9c2a62l2lv0ss8az5j1lwyzs4g652zffrgx9qk28";
-      revision = "1";
-      editedCabalFile = "1djifng1y6sgxbcwavdc9w52n0wv99b0wya8byszzg5kjk2vzfkj";
+      revision = "2";
+      editedCabalFile = "171xyzbay3x6bp5zvx9jcn6hi4sh13hh1ydp6z528xh70lr4krrn";
       libraryHaskellDepends = [
         base
         lens
@@ -597850,6 +591638,8 @@ self: {
       pname = "servant-cassava";
       version = "0.10.2";
       sha256 = "1g2d6gvy21mfxl4f0slqxm7jrapqs47m9n615gijmb536i8csfq1";
+      revision = "1";
+      editedCabalFile = "09zcd3733hb97wnxvwyk5j19c3b6ar0nk2ak5c1iww2mpkv9lvz2";
       libraryHaskellDepends = [
         base
         base-compat
@@ -598093,8 +591883,8 @@ self: {
       pname = "servant-client";
       version = "0.20.3.0";
       sha256 = "0kxmixgv5nmir2bk3zfrhaal4969rf414wi2ccnngjm3395bqrwn";
-      revision = "1";
-      editedCabalFile = "0644af144zy4axv8hhqhv8mj7amnqd09fbz5rglr6l60d27hpqx1";
+      revision = "2";
+      editedCabalFile = "01if9an74258ri4sg91z64f200wl5z9i368ngc25wcgqkzpda3xd";
       libraryHaskellDepends = [
         base
         base-compat
@@ -598182,8 +591972,8 @@ self: {
       pname = "servant-client-core";
       version = "0.20.3.0";
       sha256 = "1vv6xf340hyk60vv6jb1zxfpsb7x2ykacb84yrn3h1w4k075hlyn";
-      revision = "1";
-      editedCabalFile = "1g8arzgcqc9qp1fimrs8iwqvzgsp6br76kkh72hsz0nsg6gmlvc1";
+      revision = "2";
+      editedCabalFile = "1gnnbybxpvvc82p45iqqiggrw545m6qmkgwfnv18rv83p5lqzcv0";
       libraryHaskellDepends = [
         aeson
         attoparsec
@@ -599703,8 +593493,8 @@ self: {
       pname = "servant-http-streams";
       version = "0.20.2";
       sha256 = "029i6rqmj6q5fn32vimr92rwgfb0c5l5cm19ncrw48nh78pgp0zm";
-      revision = "1";
-      editedCabalFile = "1k1yl2n7j1j8n5d88y0i6ddxgakzd55h94my4rgmga7c8vrd2ynn";
+      revision = "2";
+      editedCabalFile = "0790nxwl0wiv8qvfl6pv7aqcqivx7yhjyfld9xvpkwkg8ny6z86d";
       libraryHaskellDepends = [
         base
         base-compat
@@ -601547,8 +595337,8 @@ self: {
       pname = "servant-quickcheck";
       version = "0.1.1.0";
       sha256 = "0hzfwqxbcgf9mxzlhw53pv99jxlpib56xjsnh8yw15j2pgb908qs";
-      revision = "1";
-      editedCabalFile = "0lppp61x971hkz3cw2ag2aqnpfjk4bk3vsf80rivhw4r2fv53p07";
+      revision = "2";
+      editedCabalFile = "1gxbwicayab51avfn5phxbhd4r03l1qadblwkswxkv56b7qlb6av";
       libraryHaskellDepends = [
         aeson
         base
@@ -607675,6 +601465,83 @@ self: {
     }:
     mkDerivation {
       pname = "shakespeare";
+      version = "2.1.0.1";
+      sha256 = "0byj0zhxi1pr8l5f18phzkwcf7z38lyk2zznz8hbkqadfgrmbdkc";
+      libraryHaskellDepends = [
+        aeson
+        base
+        blaze-html
+        blaze-markup
+        bytestring
+        containers
+        directory
+        exceptions
+        file-embed
+        ghc-prim
+        parsec
+        process
+        scientific
+        template-haskell
+        text
+        th-lift
+        time
+        transformers
+        unordered-containers
+        vector
+      ];
+      testHaskellDepends = [
+        aeson
+        base
+        blaze-html
+        blaze-markup
+        bytestring
+        containers
+        directory
+        exceptions
+        ghc-prim
+        hspec
+        HUnit
+        parsec
+        process
+        template-haskell
+        text
+        time
+        transformers
+      ];
+      description = "A toolkit for making compile-time interpolated templates";
+      license = lib.licenses.mit;
+      maintainers = [ lib.maintainers.psibi ];
+    }
+  ) { };
+
+  "shakespeare_2_1_4" = callPackage (
+    {
+      mkDerivation,
+      aeson,
+      base,
+      blaze-html,
+      blaze-markup,
+      bytestring,
+      containers,
+      directory,
+      exceptions,
+      file-embed,
+      ghc-prim,
+      hspec,
+      HUnit,
+      parsec,
+      process,
+      scientific,
+      template-haskell,
+      text,
+      th-lift,
+      time,
+      transformers,
+      unordered-containers,
+      vector,
+    }:
+    mkDerivation {
+      pname = "shakespeare";
       version = "2.1.4";
       sha256 = "1c9lvb0aw00r0wibm061c614phlwsrf888amjn9nc168ix0cxv6x";
       libraryHaskellDepends = [
@@ -607720,6 +601587,7 @@ self: {
       ];
       description = "A toolkit for making compile-time interpolated templates";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
       maintainers = [ lib.maintainers.psibi ];
     }
   ) { };
@@ -608679,61 +602547,6 @@ self: {
       mkDerivation,
       base,
       containers,
-      data-default-class,
-      directory,
-      extra,
-      hspec,
-      hspec-core,
-      HStringTemplate,
-      mtl,
-      raw-strings-qq,
-      shake,
-      text,
-      unordered-containers,
-    }:
-    mkDerivation {
-      pname = "shellify";
-      version = "0.11.0.4";
-      sha256 = "1q0fjdsw76507f0abx6vcqhm1khsx8rd4d1nnipfpj4vsp5w1dbc";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        base
-        containers
-        data-default-class
-        directory
-        extra
-        HStringTemplate
-        mtl
-        raw-strings-qq
-        shake
-        text
-        unordered-containers
-      ];
-      executableHaskellDepends = [
-        base
-        raw-strings-qq
-        text
-      ];
-      testHaskellDepends = [
-        base
-        hspec
-        hspec-core
-        raw-strings-qq
-        text
-      ];
-      description = "A tool for generating shell.nix files";
-      license = lib.licenses.asl20;
-      mainProgram = "nix-shellify";
-      maintainers = [ lib.maintainers.danielrolls ];
-    }
-  ) { };
-
-  "shellify_0_14_0_1" = callPackage (
-    {
-      mkDerivation,
-      base,
-      containers,
       data-default,
       directory,
       extra,
@@ -608788,7 +602601,6 @@ self: {
       ];
       description = "A tool for generating shell.nix files";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "nix-shellify";
       maintainers = [ lib.maintainers.danielrolls ];
     }
@@ -614672,8 +608484,8 @@ self: {
     }:
     mkDerivation {
       pname = "singletons-base";
-      version = "3.3";
-      sha256 = "1h879yy50g6pldnshjh3syvw8qvqzkm8vxsrj237fk76n56x0iq8";
+      version = "3.4";
+      sha256 = "1cypbpfg0xlh9dy3rwa9yhs2k007x34z7v5h3qd3ncwrvy0f450d";
       setupHaskellDepends = [
         base
         Cabal
@@ -614826,11 +608638,12 @@ self: {
       reflection,
       singletons,
       singletons-base,
+      transformers,
     }:
     mkDerivation {
       pname = "singletons-presburger";
-      version = "0.7.4.0";
-      sha256 = "1c58ckqnhqsmshdc9fmjd5y0x63i3q1jajj8v9cacybhi8krl0sq";
+      version = "0.7.4.1";
+      sha256 = "1h2xwcnwlrkfd5yi1h3q5xw4yy891mq979iajdxaz7a8dxzz58ga";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -614841,6 +608654,7 @@ self: {
         reflection
         singletons
         singletons-base
+        transformers
       ];
       description = "Presburger Arithmetic Solver for GHC Type-level natural numbers with Singletons package";
       license = lib.licenses.bsd3;
@@ -614863,8 +608677,8 @@ self: {
     }:
     mkDerivation {
       pname = "singletons-th";
-      version = "3.3";
-      sha256 = "131v6gfx43mwxaqxx4m1lkyb1cxybwpd02m91r83i1phkxmla2qv";
+      version = "3.4";
+      sha256 = "1fkfaj04g03sw6zsz553a3zyjrhdv7cw1m2dsqb1plk10fj7zi51";
       libraryHaskellDepends = [
         base
         containers
@@ -616443,53 +610257,6 @@ self: {
       skylighting-format-blaze-html,
       skylighting-format-context,
       skylighting-format-latex,
-      text,
-    }:
-    mkDerivation {
-      pname = "skylighting";
-      version = "0.14.5";
-      sha256 = "1xs3vhxa8nyn8fm99jzn8cmd3n0y50sjrvy7k05vp5jr5g00zhkc";
-      configureFlags = [ "-fexecutable" ];
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        base
-        binary
-        containers
-        skylighting-core
-        skylighting-format-ansi
-        skylighting-format-blaze-html
-        skylighting-format-context
-        skylighting-format-latex
-      ];
-      executableHaskellDepends = [
-        base
-        blaze-html
-        bytestring
-        containers
-        pretty-show
-        text
-      ];
-      description = "syntax highlighting library";
-      license = lib.licenses.gpl2Only;
-      mainProgram = "skylighting";
-    }
-  ) { };
-
-  "skylighting_0_14_6" = callPackage (
-    {
-      mkDerivation,
-      base,
-      binary,
-      blaze-html,
-      bytestring,
-      containers,
-      pretty-show,
-      skylighting-core,
-      skylighting-format-ansi,
-      skylighting-format-blaze-html,
-      skylighting-format-context,
-      skylighting-format-latex,
       skylighting-format-typst,
       text,
     }:
@@ -616521,94 +610288,11 @@ self: {
       ];
       description = "syntax highlighting library";
       license = lib.licenses.gpl2Only;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "skylighting";
     }
   ) { };
 
   "skylighting-core" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      attoparsec,
-      base,
-      base64-bytestring,
-      binary,
-      bytestring,
-      case-insensitive,
-      colour,
-      containers,
-      criterion,
-      Diff,
-      directory,
-      filepath,
-      mtl,
-      pretty-show,
-      QuickCheck,
-      safe,
-      tasty,
-      tasty-golden,
-      tasty-hunit,
-      tasty-quickcheck,
-      text,
-      transformers,
-      utf8-string,
-      xml-conduit,
-    }:
-    mkDerivation {
-      pname = "skylighting-core";
-      version = "0.14.5";
-      sha256 = "1bld0xwrbhspycm9ii7rb3c2wnydvc6vmw9q0sxyk6iavsmia0kd";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        aeson
-        attoparsec
-        base
-        base64-bytestring
-        binary
-        bytestring
-        case-insensitive
-        colour
-        containers
-        directory
-        filepath
-        mtl
-        safe
-        text
-        transformers
-        utf8-string
-        xml-conduit
-      ];
-      testHaskellDepends = [
-        aeson
-        base
-        bytestring
-        containers
-        Diff
-        directory
-        filepath
-        pretty-show
-        QuickCheck
-        tasty
-        tasty-golden
-        tasty-hunit
-        tasty-quickcheck
-        text
-      ];
-      benchmarkHaskellDepends = [
-        base
-        containers
-        criterion
-        filepath
-        text
-      ];
-      description = "syntax highlighting library";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "skylighting-core_0_14_6" = callPackage (
     {
       mkDerivation,
       aeson,
@@ -616689,7 +610373,6 @@ self: {
       ];
       description = "syntax highlighting library";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -624806,8 +618489,8 @@ self: {
     }:
     mkDerivation {
       pname = "socks5";
-      version = "0.6.0.1";
-      sha256 = "1q4084wvfhyni3dw0xa5a08k3lkylr6g5bzv6d463iqwn5skjwsq";
+      version = "0.8.0.0";
+      sha256 = "1lvzrvj5gc6c1vmq05yy269jc7ll4wahqgmyn6gqhs20pkg3cp2g";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -628765,7 +622448,6 @@ self: {
       base,
       containers,
       ghc,
-      hlint,
       stm,
     }:
     mkDerivation {
@@ -628776,7 +622458,6 @@ self: {
         base
         containers
         ghc
-        hlint
         stm
       ];
       description = "HLint as a GHC source plugin";
@@ -628975,8 +622656,8 @@ self: {
     }:
     mkDerivation {
       pname = "splitmix-distributions";
-      version = "1.0.0";
-      sha256 = "03ffkpz3877y2jj1cblxk5gvcpl8zdsiccaq0x7xh761fgz3vsd6";
+      version = "1.1.0";
+      sha256 = "0rq99yr7mfv0z795s3z2shnsn1ynd7f6gkp3bazpv01sa95rjgj8";
       libraryHaskellDepends = [
         base
         containers
@@ -628988,18 +622669,14 @@ self: {
       ];
       testHaskellDepends = [
         base
-        erf
         hspec
-        mtl
-        splitmix
-        transformers
       ];
       description = "Random samplers for some common distributions, based on splitmix";
       license = lib.licenses.bsd3;
     }
   ) { };
 
-  "splitmix-distributions_1_1_0" = callPackage (
+  "splitmix-distributions_1_2_0" = callPackage (
     {
       mkDerivation,
       base,
@@ -629013,8 +622690,8 @@ self: {
     }:
     mkDerivation {
       pname = "splitmix-distributions";
-      version = "1.1.0";
-      sha256 = "0rq99yr7mfv0z795s3z2shnsn1ynd7f6gkp3bazpv01sa95rjgj8";
+      version = "1.2.0";
+      sha256 = "0r47f5gnga16gxmm9x37q636r5kww5g4xy52s79l581a4wygkw6x";
       libraryHaskellDepends = [
         base
         containers
@@ -630972,6 +624649,55 @@ self: {
     }
   ) { };
 
+  "squeal-postgresql-qq" = callPackage (
+    {
+      mkDerivation,
+      aeson,
+      base,
+      bytestring,
+      generics-sop,
+      hspec,
+      postgresql-syntax,
+      squeal-postgresql,
+      template-haskell,
+      text,
+      time,
+      uuid,
+    }:
+    mkDerivation {
+      pname = "squeal-postgresql-qq";
+      version = "0.1.1.1";
+      sha256 = "1bwqv15hik3xnhq5v0jshhxjgdwv6hadwrlz49wjw2aszl5jk26c";
+      libraryHaskellDepends = [
+        aeson
+        base
+        bytestring
+        generics-sop
+        postgresql-syntax
+        squeal-postgresql
+        template-haskell
+        text
+        time
+        uuid
+      ];
+      testHaskellDepends = [
+        aeson
+        base
+        bytestring
+        generics-sop
+        hspec
+        postgresql-syntax
+        squeal-postgresql
+        template-haskell
+        text
+        time
+        uuid
+      ];
+      description = "QuasiQuoter transforming raw sql into Squeal expressions";
+      license = lib.licenses.mit;
+    }
+  ) { };
+
   "squeal-postgresql-uuid-ossp" = callPackage (
     {
       mkDerivation,
@@ -631388,121 +625114,6 @@ self: {
       attoparsec,
       attoparsec-expr,
       base,
-      bytestring,
-      containers,
-      dlist,
-      exceptions,
-      filepath,
-      hashable,
-      HUnit,
-      ieee754,
-      lens,
-      list-shuffle,
-      massiv,
-      mtl,
-      nlopt,
-      normaldistribution,
-      optparse-applicative,
-      random,
-      split,
-      statistics,
-      transformers,
-      unordered-containers,
-      vector,
-      zlib,
-    }:
-    mkDerivation {
-      pname = "srtree";
-      version = "2.0.0.2";
-      sha256 = "1azvqikk4d9rdd2hc96s7bsnzn575w0lvw6xrl1iiv40655xsdzf";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        attoparsec
-        attoparsec-expr
-        base
-        bytestring
-        containers
-        dlist
-        exceptions
-        filepath
-        hashable
-        ieee754
-        lens
-        list-shuffle
-        massiv
-        mtl
-        random
-        split
-        statistics
-        transformers
-        unordered-containers
-        vector
-        zlib
-      ];
-      librarySystemDepends = [ nlopt ];
-      executableHaskellDepends = [
-        attoparsec
-        attoparsec-expr
-        base
-        bytestring
-        containers
-        dlist
-        exceptions
-        filepath
-        hashable
-        ieee754
-        lens
-        list-shuffle
-        massiv
-        mtl
-        normaldistribution
-        optparse-applicative
-        random
-        split
-        statistics
-        transformers
-        unordered-containers
-        vector
-        zlib
-      ];
-      testHaskellDepends = [
-        ad
-        attoparsec
-        attoparsec-expr
-        base
-        bytestring
-        containers
-        dlist
-        exceptions
-        filepath
-        hashable
-        HUnit
-        ieee754
-        lens
-        list-shuffle
-        massiv
-        mtl
-        random
-        split
-        statistics
-        transformers
-        unordered-containers
-        vector
-        zlib
-      ];
-      description = "A general library to work with Symbolic Regression expression trees";
-      license = lib.licenses.bsd3;
-    }
-  ) { inherit (pkgs) nlopt; };
-
-  "srtree_2_0_1_5" = callPackage (
-    {
-      mkDerivation,
-      ad,
-      attoparsec,
-      attoparsec-expr,
-      base,
       binary,
       bytestring,
       containers,
@@ -631622,7 +625233,6 @@ self: {
       ];
       description = "A general library to work with Symbolic Regression expression trees";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { inherit (pkgs) nlopt; };
 
@@ -632778,50 +626388,6 @@ self: {
     }:
     mkDerivation {
       pname = "stack-all";
-      version = "0.6.4";
-      sha256 = "1yvzglvaalk537fza2nhzjacm7aanrnwsz0grg00ln0a06hb8wcb";
-      isLibrary = false;
-      isExecutable = true;
-      executableHaskellDepends = [
-        aeson
-        base
-        cached-json-file
-        config-ini
-        directory
-        extra
-        filepath
-        http-query
-        process
-        simple-cmd
-        simple-cmd-args
-        text
-        yaml
-      ];
-      description = "CLI tool for building over Stackage major versions";
-      license = lib.licenses.bsd3;
-      mainProgram = "stack-all";
-    }
-  ) { };
-
-  "stack-all_0_7" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      base,
-      cached-json-file,
-      config-ini,
-      directory,
-      extra,
-      filepath,
-      http-query,
-      process,
-      simple-cmd,
-      simple-cmd-args,
-      text,
-      yaml,
-    }:
-    mkDerivation {
-      pname = "stack-all";
       version = "0.7";
       sha256 = "12h5ddkfjv93h677gp2jd254viizbkcg09fflp9mlwxl30bghzdh";
       isLibrary = false;
@@ -632843,7 +626409,6 @@ self: {
       ];
       description = "CLI tool for building over Stackage major versions";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "stack-all";
     }
   ) { };
@@ -637274,39 +630839,10 @@ self: {
     }:
     mkDerivation {
       pname = "step-function";
-      version = "0.2.0.1";
-      sha256 = "0hpzbjgjgsrx6q7sjk2dz40i2lggx8wraqlf58ibbv3y1yvb2q6a";
-      revision = "2";
-      editedCabalFile = "034mk1k23qs8d9y1iyxnpxn0zcq0yy6z7jy9lp3l4vin6gmpz0vk";
-      libraryHaskellDepends = [
-        base
-        containers
-        deepseq
-        QuickCheck
-      ];
-      testHaskellDepends = [
-        base
-        QuickCheck
-      ];
-      description = "Staircase functions or piecewise constant functions";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "step-function_0_2_1" = callPackage (
-    {
-      mkDerivation,
-      base,
-      containers,
-      deepseq,
-      QuickCheck,
-    }:
-    mkDerivation {
-      pname = "step-function";
       version = "0.2.1";
       sha256 = "1izshxrfhidvdhmnyrnqx2lqv2qjpisjdrxa687yywswcd4nlf9g";
-      revision = "1";
-      editedCabalFile = "1xh4slrjyrbzp5fzrx65bld6y8h8rmqrrb36xprs7c2kq08c6wwv";
+      revision = "2";
+      editedCabalFile = "1vrlv163yl2997lsas5qj1d5jp563dzy78mdhfp3bd57lvjz396r";
       libraryHaskellDepends = [
         base
         containers
@@ -637319,7 +630855,6 @@ self: {
       ];
       description = "Staircase functions or piecewise constant functions";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -642370,8 +635905,8 @@ self: {
     { mkDerivation, base }:
     mkDerivation {
       pname = "strict-wrapper";
-      version = "0.0.1.0";
-      sha256 = "06g79nq6mdbvp8cskdmnxbza4fj1bh0xk4hdvijnx3cljv2rnq7g";
+      version = "0.0.2.0";
+      sha256 = "1qv3qpfn0v0c0cbr8mdhczgd428d17hnf7gg99y7nnakylyz55y1";
       libraryHaskellDepends = [ base ];
       testHaskellDepends = [ base ];
       description = "Lightweight strict types";
@@ -642650,8 +636185,8 @@ self: {
       pname = "string-fromto";
       version = "1.0.0.0";
       sha256 = "0vnf500vahgccbbg7zvxqjxllvyq3jxzf2difqwh46fp62jfqwmx";
-      revision = "2";
-      editedCabalFile = "0h6w39bx4vvrzyg3bbcr3s78g427akzg7nykxa6zwdxk9sq67fsp";
+      revision = "3";
+      editedCabalFile = "0lg4iwgi22g4pykp27pf9izjz8n3nmgl9j7ga9dnssa80g92xxgy";
       libraryHaskellDepends = [
         base
         bytestring
@@ -643291,6 +636826,30 @@ self: {
     }
   ) { };
 
+  "strip-ansi" = callPackage (
+    {
+      mkDerivation,
+      ansi-terminal,
+      base,
+      hspec,
+      hspec-discover,
+    }:
+    mkDerivation {
+      pname = "strip-ansi";
+      version = "0.0.1";
+      sha256 = "1g0vp8q4c5jmvf243jm2l127dak5ic2558vv7ddvb5qsvjkbv4b4";
+      libraryHaskellDepends = [ base ];
+      testHaskellDepends = [
+        ansi-terminal
+        base
+        hspec
+      ];
+      testToolDepends = [ hspec-discover ];
+      description = "Strip ANSI escape codes from strings";
+      license = lib.licenses.mit;
+    }
+  ) { };
+
   "strip-ansi-escape" = callPackage (
     {
       mkDerivation,
@@ -643867,45 +637426,6 @@ self: {
     }:
     mkDerivation {
       pname = "strive";
-      version = "6.0.0.12";
-      sha256 = "1376pkfkzm3pvhl1k8kqls20vj00zfhyhriccwlzvw918h4f73nc";
-      libraryHaskellDepends = [
-        aeson
-        base
-        bytestring
-        data-default
-        gpolyline
-        http-client
-        http-client-tls
-        http-types
-        template-haskell
-        text
-        time
-        transformers
-      ];
-      description = "A client for the Strava V3 API";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "strive_6_0_0_17" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      base,
-      bytestring,
-      data-default,
-      gpolyline,
-      http-client,
-      http-client-tls,
-      http-types,
-      template-haskell,
-      text,
-      time,
-      transformers,
-    }:
-    mkDerivation {
-      pname = "strive";
       version = "6.0.0.17";
       sha256 = "07sqrn4rx4y7pm82nmqayz4zl53cqq30a6a5zgiixj0h6szwlhdh";
       libraryHaskellDepends = [
@@ -643924,7 +637444,6 @@ self: {
       ];
       description = "A client for the Strava V3 API";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -644082,52 +637601,6 @@ self: {
     }:
     mkDerivation {
       pname = "strongweak";
-      version = "0.11.0";
-      sha256 = "0bzx25pwc2mg92f72lj32g78yn5gx8pl8341cxbv3j0ysim1fhfj";
-      libraryHaskellDepends = [
-        base
-        rerefined
-        text
-        text-builder-linear
-        vector
-        vector-sized
-      ];
-      testHaskellDepends = [
-        base
-        generic-random
-        hspec
-        QuickCheck
-        quickcheck-instances
-        rerefined
-        text
-        text-builder-linear
-        vector
-        vector-sized
-      ];
-      testToolDepends = [ hspec-discover ];
-      description = "Convert between strong and weak representations of types";
-      license = lib.licenses.mit;
-      maintainers = [ lib.maintainers.raehik ];
-    }
-  ) { };
-
-  "strongweak_0_12_0" = callPackage (
-    {
-      mkDerivation,
-      base,
-      generic-random,
-      hspec,
-      hspec-discover,
-      QuickCheck,
-      quickcheck-instances,
-      rerefined,
-      text,
-      text-builder-linear,
-      vector,
-      vector-sized,
-    }:
-    mkDerivation {
-      pname = "strongweak";
       version = "0.12.0";
       sha256 = "1z3p0wq88h6l056pyfvchxpwrlwypnxaad0g1wqdz7nsigd3fn12";
       libraryHaskellDepends = [
@@ -644153,7 +637626,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Convert between strong and weak representations of types";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
       maintainers = [ lib.maintainers.raehik ];
     }
   ) { };
@@ -645064,104 +638536,6 @@ self: {
     }
   ) { };
 
-  "stylish-haskell" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      base,
-      bytestring,
-      Cabal,
-      containers,
-      directory,
-      file-embed,
-      filepath,
-      ghc-lib-parser,
-      ghc-lib-parser-ex,
-      HsYAML,
-      HsYAML-aeson,
-      HUnit,
-      mtl,
-      optparse-applicative,
-      random,
-      regex-tdfa,
-      strict,
-      syb,
-      test-framework,
-      test-framework-hunit,
-      text,
-    }:
-    mkDerivation {
-      pname = "stylish-haskell";
-      version = "0.14.6.0";
-      sha256 = "1v72i3dxn30z832cs19sbnj5p40y873sv4kciaivd0ls7i5mm8vb";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        aeson
-        base
-        bytestring
-        Cabal
-        containers
-        directory
-        file-embed
-        filepath
-        ghc-lib-parser
-        ghc-lib-parser-ex
-        HsYAML
-        HsYAML-aeson
-        mtl
-        regex-tdfa
-        syb
-        text
-      ];
-      executableHaskellDepends = [
-        aeson
-        base
-        bytestring
-        Cabal
-        containers
-        directory
-        file-embed
-        filepath
-        ghc-lib-parser
-        ghc-lib-parser-ex
-        HsYAML
-        HsYAML-aeson
-        mtl
-        optparse-applicative
-        regex-tdfa
-        strict
-        syb
-        text
-      ];
-      testHaskellDepends = [
-        aeson
-        base
-        bytestring
-        Cabal
-        containers
-        directory
-        file-embed
-        filepath
-        ghc-lib-parser
-        ghc-lib-parser-ex
-        HsYAML
-        HsYAML-aeson
-        HUnit
-        mtl
-        random
-        regex-tdfa
-        syb
-        test-framework
-        test-framework-hunit
-        text
-      ];
-      description = "Haskell code prettifier";
-      license = lib.licenses.bsd3;
-      mainProgram = "stylish-haskell";
-    }
-  ) { };
-
   "stylish-haskell_0_15_0_1" = callPackage (
     {
       mkDerivation,
@@ -645261,7 +638635,7 @@ self: {
     }
   ) { };
 
-  "stylish-haskell_0_15_1_0" = callPackage (
+  "stylish-haskell" = callPackage (
     {
       mkDerivation,
       aeson,
@@ -645355,7 +638729,6 @@ self: {
       ];
       description = "Haskell code prettifier";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "stylish-haskell";
     }
   ) { };
@@ -645664,8 +639037,8 @@ self: {
     }:
     mkDerivation {
       pname = "subcategories";
-      version = "0.2.1.1";
-      sha256 = "14n1f28wbk0jczig211jj4181ljnczy18hy5pi1y1c6pmbj9mxci";
+      version = "0.2.1.2";
+      sha256 = "071kcgw07f5wnnbgf9mgflx4z23jf6pjc19wphnw235sqdd65p66";
       libraryHaskellDepends = [
         base
         containers
@@ -650073,73 +643446,6 @@ self: {
     }:
     mkDerivation {
       pname = "sydtest";
-      version = "0.19.0.0";
-      sha256 = "12wp36pi2w7f3wffrmss8ra5y3xcpar4i9zp04z5r1g11y9i2h80";
-      libraryHaskellDepends = [
-        async
-        autodocodec
-        base
-        bytestring
-        containers
-        deepseq
-        dlist
-        fast-myers-diff
-        filepath
-        MonadRandom
-        mtl
-        opt-env-conf
-        path
-        path-io
-        pretty-show
-        QuickCheck
-        quickcheck-io
-        random
-        random-shuffle
-        safe
-        safe-coloured-text
-        safe-coloured-text-terminfo
-        stm
-        svg-builder
-        text
-        vector
-      ];
-      description = "A modern testing framework for Haskell with good defaults and advanced testing features";
-      license = "unknown";
-    }
-  ) { };
-
-  "sydtest_0_20_0_0" = callPackage (
-    {
-      mkDerivation,
-      async,
-      autodocodec,
-      base,
-      bytestring,
-      containers,
-      deepseq,
-      dlist,
-      fast-myers-diff,
-      filepath,
-      MonadRandom,
-      mtl,
-      opt-env-conf,
-      path,
-      path-io,
-      pretty-show,
-      QuickCheck,
-      quickcheck-io,
-      random,
-      random-shuffle,
-      safe,
-      safe-coloured-text,
-      safe-coloured-text-terminfo,
-      stm,
-      svg-builder,
-      text,
-      vector,
-    }:
-    mkDerivation {
-      pname = "sydtest";
       version = "0.20.0.0";
       sha256 = "0f1ipp6wqykkyiibn1prx61ysvydf4bybiqg5mlzgi5h1cnqh22i";
       libraryHaskellDepends = [
@@ -650172,7 +643478,6 @@ self: {
       ];
       description = "A modern testing framework for Haskell with good defaults and advanced testing features";
       license = "unknown";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -653563,8 +646868,8 @@ self: {
       pname = "synthesizer-llvm";
       version = "1.1.0.1";
       sha256 = "166551a0g4m48f0mxccwcrgg488i4v8jpj6rjhd39mh6gxb874yr";
-      revision = "1";
-      editedCabalFile = "1kjiqwmfp2g7mqg6818qdhjjc5lw8hxf895763npjv5dx62b6dc3";
+      revision = "2";
+      editedCabalFile = "1rgb81in79d8yvks08hr5lrsbvvwc7p70gz7l9jcp59w2lgg42yb";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -655509,31 +648814,6 @@ self: {
     }:
     mkDerivation {
       pname = "tagged";
-      version = "0.8.8";
-      sha256 = "19x66y8zqh06mmkbbnpy0m5sk402zj6iqfj3d30h6qji6mwgm0x0";
-      revision = "1";
-      editedCabalFile = "0chbxdppgpsrjqzf28z53x9wqwz0ncfimhfc6rr9knixvvxxx4wi";
-      libraryHaskellDepends = [
-        base
-        deepseq
-        template-haskell
-        transformers
-      ];
-      description = "Haskell 98 phantom types to avoid unsafely passing dummy arguments";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "tagged_0_8_9" = callPackage (
-    {
-      mkDerivation,
-      base,
-      deepseq,
-      template-haskell,
-      transformers,
-    }:
-    mkDerivation {
-      pname = "tagged";
       version = "0.8.9";
       sha256 = "1137jm5zbnirv7padqqhc0ky8l3npqn8v2fjasjscjs1pf7diakd";
       libraryHaskellDepends = [
@@ -655544,7 +648824,6 @@ self: {
       ];
       description = "Haskell 98 phantom types to avoid unsafely passing dummy arguments";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -657809,77 +651088,6 @@ self: {
       containers,
       deepseq,
       directory,
-      file-embed,
-      filepath,
-      os-string,
-      QuickCheck,
-      tasty,
-      tasty-bench,
-      tasty-quickcheck,
-      temporary,
-      time,
-      transformers,
-    }:
-    mkDerivation {
-      pname = "tar";
-      version = "0.6.3.0";
-      sha256 = "05387za01dssa2nhgqcsshwpxakfk4djad39dm0j99f8xq7ndfsh";
-      revision = "1";
-      editedCabalFile = "12pxf0427a51gw4n652vzfjc1scj4x5m4c778cs9bs4vk7cm3wg9";
-      libraryHaskellDepends = [
-        array
-        base
-        bytestring
-        containers
-        deepseq
-        directory
-        filepath
-        os-string
-        time
-        transformers
-      ];
-      testHaskellDepends = [
-        array
-        base
-        bytestring
-        containers
-        deepseq
-        directory
-        file-embed
-        filepath
-        QuickCheck
-        tasty
-        tasty-quickcheck
-        temporary
-        time
-      ];
-      benchmarkHaskellDepends = [
-        array
-        base
-        bytestring
-        containers
-        deepseq
-        directory
-        filepath
-        tasty-bench
-        temporary
-        time
-      ];
-      doHaddock = false;
-      description = "Reading, writing and manipulating \".tar\" archive files.";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "tar_0_6_4_0" = callPackage (
-    {
-      mkDerivation,
-      array,
-      base,
-      bytestring,
-      containers,
-      deepseq,
-      directory,
       directory-ospath-streaming,
       file-embed,
       file-io,
@@ -657944,7 +651152,6 @@ self: {
       doHaddock = false;
       description = "Reading, writing and manipulating \".tar\" archive files.";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -658593,16 +651800,17 @@ self: {
       optparse-applicative,
       protolude,
       tasklite-core,
+      template-haskell,
+      temporary,
       text,
       yaml,
     }:
     mkDerivation {
       pname = "tasklite";
-      version = "0.3.0.0";
-      sha256 = "0zmpf1b6k6xlypvv04gwwqkmghsxpqii2zci361whfsy3qyyy0hs";
+      version = "0.5.0.0";
+      sha256 = "0fx3f8v6lg5gk0rzq9mli6f85yw83aw6nvbqs7rbilc9fj0431xg";
       isLibrary = false;
       isExecutable = true;
-      enableSeparateDataOutput = true;
       executableHaskellDepends = [
         base
         directory
@@ -658614,10 +651822,13 @@ self: {
       ];
       testHaskellDepends = [
         base
+        directory
         hspec
         optparse-applicative
         protolude
         tasklite-core
+        template-haskell
+        temporary
       ];
       description = "CLI task / todo list manager with SQLite backend";
       license = lib.licenses.agpl3Plus;
@@ -658640,6 +651851,7 @@ self: {
       directory,
       editor-open,
       exceptions,
+      extra,
       file-embed,
       filepath,
       fuzzily,
@@ -658649,6 +651861,7 @@ self: {
       hsemail,
       hspec,
       iso8601-duration,
+      MissingH,
       neat-interpolation,
       optparse-applicative,
       parsec,
@@ -658667,6 +651880,7 @@ self: {
       simple-sql-parser,
       sqlite-simple,
       syb,
+      terminal-size,
       text,
       time,
       ulid,
@@ -658681,8 +651895,8 @@ self: {
     }:
     mkDerivation {
       pname = "tasklite-core";
-      version = "0.3.0.0";
-      sha256 = "1did4b3gh4pfrwawi2g2ka7d6mg7xcg7vgbdwyfdvwzva5ynrx99";
+      version = "0.5.0.0";
+      sha256 = "1vkklq4v65ms4nav1ph2zkpq8sqcnrd8272kzmbrfs1jlyzgfrn1";
       enableSeparateDataOutput = true;
       libraryHaskellDepends = [
         aeson
@@ -658695,6 +651909,7 @@ self: {
         directory
         editor-open
         exceptions
+        extra
         file-embed
         filepath
         fuzzily
@@ -658720,6 +651935,7 @@ self: {
         simple-sql-parser
         sqlite-simple
         syb
+        terminal-size
         text
         time
         ulid
@@ -658735,12 +651951,16 @@ self: {
       testHaskellDepends = [
         aeson
         base
+        bytestring
         hourglass
         hspec
+        iso8601-duration
+        MissingH
         neat-interpolation
         protolude
         sqlite-simple
         text
+        ulid
         yaml
       ];
       benchmarkHaskellDepends = [
@@ -660446,42 +653666,6 @@ self: {
       mkDerivation,
       base,
       optparse-applicative,
-      pcre-light,
-      QuickCheck,
-      random,
-      tagged,
-      tasty,
-      tasty-hunit,
-    }:
-    mkDerivation {
-      pname = "tasty-quickcheck";
-      version = "0.11";
-      sha256 = "07liq4wjz7wad8xwgwb5x9ijl8626cfd9f5gb37mjqc23ab268lx";
-      libraryHaskellDepends = [
-        base
-        optparse-applicative
-        QuickCheck
-        random
-        tagged
-        tasty
-      ];
-      testHaskellDepends = [
-        base
-        pcre-light
-        QuickCheck
-        tasty
-        tasty-hunit
-      ];
-      description = "QuickCheck support for the Tasty test framework";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "tasty-quickcheck_0_11_1" = callPackage (
-    {
-      mkDerivation,
-      base,
-      optparse-applicative,
       QuickCheck,
       random,
       regex-tdfa,
@@ -660512,7 +653696,6 @@ self: {
       ];
       description = "QuickCheck support for the Tasty test framework";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -660738,8 +653921,8 @@ self: {
     }:
     mkDerivation {
       pname = "tasty-sugar";
-      version = "2.2.2.0";
-      sha256 = "1ac9ciqlrq25ipqnjssk3288gnpsi6y9ia8s0f3d6dvcv73593rb";
+      version = "2.2.2.1";
+      sha256 = "009n17zzaxyw0gfy6jr3869bjd8qwadwwf2ya788kasa00qh8if2";
       libraryHaskellDepends = [
         base
         containers
@@ -664630,39 +657813,6 @@ self: {
     }:
     mkDerivation {
       pname = "tensort";
-      version = "1.0.1.4";
-      sha256 = "1k1cp1hx9b845pnj0rmyx450893bgi7l77m3pi83l7mfzx0zbkiz";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        base
-        mtl
-        random
-        random-shuffle
-      ];
-      executableHaskellDepends = [ base ];
-      testHaskellDepends = [
-        base
-        mtl
-        QuickCheck
-      ];
-      description = "Tunable sorting for responsive robustness and beyond";
-      license = lib.licenses.mit;
-      mainProgram = "tensort";
-    }
-  ) { };
-
-  "tensort_1_1_0_0" = callPackage (
-    {
-      mkDerivation,
-      base,
-      mtl,
-      QuickCheck,
-      random,
-      random-shuffle,
-    }:
-    mkDerivation {
-      pname = "tensort";
       version = "1.1.0.0";
       sha256 = "1817lc8nhdk7vm9g8vhbba9m1piamzq9hng05qvk80n4cbnm0x4p";
       isLibrary = true;
@@ -664681,7 +657831,6 @@ self: {
       ];
       description = "Tunable sorting for responsive robustness and beyond";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "tensort";
     }
   ) { };
@@ -667102,62 +660251,6 @@ self: {
     }:
     mkDerivation {
       pname = "texmath";
-      version = "0.12.10.1";
-      sha256 = "0cxdwnfz61zpcwh2va1vmm4mi41zmh72i8c28v17mb1jwvlk59f1";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        base
-        containers
-        mtl
-        pandoc-types
-        parsec
-        split
-        syb
-        text
-        typst-symbols
-        xml
-      ];
-      testHaskellDepends = [
-        base
-        bytestring
-        directory
-        filepath
-        pretty-show
-        tagged
-        tasty
-        tasty-golden
-        text
-        xml
-      ];
-      description = "Conversion between math formats";
-      license = lib.licenses.gpl2Only;
-    }
-  ) { };
-
-  "texmath_0_12_10_3" = callPackage (
-    {
-      mkDerivation,
-      base,
-      bytestring,
-      containers,
-      directory,
-      filepath,
-      mtl,
-      pandoc-types,
-      parsec,
-      pretty-show,
-      split,
-      syb,
-      tagged,
-      tasty,
-      tasty-golden,
-      text,
-      typst-symbols,
-      xml,
-    }:
-    mkDerivation {
-      pname = "texmath";
       version = "0.12.10.3";
       sha256 = "0xpv5zxaixn2kkc3kn547jg7rkg6bl2mrmxiwvxf2r0qgj4kmr2p";
       isLibrary = true;
@@ -667188,7 +660281,6 @@ self: {
       ];
       description = "Conversion between math formats";
       license = lib.licenses.gpl2Only;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -667526,44 +660618,6 @@ self: {
       mkDerivation,
       base,
       bytestring,
-      criterion,
-      rerebase,
-      tasty,
-      tasty-hunit,
-      tasty-quickcheck,
-      text,
-      text-builder-dev,
-    }:
-    mkDerivation {
-      pname = "text-builder";
-      version = "0.6.10";
-      sha256 = "0laz4mpxq4zxr4zy6q4s0l368f5lyvf3ck7549mfw0m2978i2c86";
-      libraryHaskellDepends = [
-        base
-        bytestring
-        text
-        text-builder-dev
-      ];
-      testHaskellDepends = [
-        rerebase
-        tasty
-        tasty-hunit
-        tasty-quickcheck
-      ];
-      benchmarkHaskellDepends = [
-        criterion
-        rerebase
-      ];
-      description = "Efficient strict text builder";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "text-builder_1_0_0_4" = callPackage (
-    {
-      mkDerivation,
-      base,
-      bytestring,
       QuickCheck,
       quickcheck-classes,
       quickcheck-instances,
@@ -667606,7 +660660,6 @@ self: {
       ];
       description = "Efficient and flexible strict text builder";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -667656,64 +660709,6 @@ self: {
     {
       mkDerivation,
       base,
-      base-compat,
-      bytestring,
-      criterion,
-      deferred-folds,
-      isomorphism-class,
-      lawful-conversions,
-      QuickCheck,
-      quickcheck-classes,
-      quickcheck-instances,
-      rerebase,
-      split,
-      tasty,
-      tasty-hunit,
-      tasty-quickcheck,
-      text,
-      time,
-      transformers,
-    }:
-    mkDerivation {
-      pname = "text-builder-dev";
-      version = "0.3.10";
-      sha256 = "0m4lsbx0vkad0jx8lvdj69k7nlmhqc2sxayq8c657c202sbwngs3";
-      libraryHaskellDepends = [
-        base
-        bytestring
-        deferred-folds
-        isomorphism-class
-        lawful-conversions
-        QuickCheck
-        quickcheck-instances
-        split
-        text
-        time
-        transformers
-      ];
-      testHaskellDepends = [
-        base-compat
-        lawful-conversions
-        quickcheck-classes
-        quickcheck-instances
-        rerebase
-        tasty
-        tasty-hunit
-        tasty-quickcheck
-      ];
-      benchmarkHaskellDepends = [
-        criterion
-        rerebase
-      ];
-      description = "Edge of developments for \"text-builder\"";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "text-builder-dev_0_4" = callPackage (
-    {
-      mkDerivation,
-      base,
       bytestring,
       QuickCheck,
       quickcheck-classes,
@@ -667753,7 +660748,6 @@ self: {
       ];
       description = "Edge of developments for \"text-builder\"";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -669255,46 +662249,6 @@ self: {
     }:
     mkDerivation {
       pname = "text-rope";
-      version = "0.2";
-      sha256 = "12z7radm15mlfz5nrpii2dkjkiis05a88x923jipbhwwbs2j4i5i";
-      enableSeparateDataOutput = true;
-      libraryHaskellDepends = [
-        base
-        deepseq
-        text
-        vector
-      ];
-      testHaskellDepends = [
-        base
-        tasty
-        tasty-quickcheck
-        text
-      ];
-      benchmarkHaskellDepends = [
-        base
-        random
-        tasty-bench
-        text
-      ];
-      description = "Text lines and ropes";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "text-rope_0_3" = callPackage (
-    {
-      mkDerivation,
-      base,
-      deepseq,
-      random,
-      tasty,
-      tasty-bench,
-      tasty-quickcheck,
-      text,
-      vector,
-    }:
-    mkDerivation {
-      pname = "text-rope";
       version = "0.3";
       sha256 = "0dwkd5vc86jd0h1iy54zpal7l4hxfybwq841nngb319qnqkyxbxz";
       enableSeparateDataOutput = true;
@@ -669319,7 +662273,6 @@ self: {
       ];
       description = "Text lines and ropes";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -670649,10 +663602,8 @@ self: {
     }:
     mkDerivation {
       pname = "th-desugar";
-      version = "1.16";
-      sha256 = "0442hqc2b0a1rqcwdlng63bfqa80b2sws414lr08q9v1sgh8gjsf";
-      revision = "1";
-      editedCabalFile = "18qjikbyjzbhickq11hrn5ill89jdfdzbdx3q2s3630k4g8g2qzi";
+      version = "1.17";
+      sha256 = "0a00l9r7qyhl30bizrydcsjcraia2vq3r4jc7papab4mdv59z1wz";
       libraryHaskellDepends = [
         base
         containers
@@ -673157,8 +666108,8 @@ self: {
     }:
     mkDerivation {
       pname = "thrift-compiler";
-      version = "0.1.0.1";
-      sha256 = "09cchacymbacg9i6r375pshl3k23hr16967hjrnmfq4865x7kc9r";
+      version = "0.2.0.0";
+      sha256 = "0w4m3hqs24lc4bszk0df944v9vr08r8l3i2nk32yrmc96b8ncl7x";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -673230,8 +666181,8 @@ self: {
     }:
     mkDerivation {
       pname = "thrift-haxl";
-      version = "0.1.0.1";
-      sha256 = "0ggl264m25qfmb6wi1mnvn24z6ivhybdzbwj4wfvb08865gw06y0";
+      version = "0.2.0.0";
+      sha256 = "1lvlz4cbzifsqcddcqnygp8mjdmg6aygdpddcq3250nf60s1b925";
       libraryHaskellDepends = [
         base
         hashable
@@ -673281,8 +666232,8 @@ self: {
     }:
     mkDerivation {
       pname = "thrift-http";
-      version = "0.1.0.1";
-      sha256 = "1vsh56axfzi9p374nbxis6k9c9lzba7czkzag3wa3l9l30y3504n";
+      version = "0.2.0.0";
+      sha256 = "0n4s8wanfl27b5vjlqlf8jf3cmxmy447zwlgffw1w90940fznj9p";
       libraryHaskellDepends = [
         aeson
         async
@@ -673373,8 +666324,8 @@ self: {
     }:
     mkDerivation {
       pname = "thrift-lib";
-      version = "0.1.0.1";
-      sha256 = "0y9wg720q18mwn39iq8fd1xldy2vf1km85b2dxmwwb2nl71dxmmj";
+      version = "0.2.0.0";
+      sha256 = "1kfmlk02yrcz1iczbpzln0sadr3bmw6l8hbvlmpqabyj9rspkixz";
       libraryHaskellDepends = [
         aeson
         aeson-pretty
@@ -674187,72 +667138,6 @@ self: {
       deepseq,
       exceptions,
       hosc,
-      microspec,
-      mtl,
-      network,
-      parsec,
-      primitive,
-      random,
-      text,
-      tidal-link,
-      transformers,
-      weigh,
-    }:
-    mkDerivation {
-      pname = "tidal";
-      version = "1.9.5";
-      sha256 = "1skm8x9gh60c0i1rr0a18jxi6y4mpi83fvzjcadlziwjna5x6a3w";
-      revision = "2";
-      editedCabalFile = "0l306jxlzkaxyry7p6kmxp7yv8yfw5f1sims2hk3gvhwmb0d64pz";
-      enableSeparateDataOutput = true;
-      libraryHaskellDepends = [
-        base
-        bytestring
-        clock
-        colour
-        containers
-        deepseq
-        exceptions
-        hosc
-        mtl
-        network
-        parsec
-        primitive
-        random
-        text
-        tidal-link
-        transformers
-      ];
-      testHaskellDepends = [
-        base
-        containers
-        deepseq
-        hosc
-        microspec
-        parsec
-      ];
-      benchmarkHaskellDepends = [
-        base
-        criterion
-        weigh
-      ];
-      description = "Pattern language for improvised music";
-      license = lib.licenses.gpl3Only;
-    }
-  ) { };
-
-  "tidal_1_10_0" = callPackage (
-    {
-      mkDerivation,
-      base,
-      bytestring,
-      clock,
-      colour,
-      containers,
-      criterion,
-      deepseq,
-      exceptions,
-      hosc,
       hspec,
       mtl,
       network,
@@ -674267,10 +667152,8 @@ self: {
     }:
     mkDerivation {
       pname = "tidal";
-      version = "1.10.0";
-      sha256 = "07ky2bj0hfm734sf4c2pymxlxs0rmgdd13q7fmb390p5m5fbxy54";
-      revision = "2";
-      editedCabalFile = "0pka2nxlmf2sh3c4cmpjzb9zmcmhqhf5bz8qprcmxvmzkwm5a4yz";
+      version = "1.10.1";
+      sha256 = "0pkklwnl49ldmasbdsgz385n9ba2rryivrb66c0hq437f62b0f4q";
       enableSeparateDataOutput = true;
       libraryHaskellDepends = [
         base
@@ -674308,7 +667191,6 @@ self: {
       ];
       description = "Pattern language for improvised music";
       license = lib.licenses.gpl3Only;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -674325,8 +667207,8 @@ self: {
     }:
     mkDerivation {
       pname = "tidal-core";
-      version = "1.10.0";
-      sha256 = "1dg6z0z52zxrqai4jfgqrp4ghsdkcflixwspcbnyrxq1d4jw0zdf";
+      version = "1.10.1";
+      sha256 = "1wgzfmhmw5f0jzmrjksr84fbc2yhm836b45vyr9mdzgrs8872v9j";
       libraryHaskellDepends = [
         base
         colour
@@ -674347,29 +667229,6 @@ self: {
   ) { };
 
   "tidal-link" = callPackage (
-    {
-      mkDerivation,
-      base,
-      system-cxx-std-lib,
-    }:
-    mkDerivation {
-      pname = "tidal-link";
-      version = "1.0.3";
-      sha256 = "1yqxwjs2y8n01j3x6mc4cg2ka4kl0k3yi0wmcxcs5v257g8f8dg7";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        base
-        system-cxx-std-lib
-      ];
-      executableHaskellDepends = [ base ];
-      description = "Ableton Link integration for Tidal";
-      license = lib.licenses.gpl3Only;
-      mainProgram = "linktest";
-    }
-  ) { };
-
-  "tidal-link_1_2_0" = callPackage (
     {
       mkDerivation,
       base,
@@ -674394,7 +667253,6 @@ self: {
       executableHaskellDepends = [ base ];
       description = "Ableton Link integration for Tidal";
       license = lib.licenses.gpl3Only;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "tidal-linktest";
     }
   ) { };
@@ -674934,51 +667792,6 @@ self: {
       hashable,
       HUnit,
       QuickCheck,
-      tagged,
-      tasty,
-      tasty-hunit,
-      tasty-quickcheck,
-      time,
-    }:
-    mkDerivation {
-      pname = "time-compat";
-      version = "1.9.7";
-      sha256 = "1k0xcd73wx4l6wsj3c2ksdxch9c4kdbg0v8qmxik4v033nibx3y9";
-      revision = "2";
-      editedCabalFile = "03xjd6jcdnj1fn6zj6x9hlplnlviz88birkrnqvgzbpsyrdg3gzh";
-      libraryHaskellDepends = [
-        base
-        base-orphans
-        deepseq
-        hashable
-        time
-      ];
-      testHaskellDepends = [
-        base
-        deepseq
-        hashable
-        HUnit
-        QuickCheck
-        tagged
-        tasty
-        tasty-hunit
-        tasty-quickcheck
-        time
-      ];
-      description = "Compatibility package for time";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "time-compat_1_9_8" = callPackage (
-    {
-      mkDerivation,
-      base,
-      base-orphans,
-      deepseq,
-      hashable,
-      HUnit,
-      QuickCheck,
       random,
       tagged,
       tasty,
@@ -675015,7 +667828,6 @@ self: {
       ];
       description = "Compatibility package for time";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -675114,6 +667926,44 @@ self: {
       description = "Yet another time library";
       license = lib.licenses.bsd3;
       hydraPlatforms = lib.platforms.none;
+    }
+  ) { };
+
+  "time-hourglass" = callPackage (
+    {
+      mkDerivation,
+      base,
+      deepseq,
+      tasty,
+      tasty-bench,
+      tasty-hunit,
+      tasty-quickcheck,
+      time,
+    }:
+    mkDerivation {
+      pname = "time-hourglass";
+      version = "0.2.14";
+      sha256 = "166z94a6ypjh9nyvb3kwc8fxsw2hpv3yik85fs7hvxxs4xdhawvf";
+      libraryHaskellDepends = [
+        base
+        deepseq
+      ];
+      testHaskellDepends = [
+        base
+        deepseq
+        tasty
+        tasty-hunit
+        tasty-quickcheck
+        time
+      ];
+      benchmarkHaskellDepends = [
+        base
+        deepseq
+        tasty-bench
+        time
+      ];
+      description = "A simple and efficient time library";
+      license = lib.licenses.bsd3;
     }
   ) { };
 
@@ -676590,12 +669440,13 @@ self: {
       mkDerivation,
       base,
       containers,
+      mtl,
       text,
     }:
     mkDerivation {
       pname = "timestats";
-      version = "0.2.0";
-      sha256 = "085jbizsxn7hxn8i8621gbyss924qzysc56c81lg13xng7s8b3f3";
+      version = "0.2.1";
+      sha256 = "0a6x2kranf8s25f7lzwksfbxsas5n1l88n5s1xqbcld485x7g2m4";
       libraryHaskellDepends = [
         base
         containers
@@ -676603,6 +669454,7 @@ self: {
       ];
       testHaskellDepends = [
         base
+        mtl
         text
       ];
       description = "A library for profiling time in Haskell applications";
@@ -678223,7 +671075,7 @@ self: {
       crypton-x509,
       crypton-x509-store,
       crypton-x509-validation,
-      data-default-class,
+      data-default,
       hourglass,
       hspec,
       hspec-discover,
@@ -678234,17 +671086,17 @@ self: {
       serialise,
       transformers,
       unix-time,
+      zlib,
     }:
     mkDerivation {
       pname = "tls";
-      version = "2.1.1";
-      sha256 = "1rzbyrc5x4zq0xdm5h4h0jh2l2ajhbjx5qny6x79ij7zv0c79hkp";
+      version = "2.1.8";
+      sha256 = "1csdy3426lva1a5f7gh9qm96vzfraqj91jbxlm79wbf1jsdzfhsq";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
         asn1-encoding
         asn1-types
-        async
         base
         base16-bytestring
         bytestring
@@ -678253,13 +671105,14 @@ self: {
         crypton-x509
         crypton-x509-store
         crypton-x509-validation
-        data-default-class
+        data-default
         memory
         mtl
         network
         serialise
         transformers
         unix-time
+        zlib
       ];
       testHaskellDepends = [
         asn1-types
@@ -678269,7 +671122,6 @@ self: {
         crypton
         crypton-x509
         crypton-x509-validation
-        data-default-class
         hourglass
         hspec
         QuickCheck
@@ -678281,7 +671133,7 @@ self: {
     }
   ) { };
 
-  "tls_2_1_10" = callPackage (
+  "tls_2_1_11" = callPackage (
     {
       mkDerivation,
       asn1-encoding,
@@ -678314,8 +671166,8 @@ self: {
     }:
     mkDerivation {
       pname = "tls";
-      version = "2.1.10";
-      sha256 = "18ffiz82a2jsdfliygynn50pxwndh7kykg7z4xq016p2si5nzxaq";
+      version = "2.1.11";
+      sha256 = "1qw4yvvxv10gh7as8lhg4z1q4l547gikwm1krz6h6kshk0rig6h5";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -680021,57 +672873,6 @@ self: {
       megaparsec,
       parser-combinators,
       process,
-      tasty,
-      tasty-golden,
-      tasty-hunit,
-      text,
-      time,
-      unordered-containers,
-      vector,
-    }:
-    mkDerivation {
-      pname = "toml-reader";
-      version = "0.2.2.0";
-      sha256 = "01adpq3sn87shhd7nrl52wycv4ksziqnp9d5b5xhgyrsn9vrbs4n";
-      libraryHaskellDepends = [
-        base
-        containers
-        megaparsec
-        parser-combinators
-        text
-        time
-      ];
-      testHaskellDepends = [
-        aeson
-        base
-        bytestring
-        containers
-        directory
-        process
-        tasty
-        tasty-golden
-        tasty-hunit
-        text
-        time
-        unordered-containers
-        vector
-      ];
-      description = "TOML format parser compliant with v1.0.0.";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "toml-reader_0_3_0_0" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      base,
-      bytestring,
-      containers,
-      directory,
-      megaparsec,
-      parser-combinators,
-      process,
       skeletest,
       text,
       time,
@@ -680106,7 +672907,6 @@ self: {
       testToolDepends = [ skeletest ];
       description = "TOML format parser compliant with v1.0.0.";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -684582,8 +677382,8 @@ self: {
       pname = "tree-diff";
       version = "0.3.4";
       sha256 = "0fqfyrab0bf98z251lsfvl2jdcaja6ikfn9q537jbxkx402fi6jy";
-      revision = "1";
-      editedCabalFile = "1nq6bx4zzp37vw7mmnab5nsc6z8x09xga4aqbfia8r6rp1zxbm10";
+      revision = "2";
+      editedCabalFile = "1hb62nd833n7gmg508qkbndbj13p8dscwfanilwifbxqwwcn98ah";
       libraryHaskellDepends = [
         aeson
         ansi-terminal
@@ -685563,8 +678363,8 @@ self: {
     }:
     mkDerivation {
       pname = "trexio-hs";
-      version = "0.1.0";
-      sha256 = "1b64kkisyis9fx577xmppv02z36qy4yk74qsp5ybf517k69vc8nr";
+      version = "0.1.1";
+      sha256 = "1w3s89ps4yc76rqc31qvikaj9hk51n47fvillq3dwmkwja4lzcin";
       libraryHaskellDepends = [
         aeson
         base
@@ -687001,44 +679801,6 @@ self: {
     }:
     mkDerivation {
       pname = "ttc";
-      version = "1.4.0.0";
-      sha256 = "0kp3kpdv5hf13qri8ms8jb9ydyn3fpviw0wgkqb3g2m4ccyl8ssq";
-      revision = "1";
-      editedCabalFile = "0g0p1fq7r90dd89alky78x6cl5g7mq7cs5j033cwy9s1jck17km0";
-      libraryHaskellDepends = [
-        base
-        bytestring
-        template-haskell
-        text
-        text-short
-      ];
-      testHaskellDepends = [
-        base
-        bytestring
-        tasty
-        tasty-hunit
-        template-haskell
-        text
-        text-short
-      ];
-      description = "Textual Type Classes";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "ttc_1_5_0_0" = callPackage (
-    {
-      mkDerivation,
-      base,
-      bytestring,
-      tasty,
-      tasty-hunit,
-      template-haskell,
-      text,
-      text-short,
-    }:
-    mkDerivation {
-      pname = "ttc";
       version = "1.5.0.0";
       sha256 = "014cfx9fja2w9gln1ljb81n1r1yi8py7hyz2z9kccgwdb99f18b1";
       libraryHaskellDepends = [
@@ -687059,7 +679821,6 @@ self: {
       ];
       description = "Textual Type Classes";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -691541,23 +684302,26 @@ self: {
       base,
       containers,
       ghc,
+      ghc-internal,
       ghc-tcplugins-extra,
     }:
     mkDerivation {
       pname = "typecheck-plugin-nat-simple";
-      version = "0.1.0.9";
-      sha256 = "0ada389g1zmprwj2injmx49dcj8z6n1vxbbii4c6327mvw39ay0w";
+      version = "0.1.0.11";
+      sha256 = "0rb4cxib6i7byn7syym252gvrw7mgrfjglqwsiwprc7mx254k42i";
       enableSeparateDataOutput = true;
       libraryHaskellDepends = [
         base
         containers
         ghc
+        ghc-internal
         ghc-tcplugins-extra
       ];
       testHaskellDepends = [
         base
         containers
         ghc
+        ghc-internal
         ghc-tcplugins-extra
       ];
       description = "Simple type check plugin which calculate addition, subtraction and less-or-equal-than";
@@ -691565,7 +684329,7 @@ self: {
     }
   ) { };
 
-  "typecheck-plugin-nat-simple_0_1_0_11" = callPackage (
+  "typecheck-plugin-nat-simple_0_1_0_12" = callPackage (
     {
       mkDerivation,
       base,
@@ -691576,8 +684340,8 @@ self: {
     }:
     mkDerivation {
       pname = "typecheck-plugin-nat-simple";
-      version = "0.1.0.11";
-      sha256 = "0rb4cxib6i7byn7syym252gvrw7mgrfjglqwsiwprc7mx254k42i";
+      version = "0.1.0.12";
+      sha256 = "0zr49wan5wbd3iqh98fkqh6p431a1v4ny170dsp2ryr0xdmrs480";
       enableSeparateDataOutput = true;
       libraryHaskellDepends = [
         base
@@ -692557,8 +685321,8 @@ self: {
     }:
     mkDerivation {
       pname = "typelet";
-      version = "0.1.5";
-      sha256 = "120hwkwv1zriqjhwlplqql5qs30kxydwi07w8px6zfqhk6yixkq5";
+      version = "0.1.6";
+      sha256 = "0bf5g30zbjwk8z30vad6hqslpslfxzmanpv4zpdn41kdcnc1dj8k";
       libraryHaskellDepends = [
         base
         containers
@@ -693363,79 +686127,6 @@ self: {
     }:
     mkDerivation {
       pname = "typst";
-      version = "0.6.1";
-      sha256 = "1vcg5lvqxsxf5q1jg8c5g2fcmalfah92fqv6rzr8b5m1ipai2c10";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        aeson
-        array
-        base
-        bytestring
-        cassava
-        containers
-        directory
-        filepath
-        mtl
-        ordered-containers
-        parsec
-        pretty
-        regex-tdfa
-        scientific
-        text
-        time
-        toml-parser
-        typst-symbols
-        vector
-        xml-conduit
-        yaml
-      ];
-      testHaskellDepends = [
-        base
-        bytestring
-        directory
-        filepath
-        pretty-show
-        tasty
-        tasty-golden
-        text
-        time
-      ];
-      description = "Parsing and evaluating typst syntax";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "typst_0_8_0_1" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      array,
-      base,
-      bytestring,
-      cassava,
-      containers,
-      directory,
-      filepath,
-      mtl,
-      ordered-containers,
-      parsec,
-      pretty,
-      pretty-show,
-      regex-tdfa,
-      scientific,
-      tasty,
-      tasty-golden,
-      text,
-      time,
-      toml-parser,
-      typst-symbols,
-      vector,
-      xml-conduit,
-      yaml,
-    }:
-    mkDerivation {
-      pname = "typst";
       version = "0.8.0.1";
       sha256 = "00vqm67smsh4idp9506b3698k573p5h101ygff0wkrbkk7bmaf4v";
       isLibrary = true;
@@ -693476,30 +686167,10 @@ self: {
       ];
       description = "Parsing and evaluating typst syntax";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
   "typst-symbols" = callPackage (
-    {
-      mkDerivation,
-      base,
-      text,
-    }:
-    mkDerivation {
-      pname = "typst-symbols";
-      version = "0.1.7";
-      sha256 = "1f158pjvkbx05aj0nv4qwlz2h7a811v9r7nlhnp54vws4h4rdvnz";
-      libraryHaskellDepends = [
-        base
-        text
-      ];
-      description = "Symbol and emoji lookup for typst language";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "typst-symbols_0_1_8_1" = callPackage (
     {
       mkDerivation,
       base,
@@ -693515,7 +686186,6 @@ self: {
       ];
       description = "Symbol and emoji lookup for typst language";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -697358,43 +690028,6 @@ self: {
     }:
     mkDerivation {
       pname = "union";
-      version = "0.1.2";
-      sha256 = "1i4fvlwkw1wx64a6l8342aqfqsdq7fqa4p24g3i5gn5704lxrsb3";
-      revision = "9";
-      editedCabalFile = "11h6qk4gnnlprrgi9cnpcbklwqnjsvk97h9gbp7ka4ib78xgxr84";
-      libraryHaskellDepends = [
-        base
-        deepseq
-        hashable
-        profunctors
-        tagged
-        vinyl
-      ];
-      benchmarkHaskellDepends = [
-        base
-        criterion
-        deepseq
-        lens
-      ];
-      description = "Extensible type-safe unions";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "union_0_1_3" = callPackage (
-    {
-      mkDerivation,
-      base,
-      criterion,
-      deepseq,
-      hashable,
-      lens,
-      profunctors,
-      tagged,
-      vinyl,
-    }:
-    mkDerivation {
-      pname = "union";
       version = "0.1.3";
       sha256 = "1msr9s021c52xgh0665wbyxs7ssrs2w0nr7yz7f7l6kjhrc3sjmr";
       libraryHaskellDepends = [
@@ -697413,7 +690046,6 @@ self: {
       ];
       description = "Extensible type-safe unions";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -697434,8 +690066,8 @@ self: {
     { mkDerivation, base }:
     mkDerivation {
       pname = "union-color";
-      version = "0.1.2.1";
-      sha256 = "188pmc32i1c112hph1irdpcf9b1jxc68yydqm2xzdcvyf1xpp0vr";
+      version = "0.1.4.0";
+      sha256 = "01nnnvvnb41j780zkx1krw2z8vc7vfxckv7ya0g5nyk5v0xr4yn4";
       libraryHaskellDepends = [ base ];
       testHaskellDepends = [ base ];
       description = "Unify verious color formats";
@@ -701145,71 +693777,6 @@ self: {
     }:
     mkDerivation {
       pname = "uri-bytestring";
-      version = "0.3.3.1";
-      sha256 = "0s0k26v5x6601rbpkjkl5vp3dkp9xwj1dlgy4xkl470i4sna1rzk";
-      libraryHaskellDepends = [
-        attoparsec
-        base
-        blaze-builder
-        bytestring
-        containers
-        template-haskell
-        th-lift-instances
-      ];
-      testHaskellDepends = [
-        attoparsec
-        base
-        base-compat
-        blaze-builder
-        bytestring
-        containers
-        hedgehog
-        HUnit
-        safe
-        tasty
-        tasty-hedgehog
-        tasty-hunit
-        transformers
-      ];
-      benchmarkHaskellDepends = [
-        base
-        blaze-builder
-        bytestring
-        criterion
-        deepseq
-        deepseq-generics
-        network-uri
-      ];
-      description = "Haskell URI parsing as ByteStrings";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "uri-bytestring_0_4_0_1" = callPackage (
-    {
-      mkDerivation,
-      attoparsec,
-      base,
-      base-compat,
-      blaze-builder,
-      bytestring,
-      containers,
-      criterion,
-      deepseq,
-      deepseq-generics,
-      hedgehog,
-      HUnit,
-      network-uri,
-      safe,
-      tasty,
-      tasty-hedgehog,
-      tasty-hunit,
-      template-haskell,
-      th-lift-instances,
-      transformers,
-    }:
-    mkDerivation {
-      pname = "uri-bytestring";
       version = "0.4.0.1";
       sha256 = "0xbrm2q7smj0ar7bz7c1nw510si8bfnb9kd4pvdrxbcpyj9zsg12";
       libraryHaskellDepends = [
@@ -701247,7 +693814,6 @@ self: {
       ];
       description = "Haskell URI parsing as ByteStrings";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -703690,10 +696256,8 @@ self: {
     }:
     mkDerivation {
       pname = "uuid-crypto";
-      version = "1.4.0.0";
-      sha256 = "191da0bdgzbpibh7v2n2cg13gkq2vchsybad0qy9qixk0rzi1cvn";
-      revision = "6";
-      editedCabalFile = "146jxyrsnrcwsll6mhq8a67ms1wpbbbxmkbq7sh9wza6c4g2fbwy";
+      version = "1.4.0.1";
+      sha256 = "1j8d089dlxca6hzlvaz5kzblwh7ywdmf5h36309jlb3cb35hjfrq";
       libraryHaskellDepends = [
         base
         binary
@@ -705591,8 +698155,8 @@ self: {
     }:
     mkDerivation {
       pname = "variety";
-      version = "0.1.0.2";
-      sha256 = "0bzavj283kraw1ffx1fi5ihxvk168mqs1s6j6vpl7qmxc0zmrn5a";
+      version = "0.2.0.0";
+      sha256 = "0rbzzdhjbqwij2my8lkzbigp778a3fln3hdxv14yrr1k54ixa91z";
       libraryHaskellDepends = [
         base
         bytestring
@@ -707008,35 +699572,6 @@ self: {
     {
       mkDerivation,
       base,
-      containers,
-      deferred-folds,
-      foldl,
-      hashable,
-      unordered-containers,
-      vector,
-    }:
-    mkDerivation {
-      pname = "vector-extras";
-      version = "0.2.8.2";
-      sha256 = "1h14iv4aw6qk29wvfg63rm16ydx0pkqq3wz5g1jdhbqk6i11r59j";
-      libraryHaskellDepends = [
-        base
-        containers
-        deferred-folds
-        foldl
-        hashable
-        unordered-containers
-        vector
-      ];
-      description = "Utilities for the \"vector\" library";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "vector-extras_0_3" = callPackage (
-    {
-      mkDerivation,
-      base,
       vector,
     }:
     mkDerivation {
@@ -707049,7 +699584,6 @@ self: {
       ];
       description = "Utilities for the \"vector\" library";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -707509,29 +700043,6 @@ self: {
     }:
     mkDerivation {
       pname = "vector-space";
-      version = "0.16";
-      sha256 = "17676s2f8i45dj5gk370nc8585aylah7m34nbf34al7r1492y2qc";
-      libraryHaskellDepends = [
-        base
-        Boolean
-        MemoTrie
-        NumInstances
-      ];
-      description = "Vector & affine spaces, linear maps, and derivatives";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "vector-space_0_19" = callPackage (
-    {
-      mkDerivation,
-      base,
-      Boolean,
-      MemoTrie,
-      NumInstances,
-    }:
-    mkDerivation {
-      pname = "vector-space";
       version = "0.19";
       sha256 = "09gbkwq0z47ahc5brq72i7xr7rwqvl3sy04j1h4my5ij282d25w9";
       revision = "1";
@@ -707544,7 +700055,6 @@ self: {
       ];
       description = "Vector & affine spaces, linear maps, and derivatives";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -711130,51 +703640,6 @@ self: {
     }:
     mkDerivation {
       pname = "vty";
-      version = "6.2";
-      sha256 = "0ywqfdngfv5pnsk5pa99yizpbhdq856sy3z70q2hmpmlc2r4h7vg";
-      libraryHaskellDepends = [
-        base
-        binary
-        blaze-builder
-        bytestring
-        deepseq
-        directory
-        filepath
-        microlens
-        microlens-mtl
-        mtl
-        parsec
-        stm
-        text
-        utf8-string
-        vector
-      ];
-      description = "A simple terminal UI library";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "vty_6_4" = callPackage (
-    {
-      mkDerivation,
-      base,
-      binary,
-      blaze-builder,
-      bytestring,
-      deepseq,
-      directory,
-      filepath,
-      microlens,
-      microlens-mtl,
-      mtl,
-      parsec,
-      stm,
-      text,
-      utf8-string,
-      vector,
-    }:
-    mkDerivation {
-      pname = "vty";
       version = "6.4";
       sha256 = "0iha15inmig2j2f4kljwb2jhbqa8vsh2aa8l7y5fsanjiciscrbi";
       libraryHaskellDepends = [
@@ -711196,7 +703661,6 @@ self: {
       ];
       description = "A simple terminal UI library";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -712636,103 +705100,6 @@ self: {
     }:
     mkDerivation {
       pname = "wai-extra";
-      version = "3.1.16";
-      sha256 = "1g7n7kq4c4zmiffm7dsb4j4wq5khkgw2i9mx5x71yzj4disanahj";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        aeson
-        ansi-terminal
-        base
-        base64-bytestring
-        bytestring
-        call-stack
-        case-insensitive
-        containers
-        cookie
-        data-default
-        directory
-        fast-logger
-        http-types
-        HUnit
-        iproute
-        network
-        resourcet
-        streaming-commons
-        text
-        time
-        transformers
-        unix
-        vault
-        wai
-        wai-logger
-        warp
-        word8
-      ];
-      testHaskellDepends = [
-        aeson
-        base
-        bytestring
-        case-insensitive
-        cookie
-        directory
-        fast-logger
-        hspec
-        http-types
-        HUnit
-        iproute
-        resourcet
-        temporary
-        text
-        time
-        wai
-        warp
-        word8
-        zlib
-      ];
-      testToolDepends = [ hspec-discover ];
-      description = "Provides some basic WAI handlers and middleware";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "wai-extra_3_1_17" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      ansi-terminal,
-      base,
-      base64-bytestring,
-      bytestring,
-      call-stack,
-      case-insensitive,
-      containers,
-      cookie,
-      data-default,
-      directory,
-      fast-logger,
-      hspec,
-      hspec-discover,
-      http-types,
-      HUnit,
-      iproute,
-      network,
-      resourcet,
-      streaming-commons,
-      temporary,
-      text,
-      time,
-      transformers,
-      unix,
-      vault,
-      wai,
-      wai-logger,
-      warp,
-      word8,
-      zlib,
-    }:
-    mkDerivation {
-      pname = "wai-extra";
       version = "3.1.17";
       sha256 = "0jq1vr3sc4gbcan0w9mzvrj6p20m825zb1y4bq1yjccka146xmn7";
       isLibrary = true;
@@ -712790,7 +705157,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Provides some basic WAI handlers and middleware";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -717346,43 +709712,6 @@ self: {
       mkDerivation,
       base,
       bytestring,
-      data-default,
-      network,
-      recv,
-      streaming-commons,
-      tls,
-      tls-session-manager,
-      unliftio,
-      wai,
-      warp,
-    }:
-    mkDerivation {
-      pname = "warp-tls";
-      version = "3.4.9";
-      sha256 = "01dpnc77sf7fkksvpi1rhfwk1h9lz5jjarzxjvy0y1yl8gn69vgf";
-      libraryHaskellDepends = [
-        base
-        bytestring
-        data-default
-        network
-        recv
-        streaming-commons
-        tls
-        tls-session-manager
-        unliftio
-        wai
-        warp
-      ];
-      description = "HTTP over TLS support for Warp via the TLS package";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "warp-tls_3_4_13" = callPackage (
-    {
-      mkDerivation,
-      base,
-      bytestring,
       network,
       recv,
       streaming-commons,
@@ -717408,7 +709737,6 @@ self: {
       ];
       description = "HTTP over TLS support for Warp via the TLS package";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -718673,8 +711001,8 @@ self: {
     }:
     mkDerivation {
       pname = "web-rep";
-      version = "0.12.3.0";
-      sha256 = "10k2fm7g1p54v6gnn045vgc8p58xal17vxin9ah11xqr0dddk7sa";
+      version = "0.14.0.0";
+      sha256 = "1vjnvsdwjwvlmz1gwrga38wmj4akff3xnh0gjxzbi2hv4vdax7yn";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
@@ -718712,78 +711040,6 @@ self: {
       ];
       description = "representations of a web page";
       license = lib.licenses.bsd3;
-      mainProgram = "web-rep-example";
-    }
-  ) { };
-
-  "web-rep_0_13_0_0" = callPackage (
-    {
-      mkDerivation,
-      async,
-      base,
-      bifunctors,
-      box,
-      box-socket,
-      bytestring,
-      doctest-parallel,
-      flatparse,
-      markup-parse,
-      mtl,
-      optics-core,
-      optics-extra,
-      optparse-applicative,
-      profunctors,
-      scotty,
-      string-interpolate,
-      text,
-      transformers,
-      unordered-containers,
-      wai-middleware-static,
-      wai-websockets,
-      websockets,
-    }:
-    mkDerivation {
-      pname = "web-rep";
-      version = "0.13.0.0";
-      sha256 = "04w49x4mknbsc86xq62amyfk3696cv906grhm98yyyg4gkpd7qx2";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        async
-        base
-        bifunctors
-        box
-        box-socket
-        bytestring
-        flatparse
-        markup-parse
-        mtl
-        optics-core
-        optics-extra
-        profunctors
-        scotty
-        string-interpolate
-        text
-        transformers
-        unordered-containers
-        wai-middleware-static
-        wai-websockets
-        websockets
-      ];
-      executableHaskellDepends = [
-        base
-        box
-        markup-parse
-        optics-core
-        optparse-applicative
-      ];
-      testHaskellDepends = [
-        base
-        doctest-parallel
-      ];
-      description = "representations of a web page";
-      license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "web-rep-example";
     }
   ) { };
@@ -719139,6 +711395,61 @@ self: {
   ) { };
 
   "web-view" = callPackage (
+    {
+      mkDerivation,
+      base,
+      bytestring,
+      casing,
+      containers,
+      Diff,
+      effectful-core,
+      file-embed,
+      html-entities,
+      http-types,
+      skeletest,
+      string-interpolate,
+      text,
+    }:
+    mkDerivation {
+      pname = "web-view";
+      version = "0.7.0";
+      sha256 = "062n3zff1frm38qzcylrp25krxx2nr5w68w71ijja2j87glj20kz";
+      revision = "2";
+      editedCabalFile = "1c8dh2r85mjxcsyqkar5zsm5h4b5x3k6c33nccwfga2n0r1sn0m8";
+      libraryHaskellDepends = [
+        base
+        bytestring
+        casing
+        containers
+        effectful-core
+        file-embed
+        html-entities
+        http-types
+        string-interpolate
+        text
+      ];
+      testHaskellDepends = [
+        base
+        bytestring
+        casing
+        containers
+        Diff
+        effectful-core
+        file-embed
+        html-entities
+        http-types
+        skeletest
+        string-interpolate
+        text
+      ];
+      description = "Type-safe HTML and CSS";
+      license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
+    }
+  ) { };
+
+  "web-view_0_7_1" = callPackage (
     {
       mkDerivation,
       base,
@@ -720886,8 +713197,8 @@ self: {
     }:
     mkDerivation {
       pname = "webgear-core";
-      version = "1.3.1";
-      sha256 = "1svspzqxqappvmbsvj1cvvvh7dbgsxww43xc93ny19x6qwmksgr5";
+      version = "1.4.0";
+      sha256 = "0kda3yyg7w2ws2v303nsb9g6wrc743d8rd5lz6xpd71myiq5w5fx";
       libraryHaskellDepends = [
         arrows
         base
@@ -720912,7 +713223,7 @@ self: {
     }
   ) { };
 
-  "webgear-core_1_4_0" = callPackage (
+  "webgear-core_1_5_0" = callPackage (
     {
       mkDerivation,
       arrows,
@@ -720935,8 +713246,8 @@ self: {
     }:
     mkDerivation {
       pname = "webgear-core";
-      version = "1.4.0";
-      sha256 = "0kda3yyg7w2ws2v303nsb9g6wrc743d8rd5lz6xpd71myiq5w5fx";
+      version = "1.5.0";
+      sha256 = "1f5dy707rcb25n0w5ld210vczaa3az2y6xvg5jn7gwsxs23a8b3k";
       libraryHaskellDepends = [
         arrows
         base
@@ -720978,8 +713289,8 @@ self: {
     }:
     mkDerivation {
       pname = "webgear-openapi";
-      version = "1.3.1";
-      sha256 = "1aky9zdc040njndjch2l7xj8gb13ygnv0zgm2jc307lswnbh98vb";
+      version = "1.4.0";
+      sha256 = "0pm0v20spryxdl63fgrpzqvjx98awncxmxak4z6ma8fxnxvq14cb";
       libraryHaskellDepends = [
         arrows
         base
@@ -720997,7 +713308,7 @@ self: {
     }
   ) { };
 
-  "webgear-openapi_1_4_0" = callPackage (
+  "webgear-openapi_1_5_0" = callPackage (
     {
       mkDerivation,
       arrows,
@@ -721013,8 +713324,8 @@ self: {
     }:
     mkDerivation {
       pname = "webgear-openapi";
-      version = "1.4.0";
-      sha256 = "0pm0v20spryxdl63fgrpzqvjx98awncxmxak4z6ma8fxnxvq14cb";
+      version = "1.5.0";
+      sha256 = "0amwhdbb1va8c7ham34zbjpd5azwvwsl5d4i7xyfkq8gzry9vji6";
       libraryHaskellDepends = [
         arrows
         base
@@ -721034,78 +713345,6 @@ self: {
   ) { };
 
   "webgear-server" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      arrows,
-      base,
-      base64-bytestring,
-      binary,
-      bytestring,
-      cookie,
-      http-api-data,
-      http-media,
-      http-types,
-      jose,
-      monad-time,
-      mtl,
-      QuickCheck,
-      quickcheck-instances,
-      resourcet,
-      tasty,
-      tasty-hunit,
-      tasty-quickcheck,
-      text,
-      text-conversions,
-      wai,
-      wai-extra,
-      webgear-core,
-    }:
-    mkDerivation {
-      pname = "webgear-server";
-      version = "1.3.1";
-      sha256 = "053ddbkjx9vshzrbyys7kjv92s97z0kjh586xgz5ix3zxpy6wyda";
-      libraryHaskellDepends = [
-        aeson
-        arrows
-        base
-        base64-bytestring
-        binary
-        bytestring
-        cookie
-        http-api-data
-        http-media
-        http-types
-        jose
-        monad-time
-        mtl
-        resourcet
-        text
-        text-conversions
-        wai
-        wai-extra
-        webgear-core
-      ];
-      testHaskellDepends = [
-        base
-        base64-bytestring
-        bytestring
-        http-types
-        QuickCheck
-        quickcheck-instances
-        tasty
-        tasty-hunit
-        tasty-quickcheck
-        text
-        wai
-        webgear-core
-      ];
-      description = "Composable, type-safe library to build HTTP API servers";
-      license = lib.licenses.mpl20;
-    }
-  ) { };
-
-  "webgear-server_1_4_0" = callPackage (
     {
       mkDerivation,
       aeson,
@@ -721174,6 +713413,78 @@ self: {
       ];
       description = "Composable, type-safe library to build HTTP API servers";
       license = lib.licenses.mpl20;
+    }
+  ) { };
+
+  "webgear-server_1_5_0" = callPackage (
+    {
+      mkDerivation,
+      aeson,
+      arrows,
+      base,
+      base64-bytestring,
+      binary,
+      bytestring,
+      cookie,
+      http-api-data,
+      http-media,
+      http-types,
+      jose,
+      monad-time,
+      mtl,
+      QuickCheck,
+      quickcheck-instances,
+      resourcet,
+      tasty,
+      tasty-hunit,
+      tasty-quickcheck,
+      text,
+      text-conversions,
+      wai,
+      wai-extra,
+      webgear-core,
+    }:
+    mkDerivation {
+      pname = "webgear-server";
+      version = "1.5.0";
+      sha256 = "1srr5kblk1b59jyrkidh9js4yax8dvjyici283z25yk2lnqijc2y";
+      libraryHaskellDepends = [
+        aeson
+        arrows
+        base
+        base64-bytestring
+        binary
+        bytestring
+        cookie
+        http-api-data
+        http-media
+        http-types
+        jose
+        monad-time
+        mtl
+        resourcet
+        text
+        text-conversions
+        wai
+        wai-extra
+        webgear-core
+      ];
+      testHaskellDepends = [
+        base
+        base64-bytestring
+        bytestring
+        http-types
+        QuickCheck
+        quickcheck-instances
+        tasty
+        tasty-hunit
+        tasty-quickcheck
+        text
+        wai
+        webgear-core
+      ];
+      description = "Composable, type-safe library to build HTTP API servers";
+      license = lib.licenses.mpl20;
       hydraPlatforms = lib.platforms.none;
     }
   ) { };
@@ -721193,8 +713504,8 @@ self: {
     }:
     mkDerivation {
       pname = "webgear-swagger";
-      version = "1.3.1";
-      sha256 = "04z58rsn40zp19rr7b3bfp13n1yp4j2d5fjvm3msv7ik6pqgdkqq";
+      version = "1.4.0";
+      sha256 = "0ca6smxgxa6ck0f914wj4ivrdpbqxy0v46di3lyl9kwnb0jia5vc";
       libraryHaskellDepends = [
         arrows
         base
@@ -721211,7 +713522,7 @@ self: {
     }
   ) { };
 
-  "webgear-swagger_1_4_0" = callPackage (
+  "webgear-swagger_1_5_0" = callPackage (
     {
       mkDerivation,
       arrows,
@@ -721226,8 +713537,8 @@ self: {
     }:
     mkDerivation {
       pname = "webgear-swagger";
-      version = "1.4.0";
-      sha256 = "0ca6smxgxa6ck0f914wj4ivrdpbqxy0v46di3lyl9kwnb0jia5vc";
+      version = "1.5.0";
+      sha256 = "0vgd506yqfj02l6a25wfwi03xxf6nyg9gkh2phq85g88v22brwpf";
       libraryHaskellDepends = [
         arrows
         base
@@ -721258,8 +713569,8 @@ self: {
     }:
     mkDerivation {
       pname = "webgear-swagger-ui";
-      version = "1.3.1";
-      sha256 = "07rc7wjjmgirwmbbi66gzbvbb194c2rb5ab2sw9kf3ppsl9xwqg0";
+      version = "1.4.0";
+      sha256 = "1qrf435pky7imwashh7f48z2agwjnyjw396w98jcg92k9cs6sisk";
       libraryHaskellDepends = [
         base
         bytestring
@@ -721274,7 +713585,7 @@ self: {
     }
   ) { };
 
-  "webgear-swagger-ui_1_4_0" = callPackage (
+  "webgear-swagger-ui_1_5_0" = callPackage (
     {
       mkDerivation,
       base,
@@ -721287,8 +713598,8 @@ self: {
     }:
     mkDerivation {
       pname = "webgear-swagger-ui";
-      version = "1.4.0";
-      sha256 = "1qrf435pky7imwashh7f48z2agwjnyjw396w98jcg92k9cs6sisk";
+      version = "1.5.0";
+      sha256 = "02larl8s6b9i1rkbw6gflyz0pn8ba80yd0i6w73mifkma7m39zxi";
       libraryHaskellDepends = [
         base
         bytestring
@@ -723246,6 +715557,8 @@ self: {
       pname = "what4";
       version = "1.7";
       sha256 = "1iba76c7zagxxgqvfxrsk92vayyhv1vjd6dd5wj242vps29jhb3v";
+      revision = "1";
+      editedCabalFile = "0d2xhwmgk20pqjh9xgdfyzwi9brckz71bdk8lr56q36nzmrkj0dl";
       isLibrary = true;
       isExecutable = true;
       enableSeparateDataOutput = true;
@@ -725015,48 +717328,6 @@ self: {
     }:
     mkDerivation {
       pname = "witch";
-      version = "1.2.4.0";
-      sha256 = "1kpkdqn8h8wrsf5i45j4y43favyb2f3nsk03n8gcf6rn6cgwk2cf";
-      libraryHaskellDepends = [
-        base
-        bytestring
-        containers
-        tagged
-        template-haskell
-        text
-        time
-      ];
-      testHaskellDepends = [
-        base
-        bytestring
-        containers
-        HUnit
-        tagged
-        text
-        time
-        transformers
-      ];
-      description = "Convert values from one type into another";
-      license = lib.licenses.mit;
-      maintainers = [ lib.maintainers.maralorn ];
-    }
-  ) { };
-
-  "witch_1_3_0_6" = callPackage (
-    {
-      mkDerivation,
-      base,
-      bytestring,
-      containers,
-      HUnit,
-      tagged,
-      template-haskell,
-      text,
-      time,
-      transformers,
-    }:
-    mkDerivation {
-      pname = "witch";
       version = "1.3.0.6";
       sha256 = "03sx7514g375gc9fdn4439zp967g7ysq94xp7lki5rlbj8rjid1l";
       libraryHaskellDepends = [
@@ -725080,7 +717351,6 @@ self: {
       ];
       description = "Convert values from one type into another";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
       maintainers = [ lib.maintainers.maralorn ];
     }
   ) { };
@@ -725322,29 +717592,6 @@ self: {
     }:
     mkDerivation {
       pname = "witness";
-      version = "0.6.2";
-      sha256 = "0g83d6b6w8djsqkqdarw6szzwvz8h7i05x8jwzpvax86fcvwp3cr";
-      libraryHaskellDepends = [
-        base
-        constraints
-        containers
-        countable
-      ];
-      description = "values that witness types";
-      license = lib.licenses.bsd2;
-    }
-  ) { };
-
-  "witness_0_7" = callPackage (
-    {
-      mkDerivation,
-      base,
-      constraints,
-      containers,
-      countable,
-    }:
-    mkDerivation {
-      pname = "witness";
       version = "0.7";
       sha256 = "1fqkxjhcnyghfh4ccamahr030c8r9vix6zd16s6h2p1f86cjn4hl";
       libraryHaskellDepends = [
@@ -725355,7 +717602,6 @@ self: {
       ];
       description = "values that witness types";
       license = lib.licenses.bsd2;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -725828,51 +718074,6 @@ self: {
     }:
     mkDerivation {
       pname = "wled-json";
-      version = "0.0.1.1";
-      sha256 = "1d9i4qn9iyfxdd46drj811dyr9hask3sgbdim7vgkhphg5059g4p";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        aeson
-        barbies
-        base
-        bytestring
-        deriving-aeson
-        http-conduit
-      ];
-      executableHaskellDepends = [
-        base
-        rhine
-      ];
-      testHaskellDepends = [
-        aeson
-        base
-        hspec
-        QuickCheck
-      ];
-      testToolDepends = [ hspec-discover ];
-      description = "Convenient interface for interacting with WLED devices";
-      license = lib.licenses.bsd3;
-      mainProgram = "wled-json-exe";
-    }
-  ) { };
-
-  "wled-json_0_1_0_0" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      barbies,
-      base,
-      bytestring,
-      deriving-aeson,
-      hspec,
-      hspec-discover,
-      http-conduit,
-      QuickCheck,
-      rhine,
-    }:
-    mkDerivation {
-      pname = "wled-json";
       version = "0.1.0.0";
       sha256 = "0xh243hacxi04bsaj6xmbdyixvz3n4x8jgiym9pn5fym547n6abk";
       isLibrary = true;
@@ -725898,7 +718099,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Convenient interface for interacting with WLED devices";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -729204,35 +721404,6 @@ self: {
     }:
     mkDerivation {
       pname = "wuss";
-      version = "2.0.2.0";
-      sha256 = "01ipsv7hvi016ipiivkp6w9r278nilfh1kcnmyavr5q479dvlz08";
-      libraryHaskellDepends = [
-        base
-        bytestring
-        crypton-connection
-        data-default
-        exceptions
-        network
-        websockets
-      ];
-      description = "Secure WebSocket (WSS) clients";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "wuss_2_0_2_5" = callPackage (
-    {
-      mkDerivation,
-      base,
-      bytestring,
-      crypton-connection,
-      data-default,
-      exceptions,
-      network,
-      websockets,
-    }:
-    mkDerivation {
-      pname = "wuss";
       version = "2.0.2.5";
       sha256 = "1ipr57cndcn1wnvd0j4b0x0f271kzy1gg049qwi397r9flrmh157";
       libraryHaskellDepends = [
@@ -729246,7 +721417,6 @@ self: {
       ];
       description = "Secure WebSocket (WSS) clients";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -731691,8 +723861,8 @@ self: {
     }:
     mkDerivation {
       pname = "xml-conduit";
-      version = "1.9.1.4";
-      sha256 = "0kfz8ddn1l20q41623dxjlmqjyn1i5pzj5a33pipml5z201hv6q4";
+      version = "1.10.0.1";
+      sha256 = "09nwn4yv2z8hv7shfpmv9avpxci21kk0dgbslgaymml0jny0la31";
       setupHaskellDepends = [
         base
         Cabal
@@ -731731,75 +723901,6 @@ self: {
       ];
       description = "Pure-Haskell utilities for dealing with XML with the conduit package";
       license = lib.licenses.mit;
-    }
-  ) { };
-
-  "xml-conduit_1_10_0_0" = callPackage (
-    {
-      mkDerivation,
-      attoparsec,
-      base,
-      blaze-html,
-      blaze-markup,
-      bytestring,
-      Cabal,
-      cabal-doctest,
-      conduit,
-      conduit-extra,
-      containers,
-      data-default,
-      deepseq,
-      doctest,
-      hspec,
-      HUnit,
-      resourcet,
-      text,
-      transformers,
-      xml-types,
-    }:
-    mkDerivation {
-      pname = "xml-conduit";
-      version = "1.10.0.0";
-      sha256 = "14nyw6slc6yzbg0gjwji94zn7sh3ymg9fnx6q8m9zr407v6d16rz";
-      setupHaskellDepends = [
-        base
-        Cabal
-        cabal-doctest
-      ];
-      libraryHaskellDepends = [
-        attoparsec
-        base
-        blaze-html
-        blaze-markup
-        bytestring
-        conduit
-        conduit-extra
-        containers
-        data-default
-        deepseq
-        resourcet
-        text
-        transformers
-        xml-types
-      ];
-      testHaskellDepends = [
-        base
-        blaze-markup
-        bytestring
-        conduit
-        conduit-extra
-        containers
-        doctest
-        hspec
-        HUnit
-        resourcet
-        text
-        transformers
-        xml-types
-      ];
-      description = "Pure-Haskell utilities for dealing with XML with the conduit package";
-      license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -735398,7 +727499,6 @@ self: {
         bytestring
         deepseq
         digest
-        hashable
         murmur-hash
         tasty-bench
       ];
@@ -737142,80 +729242,6 @@ self: {
       tasty,
       tasty-hunit,
       text,
-      text-builder-dev,
-      time,
-      transformers,
-      unordered-containers,
-      uuid,
-      vector,
-      yaml,
-    }:
-    mkDerivation {
-      pname = "yaml-unscrambler";
-      version = "0.1.0.19";
-      sha256 = "092778zd41i5zb5jhj2p2vfiib74zw05p6vqmlp3s2ziawj9s79g";
-      libraryHaskellDepends = [
-        acc
-        attoparsec
-        attoparsec-data
-        attoparsec-time
-        base
-        base64-bytestring
-        bytestring
-        conduit
-        containers
-        foldl
-        hashable
-        libyaml
-        mtl
-        scientific
-        selective
-        text
-        text-builder-dev
-        time
-        transformers
-        unordered-containers
-        uuid
-        vector
-        yaml
-      ];
-      testHaskellDepends = [
-        foldl
-        neat-interpolation
-        quickcheck-instances
-        rerebase
-        tasty
-        tasty-hunit
-      ];
-      description = "Flexible declarative YAML parsing toolkit";
-      license = lib.licenses.mit;
-    }
-  ) { };
-
-  "yaml-unscrambler_0_1_0_20" = callPackage (
-    {
-      mkDerivation,
-      acc,
-      attoparsec,
-      attoparsec-data,
-      attoparsec-time,
-      base,
-      base64-bytestring,
-      bytestring,
-      conduit,
-      containers,
-      foldl,
-      hashable,
-      libyaml,
-      mtl,
-      neat-interpolation,
-      quickcheck-instances,
-      rerebase,
-      scientific,
-      selective,
-      tasty,
-      tasty-hunit,
-      text,
       text-builder,
       time,
       transformers,
@@ -737263,7 +729289,6 @@ self: {
       ];
       description = "Flexible declarative YAML parsing toolkit";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -737385,6 +729410,54 @@ self: {
       broken = true;
     }
   ) { };
+
+  "yamlscript" = callPackage (
+    {
+      mkDerivation,
+      aeson,
+      aeson-pretty,
+      base,
+      bytestring,
+      hspec,
+      text,
+      unix,
+      vector,
+      ys,
+    }:
+    mkDerivation {
+      pname = "yamlscript";
+      version = "0.2.2.0";
+      sha256 = "0v9lan88nzqzhrydpmpy3s86b3zhnk9680ixla79k8z42yi9z1g2";
+      isLibrary = true;
+      isExecutable = true;
+      libraryHaskellDepends = [
+        aeson
+        base
+        bytestring
+        text
+        unix
+      ];
+      librarySystemDepends = [ ys ];
+      executableHaskellDepends = [
+        aeson
+        aeson-pretty
+        base
+        bytestring
+        text
+      ];
+      testHaskellDepends = [
+        aeson
+        base
+        hspec
+        text
+        unix
+        vector
+      ];
+      description = "Haskell bindings for YAMLScript";
+      license = lib.licenses.mit;
+      mainProgram = "yamlscript-test";
+    }
+  ) { ys = null; };
 
   "yampa-canvas" = callPackage (
     {
@@ -737685,12 +729758,43 @@ self: {
     { mkDerivation, base }:
     mkDerivation {
       pname = "yap";
-      version = "0.2";
-      sha256 = "14lq549jhgnf51pgy1jv31ik8qx71yl7d53w8dpq1f9mlsn1g16i";
-      revision = "1";
-      editedCabalFile = "04q5xgnqy67klf0rzmap454gq4kwy0ly7a9ggfywg1ad15dxwb5v";
+      version = "0.3.0";
+      sha256 = "1p6a2yrmairvyhxhxx0vsvvdhh4z2f5kdm6svfih4bf79q1bxgv2";
       libraryHaskellDepends = [ base ];
       description = "yet another prelude - a simplistic refactoring with algebraic classes";
+      license = lib.licenses.bsd3;
+    }
+  ) { };
+
+  "yap-examples" = callPackage (
+    {
+      mkDerivation,
+      base,
+      Cabal,
+      containers,
+      QuickCheck,
+      test-framework,
+      test-framework-quickcheck2,
+      yap,
+    }:
+    mkDerivation {
+      pname = "yap-examples";
+      version = "0.1";
+      sha256 = "1gcci4pr7qidib8qb7hm0ryb6dl04g42brjhj18865wc8fpamicm";
+      libraryHaskellDepends = [
+        base
+        containers
+        yap
+      ];
+      testHaskellDepends = [
+        base
+        Cabal
+        QuickCheck
+        test-framework
+        test-framework-quickcheck2
+        yap
+      ];
+      description = "examples of the algebraic classes in the yap package";
       license = lib.licenses.bsd3;
     }
   ) { };
@@ -740677,10 +732781,8 @@ self: {
     }:
     mkDerivation {
       pname = "yesod-core";
-      version = "1.6.27.0";
-      sha256 = "104phivlhpb2b48cmvsj99x358z82xja9xz8i0mlhna40dcpx6cp";
-      revision = "1";
-      editedCabalFile = "1g96f40avs9cj2lsfbisa1bc53hdd4bmjicaj20xrvscngn4df62";
+      version = "1.6.27.1";
+      sha256 = "0v5pq8ks93b4rrxwl088izl8hrfalkbf3ssgxgqgjsl4x1r5n0kz";
       libraryHaskellDepends = [
         aeson
         attoparsec-aeson
@@ -743864,8 +735966,8 @@ self: {
     }:
     mkDerivation {
       pname = "yesod-test";
-      version = "1.6.16";
-      sha256 = "12kvr7z81sfla7kc32iw9qsfhxps1mhairmwayi9x0vg6mxf7vs1";
+      version = "1.6.19";
+      sha256 = "0snq06yps28lkxfc1mhsvbv2kq0h0mi16zjdfrahm4zaz8axkqka";
       libraryHaskellDepends = [
         aeson
         attoparsec
@@ -748434,92 +740536,6 @@ self: {
     }:
     mkDerivation {
       pname = "zip";
-      version = "2.1.0";
-      sha256 = "1rbrayns2q34b0cp9b6zl3k600lbgck1c214rmvmywkhmms07slm";
-      revision = "3";
-      editedCabalFile = "0pnj6ganama1b3q7rc50apw8xk73dxs4j66c382hryljnd1wvnf5";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        base
-        bytestring
-        bzlib-conduit
-        case-insensitive
-        cereal
-        conduit
-        conduit-extra
-        conduit-zstd
-        containers
-        digest
-        directory
-        dlist
-        exceptions
-        filepath
-        monad-control
-        mtl
-        resourcet
-        text
-        time
-        transformers
-        transformers-base
-        unix
-      ];
-      executableHaskellDepends = [
-        base
-        filepath
-      ];
-      testHaskellDepends = [
-        base
-        bytestring
-        conduit
-        containers
-        directory
-        dlist
-        filepath
-        hspec
-        QuickCheck
-        temporary
-        text
-        time
-      ];
-      description = "Operations on zip archives";
-      license = lib.licenses.bsd3;
-      mainProgram = "haskell-zip-app";
-      maintainers = [ lib.maintainers.mpscholten ];
-    }
-  ) { };
-
-  "zip_2_2_1" = callPackage (
-    {
-      mkDerivation,
-      base,
-      bytestring,
-      bzlib-conduit,
-      case-insensitive,
-      cereal,
-      conduit,
-      conduit-extra,
-      conduit-zstd,
-      containers,
-      digest,
-      directory,
-      dlist,
-      exceptions,
-      filepath,
-      hspec,
-      monad-control,
-      mtl,
-      QuickCheck,
-      resourcet,
-      temporary,
-      text,
-      time,
-      transformers,
-      transformers-base,
-      unix,
-    }:
-    mkDerivation {
-      pname = "zip";
       version = "2.2.1";
       sha256 = "1wq0nl034b2nknd627adzffj6rymykvkdn5b0smydcv5wp7i6p6j";
       isLibrary = true;
@@ -748568,7 +740584,6 @@ self: {
       ];
       description = "Operations on zip archives";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "haskell-zip-app";
       maintainers = [ lib.maintainers.mpscholten ];
     }
