@@ -151033,32 +151033,6 @@ self: {
     }
   ) { };
 
-  "commonmark-pandoc_0_2_2_3" = callPackage (
-    {
-      mkDerivation,
-      base,
-      commonmark,
-      commonmark-extensions,
-      pandoc-types,
-      text,
-    }:
-    mkDerivation {
-      pname = "commonmark-pandoc";
-      version = "0.2.2.3";
-      sha256 = "1jjsagf4gcbvzn89abwrczr8xprqnp0mn7bjw3m5lf34nbnd2dza";
-      libraryHaskellDepends = [
-        base
-        commonmark
-        commonmark-extensions
-        pandoc-types
-        text
-      ];
-      description = "Bridge between commonmark and pandoc AST";
-      license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-    }
-  ) { };
-
   "commonmark-pandoc" = callPackage (
     {
       mkDerivation,
