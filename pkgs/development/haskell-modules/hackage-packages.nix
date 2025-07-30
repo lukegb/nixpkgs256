@@ -492693,6 +492693,20 @@ self: {
     }
   ) { };
 
+  "os-string_1_0_0" = callPackage (
+    { mkDerivation, filepath }:
+    mkDerivation {
+      pname = "os-string";
+      version = "1.0.0";
+      sha256 = "0znnp88cgbj3r858r2w6mlf2sjg3lxfajyih4bdshs0vgy1dyhr6";
+      libraryHaskellDepends = [ filepath ];
+      doHaddock = false;
+      description = "Library for manipulating Operating system strings";
+      license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+    }
+  ) { };
+
   "os-string_2_0_7" = callPackage (
     {
       mkDerivation,
