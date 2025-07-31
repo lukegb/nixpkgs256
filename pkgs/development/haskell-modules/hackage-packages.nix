@@ -297497,6 +297497,64 @@ self: {
     }
   ) { };
 
+  "hashable_1_4_7_0" = callPackage (
+    {
+      mkDerivation,
+      base,
+      bytestring,
+      containers,
+      deepseq,
+      filepath,
+      ghc-bignum,
+      ghc-prim,
+      HUnit,
+      os-string,
+      primitive,
+      QuickCheck,
+      random,
+      tasty,
+      tasty-hunit,
+      tasty-quickcheck,
+      text,
+      unix,
+    }:
+    mkDerivation {
+      pname = "hashable";
+      version = "1.4.7.0";
+      sha256 = "1np8y26pbwhfg136shp8w52yc7a7q35j9icf2h6q623s0b4y9biv";
+      libraryHaskellDepends = [
+        base
+        bytestring
+        containers
+        deepseq
+        filepath
+        ghc-bignum
+        ghc-prim
+        os-string
+        text
+      ];
+      testHaskellDepends = [
+        base
+        bytestring
+        filepath
+        ghc-prim
+        HUnit
+        os-string
+        primitive
+        QuickCheck
+        random
+        tasty
+        tasty-hunit
+        tasty-quickcheck
+        text
+        unix
+      ];
+      description = "A class for types that can be converted to a hash value";
+      license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+    }
+  ) { };
+
   "hashable" = callPackage (
     {
       mkDerivation,
