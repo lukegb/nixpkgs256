@@ -40,6 +40,8 @@
     };
 
   testScript = ''
+    from pathlib import Path
+
     with subtest("ensure x starts"):
         machine.wait_for_x()
         machine.wait_for_file("/home/alice/.Xauthority")
@@ -47,6 +49,13 @@
 
     with subtest("ensure client is available"):
         machine.succeed("qtile --version")
+
+    with subtest("Qtile signals that it is ready"):
+        qtile_logfile = Path("/home/alice/.local/share/qtile/qtile.log")
+
+        machine.succeed(f"mkdir -p {qtile_logfile.parent}")
+        machine.succeed(f"touch {qtile_logfile}")
+        machine.succeed(f"sh -c 'tail -f {qtile_logfile} | grep --line-buffered \'ready\' -m 1'")
 
     with subtest("ensure we can open a new terminal"):
         machine.send_key("meta_l-ret")
