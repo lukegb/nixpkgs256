@@ -333503,108 +333503,6 @@ self: {
     }
   ) { };
 
-  "hnix-store-core_0_6_1_0" = callPackage (
-    {
-      mkDerivation,
-      algebraic-graphs,
-      attoparsec,
-      base,
-      base16-bytestring,
-      base64-bytestring,
-      binary,
-      bytestring,
-      cereal,
-      containers,
-      cryptonite,
-      directory,
-      filepath,
-      hashable,
-      hspec,
-      lifted-base,
-      memory,
-      monad-control,
-      mtl,
-      nix-derivation,
-      process,
-      relude,
-      saltine,
-      tasty,
-      tasty-discover,
-      tasty-golden,
-      tasty-hspec,
-      tasty-hunit,
-      tasty-quickcheck,
-      temporary,
-      text,
-      time,
-      unix,
-      unordered-containers,
-      vector,
-    }:
-    mkDerivation {
-      pname = "hnix-store-core";
-      version = "0.6.1.0";
-      sha256 = "1bziw2avcahqn2fpzw40s74kdw9wjvcplp6r2zrg83rbh2k1x73p";
-      libraryHaskellDepends = [
-        algebraic-graphs
-        attoparsec
-        base
-        base16-bytestring
-        base64-bytestring
-        bytestring
-        cereal
-        containers
-        cryptonite
-        directory
-        filepath
-        hashable
-        lifted-base
-        memory
-        monad-control
-        mtl
-        nix-derivation
-        relude
-        saltine
-        text
-        time
-        unix
-        unordered-containers
-        vector
-      ];
-      testHaskellDepends = [
-        attoparsec
-        base
-        base16-bytestring
-        base64-bytestring
-        binary
-        bytestring
-        containers
-        cryptonite
-        directory
-        filepath
-        hspec
-        process
-        relude
-        tasty
-        tasty-golden
-        tasty-hspec
-        tasty-hunit
-        tasty-quickcheck
-        temporary
-        text
-        unix
-      ];
-      testToolDepends = [ tasty-discover ];
-      description = "Core effects for interacting with the Nix store";
-      license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
-      maintainers = [
-        lib.maintainers.Anton-Latukha
-        lib.maintainers.sorki
-      ];
-    }
-  ) { };
-
   "hnix-store-core" = callPackage (
     {
       mkDerivation,
@@ -333899,53 +333797,6 @@ self: {
   "hnix-store-remote" = callPackage (
     {
       mkDerivation,
-      attoparsec,
-      base,
-      binary,
-      bytestring,
-      containers,
-      cryptonite,
-      hnix-store-core,
-      mtl,
-      network,
-      nix-derivation,
-      relude,
-      text,
-      time,
-      unordered-containers,
-    }:
-    mkDerivation {
-      pname = "hnix-store-remote";
-      version = "0.6.0.0";
-      sha256 = "1myib16z5rjx9wa3vbixwq3niqmkhdzjnsinqshvmk6hqwpgqv7r";
-      libraryHaskellDepends = [
-        attoparsec
-        base
-        binary
-        bytestring
-        containers
-        cryptonite
-        hnix-store-core
-        mtl
-        network
-        nix-derivation
-        relude
-        text
-        time
-        unordered-containers
-      ];
-      description = "Remote hnix store";
-      license = lib.licenses.asl20;
-      maintainers = [
-        lib.maintainers.Anton-Latukha
-        lib.maintainers.sorki
-      ];
-    }
-  ) { };
-
-  "hnix-store-remote_0_7_0_0" = callPackage (
-    {
-      mkDerivation,
       aeson,
       attoparsec,
       base,
@@ -334028,7 +333879,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Remote hnix store";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
       maintainers = [
         lib.maintainers.Anton-Latukha
         lib.maintainers.sorki
