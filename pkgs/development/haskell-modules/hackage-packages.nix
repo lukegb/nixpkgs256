@@ -138406,10 +138406,10 @@ self: {
     }:
     mkDerivation {
       pname = "chs-cabal";
-      version = "0.1.1.1";
-      sha256 = "0fvf26394rpn9g4f3rp13bq8rrhzs9d95k7nbcpayzml2j9rsv3l";
-      revision = "2";
-      editedCabalFile = "1vv61klw11fhnn5ki0z2x0k6d7vvj622bjj05mdlx8sdjqijlbgd";
+      version = "0.1.1.2";
+      sha256 = "1qh234dx3d3l3nxb67alv0ggwqipp1502krq11fgq3hp0jhcm8b8";
+      revision = "1";
+      editedCabalFile = "08p3vj0v1i546m1allza5wl7q038qgqvb4b4p3p501v097yrvh6z";
       libraryHaskellDepends = [
         base
         Cabal
