@@ -254823,6 +254823,18 @@ self: {
     }
   ) { };
 
+  "ghc-bignum_1_0" = callPackage (
+    { mkDerivation }:
+    mkDerivation {
+      pname = "ghc-bignum";
+      version = "1.0";
+      sha256 = "0xl848q8z6qx2bi6xil0d35lra7wshwvysyfblki659d7272b1im";
+      description = "GHC BigNum library";
+      license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+    }
+  ) { };
+
   "ghc-bignum_1_3" = callPackage (
     { mkDerivation }:
     mkDerivation {
