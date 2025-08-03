@@ -190378,77 +190378,6 @@ self: {
     }:
     mkDerivation {
       pname = "diagrams-input";
-      version = "0.1.3.1";
-      sha256 = "1xnpgw1dkfa28l03g5cp24khzmb96vv6ws985sxi472ig76ygfwd";
-      libraryHaskellDepends = [
-        attoparsec
-        base
-        base64-bytestring
-        blaze-builder
-        blaze-markup
-        bytestring
-        colour
-        conduit
-        conduit-extra
-        containers
-        css-text
-        data-default
-        diagrams-core
-        diagrams-lib
-        digits
-        either
-        JuicyPixels
-        linear
-        resourcet
-        semigroups
-        split
-        system-filepath
-        text
-        transformers
-        unordered-containers
-        vector
-        xml-conduit
-        xml-types
-      ];
-      description = "Parse raster and SVG files for diagrams";
-      license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "diagrams-input_0_1_5" = callPackage (
-    {
-      mkDerivation,
-      attoparsec,
-      base,
-      base64-bytestring,
-      blaze-builder,
-      blaze-markup,
-      bytestring,
-      colour,
-      conduit,
-      conduit-extra,
-      containers,
-      css-text,
-      data-default,
-      diagrams-core,
-      diagrams-lib,
-      digits,
-      either,
-      JuicyPixels,
-      linear,
-      resourcet,
-      semigroups,
-      split,
-      system-filepath,
-      text,
-      transformers,
-      unordered-containers,
-      vector,
-      xml-conduit,
-      xml-types,
-    }:
-    mkDerivation {
-      pname = "diagrams-input";
       version = "0.1.5";
       sha256 = "011kvcx3py8dwjx10ddd0z6pm5k76lb2y4mzkfp1nbcy0imkkfyq";
       libraryHaskellDepends = [
@@ -190483,7 +190412,6 @@ self: {
       ];
       description = "Parse raster and SVG files for diagrams";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
