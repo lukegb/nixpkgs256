@@ -223480,68 +223480,6 @@ self: {
     }:
     mkDerivation {
       pname = "extensions";
-      version = "0.1.0.1";
-      sha256 = "1rf6jhmms6ll7mn9rh81amzb7nd4zjqcnxdzivw50dxcrcfmdiq2";
-      revision = "1";
-      editedCabalFile = "1ixf5bpxy840zdlg3gsl3whzii03fc5j16i591pakprsvprp04hk";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        base
-        bytestring
-        Cabal
-        containers
-        directory
-        filepath
-        ghc-boot-th
-        parsec
-        text
-      ];
-      executableHaskellDepends = [
-        base
-        colourista
-        containers
-        directory
-        filepath
-        optparse-applicative
-        text
-      ];
-      testHaskellDepends = [
-        base
-        bytestring
-        containers
-        ghc-boot-th
-        hedgehog
-        hspec
-        hspec-hedgehog
-        text
-      ];
-      description = "Parse Haskell Language Extensions";
-      license = lib.licenses.mpl20;
-      mainProgram = "extensions";
-    }
-  ) { };
-
-  "extensions_0_1_0_2" = callPackage (
-    {
-      mkDerivation,
-      base,
-      bytestring,
-      Cabal,
-      colourista,
-      containers,
-      directory,
-      filepath,
-      ghc-boot-th,
-      hedgehog,
-      hspec,
-      hspec-hedgehog,
-      optparse-applicative,
-      parsec,
-      text,
-    }:
-    mkDerivation {
-      pname = "extensions";
       version = "0.1.0.2";
       sha256 = "1ra1qfrsc3icv6lgm06pgrhv77shwb8r7ci2whgnj3hs692ld7gd";
       revision = "5";
@@ -223580,7 +223518,6 @@ self: {
       ];
       description = "Parse Haskell Language Extensions";
       license = lib.licenses.mpl20;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "extensions";
     }
   ) { };
