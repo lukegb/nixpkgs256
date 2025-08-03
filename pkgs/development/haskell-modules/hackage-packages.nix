@@ -345703,60 +345703,6 @@ self: {
     }:
     mkDerivation {
       pname = "hsc3";
-      version = "0.20";
-      sha256 = "1pi2zzcz6xrj5w0ql5g7z6qf2vbchixc871if2yqna8wndakhcc8";
-      enableSeparateDataOutput = true;
-      libraryHaskellDepends = [
-        array
-        base
-        binary
-        bytestring
-        containers
-        data-binary-ieee754
-        data-ordlist
-        directory
-        filepath
-        hosc
-        mtl
-        murmur-hash
-        network
-        process
-        random
-        safe
-        split
-        transformers
-        vector
-      ];
-      description = "Haskell SuperCollider";
-      license = lib.licenses.gpl3Only;
-    }
-  ) { };
-
-  "hsc3_0_21" = callPackage (
-    {
-      mkDerivation,
-      array,
-      base,
-      binary,
-      bytestring,
-      containers,
-      data-binary-ieee754,
-      data-ordlist,
-      directory,
-      filepath,
-      hosc,
-      mtl,
-      murmur-hash,
-      network,
-      process,
-      random,
-      safe,
-      split,
-      transformers,
-      vector,
-    }:
-    mkDerivation {
-      pname = "hsc3";
       version = "0.21";
       sha256 = "06rxvhravms34w4zfazvxsxh4n8ysnrcbfv3y5028yrckingihlv";
       enableSeparateDataOutput = true;
@@ -345783,7 +345729,6 @@ self: {
       ];
       description = "Haskell SuperCollider";
       license = lib.licenses.gpl3Only;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
