@@ -29910,7 +29910,6 @@ self: {
       ];
       description = "A small compiler for Haskell";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "mhs";
     }
   ) { };
@@ -87565,7 +87564,6 @@ self: {
       ];
       description = "Type-safe, composable CSS utility functions. Inspired by Tailwindcss and Elm-UI";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -111107,6 +111105,7 @@ self: {
       doHaddock = false;
       description = "Perform batches of disk I/O operations";
       license = lib.licenses.asl20;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -232972,7 +232971,6 @@ self: {
       ];
       description = "Fixed-point number build on generic integral number";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -266968,6 +266966,7 @@ self: {
       testToolDepends = [ tasty-discover ];
       description = "Recover Git repositories from disk recovery tool output (photorec)";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "git-phoenix";
     }
   ) { };
@@ -270356,6 +270355,7 @@ self: {
           doHaddock = false;
           description = "A system for collecting, deriving and working with facts about source code";
           license = lib.licenses.bsd3;
+          hydraPlatforms = lib.platforms.none;
         }
       )
       {
@@ -277786,7 +277786,6 @@ self: {
       ];
       description = "Vulkan library";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -277914,7 +277913,6 @@ self: {
       ];
       description = "VK_KHR_surface extension of the Vulkan API";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -277959,7 +277957,6 @@ self: {
       ];
       description = "GLFW surface for Vulkan";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -278007,7 +278004,6 @@ self: {
       ];
       description = "VK_KHR_swapchain extension of the Vulkan API";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -337749,6 +337745,7 @@ self: {
       doHaddock = false;
       description = "Higher Order Reverse Derivatives Efficiently - Automatic Differentiation";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -344494,6 +344491,7 @@ self: {
       doHaddock = false;
       description = "High-level bindings for tree-sitter";
       license = lib.licenses.agpl3Only;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -408005,6 +408003,7 @@ self: {
       testToolDepends = [ tasty-discover ];
       description = "Alternative lazy ByteString and ST-like IO Handle";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -519222,6 +519221,7 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "pms-infra-serial";
       license = lib.licenses.asl20;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -609410,9 +609410,7 @@ self: {
       ];
       description = "Batteries-included, opinionated test framework";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "skeletest-preprocessor";
-      broken = true;
     }
   ) { };
 
@@ -655563,7 +655561,6 @@ self: {
       testToolDepends = [ skeletest ];
       description = "Astronomical Observations (FITS, ASDF, WCS, etc)";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
