@@ -136976,6 +136976,8 @@ self: {
       ];
       description = "QuickCheck support for Chell";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
