@@ -344489,7 +344489,6 @@ self: {
       doHaddock = false;
       description = "High-level bindings for tree-sitter";
       license = lib.licenses.agpl3Only;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
