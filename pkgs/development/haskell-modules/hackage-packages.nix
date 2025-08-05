@@ -89033,7 +89033,6 @@ self: {
       doHaddock = false;
       description = "right-to-left parser backward compatible with attoparsec";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -266966,7 +266965,6 @@ self: {
       testToolDepends = [ tasty-discover ];
       description = "Recover Git repositories from disk recovery tool output (photorec)";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "git-phoenix";
     }
   ) { };
@@ -289463,8 +289461,6 @@ self: {
       testToolDepends = [ tasty-discover ];
       description = "Eliminate warnings for names referred in Haddock only";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -408003,7 +407999,6 @@ self: {
       testToolDepends = [ tasty-discover ];
       description = "Alternative lazy ByteString and ST-like IO Handle";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -674720,7 +674715,6 @@ self: {
       testToolDepends = [ tasty-discover ];
       description = "Smart version of Debug.Trace module";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
