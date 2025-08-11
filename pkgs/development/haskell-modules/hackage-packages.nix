@@ -176249,6 +176249,8 @@ self: {
       ];
       description = "Default instances for types in base";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -176272,6 +176274,8 @@ self: {
       ];
       description = "Default instances for (lazy and strict) ByteString, Builder and ShortByteString";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -176293,6 +176297,8 @@ self: {
       ];
       description = "Default instance for CI type from case-insensitive package";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -176314,6 +176320,8 @@ self: {
       ];
       description = "Default instances for types in containers";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -176335,6 +176343,8 @@ self: {
       ];
       description = "Default instances for types in dlist";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -176377,6 +176387,8 @@ self: {
       ];
       description = "Default instances for types in old-locale";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -176423,6 +176435,8 @@ self: {
       ];
       description = "Default instances for unordered-containers";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -176444,6 +176458,8 @@ self: {
       ];
       description = "Default instances for types defined in vector package";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -414136,6 +414152,7 @@ self: {
       libraryToolDepends = [ c2hs ];
       description = "FFI bindings to libssh2 SSH2 client library (http://libssh2.org/)";
       license = lib.licenses.bsd3;
+      maintainers = [ lib.maintainers.mpscholten ];
     }
   ) { inherit (pkgs) libssh2; };
 
