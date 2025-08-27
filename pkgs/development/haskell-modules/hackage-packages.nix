@@ -471445,47 +471445,6 @@ self: {
     }
   ) { };
 
-  "network_3_2_8_0" = callPackage (
-    {
-      mkDerivation,
-      base,
-      bytestring,
-      deepseq,
-      directory,
-      hspec,
-      hspec-discover,
-      HUnit,
-      QuickCheck,
-      stm,
-      temporary,
-    }:
-    mkDerivation {
-      pname = "network";
-      version = "3.2.8.0";
-      sha256 = "1j2zbjqpnrwkhi5673by8z1dp92mh3glik8a4r7jcxvxxdg8wy2i";
-      libraryHaskellDepends = [
-        base
-        bytestring
-        deepseq
-        directory
-        stm
-      ];
-      testHaskellDepends = [
-        base
-        bytestring
-        directory
-        hspec
-        HUnit
-        QuickCheck
-        temporary
-      ];
-      testToolDepends = [ hspec-discover ];
-      description = "Low-level networking interface";
-      license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-    }
-  ) { };
-
   "network-address" = callPackage (
     {
       mkDerivation,
@@ -662745,6 +662704,45 @@ self: {
     }
   ) { };
 
+  "text-builder_0_6_10" = callPackage (
+    {
+      mkDerivation,
+      base,
+      bytestring,
+      criterion,
+      rerebase,
+      tasty,
+      tasty-hunit,
+      tasty-quickcheck,
+      text,
+      text-builder-dev,
+    }:
+    mkDerivation {
+      pname = "text-builder";
+      version = "0.6.10";
+      sha256 = "0laz4mpxq4zxr4zy6q4s0l368f5lyvf3ck7549mfw0m2978i2c86";
+      libraryHaskellDepends = [
+        base
+        bytestring
+        text
+        text-builder-dev
+      ];
+      testHaskellDepends = [
+        rerebase
+        tasty
+        tasty-hunit
+        tasty-quickcheck
+      ];
+      benchmarkHaskellDepends = [
+        criterion
+        rerebase
+      ];
+      description = "Efficient strict text builder";
+      license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+    }
+  ) { };
+
   "text-builder" = callPackage (
     {
       mkDerivation,
@@ -662834,6 +662832,65 @@ self: {
       ];
       description = "Internals of \"text-builder\"";
       license = lib.licenses.mit;
+    }
+  ) { };
+
+  "text-builder-dev_0_3_10" = callPackage (
+    {
+      mkDerivation,
+      base,
+      base-compat,
+      bytestring,
+      criterion,
+      deferred-folds,
+      isomorphism-class,
+      lawful-conversions,
+      QuickCheck,
+      quickcheck-classes,
+      quickcheck-instances,
+      rerebase,
+      split,
+      tasty,
+      tasty-hunit,
+      tasty-quickcheck,
+      text,
+      time,
+      transformers,
+    }:
+    mkDerivation {
+      pname = "text-builder-dev";
+      version = "0.3.10";
+      sha256 = "0m4lsbx0vkad0jx8lvdj69k7nlmhqc2sxayq8c657c202sbwngs3";
+      libraryHaskellDepends = [
+        base
+        bytestring
+        deferred-folds
+        isomorphism-class
+        lawful-conversions
+        QuickCheck
+        quickcheck-instances
+        split
+        text
+        time
+        transformers
+      ];
+      testHaskellDepends = [
+        base-compat
+        lawful-conversions
+        quickcheck-classes
+        quickcheck-instances
+        rerebase
+        tasty
+        tasty-hunit
+        tasty-quickcheck
+      ];
+      benchmarkHaskellDepends = [
+        criterion
+        rerebase
+      ];
+      description = "Edge of developments for \"text-builder\"";
+      license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
