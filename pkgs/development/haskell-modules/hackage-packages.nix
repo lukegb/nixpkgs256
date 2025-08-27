@@ -264467,6 +264467,7 @@ self: {
       libraryPkgconfigDepends = [ webkitgtk_4_0 ];
       description = "JavaScriptCore 4.x bindings";
       license = lib.licenses.lgpl21Only;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { inherit (pkgs) webkitgtk_4_0; };
 
@@ -265119,6 +265120,7 @@ self: {
       libraryPkgconfigDepends = [ libsoup_2_4 ];
       description = "Libsoup 2.4.x bindings";
       license = lib.licenses.lgpl21Only;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { inherit (pkgs) libsoup_2_4; };
 
@@ -265345,7 +265347,6 @@ self: {
       libraryPkgconfigDepends = [ webkitgtk ];
       description = "WebKit 6.x bindings";
       license = lib.licenses.lgpl21Only;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { webkitgtk = null; };
 
@@ -265413,6 +265414,7 @@ self: {
       description = "WebKit2 bindings";
       license = lib.licenses.lgpl21Only;
       badPlatforms = lib.platforms.darwin;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { inherit (pkgs) webkitgtk_4_0; };
 
@@ -388659,7 +388661,7 @@ self: {
       description = "Interface for JavaScript that works with GHCJS and GHC";
       license = lib.licenses.mit;
       badPlatforms = lib.platforms.darwin;
-      maintainers = [ lib.maintainers.alexfmpe ];
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -388701,7 +388703,6 @@ self: {
       ];
       description = "Interface for JavaScript that works with GHCJS and GHC";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -716199,7 +716200,6 @@ self: {
       libraryToolDepends = [ gtk2hs-buildtools ];
       description = "Binding to the Webkit library";
       license = lib.licenses.lgpl21Only;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { webkit = null; };
 
@@ -716251,6 +716251,7 @@ self: {
       description = "JavaScriptCore FFI from webkitgtk";
       license = lib.licenses.bsd3;
       badPlatforms = lib.platforms.darwin;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { inherit (pkgs) webkitgtk_4_0; };
 
@@ -716321,7 +716322,6 @@ self: {
       libraryPkgconfigDepends = [ webkitgtk ];
       description = "JavaScriptCore FFI from webkitgtk";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { webkitgtk = null; };
 
