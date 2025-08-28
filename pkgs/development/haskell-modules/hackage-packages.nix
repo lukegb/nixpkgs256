@@ -266725,10 +266725,7 @@ self: {
       description = "manage files with git, without checking their contents into git";
       license = lib.licenses.agpl3Only;
       mainProgram = "git-annex";
-      maintainers = [
-        lib.maintainers.peti
-        lib.maintainers.roosemberth
-      ];
+      maintainers = [ lib.maintainers.peti ];
     }
   ) { };
 
@@ -266979,10 +266976,7 @@ self: {
       license = lib.licenses.agpl3Only;
       hydraPlatforms = lib.platforms.none;
       mainProgram = "git-annex";
-      maintainers = [
-        lib.maintainers.peti
-        lib.maintainers.roosemberth
-      ];
+      maintainers = [ lib.maintainers.peti ];
     }
   ) { };
 
@@ -471442,47 +471436,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Low-level networking interface";
       license = lib.licenses.bsd3;
-    }
-  ) { };
-
-  "network_3_2_8_0" = callPackage (
-    {
-      mkDerivation,
-      base,
-      bytestring,
-      deepseq,
-      directory,
-      hspec,
-      hspec-discover,
-      HUnit,
-      QuickCheck,
-      stm,
-      temporary,
-    }:
-    mkDerivation {
-      pname = "network";
-      version = "3.2.8.0";
-      sha256 = "1j2zbjqpnrwkhi5673by8z1dp92mh3glik8a4r7jcxvxxdg8wy2i";
-      libraryHaskellDepends = [
-        base
-        bytestring
-        deepseq
-        directory
-        stm
-      ];
-      testHaskellDepends = [
-        base
-        bytestring
-        directory
-        hspec
-        HUnit
-        QuickCheck
-        temporary
-      ];
-      testToolDepends = [ hspec-discover ];
-      description = "Low-level networking interface";
-      license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
