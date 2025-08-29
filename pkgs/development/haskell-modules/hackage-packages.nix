@@ -662699,6 +662699,45 @@ self: {
     }
   ) { };
 
+  "text-builder_0_6_10" = callPackage (
+    {
+      mkDerivation,
+      base,
+      bytestring,
+      criterion,
+      rerebase,
+      tasty,
+      tasty-hunit,
+      tasty-quickcheck,
+      text,
+      text-builder-dev,
+    }:
+    mkDerivation {
+      pname = "text-builder";
+      version = "0.6.10";
+      sha256 = "0laz4mpxq4zxr4zy6q4s0l368f5lyvf3ck7549mfw0m2978i2c86";
+      libraryHaskellDepends = [
+        base
+        bytestring
+        text
+        text-builder-dev
+      ];
+      testHaskellDepends = [
+        rerebase
+        tasty
+        tasty-hunit
+        tasty-quickcheck
+      ];
+      benchmarkHaskellDepends = [
+        criterion
+        rerebase
+      ];
+      description = "Efficient strict text builder";
+      license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+    }
+  ) { };
+
   "text-builder" = callPackage (
     {
       mkDerivation,
@@ -662788,6 +662827,65 @@ self: {
       ];
       description = "Internals of \"text-builder\"";
       license = lib.licenses.mit;
+    }
+  ) { };
+
+  "text-builder-dev_0_3_10" = callPackage (
+    {
+      mkDerivation,
+      base,
+      base-compat,
+      bytestring,
+      criterion,
+      deferred-folds,
+      isomorphism-class,
+      lawful-conversions,
+      QuickCheck,
+      quickcheck-classes,
+      quickcheck-instances,
+      rerebase,
+      split,
+      tasty,
+      tasty-hunit,
+      tasty-quickcheck,
+      text,
+      time,
+      transformers,
+    }:
+    mkDerivation {
+      pname = "text-builder-dev";
+      version = "0.3.10";
+      sha256 = "0m4lsbx0vkad0jx8lvdj69k7nlmhqc2sxayq8c657c202sbwngs3";
+      libraryHaskellDepends = [
+        base
+        bytestring
+        deferred-folds
+        isomorphism-class
+        lawful-conversions
+        QuickCheck
+        quickcheck-instances
+        split
+        text
+        time
+        transformers
+      ];
+      testHaskellDepends = [
+        base-compat
+        lawful-conversions
+        quickcheck-classes
+        quickcheck-instances
+        rerebase
+        tasty
+        tasty-hunit
+        tasty-quickcheck
+      ];
+      benchmarkHaskellDepends = [
+        criterion
+        rerebase
+      ];
+      description = "Edge of developments for \"text-builder\"";
+      license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
