@@ -96390,7 +96390,6 @@ self: {
       ];
       description = "A Windows Installer (MSI) generator framework";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "hsDotnetGen";
     }
   ) { };
@@ -114469,7 +114468,6 @@ self: {
       ];
       description = "Low-level Botan bindings";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -127185,8 +127183,6 @@ self: {
       ];
       description = "A library implementing the Noise protocol";
       license = lib.licenses.publicDomain;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -137039,8 +137035,6 @@ self: {
       ];
       description = "mtl-style checked exceptions";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -150103,8 +150097,6 @@ self: {
       doHaddock = false;
       description = "Haskell COM support library";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -160615,7 +160607,6 @@ self: {
         time
       ];
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -160644,7 +160635,6 @@ self: {
         time
       ];
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -301222,6 +301212,7 @@ self: {
       testHaskellDepends = [ base ];
       description = "A step-through machine-interface debugger for GHC Haskell";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "hdb";
     }
   ) { };
@@ -348785,7 +348776,6 @@ self: {
       ];
       description = "Core package representing Haskell advisories";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -440656,8 +440646,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Test utilities and the test suite of Megaparsec";
       license = lib.licenses.bsd2;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -455679,8 +455667,6 @@ self: {
       ];
       description = "Monoidal map type";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -455727,7 +455713,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "JSON support for monoidmap";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -455761,7 +455746,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Examples for monoidmap";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -455847,7 +455831,6 @@ self: {
       ];
       description = "QuickCheck support for monoidmap";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -456388,8 +456371,6 @@ self: {
       ];
       description = "MonthName";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -468166,8 +468147,6 @@ self: {
       ];
       description = "Bindings to the nanomsg library";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { inherit (pkgs) nanomsg; };
 
@@ -495082,8 +495061,6 @@ self: {
       ];
       description = "Open Source Vulnerability format";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -516751,7 +516728,6 @@ self: {
       ];
       description = "Pipes for Noise-secured network connections";
       license = lib.licenses.publicDomain;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -544910,7 +544886,6 @@ self: {
       ];
       description = "A cli client for pursuit";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "pursuit-search";
     }
   ) { };
@@ -611454,7 +611429,7 @@ self: {
       ];
       description = "Sitemap parser";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
+      maintainers = [ lib.maintainers.mpscholten ];
     }
   ) { };
 
