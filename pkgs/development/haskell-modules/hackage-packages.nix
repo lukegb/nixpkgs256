@@ -5776,104 +5776,6 @@ self: {
         opencv_video = null;
       };
 
-  "Cabal_3_2_1_0" = callPackage (
-    {
-      mkDerivation,
-      array,
-      base,
-      base-compat,
-      base-orphans,
-      binary,
-      bytestring,
-      containers,
-      deepseq,
-      Diff,
-      directory,
-      filepath,
-      integer-logarithms,
-      mtl,
-      optparse-applicative,
-      parsec,
-      pretty,
-      process,
-      QuickCheck,
-      stm,
-      tagged,
-      tar,
-      tasty,
-      tasty-golden,
-      tasty-hunit,
-      tasty-quickcheck,
-      temporary,
-      text,
-      time,
-      transformers,
-      tree-diff,
-      unix,
-    }:
-    mkDerivation {
-      pname = "Cabal";
-      version = "3.2.1.0";
-      sha256 = "1xfn9q6jnbp3jc6swn4hapa83f5m66pjz8fqbqmffydagf36fkzy";
-      revision = "1";
-      editedCabalFile = "07brbxkjlf1yqs9bjdwcwq1gx853kh600qnrf6bnya92q1p0fhw7";
-      setupHaskellDepends = [
-        mtl
-        parsec
-      ];
-      libraryHaskellDepends = [
-        array
-        base
-        binary
-        bytestring
-        containers
-        deepseq
-        directory
-        filepath
-        mtl
-        parsec
-        pretty
-        process
-        text
-        time
-        transformers
-        unix
-      ];
-      testHaskellDepends = [
-        array
-        base
-        base-compat
-        base-orphans
-        binary
-        bytestring
-        containers
-        deepseq
-        Diff
-        directory
-        filepath
-        integer-logarithms
-        optparse-applicative
-        pretty
-        process
-        QuickCheck
-        stm
-        tagged
-        tar
-        tasty
-        tasty-golden
-        tasty-hunit
-        tasty-quickcheck
-        temporary
-        text
-        tree-diff
-      ];
-      doCheck = false;
-      description = "A framework for packaging Haskell software";
-      license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-    }
-  ) { };
-
   "Cabal_3_10_3_0" = callPackage (
     {
       mkDerivation,
@@ -257381,28 +257283,6 @@ self: {
         genprimopcode = null;
       };
 
-  "ghc-api-compat_8_10_7" = callPackage (
-    {
-      mkDerivation,
-      base,
-      ghc,
-    }:
-    mkDerivation {
-      pname = "ghc-api-compat";
-      version = "8.10.7";
-      sha256 = "1swsly340pj4inmk1l57q4s0dpw8iibl192y1zayvkgc43zky62a";
-      libraryHaskellDepends = [
-        base
-        ghc
-      ];
-      doHaddock = false;
-      description = "GHC-API compatibility helpers";
-      license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
-    }
-  ) { };
-
   "ghc-api-compat" = callPackage (
     {
       mkDerivation,
@@ -260881,40 +260761,6 @@ self: {
       license = lib.licenses.mit;
       hydraPlatforms = lib.platforms.none;
       broken = true;
-    }
-  ) { };
-
-  "ghc-source-gen_0_4_5_0" = callPackage (
-    {
-      mkDerivation,
-      base,
-      ghc,
-      ghc-paths,
-      QuickCheck,
-      tasty,
-      tasty-hunit,
-      tasty-quickcheck,
-    }:
-    mkDerivation {
-      pname = "ghc-source-gen";
-      version = "0.4.5.0";
-      sha256 = "18v6i0a6j72brwr7zq0j0igmkzigx3w4a6rdhq8cn768vflpflvv";
-      libraryHaskellDepends = [
-        base
-        ghc
-      ];
-      testHaskellDepends = [
-        base
-        ghc
-        ghc-paths
-        QuickCheck
-        tasty
-        tasty-hunit
-        tasty-quickcheck
-      ];
-      description = "Constructs Haskell syntax trees for the GHC API";
-      license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -268874,10 +268720,7 @@ self: {
       description = "manage files with git, without checking their contents into git";
       license = lib.licenses.agpl3Only;
       mainProgram = "git-annex";
-      maintainers = [
-        lib.maintainers.peti
-        lib.maintainers.roosemberth
-      ];
+      maintainers = [ lib.maintainers.peti ];
     }
   ) { };
 
@@ -333219,82 +333062,6 @@ self: {
       license = lib.licenses.mit;
     }
   ) { inherit (pkgs) libsass; };
-
-  "hlint_3_4_1" = callPackage (
-    {
-      mkDerivation,
-      aeson,
-      ansi-terminal,
-      base,
-      bytestring,
-      cmdargs,
-      containers,
-      cpphs,
-      data-default,
-      deriving-aeson,
-      directory,
-      extra,
-      file-embed,
-      filepath,
-      filepattern,
-      ghc-lib-parser,
-      ghc-lib-parser-ex,
-      hscolour,
-      process,
-      refact,
-      text,
-      transformers,
-      uniplate,
-      unordered-containers,
-      utf8-string,
-      vector,
-      yaml,
-    }:
-    mkDerivation {
-      pname = "hlint";
-      version = "3.4.1";
-      sha256 = "0bkk03c9hacvfd73dk89g4r81b50g7pjgw5pavldali4qwss34cz";
-      revision = "1";
-      editedCabalFile = "1rdaffg5n179yfcn5zjwjb0bki09qy13gz2ijky455y9pbaz8yz9";
-      isLibrary = true;
-      isExecutable = true;
-      enableSeparateDataOutput = true;
-      libraryHaskellDepends = [
-        aeson
-        ansi-terminal
-        base
-        bytestring
-        cmdargs
-        containers
-        cpphs
-        data-default
-        deriving-aeson
-        directory
-        extra
-        file-embed
-        filepath
-        filepattern
-        ghc-lib-parser
-        ghc-lib-parser-ex
-        hscolour
-        process
-        refact
-        text
-        transformers
-        uniplate
-        unordered-containers
-        utf8-string
-        vector
-        yaml
-      ];
-      executableHaskellDepends = [ base ];
-      description = "Source code suggestions";
-      license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      mainProgram = "hlint";
-      maintainers = [ lib.maintainers.maralorn ];
-    }
-  ) { };
 
   "hlint_3_6_1" = callPackage (
     {
@@ -666696,75 +666463,6 @@ self: {
     }
   ) { };
 
-  "text_2_0_2" = callPackage (
-    {
-      mkDerivation,
-      array,
-      base,
-      binary,
-      bytestring,
-      containers,
-      deepseq,
-      directory,
-      filepath,
-      ghc-prim,
-      QuickCheck,
-      system-cxx-std-lib,
-      tasty,
-      tasty-bench,
-      tasty-hunit,
-      tasty-inspection-testing,
-      tasty-quickcheck,
-      template-haskell,
-      transformers,
-    }:
-    mkDerivation {
-      pname = "text";
-      version = "2.0.2";
-      sha256 = "1bggb4gq15r7z685w7c7hbm3w4n6day451ickz70d1l919jvwdf7";
-      revision = "1";
-      editedCabalFile = "1k25ba7hxgsj155yjmi218lhhyw640r4d4zr105gvhfkcj6gmdbi";
-      libraryHaskellDepends = [
-        array
-        base
-        binary
-        bytestring
-        deepseq
-        ghc-prim
-        system-cxx-std-lib
-        template-haskell
-      ];
-      testHaskellDepends = [
-        base
-        bytestring
-        deepseq
-        directory
-        ghc-prim
-        QuickCheck
-        tasty
-        tasty-hunit
-        tasty-inspection-testing
-        tasty-quickcheck
-        template-haskell
-        transformers
-      ];
-      benchmarkHaskellDepends = [
-        base
-        bytestring
-        containers
-        deepseq
-        directory
-        filepath
-        tasty-bench
-        transformers
-      ];
-      doCheck = false;
-      description = "An efficient packed Unicode text type";
-      license = lib.licenses.bsd2;
-      hydraPlatforms = lib.platforms.none;
-    }
-  ) { };
-
   "text_2_1_2" = callPackage (
     {
       mkDerivation,
@@ -721682,66 +721380,6 @@ self: {
       hydraPlatforms = lib.platforms.none;
       mainProgram = "wedged";
       broken = true;
-    }
-  ) { };
-
-  "weeder_2_2_0" = callPackage (
-    {
-      mkDerivation,
-      algebraic-graphs,
-      base,
-      bytestring,
-      containers,
-      dhall,
-      directory,
-      filepath,
-      generic-lens,
-      ghc,
-      lens,
-      mtl,
-      optparse-applicative,
-      regex-tdfa,
-      text,
-      transformers,
-    }:
-    mkDerivation {
-      pname = "weeder";
-      version = "2.2.0";
-      sha256 = "07ylcq8mza4429snaklhfszpg2c0xcp75hyf0jxhi32mpiz7a5v2";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        algebraic-graphs
-        base
-        bytestring
-        containers
-        dhall
-        directory
-        filepath
-        generic-lens
-        ghc
-        lens
-        mtl
-        optparse-applicative
-        regex-tdfa
-        text
-        transformers
-      ];
-      executableHaskellDepends = [
-        base
-        bytestring
-        containers
-        directory
-        filepath
-        ghc
-        optparse-applicative
-        transformers
-      ];
-      description = "Detect dead code";
-      license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      mainProgram = "weeder";
-      maintainers = [ lib.maintainers.maralorn ];
     }
   ) { };
 
