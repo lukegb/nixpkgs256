@@ -114356,6 +114356,7 @@ self: {
       description = "Low-level Botan bindings";
       license = lib.licenses.bsd3;
       hydraPlatforms = lib.platforms.none;
+      maintainers = [ lib.maintainers.mikatammi ];
     }
   ) { };
 
