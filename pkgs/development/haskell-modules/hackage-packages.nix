@@ -260150,6 +260150,46 @@ self: {
     }
   ) { };
 
+  ghc-typelits-natnormalise_0_7_12 = callPackage (
+    {
+      mkDerivation,
+      base,
+      containers,
+      ghc,
+      ghc-bignum,
+      ghc-prim,
+      ghc-tcplugins-extra,
+      tasty,
+      tasty-hunit,
+      template-haskell,
+      transformers,
+    }:
+    mkDerivation {
+      pname = "ghc-typelits-natnormalise";
+      version = "0.7.12";
+      sha256 = "03yrh9nrvnnb6ay2xy12jx94pxicjwrxc9wdnpw2qkca06z5sxla";
+      libraryHaskellDepends = [
+        base
+        containers
+        ghc
+        ghc-bignum
+        ghc-tcplugins-extra
+        template-haskell
+        transformers
+      ];
+      testHaskellDepends = [
+        base
+        ghc-prim
+        tasty
+        tasty-hunit
+        template-haskell
+      ];
+      description = "GHC typechecker plugin for types of kind GHC.TypeLits.Nat";
+      license = lib.licenses.bsd2;
+      hydraPlatforms = lib.platforms.none;
+    }
+  ) { };
+
   ghc-typelits-natnormalise_0_8_0 = callPackage (
     {
       mkDerivation,
