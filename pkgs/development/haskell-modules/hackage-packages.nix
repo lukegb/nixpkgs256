@@ -7505,7 +7505,7 @@ self: {
       mkDerivation,
       array,
       base,
-      libdevil,
+      IL,
     }:
     mkDerivation {
       pname = "Codec-Image-DevIL";
@@ -7515,12 +7515,12 @@ self: {
         array
         base
       ];
-      librarySystemDepends = [ libdevil ];
+      librarySystemDepends = [ IL ];
       description = "An FFI interface to the DevIL library";
       license = lib.licenses.bsd3;
       badPlatforms = lib.platforms.darwin;
     }
-  ) { inherit (pkgs) libdevil; };
+  ) { IL = null; };
 
   Color = callPackage (
     {
@@ -244045,7 +244045,7 @@ self: {
       convertible,
       deepseq,
       friday,
-      libdevil,
+      IL,
       transformers,
       vector,
     }:
@@ -244062,12 +244062,12 @@ self: {
         transformers
         vector
       ];
-      librarySystemDepends = [ libdevil ];
+      librarySystemDepends = [ IL ];
       description = "Uses the DevIL C library to read and write images from and to files and memory buffers";
       license = lib.licenses.lgpl3Only;
       hydraPlatforms = lib.platforms.none;
     }
-  ) { inherit (pkgs) libdevil; };
+  ) { IL = null; };
 
   friday-juicypixels = callPackage (
     {
@@ -547071,7 +547071,7 @@ self: {
       Codec-Image-DevIL,
       containers,
       haskell98,
-      libdevil,
+      IL,
       mtl,
       network,
       stm,
@@ -547094,12 +547094,12 @@ self: {
         stm
         X11
       ];
-      executableSystemDepends = [ libdevil ];
+      executableSystemDepends = [ IL ];
       description = "A photo viewer daemon application with remote controlling abilities";
       license = lib.licenses.bsd3;
       hydraPlatforms = lib.platforms.none;
     }
-  ) { inherit (pkgs) libdevil; };
+  ) { IL = null; };
 
   pvector = callPackage (
     {
@@ -567983,7 +567983,7 @@ self: {
     {
       mkDerivation,
       base,
-      libdevil,
+      IL,
       repa,
       transformers,
     }:
@@ -567996,13 +567996,13 @@ self: {
         repa
         transformers
       ];
-      librarySystemDepends = [ libdevil ];
+      librarySystemDepends = [ IL ];
       description = "Support for image reading and writing of Repa arrays using in-place FFI calls";
       license = lib.licenses.bsd3;
       hydraPlatforms = lib.platforms.none;
       broken = true;
     }
-  ) { inherit (pkgs) libdevil; };
+  ) { IL = null; };
 
   repa-eval = callPackage (
     { mkDerivation, base }:
@@ -735031,7 +735031,7 @@ self: {
     {
       mkDerivation,
       base,
-      libdevil,
+      IL,
       yarr,
     }:
     mkDerivation {
@@ -735042,12 +735042,12 @@ self: {
         base
         yarr
       ];
-      librarySystemDepends = [ libdevil ];
+      librarySystemDepends = [ IL ];
       description = "Image IO for Yarr library";
       license = lib.licenses.mit;
       hydraPlatforms = lib.platforms.none;
     }
-  ) { inherit (pkgs) libdevil; };
+  ) { IL = null; };
 
   yasi = callPackage (
     {
