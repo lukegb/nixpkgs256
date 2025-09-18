@@ -213621,7 +213621,6 @@ self: {
       ];
       description = "Emanate a structured view of your plain-text notes";
       license = lib.licenses.agpl3Only;
-      badPlatforms = [ "x86_64-darwin" ];
       hydraPlatforms = lib.platforms.none;
       mainProgram = "emanote";
       broken = true;
