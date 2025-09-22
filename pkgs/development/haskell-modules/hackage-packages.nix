@@ -409013,7 +409013,6 @@ self: {
       benchmarkToolDepends = [ cpphs ];
       description = "Efficiently hash (large) Haskell values";
       license = lib.licenses.bsd3;
-      badPlatforms = [ "aarch64-linux" ];
       maintainers = [ lib.maintainers.sternenseemann ];
     }
   ) { };
@@ -499332,9 +499331,7 @@ self: {
       doHaddock = false;
       description = "Pandoc filter for cross-references";
       license = lib.licenses.gpl2Only;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "pandoc-crossref";
-      broken = true;
     }
   ) { };
 
