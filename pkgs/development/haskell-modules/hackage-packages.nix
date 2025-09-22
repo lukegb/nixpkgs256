@@ -373578,8 +373578,7 @@ self: {
       ];
       description = "Call GPT4 from your Haskell apps";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
+      maintainers = [ lib.maintainers.mpscholten ];
     }
   ) { };
 
