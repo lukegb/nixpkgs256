@@ -261842,7 +261842,7 @@ self: {
       ];
       description = "GHCJS DOM Hello World, an example package";
       license = lib.licenses.mit;
-      maintainers = [ lib.maintainers.alexfmpe ];
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -390512,7 +390512,7 @@ self: {
       ];
       description = "JSaddle Hello World, an example package";
       license = lib.licenses.mit;
-      maintainers = [ lib.maintainers.alexfmpe ];
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
