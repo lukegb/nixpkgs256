@@ -446214,6 +446214,49 @@ self: {
     }:
     mkDerivation {
       pname = "microlens-pro";
+      version = "0.2.0.3";
+      sha256 = "1mmj8y7rvfasas1kqpns8aj9mr52rgb8mm8fy5qwmv0ll8r3siik";
+      libraryHaskellDepends = [
+        base
+        containers
+        microlens
+        microlens-contra
+        microlens-platform
+        microlens-th
+        mtl
+        profunctors
+        tagged
+        template-haskell
+        text
+        th-abstraction
+        unordered-containers
+        vector
+      ];
+      description = "Prisms and isomorphisms for microlens";
+      license = lib.licenses.bsd3;
+    }
+  ) { };
+
+  microlens-pro_0_2_0_5 = callPackage (
+    {
+      mkDerivation,
+      base,
+      containers,
+      microlens,
+      microlens-contra,
+      microlens-platform,
+      microlens-th,
+      mtl,
+      profunctors,
+      tagged,
+      template-haskell,
+      text,
+      th-abstraction,
+      unordered-containers,
+      vector,
+    }:
+    mkDerivation {
+      pname = "microlens-pro";
       version = "0.2.0.5";
       sha256 = "06fhqzw1g5253680i6q8kjy1h1b278bnrq9cdcqmab3zblzxh95g";
       libraryHaskellDepends = [
@@ -446234,6 +446277,7 @@ self: {
       ];
       description = "Prisms and isomorphisms for microlens";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
