@@ -400965,7 +400965,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Advanced keyboard remapping utility";
       license = lib.licenses.mit;
-      badPlatforms = lib.platforms.darwin;
       mainProgram = "kmonad";
       maintainers = [ lib.maintainers.slotThe ];
     }
