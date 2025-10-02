@@ -280045,9 +280045,7 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Easy terminal plotting";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "granite";
-      broken = true;
     }
   ) { };
 
@@ -373336,6 +373334,7 @@ self: {
       ];
       description = "Haskell Web Framework";
       license = lib.licenses.mit;
+      maintainers = [ lib.maintainers.mpscholten ];
     }
   ) { };
 
@@ -373579,6 +373578,7 @@ self: {
       ];
       description = "Dev tools for IHP";
       license = lib.licenses.mit;
+      maintainers = [ lib.maintainers.mpscholten ];
     }
   ) { };
 
@@ -373601,6 +373601,7 @@ self: {
       description = "Provides the IHP migrate binary";
       license = lib.licenses.mit;
       mainProgram = "migrate";
+      maintainers = [ lib.maintainers.mpscholten ];
     }
   ) { };
 
@@ -373700,6 +373701,7 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Extra data types for postgresql-simple";
       license = lib.licenses.mit;
+      maintainers = [ lib.maintainers.mpscholten ];
     }
   ) { };
 
