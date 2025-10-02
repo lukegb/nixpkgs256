@@ -622575,9 +622575,7 @@ self: {
       testHaskellDepends = [ base ];
       description = "Snappy compression library";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "snappy-hs";
-      broken = true;
     }
   ) { };
 
