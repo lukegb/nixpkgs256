@@ -144020,7 +144020,6 @@ self: {
       ];
       description = "A Haskell library as database client for Clickhouse";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -313248,8 +313247,6 @@ self: {
       ];
       description = "A Haskell library for efficient, concurrent, and concise data access";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -313281,7 +313278,6 @@ self: {
       ];
       description = "Haxl data source for accessing AWS services through amazonka";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -313345,7 +313341,6 @@ self: {
       ];
       description = "An example Haxl data source for accessing the Facebook Graph API";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -562482,7 +562477,6 @@ self: {
       ];
       description = "Combine redis caching and haxl";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -589719,7 +589713,6 @@ self: {
       ];
       description = "Combine scotty and haxl";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -598790,7 +598783,6 @@ self: {
       ];
       description = "automatical derivation of querying functions for servant webservices";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
