@@ -124899,9 +124899,7 @@ self: {
       ];
       description = "Cabal support for creating Mac OSX application bundles";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "macosx-app";
-      broken = true;
     }
   ) { };
 
