@@ -437632,8 +437632,6 @@ self: {
       ];
       description = "Fast and extensible bytestring builder";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
