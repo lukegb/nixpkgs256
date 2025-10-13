@@ -400804,7 +400804,10 @@ self: {
       description = "Advanced keyboard remapping utility";
       license = lib.licenses.mit;
       mainProgram = "kmonad";
-      maintainers = [ lib.maintainers.slotThe ];
+      maintainers = [
+        lib.maintainers.auscyber
+        lib.maintainers.slotThe
+      ];
     }
   ) { };
 
