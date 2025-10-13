@@ -400804,7 +400804,10 @@ self: {
       description = "Advanced keyboard remapping utility";
       license = lib.licenses.mit;
       mainProgram = "kmonad";
-      maintainers = [ lib.maintainers.slotThe ];
+      maintainers = [
+        lib.maintainers.auscyber
+        lib.maintainers.slotThe
+      ];
     }
   ) { };
 
@@ -437629,8 +437632,6 @@ self: {
       ];
       description = "Fast and extensible bytestring builder";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
