@@ -52789,9 +52789,7 @@ self: {
       ];
       description = "Convert adblock config files to privoxy format";
       license = lib.licenses.gpl3Only;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "adblock2privoxy";
-      broken = true;
     }
   ) { };
 
@@ -53999,8 +53997,6 @@ self: {
       ];
       description = "Aeson combinators for dead simple JSON decoding";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -55057,8 +55053,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Declarative JSON matchers";
       license = lib.licenses.bsd2;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -91323,8 +91317,6 @@ self: {
       ];
       description = "A compile-time balanced AVL tree";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -99957,7 +99949,6 @@ self: {
       ];
       description = "Integration of large-records with beam-core";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -104580,8 +104571,6 @@ self: {
       description = "Low level bindings to DirectFB";
       license = lib.licenses.bsd3;
       badPlatforms = lib.platforms.darwin;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { inherit (pkgs) directfb; };
 
@@ -111980,8 +111969,6 @@ self: {
       ];
       description = "Algebraic effects and named handlers in Bluefin";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -233473,8 +233460,6 @@ self: {
       ];
       description = "Finite ranges via types";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -234023,8 +234008,6 @@ self: {
       ];
       description = "First-class typeclass instances";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -291518,8 +291501,6 @@ self: {
       ];
       description = "A graph library offering mutable, immutable, and inductive graphs";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -302660,8 +302641,6 @@ self: {
       ];
       description = "Bindings to the igraph C library (v0.8.5).";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -330712,9 +330691,7 @@ self: {
       ];
       description = "An hledger workflow focusing on automated statement import and classification";
       license = lib.licenses.gpl3Only;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "hledger-flow";
-      broken = true;
     }
   ) { };
 
@@ -336111,8 +336088,6 @@ self: {
       testHaskellDepends = [ base ];
       description = "Nix store database support";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -409768,9 +409743,7 @@ self: {
       ];
       description = "Efficient compilation for large records, linear in the size of the record";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       maintainers = [ lib.maintainers.alexfmpe ];
-      broken = true;
     }
   ) { };
 
@@ -544010,7 +543983,6 @@ self: {
       ];
       description = "A higher-level API to the proto3-wire library";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
       maintainers = [ lib.maintainers.alexfmpe ];
     }
   ) { };
@@ -566515,8 +566487,6 @@ self: {
       testPkgconfigDepends = [ pcre2 ];
       description = "PCRE2 Backend for \"Text.Regex\" (regex-base)";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { inherit (pkgs) pcre2; };
 
@@ -568932,9 +568902,7 @@ self: {
       ];
       description = "A PostgreSQL migration CLI tool and library";
       license = lib.licenses.bsd2;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "relocant";
-      broken = true;
     }
   ) { };
 
@@ -733981,9 +733949,7 @@ self: {
       description = "Text-based notification server for XMobar";
       license = lib.licenses.bsd3;
       badPlatforms = lib.platforms.darwin;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "Echo";
-      broken = true;
     }
   ) { };
 
