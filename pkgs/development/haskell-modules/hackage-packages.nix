@@ -6080,20 +6080,6 @@ self: {
     }
   ) { };
 
-  Cabal-syntax_3_6_0_0 = callPackage (
-    { mkDerivation, Cabal }:
-    mkDerivation {
-      pname = "Cabal-syntax";
-      version = "3.6.0.0";
-      sha256 = "0lcj4g55sj5iv727g7k57pscgyj0fx3smwapm1gmd5qkc3yfa9fa";
-      libraryHaskellDepends = [ Cabal ];
-      doHaddock = false;
-      description = "A library for working with .cabal files";
-      license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-    }
-  ) { };
-
   Cabal-syntax_3_8_1_0 = callPackage (
     {
       mkDerivation,
@@ -258208,77 +258194,6 @@ self: {
         ghc-paths
         HUnit
         mtl
-        silently
-        syb
-      ];
-      description = "ExactPrint for GHC";
-      license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-    }
-  ) { };
-
-  ghc-exactprint_1_5_0 = callPackage (
-    {
-      mkDerivation,
-      base,
-      bytestring,
-      containers,
-      data-default,
-      Diff,
-      directory,
-      fail,
-      filemanip,
-      filepath,
-      free,
-      ghc,
-      ghc-boot,
-      ghc-paths,
-      HUnit,
-      mtl,
-      ordered-containers,
-      silently,
-      syb,
-    }:
-    mkDerivation {
-      pname = "ghc-exactprint";
-      version = "1.5.0";
-      sha256 = "07m4cg47knrrvpyimnbc0nq9176vkzwwa64b2iqfj6azn6q2hagp";
-      revision = "1";
-      editedCabalFile = "1v6my8bnhjhw7k3v2q9iwjpz9lj5g6ilvlzdq6svcabxahmzbr2c";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        base
-        bytestring
-        containers
-        data-default
-        directory
-        fail
-        filepath
-        free
-        ghc
-        ghc-boot
-        ghc-paths
-        mtl
-        ordered-containers
-        syb
-      ];
-      testHaskellDepends = [
-        base
-        bytestring
-        containers
-        data-default
-        Diff
-        directory
-        fail
-        filemanip
-        filepath
-        ghc
-        ghc-boot
-        ghc-paths
-        HUnit
-        mtl
-        ordered-containers
         silently
         syb
       ];
@@ -540194,38 +540109,6 @@ self: {
     }
   ) { };
 
-  primitive-unlifted_0_1_3_1 = callPackage (
-    {
-      mkDerivation,
-      base,
-      bytestring,
-      primitive,
-      stm,
-      text-short,
-    }:
-    mkDerivation {
-      pname = "primitive-unlifted";
-      version = "0.1.3.1";
-      sha256 = "1gilzgclpvz200sybw86nmdm7084nrklscq48cs36qqlgcd0wcwb";
-      revision = "1";
-      editedCabalFile = "0y3zdwbs1fdzspj1k95jyjrhm7za38gb6ada031bp02ifxbvsvsf";
-      libraryHaskellDepends = [
-        base
-        bytestring
-        primitive
-        text-short
-      ];
-      testHaskellDepends = [
-        base
-        primitive
-        stm
-      ];
-      description = "Primitive GHC types with unlifted types inside";
-      license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-    }
-  ) { };
-
   primitive-unlifted = callPackage (
     {
       mkDerivation,
@@ -723660,66 +723543,6 @@ self: {
       pname = "weeder";
       version = "2.3.1";
       sha256 = "16hgfhchmnp32wvcx9r464azycvdq1gsjmnjmnw995y9cp27ayy1";
-      isLibrary = true;
-      isExecutable = true;
-      libraryHaskellDepends = [
-        algebraic-graphs
-        base
-        bytestring
-        containers
-        dhall
-        directory
-        filepath
-        generic-lens
-        ghc
-        lens
-        mtl
-        optparse-applicative
-        regex-tdfa
-        text
-        transformers
-      ];
-      executableHaskellDepends = [
-        base
-        bytestring
-        containers
-        directory
-        filepath
-        ghc
-        optparse-applicative
-        transformers
-      ];
-      description = "Detect dead code";
-      license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      mainProgram = "weeder";
-      maintainers = [ lib.maintainers.maralorn ];
-    }
-  ) { };
-
-  weeder_2_4_1 = callPackage (
-    {
-      mkDerivation,
-      algebraic-graphs,
-      base,
-      bytestring,
-      containers,
-      dhall,
-      directory,
-      filepath,
-      generic-lens,
-      ghc,
-      lens,
-      mtl,
-      optparse-applicative,
-      regex-tdfa,
-      text,
-      transformers,
-    }:
-    mkDerivation {
-      pname = "weeder";
-      version = "2.4.1";
-      sha256 = "1z17w8q0s1pgqrxx7f1zijy1j4fwl8x2f5r9y11i0vcsqlx12pi9";
       isLibrary = true;
       isExecutable = true;
       libraryHaskellDepends = [
