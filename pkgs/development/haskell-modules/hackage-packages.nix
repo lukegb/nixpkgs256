@@ -53709,7 +53709,7 @@ self: {
       base,
       base16-bytestring,
       bytestring,
-      libcrypto,
+      openssl,
       tasty,
       tasty-hunit,
     }:
@@ -53721,7 +53721,7 @@ self: {
         base
         bytestring
       ];
-      libraryPkgconfigDepends = [ libcrypto ];
+      libraryPkgconfigDepends = [ openssl ];
       testHaskellDepends = [
         base
         base16-bytestring
@@ -53731,10 +53731,8 @@ self: {
       ];
       description = "AES Galois/Counter Mode (GCM) AEAD Cipher";
       license = lib.licenses.gpl2Plus;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
-  ) { libcrypto = null; };
+  ) { inherit (pkgs) openssl; };
 
   aeson = callPackage (
     {
@@ -265729,9 +265727,9 @@ self: {
       haskell-gi,
       haskell-gi-base,
       haskell-gi-overloading,
+      javascriptcoregtk,
       text,
       transformers,
-      webkitgtk_4_0,
     }:
     mkDerivation {
       pname = "gi-javascriptcore4";
@@ -265756,12 +265754,12 @@ self: {
         text
         transformers
       ];
-      libraryPkgconfigDepends = [ webkitgtk_4_0 ];
+      libraryPkgconfigDepends = [ javascriptcoregtk ];
       description = "JavaScriptCore 4.x bindings";
       license = lib.licenses.lgpl21Only;
       hydraPlatforms = lib.platforms.none;
     }
-  ) { webkitgtk_4_0 = null; };
+  ) { javascriptcoregtk = null; };
 
   gi-javascriptcore6 = callPackage (
     {
@@ -266668,7 +266666,7 @@ self: {
       haskell-gi-overloading,
       text,
       transformers,
-      webkitgtk_4_0,
+      webkit2gtk,
     }:
     mkDerivation {
       pname = "gi-webkit2";
@@ -266707,13 +266705,13 @@ self: {
         text
         transformers
       ];
-      libraryPkgconfigDepends = [ webkitgtk_4_0 ];
+      libraryPkgconfigDepends = [ webkit2gtk ];
       description = "WebKit2 bindings";
       license = lib.licenses.lgpl21Only;
       badPlatforms = lib.platforms.darwin;
       hydraPlatforms = lib.platforms.none;
     }
-  ) { webkitgtk_4_0 = null; };
+  ) { webkit2gtk = null; };
 
   gi-webkit2webextension = callPackage (
     {
@@ -266733,7 +266731,7 @@ self: {
       haskell-gi-overloading,
       text,
       transformers,
-      webkitgtk_4_0,
+      webkit2gtk-web-extension,
     }:
     mkDerivation {
       pname = "gi-webkit2webextension";
@@ -266766,14 +266764,14 @@ self: {
         text
         transformers
       ];
-      libraryPkgconfigDepends = [ webkitgtk_4_0 ];
+      libraryPkgconfigDepends = [ webkit2gtk-web-extension ];
       description = "WebKit2-WebExtension 4.x bindings";
       license = lib.licenses.lgpl21Only;
       badPlatforms = lib.platforms.darwin;
       hydraPlatforms = lib.platforms.none;
       broken = true;
     }
-  ) { webkitgtk_4_0 = null; };
+  ) { webkit2gtk-web-extension = null; };
 
   gi-webkitwebprocessextension = callPackage (
     {
@@ -674212,7 +674210,7 @@ self: {
           unordered-containers,
           utf8-string,
           vector,
-          webkitgtk_4_0,
+          webkit2gtk,
           xdg-basedir,
           xmonad,
           xmonad-contrib,
@@ -674265,7 +674263,7 @@ self: {
           ];
           executablePkgconfigDepends = [
             gtk3
-            webkitgtk_4_0
+            webkit2gtk
           ];
           testHaskellDepends = [
             aeson
@@ -674308,7 +674306,7 @@ self: {
       )
       {
         inherit (pkgs) gtk3;
-        webkitgtk_4_0 = null;
+        webkit2gtk = null;
       };
 
   tibetan-utils = callPackage (
@@ -721953,7 +721951,7 @@ self: {
       base,
       Cabal,
       gtk2hs-buildtools,
-      webkitgtk_4_0,
+      webkit2gtk,
     }:
     mkDerivation {
       pname = "webkit2gtk3-javascriptcore";
@@ -721965,13 +721963,13 @@ self: {
         gtk2hs-buildtools
       ];
       libraryHaskellDepends = [ base ];
-      libraryPkgconfigDepends = [ webkitgtk_4_0 ];
+      libraryPkgconfigDepends = [ webkit2gtk ];
       description = "JavaScriptCore FFI from webkitgtk";
       license = lib.licenses.bsd3;
       badPlatforms = lib.platforms.darwin;
       hydraPlatforms = lib.platforms.none;
     }
-  ) { webkitgtk_4_0 = null; };
+  ) { webkit2gtk = null; };
 
   webkitgtk3 = callPackage (
     {
