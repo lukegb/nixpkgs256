@@ -10,7 +10,6 @@
   pythonOlder,
   typeguard,
   websockets,
-  nix-update-script,
 }:
 
 buildPythonPackage rec {
@@ -60,19 +59,13 @@ buildPythonPackage rec {
 
   pythonImportsCheck = [ "pygls" ];
 
-  passthru.updateScript = nix-update-script {
-    extraArgs = [
-      # Skips pre-releases
-      "--version-regex"
-      "^v([0-9.]+)$"
-    ];
-  };
+  passthru.skipBulkUpdate = true;
 
-  meta = with lib; {
+  meta = {
     description = "Pythonic generic implementation of the Language Server Protocol";
     homepage = "https://github.com/openlawlibrary/pygls";
     changelog = "https://github.com/openlawlibrary/pygls/blob/${version}/CHANGELOG.md";
-    license = licenses.asl20;
-    maintainers = with maintainers; [ kira-bruneau ];
+    license = lib.licenses.asl20;
+    maintainers = with lib.maintainers; [ kira-bruneau ];
   };
 }
