@@ -1,20 +1,27 @@
 {
   stdenv,
   azure-sdk-for-cpp,
+  fetchFromGitHub,
   cmake,
   ninja,
   curl,
   libxml2,
+  nix-update-script,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "azure-sdk-for-cpp-core";
-  version = "1.16.0";
+  version = "1.16.1";
   outputs = [
     "out"
     "dev"
   ];
 
-  inherit (azure-sdk-for-cpp) meta src;
+  src = fetchFromGitHub {
+    owner = "Azure";
+    repo = "azure-sdk-for-cpp";
+    tag = "azure-core_1.16.1";
+    hash = "sha256-gMINz3bH80l0QYX3iKJlL962WIMujR1wuN+t4t7g7qg=";
+  };
   sourceRoot = "source/sdk/core/azure-core";
 
   postPatch = ''
@@ -47,5 +54,20 @@ stdenv.mkDerivation (finalAttrs: {
     moveToOutput "share" $dev
   '';
 
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--version-regex"
+      "azure-core_(.*)"
+    ];
+  };
+
   doCheck = false;
+
+  meta = (
+    azure-sdk-for-cpp.meta
+    // {
+      description = "Azure SDK Core Library for C++";
+      changelog = "https://github.com/Azure/azure-sdk-for-cpp/blob/main/sdk/core/azure-core/CHANGELOG.md";
+    }
+  );
 })
