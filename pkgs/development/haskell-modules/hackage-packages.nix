@@ -261847,9 +261847,7 @@ self: {
       ];
       description = "ghci-dap is a GHCi having DAP interface";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "ghci-dap";
-      broken = true;
     }
   ) { };
 
