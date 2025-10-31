@@ -479579,27 +479579,46 @@ self: {
     }
   ) { };
 
-  nix-paths = callPackage (
-    {
-      mkDerivation,
-      base,
-      nix,
-      process,
-    }:
-    mkDerivation {
-      pname = "nix-paths";
-      version = "1.0.1";
-      sha256 = "1y09wl1ihxmc9p926g595f70pdcsx78r3q5n5rna23lpq8xicdxb";
-      libraryHaskellDepends = [
-        base
-        process
-      ];
-      libraryToolDepends = [ nix ];
-      description = "Knowledge of Nix's installation directories";
-      license = lib.licenses.bsd3;
-      maintainers = [ lib.maintainers.peti ];
-    }
-  ) { };
+  nix-paths =
+    callPackage
+      (
+        {
+          mkDerivation,
+          base,
+          nix-build,
+          nix-env,
+          nix-hash,
+          nix-instantiate,
+          nix-store,
+          process,
+        }:
+        mkDerivation {
+          pname = "nix-paths";
+          version = "1.0.1";
+          sha256 = "1y09wl1ihxmc9p926g595f70pdcsx78r3q5n5rna23lpq8xicdxb";
+          libraryHaskellDepends = [
+            base
+            process
+          ];
+          libraryToolDepends = [
+            nix-build
+            nix-env
+            nix-hash
+            nix-instantiate
+            nix-store
+          ];
+          description = "Knowledge of Nix's installation directories";
+          license = lib.licenses.bsd3;
+          maintainers = [ lib.maintainers.peti ];
+        }
+      )
+      {
+        nix-build = null;
+        nix-env = null;
+        nix-hash = null;
+        nix-instantiate = null;
+        nix-store = null;
+      };
 
   nix-serve-ng = callPackage (
     {
