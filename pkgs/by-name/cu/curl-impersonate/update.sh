@@ -50,7 +50,7 @@ evalvar() {
     echo $out
 }
 
-attr="${UPDATE_NIX_ATTR_PATH:-curl-impersonate-chrome}"
+attr="${UPDATE_NIX_ATTR_PATH:-curl-impersonate}"
 version="$(curl -sSL "https://api.github.com/repos/lexiforest/curl-impersonate/releases/latest" | jq -r .tag_name | sed -e 's/^v//')"
 
 pkgpath="$(findpath "$attr")"
