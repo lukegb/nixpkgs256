@@ -17074,7 +17074,9 @@ self: {
       ];
       description = "The Haskell/R mixed programming environment";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "H";
+      broken = true;
     }
   ) { };
 
@@ -25158,6 +25160,8 @@ self: {
       ];
       description = "Infinitely deep trees for lazy stateless memoization";
       license = lib.licensesSpdx."AGPL-3.0-or-later";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -88414,6 +88418,8 @@ self: {
       ];
       description = "Haskell bindings for Nix attic cache";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -125401,7 +125407,9 @@ self: {
       executableHaskellDepends = [ base ];
       description = "Matrix builds for cabal";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "cabal-matrix";
+      broken = true;
     }
   ) { };
 
@@ -144521,6 +144529,8 @@ self: {
       ];
       description = "A Haskell library as database client for Clickhouse";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -146541,6 +146551,8 @@ self: {
       ];
       description = "Collection of Lens for cmark-gfm with minimal dependencies";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -146602,6 +146614,8 @@ self: {
       ];
       description = "Collection of lens for CMark with minimal dependencies";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -221499,7 +221513,9 @@ self: {
       ];
       description = "Stream eventlog data into InfluxDB";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "eventlog-live-influxdb";
+      broken = true;
     }
   ) { };
 
@@ -257316,7 +257332,9 @@ self: {
       ];
       description = "Haskell bindings for gh CLI";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "gh-test";
+      broken = true;
     }
   ) { };
 
@@ -257720,6 +257738,8 @@ self: {
       libraryHaskellDepends = [ base ];
       description = "GHC compatibility for MicroHs";
       license = lib.licensesSpdx."Apache-2.0";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -266456,6 +266476,8 @@ self: {
       libraryPkgconfigDepends = [ libnotify ];
       description = "Libnotify bindings";
       license = lib.licenses.lgpl21Only;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { inherit (pkgs) libnotify; };
 
@@ -280058,6 +280080,7 @@ self: {
       ];
       description = "Vulkan library";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -280185,6 +280208,7 @@ self: {
       ];
       description = "VK_KHR_surface extension of the Vulkan API";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -280229,6 +280253,7 @@ self: {
       ];
       description = "GLFW surface for Vulkan";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -280276,6 +280301,7 @@ self: {
       ];
       description = "VK_KHR_swapchain extension of the Vulkan API";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -280360,6 +280386,8 @@ self: {
       ];
       description = "Medium wrapper for Vulkan API";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -280401,6 +280429,7 @@ self: {
       ];
       description = "medium wrapper for VK_KHR_surface extension of the Vulkan API";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -280433,6 +280462,7 @@ self: {
       ];
       description = "medium wrapper for GLFW surface for the Vulkan API";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -280480,6 +280510,7 @@ self: {
       ];
       description = "medium wrapper for VK_KHR_swapchain extension of the Vulkan API";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -290624,7 +290655,9 @@ self: {
       ];
       description = "No frills releasing to Hackage";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "hackage-publish";
+      broken = true;
     }
   ) { };
 
@@ -341145,6 +341178,7 @@ self: {
         unordered-containers
       ];
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "hotel";
     }
   ) { };
@@ -345956,6 +345990,8 @@ self: {
         text
       ];
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -345978,6 +346014,8 @@ self: {
         unagi-chan
       ];
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -346106,6 +346144,7 @@ self: {
         wai
       ];
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -346128,6 +346167,8 @@ self: {
         text
       ];
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -346152,6 +346193,8 @@ self: {
         text
       ];
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -346192,6 +346235,7 @@ self: {
         unordered-containers
       ];
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -346226,6 +346270,8 @@ self: {
         vault
       ];
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -346260,6 +346306,8 @@ self: {
         unordered-containers
       ];
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -346298,6 +346346,8 @@ self: {
         text
       ];
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -346331,6 +346381,8 @@ self: {
       ];
       description = "WAI instrumentation middleware for OpenTelemetry";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -346366,6 +346418,7 @@ self: {
       ];
       description = "Yesod middleware for providing OpenTelemetry instrumentation";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -346592,6 +346645,8 @@ self: {
       ];
       testHaskellDepends = [ base ];
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -377524,6 +377579,8 @@ self: {
       ];
       description = "A collection of implementations of IndieWeb algorithms";
       license = lib.licenses.publicDomain;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -394457,6 +394514,8 @@ self: {
       ];
       description = "JSON Schema derivation and validation";
       license = lib.licensesSpdx."MPL-2.0";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -420591,6 +420650,8 @@ self: {
       ];
       description = "Linear core validates optimizations wrt linearity";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -427146,6 +427207,8 @@ self: {
       ];
       description = "Structured logging solution with multiple backends";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -561678,6 +561741,8 @@ self: {
       ];
       description = "A variable binding library based on well-scoped de Bruijn indices";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -590640,6 +590705,8 @@ self: {
       ];
       description = "Combine scotty and haxl";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -599712,6 +599779,8 @@ self: {
       ];
       description = "automatical derivation of querying functions for servant webservices";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -664249,6 +664318,7 @@ self: {
       ];
       testToolDepends = [ hspec-discover ];
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -664311,6 +664381,8 @@ self: {
       ];
       librarySystemDepends = [ temporal_bridge ];
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { temporal_bridge = null; };
 
@@ -692670,7 +692742,9 @@ self: {
       ];
       description = "Derive documentation from typed-protocols source code";
       license = lib.licensesSpdx."Apache-2.0";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "typed-protocols-doc-demo";
+      broken = true;
     }
   ) { };
 
