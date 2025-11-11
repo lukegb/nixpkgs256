@@ -510629,7 +510629,7 @@ self: {
       hspec,
       hspec-discover,
       optparse-applicative,
-      poppler-cpp,
+      poppler,
       range,
       text,
     }:
@@ -510644,7 +510644,7 @@ self: {
         bytestring
         text
       ];
-      libraryPkgconfigDepends = [ poppler-cpp ];
+      libraryPkgconfigDepends = [ poppler ];
       executableHaskellDepends = [
         aeson
         ansi-wl-pprint
@@ -510664,7 +510664,7 @@ self: {
       mainProgram = "pdftotext.hs";
       maintainers = [ lib.maintainers.mpscholten ];
     }
-  ) { poppler-cpp = null; };
+  ) { inherit (pkgs) poppler; };
 
   pdynload = callPackage (
     {
