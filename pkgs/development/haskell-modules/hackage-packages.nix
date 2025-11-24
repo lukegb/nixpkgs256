@@ -5442,9 +5442,7 @@ self: {
       ];
       description = "An interpreter of Hagino's Categorical Programming Language (CPL)";
       license = lib.licensesSpdx."BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "cpl";
-      broken = true;
     }
   ) { };
 
@@ -49644,9 +49642,7 @@ self: {
       ];
       description = "Data structures and algorithms";
       license = lib.licensesSpdx."CC0-1.0";
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "example-lazy-segtree";
-      broken = true;
     }
   ) { };
 
@@ -57735,7 +57731,6 @@ self: {
       ];
       description = "Automatically generate a GraphQL API for an SQLite database";
       license = lib.licensesSpdx."AGPL-3.0-or-later";
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "airgql";
     }
   ) { };
@@ -75209,7 +75204,6 @@ self: {
       ];
       description = "Toolsuite for automated design of business processes";
       license = "GPL";
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "ampersand";
     }
   ) { };
@@ -109028,8 +109022,6 @@ self: {
       ];
       description = "Fast, packed, strict and lazy bit streams with stream fusion";
       license = lib.licensesSpdx."CC0-1.0";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -131377,8 +131369,6 @@ self: {
       ];
       description = "CASA Abbreviations and Acronyms";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -169223,7 +169213,6 @@ self: {
       ];
       description = "Support for translating and executing LLVM code in Crucible";
       license = lib.licensesSpdx."BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -169290,8 +169279,6 @@ self: {
       ];
       description = "An implementation of symbolic I/O primitives for Crucible";
       license = lib.licensesSpdx."BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -219222,6 +219209,7 @@ self: {
       ];
       description = "draw circuit (DAG) for Ersatz.Bit";
       license = lib.licensesSpdx."GPL-3.0-only";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -222188,9 +222176,7 @@ self: {
       ];
       description = "Stream eventlog data into InfluxDB";
       license = lib.licensesSpdx."BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "eventlog-live-influxdb";
-      broken = true;
     }
   ) { };
 
@@ -267234,8 +267220,6 @@ self: {
       libraryPkgconfigDepends = [ libnotify ];
       description = "Libnotify bindings";
       license = lib.licenses.lgpl21Only;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { inherit (pkgs) libnotify; };
 
@@ -280838,7 +280822,6 @@ self: {
       ];
       description = "Vulkan library";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -280966,7 +280949,6 @@ self: {
       ];
       description = "VK_KHR_surface extension of the Vulkan API";
       license = lib.licensesSpdx."BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -281011,7 +280993,6 @@ self: {
       ];
       description = "GLFW surface for Vulkan";
       license = lib.licensesSpdx."BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -281059,7 +281040,6 @@ self: {
       ];
       description = "VK_KHR_swapchain extension of the Vulkan API";
       license = lib.licensesSpdx."BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -281144,8 +281124,6 @@ self: {
       ];
       description = "Medium wrapper for Vulkan API";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -281187,7 +281165,6 @@ self: {
       ];
       description = "medium wrapper for VK_KHR_surface extension of the Vulkan API";
       license = lib.licensesSpdx."BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -281220,7 +281197,6 @@ self: {
       ];
       description = "medium wrapper for GLFW surface for the Vulkan API";
       license = lib.licensesSpdx."BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -281268,7 +281244,6 @@ self: {
       ];
       description = "medium wrapper for VK_KHR_swapchain extension of the Vulkan API";
       license = lib.licensesSpdx."BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -404510,7 +404485,6 @@ self: {
       ];
       description = "Key/Value Indexed Table container and formatting library";
       license = lib.licenses.isc;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -471571,7 +471545,6 @@ self: {
       ];
       description = "A parameterized named text type and associated functionality";
       license = lib.licensesSpdx."ISC";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -474322,8 +474295,6 @@ self: {
       testToolDepends = [ tasty-discover ];
       description = "An MQTT Protocol Implementation";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -474358,7 +474329,6 @@ self: {
       ];
       description = "Optics for net-mqtt";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -474406,7 +474376,6 @@ self: {
       ];
       description = "Make RPC calls via an MQTT broker";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "mqtt-rpc";
     }
   ) { };
@@ -551450,7 +551419,6 @@ self: {
       doHaddock = false;
       description = "Command line tool qhs, SQL queries on CSV and TSV files";
       license = lib.licensesSpdx."MIT";
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "qhs";
     }
   ) { };
@@ -614972,8 +614940,6 @@ self: {
       ];
       description = "A parser for SQL";
       license = lib.licensesSpdx."BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -625715,8 +625681,6 @@ self: {
       ];
       description = "SOAP client tools";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -625750,7 +625714,6 @@ self: {
       ];
       description = "TLS-enabled SOAP transport (using openssl bindings)";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -625790,7 +625753,6 @@ self: {
       ];
       description = "TLS-enabled SOAP transport (using tls package)";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -632262,8 +632224,6 @@ self: {
       ];
       description = "A primitive yet easy to use sqlite library";
       license = lib.licensesSpdx."BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -651358,8 +651318,6 @@ self: {
       testToolDepends = [ tasty-discover ];
       description = "Strongly typed paths in Haskell";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -665993,7 +665951,6 @@ self: {
       ];
       description = "CLI task / todo list manager with SQLite backend";
       license = lib.licensesSpdx."AGPL-3.0-or-later";
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "tasklite";
     }
   ) { };
@@ -666131,7 +666088,6 @@ self: {
       ];
       description = "CLI task / todo list manager with SQLite backend";
       license = lib.licensesSpdx."AGPL-3.0-or-later";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -666586,8 +666542,6 @@ self: {
       ];
       description = "Check multiple items during a tasty test";
       license = lib.licensesSpdx."ISC";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -668180,7 +668134,6 @@ self: {
       doHaddock = false;
       description = "Tests defined by Search Using Golden Answer References";
       license = lib.licenses.isc;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -683700,8 +683653,6 @@ self: {
       ];
       description = "Efficient timeout with reset";
       license = lib.licensesSpdx."BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
