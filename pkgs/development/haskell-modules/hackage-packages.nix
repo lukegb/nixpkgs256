@@ -129,7 +129,6 @@ self: {
       ];
       description = "A tetris-like game (works with GHC 6.8.3 and Gtk2hs 0.9.13)";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "4Blocks";
     }
   ) { };
@@ -7833,6 +7832,7 @@ self: {
       ];
       description = "Concurrent utilities";
       license = lib.licenses.gpl2Only;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -57771,7 +57771,9 @@ self: {
       ];
       description = "Automatically generate a GraphQL API for an SQLite database";
       license = lib.licensesSpdx."AGPL-3.0-or-later";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "airgql";
+      broken = true;
     }
   ) { };
 
@@ -59190,6 +59192,7 @@ self: {
       ];
       description = "Duoid instances for the algebraic-graphs package";
       license = "(AGPL-3.0-only WITH Universal-FOSS-exception-1.0 OR AGPL-3.0-only OR LicenseRef-commercial)";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -75286,7 +75289,9 @@ self: {
       ];
       description = "Toolsuite for automated design of business processes";
       license = "GPL";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "ampersand";
+      broken = true;
     }
   ) { };
 
@@ -84479,6 +84484,8 @@ self: {
       ];
       description = "Tiny client for the arXiv Atom API with a simple query DSL";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -84518,6 +84525,7 @@ self: {
       ];
       description = "Command line tool to search and download papers from arXiv.org";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "arxiv-client-cli";
     }
   ) { };
@@ -90354,6 +90362,8 @@ self: {
       ];
       description = "Automatically add things to module export list";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -90397,6 +90407,8 @@ self: {
       ];
       description = "Extract code segment to top level function";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -90444,6 +90456,8 @@ self: {
       ];
       description = "Automatically add import statements";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -93090,6 +93104,8 @@ self: {
       ];
       description = "AWS EventBridge cron, rate, and one-time parser with scheduler";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -94973,6 +94989,7 @@ self: {
       ];
       description = "Specify axioms for type classes and quickCheck all available instances";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -112708,6 +112725,8 @@ self: {
       ];
       description = "The Bluefin effect system, user contributions";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -135956,7 +135975,9 @@ self: {
       ];
       description = "Command line tool";
       license = lib.licensesSpdx."GPL-2.0-or-later";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "cgrep";
+      broken = true;
     }
   ) { };
 
@@ -162028,6 +162049,7 @@ self: {
       ];
       description = "Invariants and contract monitoring";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -164051,6 +164073,8 @@ self: {
       ];
       description = "Visualizer for Copilot";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -169332,7 +169356,9 @@ self: {
       ];
       description = "Dead simple broken links checker on local HTML folders";
       license = lib.licensesSpdx."ISC";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "croque-mort";
+      broken = true;
     }
   ) { };
 
@@ -169571,6 +169597,8 @@ self: {
       ];
       description = "Support for translating and executing LLVM code in Crucible";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -182367,6 +182395,8 @@ self: {
       ];
       description = "A fast, safe, and intuitive DataFrame library";
       license = lib.licensesSpdx."GPL-3.0-or-later";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -182391,6 +182421,7 @@ self: {
       testHaskellDepends = [ base ];
       description = "Converts between dataframes and hasktorch tensors";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -182445,6 +182476,7 @@ self: {
       ];
       description = "Persistent database integration for the dataframe library";
       license = lib.licensesSpdx."GPL-3.0-or-later";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -202531,6 +202563,8 @@ self: {
       ];
       description = "Simple monadic DOM parser";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -204174,6 +204208,8 @@ self: {
       ];
       description = "Windows DPAPI bindings";
       license = lib.licensesSpdx."MPL-2.0";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -206603,6 +206639,7 @@ self: {
       ];
       description = "Extending the tranformers package with duoids";
       license = "(AGPL-3.0-only WITH Universal-FOSS-exception-1.0 OR AGPL-3.0-only OR LicenseRef-commercial)";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -206636,6 +206673,8 @@ self: {
       ];
       description = "Unifying parallel and sequential operations";
       license = "(AGPL-3.0-only WITH Universal-FOSS-exception-1.0 OR AGPL-3.0-only OR LicenseRef-commercial) AND BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -206674,6 +206713,7 @@ self: {
       ];
       description = "Unifying parallel and sequential operations";
       license = "(AGPL-3.0-only WITH Universal-FOSS-exception-1.0 OR AGPL-3.0-only OR LicenseRef-commercial)";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -225282,6 +225322,7 @@ self: {
       ];
       description = "Existential types with lens-like accessors";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -258170,6 +258211,8 @@ self: {
       description = "Vectors and matrix manipulation";
       license = lib.licenses.bsd3;
       platforms = lib.platforms.x86;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -258204,6 +258247,7 @@ self: {
       description = "Geometry and matrix manipulation";
       license = lib.licenses.bsd3;
       platforms = lib.platforms.x86;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -303918,6 +303962,8 @@ self: {
       ];
       description = "Custom debug visualization instances for @haskell-debugger@";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -319977,6 +320023,8 @@ self: {
       testToolDepends = [ tasty-discover ];
       description = "Supplemental library for hedgehog";
       license = lib.licensesSpdx."Apache-2.0";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -354897,6 +354945,8 @@ self: {
       ];
       description = "Library for Marc21 bibliographic records";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -358326,6 +358376,8 @@ self: {
       ];
       description = "SSH protocol implementation";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -375297,6 +375349,7 @@ self: {
         text
       ];
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "ihaskell-dataframe-exe";
     }
   ) { };
@@ -453434,6 +453487,8 @@ self: {
       ];
       description = "Module-Lattice-based Key-Encapsulation Mechanism";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -456833,6 +456888,8 @@ self: {
       ];
       description = "A flexible logging system utilizing the `monad-effect` effect system";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -481678,6 +481735,8 @@ self: {
       ];
       description = "Nix binary cache server using nix-serve-ng";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -552851,7 +552910,9 @@ self: {
       doHaddock = false;
       description = "Command line tool qhs, SQL queries on CSV and TSV files";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "qhs";
+      broken = true;
     }
   ) { };
 
@@ -633638,6 +633699,8 @@ self: {
       ];
       description = "A primitive yet easy to use sqlite library";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -642294,6 +642357,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS AccessAnalyzer";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -642315,6 +642380,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS ACMPCA";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -642336,6 +642403,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS AIOps";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -642357,6 +642426,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS AmazonMQ";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -642378,6 +642449,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Amplify";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -642399,6 +642472,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS AmplifyUIBuilder";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -642420,6 +642495,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS ApiGateway";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -642441,6 +642518,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS ApiGatewayV2";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -642462,6 +642541,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS AppConfig";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -642483,6 +642564,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS AppFlow";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -642504,6 +642587,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS AppIntegrations";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -642525,6 +642610,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS ApplicationAutoScaling";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -642546,6 +642633,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS ApplicationInsights";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -642567,6 +642656,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS ApplicationSignals";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -642588,6 +642679,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS AppMesh";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -642609,6 +642702,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS AppRunner";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -642630,6 +642725,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS AppStream";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -642651,6 +642748,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS AppSync";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -642672,6 +642771,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS AppTest";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -642693,6 +642794,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS APS";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -642714,6 +642817,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS ARCRegionSwitch";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -642735,6 +642840,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS ARCZonalShift";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -642756,6 +642863,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS ASK";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -642777,6 +642886,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Athena";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -642798,6 +642909,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS AuditManager";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -642819,6 +642932,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS AutoScaling";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -642840,6 +642955,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS AutoScalingPlans";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -642861,6 +642978,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS B2BI";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -642882,6 +643001,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Backup";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -642903,6 +643024,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS BackupGateway";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -642924,6 +643047,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Batch";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -642945,6 +643070,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS BCMDataExports";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -642966,6 +643093,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Bedrock";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -642987,6 +643116,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS BedrockAgentCore";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643008,6 +643139,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Billing";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643029,6 +643162,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS BillingConductor";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643050,6 +643185,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Budgets";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643071,6 +643208,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Cassandra";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643092,6 +643231,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS CE";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643113,6 +643254,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS CertificateManager";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643134,6 +643277,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Chatbot";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643155,6 +643300,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS CleanRooms";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643176,6 +643323,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS CleanRoomsML";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643197,6 +643346,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Cloud9";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643218,6 +643369,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS CloudFormation";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643239,6 +643392,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS CloudFront";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643260,6 +643415,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS CloudTrail";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643281,6 +643438,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS CloudWatch";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643302,6 +643461,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS CodeArtifact";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643323,6 +643484,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS CodeBuild";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643344,6 +643507,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS CodeCommit";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643365,6 +643530,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS CodeConnections";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643386,6 +643553,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS CodeDeploy";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643407,6 +643576,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS CodeGuruProfiler";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643428,6 +643599,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS CodeGuruReviewer";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643449,6 +643622,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS CodePipeline";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643470,6 +643645,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS CodeStar";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643491,6 +643668,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS CodeStarConnections";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643512,6 +643691,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS CodeStarNotifications";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643533,6 +643714,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Cognito";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643554,6 +643737,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Comprehend";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643575,6 +643760,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Config";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643596,6 +643783,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Connect";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643617,6 +643806,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS ConnectCampaigns";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643638,6 +643829,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS ConnectCampaignsV2";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643659,6 +643852,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS ControlTower";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643680,6 +643875,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS CUR";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643701,6 +643898,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS CustomerProfiles";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643722,6 +643921,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS DataBrew";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643743,6 +643944,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS DataPipeline";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643764,6 +643967,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS DataSync";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643785,6 +643990,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS DataZone";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643806,6 +644013,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS DAX";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643827,6 +644036,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Deadline";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643848,6 +644059,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Detective";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643869,6 +644082,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS DevOpsGuru";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643890,6 +644105,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS DirectoryService";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643911,6 +644128,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS DLM";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643932,6 +644151,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS DMS";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643953,6 +644174,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS DocDB";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643974,6 +644197,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS DocDBElastic";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -643995,6 +644220,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS DSQL";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644016,6 +644243,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS DynamoDB";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644037,6 +644266,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS EC2";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644058,6 +644289,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS ECR";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644079,6 +644312,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS ECS";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644100,6 +644335,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS EFS";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644121,6 +644358,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS EKS";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644142,6 +644381,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS ElastiCache";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644163,6 +644404,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS ElasticBeanstalk";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644184,6 +644427,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS ElasticLoadBalancing";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644205,6 +644450,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS ElasticLoadBalancingV2";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644226,6 +644473,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Elasticsearch";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644247,6 +644496,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS EMR";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644268,6 +644519,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS EMRContainers";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644289,6 +644542,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS EMRServerless";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644310,6 +644565,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS EntityResolution";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644331,6 +644588,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Events";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644352,6 +644611,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS EventSchemas";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644373,6 +644634,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Evidently";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644394,6 +644657,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS EVS";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644415,6 +644680,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS FinSpace";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644436,6 +644703,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS FIS";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644457,6 +644726,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS FMS";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644478,6 +644749,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Forecast";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644499,6 +644772,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS FraudDetector";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644520,6 +644795,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS FSx";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644541,6 +644818,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS GameLift";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644562,6 +644841,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS GlobalAccelerator";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644583,6 +644864,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Glue";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644604,6 +644887,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Grafana";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644625,6 +644910,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Greengrass";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644646,6 +644933,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS GreengrassV2";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644667,6 +644956,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS GroundStation";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644688,6 +644979,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS GuardDuty";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644709,6 +645002,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS HealthImaging";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644730,6 +645025,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS HealthLake";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644751,6 +645048,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS IAM";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644772,6 +645071,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS IdentityStore";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644793,6 +645094,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS ImageBuilder";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644814,6 +645117,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Inspector";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644835,6 +645140,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS InspectorV2";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644856,6 +645163,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS InternetMonitor";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644877,6 +645186,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Invoicing";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644898,6 +645209,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS IoT";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644919,6 +645232,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS IoTAnalytics";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644940,6 +645255,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS IoTCoreDeviceAdvisor";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644961,6 +645278,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS IoTEvents";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -644982,6 +645301,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS IoTFleetHub";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645003,6 +645324,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS IoTFleetWise";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645024,6 +645347,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS IoTSiteWise";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645045,6 +645370,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS IoTThingsGraph";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645066,6 +645393,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS IoTTwinMaker";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645087,6 +645416,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS IoTWireless";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645108,6 +645439,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS IVS";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645129,6 +645462,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS IVSChat";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645150,6 +645485,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS KafkaConnect";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645171,6 +645508,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Kendra";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645192,6 +645531,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS KendraRanking";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645213,6 +645554,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Kinesis";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645234,6 +645577,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS KinesisAnalytics";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645255,6 +645600,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS KinesisAnalyticsV2";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645276,6 +645623,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS KinesisFirehose";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645297,6 +645646,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS KinesisVideo";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645318,6 +645669,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS KMS";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645339,6 +645692,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS LakeFormation";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645360,6 +645715,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Lambda";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645381,6 +645738,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS LaunchWizard";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645402,6 +645761,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Lex";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645423,6 +645784,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS LicenseManager";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645444,6 +645807,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Lightsail";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645465,6 +645830,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Location";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645486,6 +645853,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Logs";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645507,6 +645876,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS LookoutEquipment";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645528,6 +645899,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS LookoutMetrics";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645549,6 +645922,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS LookoutVision";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645570,6 +645945,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS M2";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645591,6 +645968,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Macie";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645612,6 +645991,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS ManagedBlockchain";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645633,6 +646014,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS MediaConnect";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645654,6 +646037,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS MediaConvert";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645675,6 +646060,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS MediaLive";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645696,6 +646083,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS MediaPackage";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645717,6 +646106,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS MediaPackageV2";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645738,6 +646129,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS MediaStore";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645759,6 +646152,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS MediaTailor";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645780,6 +646175,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS MemoryDB";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645801,6 +646198,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS MPA";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645822,6 +646221,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS MSK";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645843,6 +646244,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS MWAA";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645864,6 +646267,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Neptune";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645885,6 +646290,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS NeptuneGraph";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645906,6 +646313,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS NetworkFirewall";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645927,6 +646336,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS NetworkManager";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645948,6 +646359,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Notifications";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645969,6 +646382,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS NotificationsContacts";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -645990,6 +646405,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Oam";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646011,6 +646428,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS ObservabilityAdmin";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646032,6 +646451,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS ODB";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646053,6 +646474,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Omics";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646074,6 +646497,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS OpenSearchServerless";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646095,6 +646520,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS OpenSearchService";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646116,6 +646543,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS OpsWorks";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646137,6 +646566,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Organizations";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646158,6 +646589,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS OSIS";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646179,6 +646612,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Panorama";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646200,6 +646635,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS PaymentCryptography";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646221,6 +646658,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS PCAConnectorAD";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646242,6 +646681,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS PCAConnectorSCEP";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646263,6 +646704,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS PCS";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646284,6 +646727,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Personalize";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646305,6 +646750,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Pinpoint";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646326,6 +646773,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS PinpointEmail";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646347,6 +646796,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Pipes";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646368,6 +646819,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Proton";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646389,6 +646842,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS QBusiness";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646410,6 +646865,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS QLDB";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646431,6 +646888,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS QuickSight";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646452,6 +646911,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS RAM";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646473,6 +646934,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Rbin";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646494,6 +646957,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS RDS";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646515,6 +646980,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Redshift";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646536,6 +647003,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS RedshiftServerless";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646557,6 +647026,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS RefactorSpaces";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646578,6 +647049,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Rekognition";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646599,6 +647072,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS ResilienceHub";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646620,6 +647095,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS ResourceExplorer2";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646641,6 +647118,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS ResourceGroups";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646662,6 +647141,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS RoboMaker";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646683,6 +647164,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS RolesAnywhere";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646704,6 +647187,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Route53";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646725,6 +647210,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Route53Profiles";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646746,6 +647233,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Route53RecoveryControl";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646767,6 +647256,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Route53RecoveryReadiness";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646788,6 +647279,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Route53Resolver";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646809,6 +647302,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS RTBFabric";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646830,6 +647325,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS RUM";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646851,6 +647348,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS S3";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646872,6 +647371,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS S3Express";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646893,6 +647394,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS S3ObjectLambda";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646914,6 +647417,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS S3Outposts";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646935,6 +647440,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS S3Tables";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646956,6 +647463,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS SageMaker";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646977,6 +647486,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Scheduler";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -646998,6 +647509,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS SDB";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647019,6 +647532,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS SecretsManager";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647040,6 +647555,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS SecurityHub";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647061,6 +647578,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS SecurityLake";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647082,6 +647601,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS ServiceCatalog";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647103,6 +647624,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS ServiceCatalogAppRegistry";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647124,6 +647647,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS ServiceDiscovery";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647145,6 +647670,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS SES";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647166,6 +647693,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Shield";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647187,6 +647716,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Signer";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647208,6 +647739,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS SimSpaceWeaver";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647229,6 +647762,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS SMSVOICE";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647250,6 +647785,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS SNS";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647271,6 +647808,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS SQS";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647292,6 +647831,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS SSM";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647313,6 +647854,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS SSMContacts";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647334,6 +647877,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS SSMGuiConnect";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647355,6 +647900,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS SSMIncidents";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647376,6 +647923,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS SSMQuickSetup";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647397,6 +647946,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS SSO";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647418,6 +647969,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS StepFunctions";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647439,6 +647992,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS SupportApp";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647460,6 +648015,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Synthetics";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647481,6 +648038,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS SystemsManagerSAP";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647502,6 +648061,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Timestream";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647523,6 +648084,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Transfer";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647544,6 +648107,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS VerifiedPermissions";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647565,6 +648130,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS VoiceID";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647586,6 +648153,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS VpcLattice";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647607,6 +648176,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS WAF";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647628,6 +648199,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS WAFRegional";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647649,6 +648222,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS WAFv2";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647670,6 +648245,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS Wisdom";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647691,6 +648268,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS WorkSpaces";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647712,6 +648291,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS WorkspacesInstances";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647733,6 +648314,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS WorkSpacesThinClient";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647754,6 +648337,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS WorkSpacesWeb";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -647775,6 +648360,8 @@ self: {
       ];
       description = "Stratosphere integration for AWS XRay";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -667365,6 +667952,7 @@ self: {
       ];
       description = "CLI task / todo list manager with SQLite backend";
       license = lib.licensesSpdx."AGPL-3.0-or-later";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "tasklite";
     }
   ) { };
@@ -667502,6 +668090,7 @@ self: {
       ];
       description = "CLI task / todo list manager with SQLite backend";
       license = lib.licensesSpdx."AGPL-3.0-or-later";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -681690,7 +682279,9 @@ self: {
       ];
       description = "Simple, IO-based library for Erlang-style thread supervision";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "threads-supervisor-example";
+      broken = true;
     }
   ) { };
 
@@ -707267,6 +707858,8 @@ self: {
       testHaskellDepends = [ base ];
       description = "Extensible typed Dimensions";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -725595,6 +726188,8 @@ self: {
       ];
       description = "A request rate limiting middleware using token buckets";
       license = lib.licensesSpdx."Apache-2.0";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -727305,6 +727900,8 @@ self: {
       ];
       description = "Bidirectional URL path, URL query string and HTTP headers codecs";
       license = lib.licensesSpdx."Apache-2.0";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -743725,7 +744322,9 @@ self: {
       description = "Text-based notification server for XMobar";
       license = lib.licensesSpdx."BSD-3-Clause";
       badPlatforms = lib.platforms.darwin;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "Echo";
+      broken = true;
     }
   ) { };
 
