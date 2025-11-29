@@ -699561,6 +699561,8 @@ self: {
       ];
       description = "Dynamic casting library with support for arbitrary rank type kinds";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
