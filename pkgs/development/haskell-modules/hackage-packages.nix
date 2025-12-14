@@ -129,7 +129,6 @@ self: {
       ];
       description = "A tetris-like game (works with GHC 6.8.3 and Gtk2hs 0.9.13)";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "4Blocks";
     }
   ) { };
@@ -110039,8 +110038,6 @@ self: {
       ];
       description = "A lousy Prelude replacement by a lousy dude";
       license = lib.licensesSpdx."BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -174430,9 +174427,7 @@ self: {
       ];
       description = "CDDL Generator and test utilities";
       license = lib.licensesSpdx."Apache-2.0";
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "cuddle";
-      broken = true;
     }
   ) { };
 
@@ -189034,8 +189029,6 @@ self: {
       ];
       description = "Derive HasField instances with Template Haskell";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -270183,9 +270176,7 @@ self: {
       ];
       description = "Determine which Git repositories need actions to be taken";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "git-all";
-      broken = true;
     }
   ) { };
 
@@ -281552,8 +281543,6 @@ self: {
       ];
       description = "A Haskell Vault KVv2 secret engine client";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -284928,9 +284917,7 @@ self: {
       testToolDepends = [ tasty-autocollect ];
       description = "Monadic DOT graph builder DSL";
       license = lib.licensesSpdx."BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "example";
-      broken = true;
     }
   ) { };
 
@@ -299918,8 +299905,6 @@ self: {
       ];
       description = "Parser for dot made with happy";
       license = lib.licenses.gpl3Only;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -306626,6 +306611,7 @@ self: {
       ];
       description = "Haskell implementation of OpenTimestamps";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -306675,6 +306661,7 @@ self: {
       ];
       description = "Haskell implementation of a basic OpenTimestamps client";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "haskell-opentimestamps-client-exe";
     }
   ) { };
@@ -327929,7 +327916,6 @@ self: {
       ];
       description = "Tools for working on (di)graphs";
       license = lib.licenses.gpl3Only;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -359619,8 +359605,6 @@ self: {
       ];
       description = "SSH protocol implementation";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -361653,7 +361637,6 @@ self: {
       ];
       description = "HTML to Hamlet converter";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "html2hamlet";
     }
   ) { };
@@ -369157,9 +369140,7 @@ self: {
       testToolDepends = [ doctest-discover ];
       description = "SIMD-based JSON semi-indexer";
       license = lib.licensesSpdx."BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "hw-json-simd";
-      broken = true;
     }
   ) { };
 
@@ -409537,7 +409518,6 @@ self: {
       ];
       description = "A strange and unnecessary selective test-running library";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -421076,7 +421056,6 @@ self: {
       ];
       description = "Bindings to the Librato API";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -439024,8 +439003,6 @@ self: {
       ];
       description = "Simple Makefile parser and generator";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -499455,8 +499432,6 @@ self: {
       ];
       description = "Declarative command line option parser";
       license = lib.licensesSpdx."MIT";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -505557,9 +505532,7 @@ self: {
       ];
       description = "Pandoc filter formatting Haskell code fragments using GHC lexer";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "pandoc-filter-indent";
-      broken = true;
     }
   ) { };
 
@@ -512727,7 +512700,6 @@ self: {
       ];
       description = "A toy pathfinding library";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -556719,6 +556691,7 @@ self: {
       ];
       description = "Quick-start wrappers for QUIC";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -578951,8 +578924,6 @@ self: {
       ];
       description = "Adaptation of the retry library for the effectful ecosystem";
       license = lib.licensesSpdx."BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -595449,8 +595420,6 @@ self: {
       ];
       description = "A Better way of modeling web resources";
       license = lib.licensesSpdx."Apache-2.0";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -606088,8 +606057,6 @@ self: {
       ];
       description = "Helpers for using prometheus with servant";
       license = lib.licensesSpdx."BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -635684,8 +635651,6 @@ self: {
       ];
       description = "A primitive yet easy to use sqlite library";
       license = lib.licensesSpdx."BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -684342,9 +684307,7 @@ self: {
       ];
       description = "Simple, IO-based library for Erlang-style thread supervision";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "threads-supervisor-example";
-      broken = true;
     }
   ) { };
 
@@ -713390,8 +713353,6 @@ self: {
       ];
       description = "Parsing & Quasiquoting for RFC 6570 URI Templates";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -728462,8 +728423,6 @@ self: {
       ];
       description = "A request rate limiting middleware using token buckets";
       license = lib.licensesSpdx."Apache-2.0";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
