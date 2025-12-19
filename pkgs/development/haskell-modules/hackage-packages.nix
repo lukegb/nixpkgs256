@@ -580071,6 +580071,51 @@ self: {
     }:
     mkDerivation {
       pname = "rhine-bayes";
+      version = "1.5";
+      sha256 = "1gia4qh2ark8rlvbbgl5x0kg1jn1x51p2javrmn4sawyw9kvlafz";
+      isLibrary = true;
+      isExecutable = true;
+      libraryHaskellDepends = [
+        automaton
+        base
+        log-domain
+        mmorph
+        monad-bayes
+        rhine
+        transformers
+      ];
+      executableHaskellDepends = [
+        automaton
+        base
+        log-domain
+        mmorph
+        monad-bayes
+        rhine
+        rhine-gloss
+        time
+        transformers
+      ];
+      description = "monad-bayes backend for Rhine";
+      license = lib.licenses.bsd3;
+      mainProgram = "rhine-bayes-gloss";
+    }
+  ) { };
+
+  rhine-bayes_1_6 = callPackage (
+    {
+      mkDerivation,
+      automaton,
+      base,
+      log-domain,
+      mmorph,
+      monad-bayes,
+      rhine,
+      rhine-gloss,
+      time,
+      transformers,
+    }:
+    mkDerivation {
+      pname = "rhine-bayes";
       version = "1.6";
       sha256 = "11h3a3jwsk19hw473lkamgplx0mbvcr29cidvcibr3i0vp6lxmmz";
       isLibrary = true;
@@ -580097,6 +580142,7 @@ self: {
       ];
       description = "monad-bayes backend for Rhine";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "rhine-bayes-gloss";
     }
   ) { };
