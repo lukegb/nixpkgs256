@@ -223330,6 +223330,7 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Core module for eventium";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -223373,6 +223374,7 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "In-memory implementations for eventium";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -223426,6 +223428,7 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Postgres implementations for eventium";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -223459,6 +223462,7 @@ self: {
       ];
       description = "Common library for SQL event stores";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -223513,6 +223517,7 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "SQLite implementations for eventium";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -223544,6 +223549,7 @@ self: {
       ];
       description = "Common module used for eventium tests";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -384819,7 +384825,6 @@ self: {
       ];
       description = "Type level prompt with LLMs via louter";
       license = lib.licensesSpdx."MIT";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
