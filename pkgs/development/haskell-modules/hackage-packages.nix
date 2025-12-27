@@ -146460,6 +146460,8 @@ self: {
       ];
       description = "Lightweight and efficient choreographic programming for cloud services";
       license = lib.licensesSpdx."MPL-2.0";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -177112,6 +177114,8 @@ self: {
       doHaddock = false;
       description = "Low-level binding to Sqlite3";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { inherit (pkgs) sqlite; };
 
@@ -354111,7 +354115,9 @@ self: {
       ];
       description = "Synchronize with the Haskell security advisory database";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "hsec-sync";
+      broken = true;
     }
   ) { };
 
@@ -435640,7 +435646,9 @@ self: {
       ];
       description = "Parameterized file evaluator";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "ltext";
+      broken = true;
     }
   ) { };
 
@@ -735167,6 +735175,8 @@ self: {
       ];
       description = "Haskell bindings to WebGPU Dawn for GPU computing and graphics";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
