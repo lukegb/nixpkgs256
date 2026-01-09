@@ -384796,6 +384796,8 @@ self: {
       ];
       description = "Type level prompt with LLMs via louter";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -658174,6 +658176,8 @@ self: {
       ];
       description = "Plexus protocol types and client for Substrate";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -658256,6 +658260,7 @@ self: {
       ];
       description = "Algebraic CLI for Plexus - coalgebraic schema navigation";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "synapse";
     }
   ) { };
