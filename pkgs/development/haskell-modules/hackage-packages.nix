@@ -23950,6 +23950,8 @@ self: {
       ];
       description = "A haskell interface to Lester Ingber's adaptive simulating annealing code";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -24216,6 +24218,8 @@ self: {
       ];
       description = "Fast, lightweight YAML loader and dumper";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -46037,6 +46041,8 @@ self: {
       testToolDepends = [ c2hs ];
       description = "ViennaRNA v2 bindings";
       license = "unknown";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -206677,6 +206683,8 @@ self: {
       ];
       description = "Haskell bindings for duckdb";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -249289,6 +249297,8 @@ self: {
           ];
           description = "The Fudgets Library";
           license = "unknown";
+          hydraPlatforms = lib.platforms.none;
+          broken = true;
         }
       )
       {
@@ -453992,6 +454002,8 @@ self: {
       ];
       description = "High-level Haskell bindings for the MiniSat SAT solver";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -636594,6 +636606,8 @@ self: {
       ];
       description = "A primitive yet easy to use sqlite library";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -750489,6 +750503,7 @@ self: {
       ];
       description = "A light-weight wrapper with utility functions around HsSyck";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
