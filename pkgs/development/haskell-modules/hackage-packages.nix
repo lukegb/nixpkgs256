@@ -483887,6 +483887,7 @@ self: {
       ];
       description = "Networking layer for Cloud Haskell based on QUIC";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -533087,6 +533088,7 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "pms-infra-filesystem";
       license = lib.licensesSpdx."Apache-2.0";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
