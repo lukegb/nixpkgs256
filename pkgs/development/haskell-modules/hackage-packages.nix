@@ -105944,6 +105944,8 @@ self: {
       librarySystemDepends = [ gpgme ];
       description = "Project bindings-* raw interface to gpgme";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { inherit (pkgs) gpgme; };
 
@@ -134651,7 +134653,9 @@ self: {
       ];
       description = "Bindings to read Crystallographic Binary Files (mostly from detectors)";
       license = lib.licensesSpdx."GPL-3.0-or-later";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "cbf-bench-binary";
+      broken = true;
     }
   ) { };
 
@@ -221115,6 +221119,8 @@ self: {
       ];
       description = "Easily build and run haskell code to solve AoC problems";
       license = lib.licensesSpdx."AGPL-3.0-or-later";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -261410,7 +261416,9 @@ self: {
       testHaskellDepends = [ base ];
       description = "A step-through machine-interface debugger for GHC Haskell";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "ghc-debug-adapter";
+      broken = true;
     }
   ) { };
 
@@ -316267,6 +316275,7 @@ self: {
       license = lib.licenses.bsd3;
       hydraPlatforms = lib.platforms.none;
       mainProgram = "hasql-notifications";
+      broken = true;
     }
   ) { };
 
@@ -316311,7 +316320,9 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "LISTEN/NOTIFY support for Hasql";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "hasql-notifications";
+      broken = true;
     }
   ) { };
 
@@ -332245,6 +332256,8 @@ self: {
       testToolDepends = [ hlint ];
       description = "A standard library for Haskell as an alternative to rio";
       license = lib.licensesSpdx."Apache-2.0";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -403865,6 +403878,8 @@ self: {
       ];
       description = "Unicode segmentation and shaping using kb_text_shape";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -428273,7 +428288,6 @@ self: {
       ];
       description = "Wrapping of Linux' ptrace(2)";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -436679,6 +436693,8 @@ self: {
       ];
       description = "A Haskell client for the LrcLib API (lyrics database)";
       license = lib.licensesSpdx."GPL-3.0-only";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -469595,6 +469611,8 @@ self: {
       ];
       description = "Types and parser for the MSDF atlas layout";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -478763,6 +478781,8 @@ self: {
       ];
       description = "Parse/encode graph6, digraph6 and sparse6 formats (nauty)";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -539847,6 +539867,7 @@ self: {
       ];
       description = "Middleware to map LISTEN/NOTIFY messages to Websockets";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "postgres-websockets";
       maintainers = [ lib.maintainers.wolfgangwalther ];
     }
@@ -542099,6 +542120,7 @@ self: {
       ];
       description = "REST API for any Postgres database";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "postgrest";
       maintainers = [ lib.maintainers.wolfgangwalther ];
     }
@@ -573924,7 +573946,9 @@ self: {
       ];
       description = "A GHCi widget library for use in reflex applications";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "reflex-ghci";
+      broken = true;
     }
   ) { };
 
@@ -600667,7 +600691,9 @@ self: {
       testToolDepends = [ markdown-unlit ];
       description = "Selective Disclosure for JSON Web Tokens (RFC 9901)";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "sd-jwt-example";
+      broken = true;
     }
   ) { };
 
