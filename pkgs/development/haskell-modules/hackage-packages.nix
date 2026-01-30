@@ -539912,7 +539912,6 @@ self: {
       ];
       description = "Middleware to map LISTEN/NOTIFY messages to Websockets";
       license = lib.licensesSpdx."BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "postgres-websockets";
       maintainers = [ lib.maintainers.wolfgangwalther ];
     }
@@ -542165,7 +542164,6 @@ self: {
       ];
       description = "REST API for any Postgres database";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "postgrest";
       maintainers = [ lib.maintainers.wolfgangwalther ];
     }
