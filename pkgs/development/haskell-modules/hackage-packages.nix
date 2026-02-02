@@ -422355,10 +422355,8 @@ self: {
       ];
       description = "Preprocessor for typesetting Haskell sources with LaTeX";
       license = lib.licensesSpdx."GPL-2.0-or-later";
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "lhs2TeX";
       maintainers = [ lib.maintainers.nomeata ];
-      broken = true;
     }
   ) { };
 
