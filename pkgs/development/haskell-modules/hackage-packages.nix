@@ -409232,6 +409232,7 @@ self: {
       description = "Krank checks issue tracker link status in your source code";
       license = lib.licensesSpdx."BSD-3-Clause";
       mainProgram = "krank";
+      maintainers = [ lib.maintainers.sternenseemann ];
     }
   ) { };
 
