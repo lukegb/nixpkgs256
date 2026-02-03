@@ -13529,8 +13529,6 @@ self: {
       libraryHaskellDepends = [ base ];
       description = "A version of Prelude suitable for teaching";
       license = lib.licensesSpdx."BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -29510,8 +29508,6 @@ self: {
       ];
       description = "A GLPK backend to the MIP library";
       license = lib.licenses.gpl3Only;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { inherit (pkgs) glpk; };
 
@@ -59338,8 +59334,6 @@ self: {
       ];
       description = "Conversions between algebraic classes and F-algebras";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -84728,7 +84722,6 @@ self: {
       ];
       description = "Archive execution tool";
       license = lib.licensesSpdx."BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "arx";
     }
   ) { };
@@ -95815,7 +95808,6 @@ self: {
       ];
       description = "Transform components for Aztecs";
       license = lib.licensesSpdx."BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -117247,9 +117239,7 @@ self: {
       testHaskellDepends = [ base ];
       description = "Panes library for Brick providing composition and isolation for TUI apps";
       license = lib.licensesSpdx."ISC";
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "mywork-example";
-      broken = true;
     }
   ) { };
 
@@ -125859,9 +125849,7 @@ self: {
       testToolDepends = [ tasty-discover ];
       description = "generate hoogle database for cabal project and dependencies";
       license = lib.licensesSpdx."BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "cabal-hoogle";
-      broken = true;
     }
   ) { };
 
@@ -190061,8 +190049,6 @@ self: {
       ];
       description = "Derive class instances though various kinds of lifting";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -212673,8 +212659,6 @@ self: {
       ];
       description = "Computational Effects";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -212694,7 +212678,6 @@ self: {
       ];
       description = "Parser Effect for the Control.Effects Library";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -219590,7 +219573,6 @@ self: {
       ];
       description = "See readme.md";
       license = lib.licensesSpdx."BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -247487,7 +247469,6 @@ self: {
       ];
       description = "Free functors, adjoint to functors that forget class constraints";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -260113,8 +260094,6 @@ self: {
       ];
       description = "A thin GeoJSON Layer above the aeson library";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -276715,8 +276694,6 @@ self: {
       ];
       description = "Glicko-2 implementation in Haskell";
       license = lib.licenses.gpl3Only;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -317156,6 +317133,7 @@ self: {
       ];
       description = "Integration of \"hasql\" with \"postgresql-types\"";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -333124,9 +333102,7 @@ self: {
       doHaddock = false;
       description = "Extensible Haskell pretty printer";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "hindent";
-      broken = true;
     }
   ) { };
 
@@ -351035,6 +351011,7 @@ self: {
       doHaddock = false;
       description = "A Haskell implementation of the Hentai@Home client";
       license = lib.licenses.gpl3Only;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -367838,8 +367815,6 @@ self: {
       ];
       description = "A library for client/server HTTP with TLS support";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -437292,8 +437267,6 @@ self: {
       ];
       description = "A Haskell client for the LrcLib API (lyrics database)";
       license = lib.licensesSpdx."GPL-3.0-only";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -477166,7 +477139,6 @@ self: {
       ];
       description = "Tool to keep track of what you have been working on and where";
       license = lib.licensesSpdx."ISC";
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "mywork";
     }
   ) { };
@@ -542104,6 +542076,7 @@ self: {
       ];
       description = "Integration of \"postgresql-simple\" with \"postgresql-types\"";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -542704,6 +542677,7 @@ self: {
       doHaddock = false;
       description = "Precise PostgreSQL types representation and driver-agnostic codecs";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -542735,6 +542709,7 @@ self: {
       ];
       description = "Type classes for PostgreSQL type mappings";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -554747,8 +554722,6 @@ self: {
       ];
       description = "Yet another custom Prelude";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -561665,8 +561638,6 @@ self: {
       ];
       description = "Simple type-level combinators for augmenting QuickCheck instances";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -580192,6 +580163,7 @@ self: {
       ];
       description = "Currated set of plugins for REPL based development";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -603432,8 +603404,6 @@ self: {
       ];
       description = "PostgreSQL backend for the Selda database EDSL";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -623998,8 +623968,6 @@ self: {
       librarySystemDepends = [ sqlite ];
       description = "Simplest SQLite3 binding";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { inherit (pkgs) sqlite; };
 
@@ -658397,8 +658365,6 @@ self: {
       ];
       description = "Strict MVars and TVars with invariant checking for IO and IOSim";
       license = lib.licensesSpdx."Apache-2.0";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -668797,6 +668763,7 @@ self: {
       testHaskellDepends = [ base ];
       description = "Symbolic Regression in Haskell";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -709336,8 +709303,6 @@ self: {
       doHaddock = false;
       description = "A framework for strongly typed protocols";
       license = lib.licensesSpdx."Apache-2.0";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -713162,8 +713127,6 @@ self: {
       ];
       description = "Class of data structures that can be unfolded";
       license = lib.licensesSpdx."BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -713195,7 +713158,6 @@ self: {
       ];
       description = "An alternative to the Unfoldable typeclass";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -755634,8 +755596,6 @@ self: {
       ];
       description = "blank-canvas frontend for Yampa";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -758741,7 +758701,6 @@ self: {
       description = "Traditional email/pass auth for Yesod";
       license = lib.licensesSpdx."BSD-3-Clause";
       platforms = lib.platforms.x86;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "yesod-auth-simple-test";
     }
   ) { };
@@ -769037,9 +768996,7 @@ self: {
       ];
       description = "Password strength estimation based on zxcvbn";
       license = lib.licensesSpdx."MIT";
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "zxcvbn-example";
-      broken = true;
     }
   ) { };
 
