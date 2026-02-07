@@ -173280,7 +173280,9 @@ self: {
       ];
       description = "Utility for X509 certificate and chain";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "crypton-x509-util";
+      broken = true;
     }
   ) { };
 
@@ -219573,6 +219575,8 @@ self: {
       ];
       description = "See readme.md";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -239031,6 +239035,8 @@ self: {
       ];
       description = "QuickCheck instances for fixed-vector";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -239054,6 +239060,8 @@ self: {
       ];
       description = "Aeson instances for fixed-vector";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -239075,6 +239083,8 @@ self: {
       ];
       description = "Binary instances for fixed-vector";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -239121,6 +239131,8 @@ self: {
       ];
       description = "Cereal instances for fixed-vector";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -325797,6 +325809,8 @@ self: {
       doHaddock = false;
       description = "GHC plugin to enforce user specified rules on code";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -331035,7 +331049,9 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "High Integrity Cimple (Hic) inference and lowering";
       license = lib.licenses.gpl3Only;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "hic-check";
+      broken = true;
     }
   ) { };
 
@@ -429352,6 +429368,8 @@ self: {
       ];
       description = "Finite field utilities for LiquidHaskell (requires cvc5)";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -477210,7 +477228,9 @@ self: {
       ];
       description = "Tool to keep track of what you have been working on and where";
       license = lib.licensesSpdx."ISC";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "mywork";
+      broken = true;
     }
   ) { };
 
@@ -747659,7 +747679,9 @@ self: {
       ];
       description = "Simple flowchart diagrams. Inspired by DRAKON.";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "wyvern-diagrams";
+      broken = true;
     }
   ) { };
 
