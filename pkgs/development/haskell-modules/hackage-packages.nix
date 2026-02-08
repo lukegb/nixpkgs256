@@ -747851,6 +747851,48 @@ self: {
   x509-ocsp = callPackage (
     {
       mkDerivation,
+      asn1-encoding,
+      asn1-types,
+      base,
+      bytestring,
+      cryptohash-sha1,
+      crypton-x509,
+      crypton-x509-validation,
+      HUnit,
+      pem,
+    }:
+    mkDerivation {
+      pname = "x509-ocsp";
+      version = "0.4.0.1";
+      sha256 = "0pq1xxa5wl5gprkxjc31112mi9s8q4i5anr698hssziaglh4h13r";
+      enableSeparateDataOutput = true;
+      libraryHaskellDepends = [
+        asn1-encoding
+        asn1-types
+        base
+        bytestring
+        cryptohash-sha1
+        crypton-x509
+        crypton-x509-validation
+      ];
+      testHaskellDepends = [
+        asn1-encoding
+        asn1-types
+        base
+        bytestring
+        crypton-x509
+        crypton-x509-validation
+        HUnit
+        pem
+      ];
+      description = "Basic X509 OCSP implementation";
+      license = lib.licensesSpdx."BSD-3-Clause";
+    }
+  ) { };
+
+  x509-ocsp_0_4_1_0 = callPackage (
+    {
+      mkDerivation,
       base,
       bytestring,
       cryptohash-sha1,
@@ -747887,6 +747929,7 @@ self: {
       ];
       description = "Basic X509 OCSP implementation";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
