@@ -3,31 +3,22 @@
   fetchFromGitHub,
   lib,
   stdenv,
+  llvmPackages,
 }:
 
 # This was originally called mkl-dnn, then it was renamed to dnnl, and it has
 # just recently been renamed again to oneDNN. See here for details:
 # https://github.com/oneapi-src/oneDNN#oneapi-deep-neural-network-library-onednn
-# oneDNN_2 is currently only consumed by rocmPackages.migraphx and likely
-# to be dropped once migraphx can migrate to 3
 stdenv.mkDerivation (finalAttrs: {
-  pname = "oneDNN";
-  version = "2.7.5";
+  pname = "onednn";
+  version = "3.10.2";
 
   src = fetchFromGitHub {
     owner = "oneapi-src";
     repo = "oneDNN";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-oMPBORAdL2rk2ewyUrInYVHYBRvuvNX4p4rwykO3Rhs=";
+    hash = "sha256-/e57voLBNun/2koTF3sEb0Z/nDjCwq9NJVk7TaTSvMY=";
   };
-
-  # Substituting for CMake 4 compat.
-  # There's an upstream patch in v3 which does not cleanly apply.
-  postPatch = ''
-    substituteInPlace CMakeLists.txt \
-      --replace-fail "cmake_minimum_required(VERSION 2.8.12)" \
-      "cmake_minimum_required(VERSION 2.8.12...3.13)"
-  '';
 
   outputs = [
     "out"
@@ -36,6 +27,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   nativeBuildInputs = [ cmake ];
+
+  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ llvmPackages.openmp ];
 
   # Tests fail on some Hydra builders, because they do not support SSE4.2.
   doCheck = false;
@@ -52,9 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     changelog = "https://github.com/oneapi-src/oneDNN/releases/tag/v${finalAttrs.version}";
     description = "oneAPI Deep Neural Network Library (oneDNN)";
-    homepage = "https://01.org/oneDNN";
+    homepage = "http://uxlfoundation.github.io/oneDNN";
     license = lib.licenses.asl20;
-    teams = [ lib.teams.rocm ];
     platforms = lib.platforms.all;
   };
 })
