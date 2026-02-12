@@ -342110,7 +342110,7 @@ self: {
       description = "Bindings to the QuadProg++ quadratic programming library";
       license = lib.licenses.bsd3;
     }
-  ) { quadprogpp = null; };
+  ) { inherit (pkgs) quadprogpp; };
 
   hmatrix-repa = callPackage (
     {
