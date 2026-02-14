@@ -94498,7 +94498,7 @@
     "msigdbr": {
       "name": "msigdbr",
       "version": "25.1.1",
-      "sha256": "00nhzpkxhkbn01v1xwngqxrlcg37f3m7xlkd3b88lsr2l2fr5596",
+      "sha256": "19m3588nw8nl1d5v2394i79hfrghcaylblqvbrfg5w9dfiw5pxbz",
       "depends": ["assertthat", "babelgene", "curl", "dplyr", "lifecycle", "rlang", "tibble", "tidyselect"]
     },
     "msir": {
