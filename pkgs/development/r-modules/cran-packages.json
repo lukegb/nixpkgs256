@@ -39159,8 +39159,8 @@
     },
     "TreeDist": {
       "name": "TreeDist",
-      "version": "2.11.1",
-      "sha256": "1scr3fddgpwkg8x3av3x504kgmr2xcpy31cwi76p99v8rp0a0ik4",
+      "version": "2.12.0",
+      "sha256": "sha256-0wsJFWMrl2fJPaq1zqo9Ot8zTuiP+I0fXOOge7vQLWQ=",
       "depends": ["Rcpp", "Rdpack", "TreeTools", "ape", "cli", "colorspace", "shiny", "shinyjs"]
     },
     "TreeMineR": {
