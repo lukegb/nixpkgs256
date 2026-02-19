@@ -334080,8 +334080,6 @@ self: {
       ];
       description = "Haskell Image Processing (HIP) Library";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -519860,7 +519858,6 @@ self: {
       benchmarkToolDepends = [ cpphs ];
       description = "Find duplicate images";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "phash";
     }
   ) { };
