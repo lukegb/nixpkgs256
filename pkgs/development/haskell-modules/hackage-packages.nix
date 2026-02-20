@@ -581262,8 +581262,6 @@ self: {
       ];
       description = "Scrap your qualified import clutter";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -694138,7 +694136,6 @@ self: {
       ];
       description = "A softer alternative to Haddock";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "tintin";
     }
   ) { };
