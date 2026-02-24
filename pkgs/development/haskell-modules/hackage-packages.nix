@@ -183616,6 +183616,90 @@ self: {
   dataframe = callPackage (
     {
       mkDerivation,
+      array,
+      attoparsec,
+      base,
+      bytestring,
+      bytestring-lexing,
+      containers,
+      criterion,
+      directory,
+      filepath,
+      granite,
+      hashable,
+      HUnit,
+      mmap,
+      parallel,
+      process,
+      random,
+      random-shuffle,
+      snappy-hs,
+      template-haskell,
+      text,
+      time,
+      vector,
+      vector-algorithms,
+      zstd,
+    }:
+    mkDerivation {
+      pname = "dataframe";
+      version = "0.3.3.6";
+      sha256 = "0x32x6lg5kq3l2zpcpbp1nw6k279lp1y4nsfm9ppaz18j9k39nqy";
+      isLibrary = true;
+      isExecutable = true;
+      libraryHaskellDepends = [
+        array
+        attoparsec
+        base
+        bytestring
+        bytestring-lexing
+        containers
+        directory
+        granite
+        hashable
+        mmap
+        parallel
+        process
+        random
+        snappy-hs
+        template-haskell
+        text
+        time
+        vector
+        vector-algorithms
+        zstd
+      ];
+      executableHaskellDepends = [
+        base
+        directory
+        filepath
+        process
+        random
+        time
+        vector
+      ];
+      testHaskellDepends = [
+        base
+        HUnit
+        random
+        random-shuffle
+        text
+        time
+        vector
+      ];
+      benchmarkHaskellDepends = [
+        base
+        criterion
+        process
+      ];
+      description = "A fast, safe, and intuitive DataFrame library";
+      license = lib.licensesSpdx."GPL-3.0-or-later";
+    }
+  ) { };
+
+  dataframe_0_4_1_0 = callPackage (
+    {
+      mkDerivation,
       aeson,
       array,
       attoparsec,
@@ -183717,7 +183801,6 @@ self: {
       description = "A fast, safe, and intuitive DataFrame library";
       license = lib.licensesSpdx."MIT";
       hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -183742,7 +183825,6 @@ self: {
       testHaskellDepends = [ base ];
       description = "Converts between dataframes and hasktorch tensors";
       license = lib.licensesSpdx."MIT";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -183797,7 +183879,6 @@ self: {
       ];
       description = "Persistent database integration for the dataframe library";
       license = lib.licensesSpdx."GPL-3.0-or-later";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -379672,7 +379753,6 @@ self: {
         text
       ];
       license = lib.licensesSpdx."BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "ihaskell-dataframe-exe";
     }
   ) { };
@@ -668852,7 +668932,6 @@ self: {
       testHaskellDepends = [ base ];
       description = "Symbolic Regression in Haskell";
       license = lib.licensesSpdx."MIT";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
