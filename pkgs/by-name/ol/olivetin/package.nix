@@ -123,7 +123,12 @@ buildGoModule (finalAttrs: {
   doInstallCheck = true;
 
   passthru = {
-    tests = { inherit (nixosTests) olivetin; };
+    tests.olivetin = nixosTests.olivetin.extendNixOS {
+      module = {
+        services.olivetin.package = finalAttrs.finalPackage;
+      };
+    };
+    releaseSeries = "2k";
     updateScript = ./update.sh;
   };
 
