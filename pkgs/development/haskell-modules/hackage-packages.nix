@@ -220105,6 +220105,8 @@ self: {
       ];
       description = "Temporary PostgreSQL databases for testing";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -307772,6 +307774,7 @@ self: {
       license = lib.licensesSpdx."BSD-3-Clause";
       hydraPlatforms = lib.platforms.none;
       mainProgram = "hdb";
+      maintainers = [ lib.maintainers.alexfmpe ];
     }
   ) { };
 
@@ -314005,6 +314008,7 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Bitcoin & Bitcoin Cash library for Haskell";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -314154,6 +314158,7 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "P2P library for Bitcoin and Bitcoin Cash";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -314453,6 +314458,7 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Storage and index for Bitcoin and Bitcoin Cash";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "haskoin-store";
     }
   ) { };
@@ -314546,6 +314552,7 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Data for Haskoin Store";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -314772,6 +314779,7 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Lightweight CLI wallet for Bitcoin and Bitcoin Cash";
       license = lib.licenses.publicDomain;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "hw";
     }
   ) { };
@@ -375355,7 +375363,9 @@ self: {
       ];
       description = "Haskell Workspace Manager - Orchestrates Stack, Cabal, and HLS";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "hwm";
+      broken = true;
     }
   ) { };
 
@@ -428906,6 +428916,8 @@ self: {
       ];
       description = "Linear free monads";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -432760,6 +432772,8 @@ self: {
       testToolDepends = [ tasty-discover ];
       description = "Web service converting URLs into archived nix attrsets";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -492761,7 +492775,9 @@ self: {
       ];
       description = "Windows-native Nix implementation in pure Haskell";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "nova-nix";
+      broken = true;
     }
   ) { };
 
@@ -512909,6 +512925,8 @@ self: {
       ];
       description = "TypeScript type generation for Pandoc AST types";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -526611,6 +526629,8 @@ self: {
       ];
       description = "Core types for pgmq-hs, a Haskell client for PGMQ";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -534663,6 +534683,8 @@ self: {
       ];
       description = "Plexus RPC protocol types and client";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -534759,6 +534781,7 @@ self: {
       ];
       description = "Schema-driven CLI for Plexus RPC servers";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "synapse";
     }
   ) { };
@@ -594577,6 +594600,8 @@ self: {
       ];
       description = "Build haskell executables";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -603913,7 +603938,9 @@ self: {
       ];
       description = "Worse Haskell documentation";
       license = lib.licensesSpdx."0BSD";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "scrod";
+      broken = true;
     }
   ) { };
 
@@ -605843,6 +605870,8 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Bindings for secp256k1";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { inherit (pkgs) secp256k1; };
 
@@ -622274,6 +622303,8 @@ self: {
       ];
       description = "Supervised queue processing framework for Haskell";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -622321,6 +622352,7 @@ self: {
       ];
       description = "Metrics web server for Shibuya queue processing framework";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -671947,6 +671979,8 @@ self: {
       testHaskellDepends = [ base ];
       description = "Symbolic Regression in Haskell";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -677093,7 +677127,9 @@ self: {
       ];
       description = "Tailwind wrapped in Haskell";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "tailwind-run";
+      broken = true;
     }
   ) { };
 
@@ -697361,7 +697397,9 @@ self: {
       ];
       description = "A softer alternative to Haddock";
       license = lib.licenses.asl20;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "tintin";
+      broken = true;
     }
   ) { };
 
@@ -707950,7 +707988,9 @@ self: {
       ];
       description = "Playwright-like black-box testing for terminal UIs over PTY";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "tuispec";
+      broken = true;
     }
   ) { };
 
@@ -710892,6 +710932,8 @@ self: {
       libraryHaskellDepends = [ base ];
       description = "A library for folding types to a value";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -715301,6 +715343,8 @@ self: {
       ];
       description = "Interface with Ettus USRP SDRs";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { inherit (pkgs) uhd; };
 
@@ -741035,6 +741079,7 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Tools for working with Crypto/Web3";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
