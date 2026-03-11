@@ -129,6 +129,7 @@ self: {
       ];
       description = "A tetris-like game (works with GHC 6.8.3 and Gtk2hs 0.9.13)";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "4Blocks";
     }
   ) { };
@@ -28575,7 +28576,6 @@ self: {
       ];
       description = "List transformer";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -40639,7 +40639,6 @@ self: {
       ];
       description = "See README for more info";
       license = lib.licensesSpdx."MPL-2.0";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -50048,8 +50047,6 @@ self: {
       ];
       description = "An embedded language for accelerated array processing";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -50691,7 +50688,6 @@ self: {
       ];
       description = "Convert between Accelerate arrays and raw pointers";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -50868,7 +50864,6 @@ self: {
       ];
       description = "Binary serialisation of Accelerate arrays using serialise";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -99407,7 +99402,6 @@ self: {
       ];
       description = "Lifting values from base types";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -151864,7 +151858,6 @@ self: {
       ];
       description = "Working with colours in Accelerate";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -155942,7 +155935,6 @@ self: {
       testHaskellDepends = [ base ];
       description = "Plugin to generalize comprehensions";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -162945,7 +162937,6 @@ self: {
       ];
       description = "Class of monad transformers which control operations can be lifted thru";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -164376,7 +164367,6 @@ self: {
       ];
       description = "Copilot interface to a C model-checker";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -164788,7 +164778,6 @@ self: {
       ];
       description = "A compiler for CoPilot targeting SBV";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -168340,7 +168329,6 @@ self: {
       ];
       description = "Crack various integer and floating-point data formats";
       license = lib.licensesSpdx."BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "crackNum";
     }
   ) { };
@@ -195903,7 +195891,6 @@ self: {
       ];
       description = "Diff and patch";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -222536,7 +222523,6 @@ self: {
       ];
       description = "postgis bindings for esqueleto";
       license = lib.licensesSpdx."MIT";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -227601,7 +227587,6 @@ self: {
       ];
       description = "Dependent sum type";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -230476,8 +230461,6 @@ self: {
       ];
       description = "A simple type class for success/failure computations. (deprecated)";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -230548,7 +230531,6 @@ self: {
       ];
       description = "Lists with fair choice";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -243419,7 +243401,6 @@ self: {
       ];
       description = "Foldable types with at least 1 element";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -277435,6 +277416,7 @@ self: {
       ];
       description = "Generic Glean-based LSP Server";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "glean-lsp";
     }
   ) { };
@@ -289118,7 +289100,6 @@ self: {
       ];
       description = "Symbolic evaluation as a library";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -289161,7 +289142,6 @@ self: {
       ];
       description = "Support for monad-coroutine package with Grisette";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -352184,7 +352164,6 @@ self: {
       doHaddock = false;
       description = "A Haskell implementation of the Hentai@Home client";
       license = lib.licenses.gpl3Only;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -380261,7 +380240,6 @@ self: {
       ];
       description = "An inductive-form set constraint solver";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -427419,7 +427397,6 @@ self: {
       ];
       description = "lifted IO operations from the base library";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -429245,7 +429222,6 @@ self: {
       description = "Use SMT solvers to solve linear systems over integers and rationals";
       license = lib.licenses.bsd3;
       badPlatforms = [ "aarch64-linux" ];
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -456756,6 +456732,7 @@ self: {
       ];
       description = "Utils to use RIO with mig library";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -477784,7 +477761,6 @@ self: {
       ];
       description = "Generate Accelerate arrays filled with high quality pseudorandom numbers";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -526678,6 +526654,7 @@ self: {
       ];
       description = "Effectful effects for PGMQ (PostgreSQL Message Queue)";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -526742,6 +526719,7 @@ self: {
       ];
       description = "Hasql-based client for PGMQ (PostgreSQL Message Queue)";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -526785,6 +526763,7 @@ self: {
       ];
       description = "PGMQ schema migrations without PostgreSQL extension";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -563899,7 +563878,6 @@ self: {
       doHaddock = false;
       description = "Run external processes verified at compilation/installation";
       license = lib.licensesSpdx."BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -568310,7 +568288,6 @@ self: {
       ];
       description = "Class of random value generation";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -576412,6 +576389,7 @@ self: {
       ];
       description = "ClasshSS defined element builders for Reflex";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -589452,7 +589430,6 @@ self: {
       ];
       description = "RISC-V";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -592929,7 +592906,6 @@ self: {
       doHaddock = false;
       description = "Row types";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -595710,7 +595686,6 @@ self: {
       ];
       description = "Library for safe functions (deprecated)";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -599922,7 +599897,6 @@ self: {
       ];
       description = "Component-based program synthesis using SBV";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -599965,7 +599939,6 @@ self: {
       ];
       description = "Formally prove properties of Haskell programs using SBV/SMT";
       license = lib.licensesSpdx."BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -601159,7 +601132,6 @@ self: {
       ];
       description = "An interview scheduler using constraint satisfaction and Google Sheets";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "scheduler";
     }
   ) { };
@@ -622426,6 +622398,7 @@ self: {
       ];
       description = "PGMQ adapter for the Shibuya queue processing framework";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -632673,7 +632646,6 @@ self: {
       ];
       description = "Interface to Satisfiability Modulo Theories solvers";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -644520,6 +644492,7 @@ self: {
       ];
       description = "generate squeal types from an existing database";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "squealgen";
     }
   ) { };
@@ -704813,7 +704786,6 @@ self: {
       ];
       description = "See README for more info";
       license = lib.licensesSpdx."MPL-2.0";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -710419,7 +710391,6 @@ self: {
       ];
       description = "Text";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -714890,7 +714861,6 @@ self: {
       ];
       description = "Unicode Character Database — Predicates on characters specified by Unicode";
       license = lib.licensesSpdx."BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -723343,7 +723313,6 @@ self: {
       ];
       description = "UTF-8";
       license = lib.licensesSpdx."BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -723542,8 +723511,6 @@ self: {
       ];
       description = "Utilities";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -723571,7 +723538,6 @@ self: {
       ];
       description = "Exceptional utilities";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -723697,7 +723663,6 @@ self: {
       ];
       description = "Utilities for stateful primitive types and types based on them";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -725119,7 +725084,6 @@ self: {
       ];
       description = "Type isomorphic to `Either` with `Applicative` instance which combines errors";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -728917,7 +728881,6 @@ self: {
       description = "An intermediate language for Hoare logic style verification";
       license = lib.licenses.asl20;
       badPlatforms = [ "aarch64-linux" ];
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -731749,7 +731712,6 @@ self: {
       ];
       description = "Priority queue based on vector";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
