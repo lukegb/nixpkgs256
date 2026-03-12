@@ -44,8 +44,6 @@ self: {
       ];
       description = "Haskell package for easy integration with the 2captcha API";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -28576,6 +28574,8 @@ self: {
       ];
       description = "List transformer";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -40639,6 +40639,8 @@ self: {
       ];
       description = "See README for more info";
       license = lib.licensesSpdx."MPL-2.0";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -99402,6 +99404,8 @@ self: {
       ];
       description = "Lifting values from base types";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -155935,6 +155939,8 @@ self: {
       testHaskellDepends = [ base ];
       description = "Plugin to generalize comprehensions";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -162937,6 +162943,7 @@ self: {
       ];
       description = "Class of monad transformers which control operations can be lifted thru";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -164367,6 +164374,7 @@ self: {
       ];
       description = "Copilot interface to a C model-checker";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -164778,6 +164786,8 @@ self: {
       ];
       description = "A compiler for CoPilot targeting SBV";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -195891,6 +195901,8 @@ self: {
       ];
       description = "Diff and patch";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -243403,6 +243415,8 @@ self: {
       ];
       description = "Foldable types with at least 1 element";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -352172,6 +352186,8 @@ self: {
       doHaddock = false;
       description = "A Haskell implementation of the Hentai@Home client";
       license = lib.licenses.gpl3Only;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -426075,6 +426091,7 @@ self: {
       license = lib.licensesSpdx."MIT";
       hydraPlatforms = lib.platforms.none;
       mainProgram = "riscv-tiny";
+      maintainers = [ lib.maintainers.sternenseemann ];
       broken = true;
     }
   ) { };
@@ -427407,6 +427424,7 @@ self: {
       ];
       description = "lifted IO operations from the base library";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -489512,6 +489530,7 @@ self: {
       description = "A drop-in replacement for nix-serve that's faster and more stable";
       license = lib.licensesSpdx."BSD-3-Clause";
       mainProgram = "nix-serve";
+      maintainers = [ lib.maintainers.sternenseemann ];
     }
   ) { inherit (pkgs) nix; };
 
@@ -589453,6 +589472,8 @@ self: {
       ];
       description = "RISC-V";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -599922,6 +599943,8 @@ self: {
       ];
       description = "Component-based program synthesis using SBV";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -599964,6 +599987,8 @@ self: {
       ];
       description = "Formally prove properties of Haskell programs using SBV/SMT";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -601157,7 +601182,9 @@ self: {
       ];
       description = "An interview scheduler using constraint satisfaction and Google Sheets";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "scheduler";
+      broken = true;
     }
   ) { };
 
@@ -704824,6 +704851,8 @@ self: {
       ];
       description = "See README for more info";
       license = lib.licensesSpdx."MPL-2.0";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -710431,6 +710460,8 @@ self: {
       ];
       description = "Text";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -714903,6 +714934,8 @@ self: {
       ];
       description = "Unicode Character Database — Predicates on characters specified by Unicode";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -723357,6 +723390,8 @@ self: {
       ];
       description = "UTF-8";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -723582,6 +723617,7 @@ self: {
       ];
       description = "Exceptional utilities";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -723707,6 +723743,7 @@ self: {
       ];
       description = "Utilities for stateful primitive types and types based on them";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -725128,6 +725165,8 @@ self: {
       ];
       description = "Type isomorphic to `Either` with `Applicative` instance which combines errors";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -728925,6 +728964,8 @@ self: {
       description = "An intermediate language for Hoare logic style verification";
       license = lib.licenses.asl20;
       badPlatforms = [ "aarch64-linux" ];
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -731756,6 +731797,8 @@ self: {
       ];
       description = "Priority queue based on vector";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
