@@ -501938,6 +501938,7 @@ self: {
       ];
       description = "OpenTracing for Haskell";
       license = lib.licensesSpdx."Apache-2.0";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -501965,6 +501966,7 @@ self: {
       ];
       description = "OpenTracing instrumentation of http-client";
       license = lib.licensesSpdx."Apache-2.0";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -502040,6 +502042,7 @@ self: {
       ];
       description = "Middleware adding OpenTracing tracing for WAI applications";
       license = lib.licensesSpdx."Apache-2.0";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -502063,6 +502066,7 @@ self: {
       ];
       description = "Zipkin OpenTracing Backend Commons";
       license = lib.licensesSpdx."Apache-2.0";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -502148,6 +502152,7 @@ self: {
       ];
       description = "Zipkin V2 backend for OpenTracing";
       license = lib.licensesSpdx."Apache-2.0";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
