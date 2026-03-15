@@ -253931,6 +253931,39 @@ self: {
     }:
     mkDerivation {
       pname = "futhark-server";
+      version = "1.3.0.0";
+      sha256 = "1v8c5zfsc6x48z31lrfcyibbj4742cql3lglg6l59ly39cxi4and";
+      libraryHaskellDepends = [
+        base
+        binary
+        bytestring
+        directory
+        futhark-data
+        mtl
+        process
+        temporary
+        text
+      ];
+      description = "Client implementation of the Futhark server protocol";
+      license = lib.licensesSpdx."ISC";
+    }
+  ) { };
+
+  futhark-server_1_3_2_0 = callPackage (
+    {
+      mkDerivation,
+      base,
+      binary,
+      bytestring,
+      directory,
+      futhark-data,
+      mtl,
+      process,
+      temporary,
+      text,
+    }:
+    mkDerivation {
+      pname = "futhark-server";
       version = "1.3.2.0";
       sha256 = "1rpvd0z09bgnzj6npgc6ngz8par7zcda9y408yjfv5vawd9srv07";
       revision = "1";
@@ -253948,6 +253981,7 @@ self: {
       ];
       description = "Client implementation of the Futhark server protocol";
       license = lib.licensesSpdx."ISC";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
