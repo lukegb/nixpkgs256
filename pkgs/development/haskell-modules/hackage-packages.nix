@@ -44,6 +44,8 @@ self: {
       ];
       description = "Haskell package for easy integration with the 2captcha API";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -152,6 +154,8 @@ self: {
       ];
       description = "Polite & well educated LLM agent with excellent manners that always behaves well";
       license = "(SSPL-1.0 OR AGPL-3.0-only)";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -53252,6 +53256,8 @@ self: {
       ];
       description = "Safer TH addDependentFile wrapper";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -60016,6 +60022,7 @@ self: {
       ];
       description = "Graph library using adjacency list representation";
       license = lib.licenses.lgpl3Only;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -79122,6 +79129,8 @@ self: {
       ];
       description = "Simple brillo renderer for apecs";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -89922,6 +89931,7 @@ self: {
       doHaddock = false;
       description = "right-to-left parser backward compatible with attoparsec";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -99528,6 +99538,8 @@ self: {
       ];
       description = "Implements encoders/decoders for basesystems";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -101492,6 +101504,7 @@ self: {
       ];
       description = "DuckDB backend for Beam";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -114562,6 +114575,7 @@ self: {
       ];
       description = "Haskell driver for Neo4j (BOLT protocol 4.4-5.4)";
       license = lib.licenses.asl20;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -114606,6 +114620,7 @@ self: {
       ];
       description = "Streamly streaming interface for bolty Neo4j driver";
       license = lib.licenses.asl20;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -176017,7 +176032,9 @@ self: {
       ];
       description = "CDDL Generator and test utilities";
       license = lib.licensesSpdx."Apache-2.0";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "cuddle";
+      broken = true;
     }
   ) { };
 
@@ -214332,7 +214349,9 @@ self: {
       ];
       description = "A tutorial program for the Egison programming language";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "egison-tutorial";
+      broken = true;
     }
   ) { };
 
@@ -225405,7 +225424,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Core module for eventium";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -225537,7 +225555,6 @@ self: {
       ];
       description = "Common library for SQL event stores";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -225625,6 +225642,7 @@ self: {
       description = "Common module used for eventium tests";
       license = lib.licenses.mit;
       hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -225654,6 +225672,8 @@ self: {
       ];
       description = "Testing utilities for eventium";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -245056,6 +245076,7 @@ self: {
       ];
       description = "Determine fonts used to render text";
       license = lib.licensesSpdx."GPL-3.0-or-later";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "fontwhich";
     }
   ) { };
@@ -290115,6 +290136,8 @@ self: {
       ];
       description = "Support for monad-coroutine package with Grisette";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -305855,6 +305878,8 @@ self: {
       ];
       description = "Merkle Hash Tree";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -318271,6 +318296,8 @@ self: {
       ];
       description = "Compile-time PostgreSQL data generation for hasql";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -318516,6 +318543,8 @@ self: {
       ];
       description = "SDK for defining modular mappings to databases on top of Hasql";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -354384,6 +354413,7 @@ self: {
       ];
       description = "OpenTelemetry instrumentation for persistent-mysql";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -378060,6 +378090,8 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Graph programming language";
       license = lib.licenses.asl20;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -421757,6 +421789,7 @@ self: {
       testToolDepends = [ tasty-discover ];
       description = "Alternative lazy ByteString and ST-like IO Handle";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -430762,6 +430795,8 @@ self: {
       ];
       description = "Type-safe numerical linear algebra backed by massiv arrays";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -456682,6 +456717,7 @@ self: {
       doHaddock = false;
       description = "Implements multiformats specification";
       license = lib.licensesSpdx."AGPL-3.0-or-later";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -494550,6 +494586,8 @@ self: {
       ];
       description = "Pure Nix binary cache protocol library";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -511554,6 +511592,7 @@ self: {
       ];
       description = "PackStream binary serialization format";
       license = lib.licenses.asl20;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -528646,6 +528685,7 @@ self: {
       ];
       description = "Declarative queue configuration for PGMQ (PostgreSQL Message Queue)";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -566005,6 +566045,7 @@ self: {
       doHaddock = false;
       description = "Run external processes verified at compilation/installation";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -631817,6 +631858,8 @@ self: {
       ];
       description = "A very quick-and-dirty WebSocket server";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -663867,6 +663910,8 @@ self: {
       ];
       description = "Strict MVars and TVars with invariant checking for IO and IOSim";
       license = lib.licensesSpdx."Apache-2.0";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -674775,6 +674820,7 @@ self: {
       ];
       description = "Unified compiler toolchain for Plexus backends";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "synapse-cc";
     }
   ) { };
@@ -679497,6 +679543,8 @@ self: {
       ];
       description = "Implementation of Taiwan's uniform ID number format";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -705313,6 +705361,7 @@ self: {
       testToolDepends = [ tasty-discover ];
       description = "Smart version of Debug.Trace module";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -715209,6 +715258,8 @@ self: {
       doHaddock = false;
       description = "A framework for strongly typed protocols";
       license = lib.licensesSpdx."Apache-2.0";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -734235,6 +734286,7 @@ self: {
       testToolDepends = [ tasty-discover ];
       description = "Switch VPN with web interface for LAN";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "vpn-router";
     }
   ) { };
