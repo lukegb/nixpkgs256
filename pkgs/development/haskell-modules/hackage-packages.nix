@@ -133925,7 +133925,7 @@ self: {
     }
   ) { };
 
-  cassava_0_5_4_1 = callPackage (
+  cassava = callPackage (
     {
       mkDerivation,
       array,
@@ -133952,71 +133952,6 @@ self: {
       pname = "cassava";
       version = "0.5.4.1";
       sha256 = "0ps9b8lgc1ah186rlxsy8hdnwkfh60i351105309jykk63skc1nl";
-      configureFlags = [ "-f-bytestring--lt-0_10_4" ];
-      libraryHaskellDepends = [
-        array
-        attoparsec
-        base
-        bytestring
-        containers
-        deepseq
-        hashable
-        Only
-        scientific
-        text
-        text-short
-        unordered-containers
-        vector
-      ];
-      testHaskellDepends = [
-        base
-        bytestring
-        HUnit
-        QuickCheck
-        quickcheck-instances
-        scientific
-        test-framework
-        test-framework-hunit
-        test-framework-quickcheck2
-        text
-        unordered-containers
-        vector
-      ];
-      description = "A CSV parsing and encoding library";
-      license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-    }
-  ) { };
-
-  cassava = callPackage (
-    {
-      mkDerivation,
-      array,
-      attoparsec,
-      base,
-      bytestring,
-      containers,
-      deepseq,
-      hashable,
-      HUnit,
-      Only,
-      QuickCheck,
-      quickcheck-instances,
-      scientific,
-      test-framework,
-      test-framework-hunit,
-      test-framework-quickcheck2,
-      text,
-      text-short,
-      unordered-containers,
-      vector,
-    }:
-    mkDerivation {
-      pname = "cassava";
-      version = "0.5.5.0";
-      sha256 = "1rcc7l93g80mbmfvbz0bclsldkz19yyfyazfp8h471856sj5a9kp";
-      revision = "1";
-      editedCabalFile = "12d4zbpm1xm2zs3mshwas295n1ab970354x89ciy8smddjn8i5sm";
       configureFlags = [ "-f-bytestring--lt-0_10_4" ];
       libraryHaskellDepends = [
         array
