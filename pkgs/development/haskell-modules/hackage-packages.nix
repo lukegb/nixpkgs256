@@ -328766,9 +328766,7 @@ self: {
       ];
       description = "Haskell-based shell scripting language";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "hell";
-      broken = true;
     }
   ) { };
 
