@@ -49513,6 +49513,7 @@ self: {
       testToolDepends = [ tasty-discover ];
       description = "Nix flake repository for everyone";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "a-piece-of-flake";
     }
   ) { };
@@ -119226,6 +119227,7 @@ self: {
       doHaddock = false;
       description = "Toolkit for Bézier curves and brush stroking";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -119289,6 +119291,7 @@ self: {
       ];
       description = "Brush strokes document model and renderer";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -295590,6 +295593,7 @@ self: {
       ];
       description = "Pre-built Mealy automaton models for haal";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -362380,6 +362384,7 @@ self: {
       ];
       description = "MARC-8 charset decoding library for hsmrc";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -383987,6 +383992,7 @@ self: {
       ];
       description = "Haskell Web Framework";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
       maintainers = [ lib.maintainers.mpscholten ];
     }
   ) { };
@@ -384155,6 +384161,7 @@ self: {
       ];
       description = "IHP DataSync Framework";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -384196,6 +384203,7 @@ self: {
       ];
       description = "TypeScript code generation for IHP DataSync";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "generate-datasync-types";
     }
   ) { };
@@ -384250,6 +384258,7 @@ self: {
       ];
       description = "GraphQL support for IHP";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -384287,6 +384296,7 @@ self: {
       ];
       description = "Test helpers for IHP apps";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -384624,6 +384634,7 @@ self: {
       ];
       description = "Dev tools for IHP";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
       maintainers = [ lib.maintainers.mpscholten ];
     }
   ) { };
@@ -384695,6 +384706,7 @@ self: {
       ];
       description = "Dashboard for IHP job runners";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -384767,6 +384779,7 @@ self: {
       ];
       description = "Email support for IHP";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -384788,6 +384801,7 @@ self: {
       ];
       description = "Provides the IHP migrate binary";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "migrate";
       maintainers = [ lib.maintainers.mpscholten ];
     }
@@ -385114,6 +385128,7 @@ self: {
       ];
       description = "Lightweight schema compiler for IHP";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "build-generated-code";
     }
   ) { };
@@ -385157,6 +385172,7 @@ self: {
       ];
       description = "SEO";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -385202,6 +385218,7 @@ self: {
       ];
       description = "Server Side Components for IHP";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -385270,6 +385287,7 @@ self: {
       ];
       description = "Compile-time typed SQL quasiquoter for IHP";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -385297,6 +385315,7 @@ self: {
       ];
       description = "IHP Welcome Controller";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -414607,6 +414626,7 @@ self: {
       ];
       description = "GPU-ready rasterized fonts";
       license = lib.licensesSpdx."BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -519943,6 +519963,7 @@ self: {
       ];
       description = "Streaming Parquet reader";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -712880,6 +712901,7 @@ self: {
       ];
       description = "Small Brick-based terminal launcher";
       license = lib.licensesSpdx."MIT";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "tui-launcher";
     }
   ) { };
