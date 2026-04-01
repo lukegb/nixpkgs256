@@ -562262,8 +562262,6 @@ self: {
       ];
       description = "High-performance composable binary data deserializers";
       license = lib.licensesSpdx."MIT";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
