@@ -101909,6 +101909,7 @@ self: {
       description = "DuckDB backend for Beam";
       license = lib.meta.getLicenseFromSpdxId "MIT";
       hydraPlatforms = lib.platforms.none;
+      maintainers = [ lib.maintainers.Ai-Ya-Ya ];
     }
   ) { };
 
@@ -209553,6 +209554,7 @@ self: {
       ];
       description = "Haskell FFI bindings for DuckDB";
       license = lib.meta.getLicenseFromSpdxId "MPL-2.0";
+      maintainers = [ lib.maintainers.Ai-Ya-Ya ];
     }
   ) { inherit (pkgs) duckdb; };
 
@@ -209640,6 +209642,7 @@ self: {
       ];
       description = "Haskell FFI bindings for DuckDB";
       license = lib.meta.getLicenseFromSpdxId "MPL-2.0";
+      maintainers = [ lib.maintainers.Ai-Ya-Ya ];
     }
   ) { };
 
