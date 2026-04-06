@@ -277017,9 +277017,7 @@ self: {
       ];
       description = "Wiki using happstack, git or darcs, and pandoc";
       license = "GPL";
-      maintainers = [
-        lib.maintainers.sternenseemann
-      ];
+      maintainers = [ lib.maintainers.sternenseemann ];
     }
   ) { };
 
@@ -460727,6 +460725,112 @@ self: {
     }:
     mkDerivation {
       pname = "mighttpd2";
+      version = "4.0.9";
+      sha256 = "1qd43hlyvhnslxrvy4h0rj5qs6nbxnz8d23myqjspa9jl8rzb1bg";
+      isLibrary = true;
+      isExecutable = true;
+      enableSeparateDataOutput = true;
+      libraryHaskellDepends = [
+        array
+        async
+        auto-update
+        base
+        byteorder
+        bytestring
+        case-insensitive
+        conduit
+        conduit-extra
+        directory
+        filepath
+        http-date
+        http-types
+        http2
+        network
+        parsec
+        resourcet
+        split
+        streaming-commons
+        text
+        unix
+        unix-time
+        unordered-containers
+        wai
+        wai-app-file-cgi
+        warp
+      ];
+      executableHaskellDepends = [
+        base
+        bytestring
+        conduit-extra
+        directory
+        filepath
+        http-client
+        http-date
+        http-types
+        network
+        old-locale
+        streaming-commons
+        time
+        time-manager
+        transformers
+        unix
+        wai
+        wai-app-file-cgi
+        wai-logger
+        warp
+      ];
+      testHaskellDepends = [
+        base
+        hspec
+        http-client
+      ];
+      testToolDepends = [ hspec-discover ];
+      description = "High performance web server on WAI/warp";
+      license = lib.licenses.bsd3;
+      maintainers = [ lib.maintainers.sternenseemann ];
+    }
+  ) { };
+
+  mighttpd2_4_0_10 = callPackage (
+    {
+      mkDerivation,
+      array,
+      async,
+      auto-update,
+      base,
+      byteorder,
+      bytestring,
+      case-insensitive,
+      conduit,
+      conduit-extra,
+      directory,
+      filepath,
+      hspec,
+      hspec-discover,
+      http-client,
+      http-date,
+      http-types,
+      http2,
+      network,
+      old-locale,
+      parsec,
+      resourcet,
+      split,
+      streaming-commons,
+      text,
+      time,
+      time-manager,
+      transformers,
+      unix,
+      unix-time,
+      unordered-containers,
+      wai,
+      wai-app-file-cgi,
+      wai-logger,
+      warp,
+    }:
+    mkDerivation {
+      pname = "mighttpd2";
       version = "4.0.10";
       sha256 = "1nsphcg0fc1mc56d27b96ba9ds6lddngzcbca9zm65w5fikzj4km";
       isLibrary = true;
@@ -460789,6 +460893,7 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "High performance web server on WAI/warp";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
       maintainers = [ lib.maintainers.sternenseemann ];
     }
   ) { };
