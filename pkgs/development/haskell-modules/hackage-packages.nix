@@ -350838,6 +350838,7 @@ self: {
       description = "Generate reports from hpc data";
       license = lib.licenses.bsd3;
       mainProgram = "hpc-codecov";
+      maintainers = [ lib.maintainers.wolfgangwalther ];
     }
   ) { };
 
