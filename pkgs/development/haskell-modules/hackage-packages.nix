@@ -154,8 +154,6 @@ self: {
       ];
       description = "Polite & well educated LLM agent with excellent manners that always behaves well";
       license = "(SSPL-1.0 OR AGPL-3.0-only)";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -6426,8 +6424,6 @@ self: {
       ];
       description = "An implementation and DSL for the Carneades argumentation model";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -7314,8 +7310,6 @@ self: {
       ];
       description = "Typified Tailwind for Rapid Development";
       license = lib.meta.getLicenseFromSpdxId "MIT";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -118311,8 +118305,6 @@ self: {
       ];
       description = "Data structures and algorithms for working with 2D graphics";
       license = lib.meta.getLicenseFromSpdxId "MIT";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -135126,8 +135118,6 @@ self: {
       ];
       description = "Highbrow approach to type-safe printf format specifications";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -137604,9 +137594,7 @@ self: {
       ];
       description = "Command line tool";
       license = lib.meta.getLicenseFromSpdxId "GPL-2.0-or-later";
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "cgrep";
-      broken = true;
     }
   ) { };
 
@@ -149673,7 +149661,6 @@ self: {
       ];
       description = "Hardware software co-design Feldspar";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -236578,7 +236565,6 @@ self: {
       ];
       description = "A functional embedded language for DSP and parallelism";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -251516,8 +251502,6 @@ self: {
       ];
       description = "Abstract interface for the file system";
       license = lib.meta.getLicenseFromSpdxId "Apache-2.0";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -253563,7 +253547,6 @@ self: {
       ];
       description = "GLL parser with simple combinator interface";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -255223,8 +255206,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Modular effectful computations with explicit environments and errors";
       license = lib.meta.getLicenseFromSpdxId "MIT";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -279293,8 +279274,6 @@ self: {
       ];
       description = "GLL parser with simple combinator interface";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -304958,7 +304937,6 @@ self: {
       ];
       description = "Deep embedding of hardware descriptions with code generation";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -315592,7 +315570,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Bitcoin & Bitcoin Cash library for Haskell";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -315742,7 +315719,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "P2P library for Bitcoin and Bitcoin Cash";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -316042,7 +316018,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Storage and index for Bitcoin and Bitcoin Cash";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "haskoin-store";
     }
   ) { };
@@ -316136,7 +316111,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Data for Haskoin Store";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -316363,7 +316337,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Lightweight CLI wallet for Bitcoin and Bitcoin Cash";
       license = lib.licenses.publicDomain;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "hw";
     }
   ) { };
@@ -328477,8 +328450,6 @@ self: {
       doHaddock = false;
       description = "GHC plugin to enforce user specified rules on code";
       license = lib.meta.getLicenseFromSpdxId "MIT";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -332993,9 +332964,7 @@ self: {
       ];
       description = "Bindings to libintl.h (gettext, bindtextdomain)";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "hgettext";
-      broken = true;
     }
   ) { };
 
@@ -355047,8 +355016,6 @@ self: {
         unordered-containers
       ];
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -380414,8 +380381,6 @@ self: {
       ];
       description = "Haskell interface to Zenity dialogs";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -386634,7 +386599,6 @@ self: {
       ];
       description = "Deep embedding of imperative programs with code generation";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -386668,7 +386632,6 @@ self: {
       ];
       description = "Deep embedding of VHDL programs with code generation";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -406023,8 +405986,6 @@ self: {
       ];
       description = "Tiny JSON-RPC client for Haskell Web3 library";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -406147,8 +406108,6 @@ self: {
       ];
       description = "JSON Schema derivation and validation";
       license = lib.meta.getLicenseFromSpdxId "MPL-2.0";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -410069,7 +410028,6 @@ self: {
       ];
       description = "Rapid Gtk Application Development - I18N";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -441667,8 +441625,6 @@ self: {
       ];
       description = "A simple text parser with decent errors";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -454245,8 +454201,6 @@ self: {
       ];
       description = "A Servant-based Model Context Protocol (MCP) server for Haskell";
       license = lib.meta.getLicenseFromSpdxId "MPL-2.0";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -456914,7 +456868,6 @@ self: {
       ];
       description = "Hex-string type for Haskell Web3 library";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -460519,7 +460472,6 @@ self: {
       ];
       description = "Utils to use RIO with mig library";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -460563,7 +460515,6 @@ self: {
       ];
       description = "Build lightweight and composable servers";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -460605,8 +460556,6 @@ self: {
       ];
       description = "Swagger servers for mig library";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -496319,9 +496268,7 @@ self: {
       ];
       license = lib.licenses.bsd3;
       badPlatforms = lib.platforms.darwin;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "notifications-tray-icon";
-      broken = true;
     }
   ) { };
 
@@ -505417,7 +505364,6 @@ self: {
       ];
       description = "Open type representations and dynamic types";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -549177,7 +549123,6 @@ self: {
       ];
       description = "Integration of \"postgresql-simple\" with \"postgresql-types\"";
       license = lib.meta.getLicenseFromSpdxId "MIT";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -549778,7 +549723,6 @@ self: {
       doHaddock = false;
       description = "Precise PostgreSQL types representation and driver-agnostic codecs";
       license = lib.meta.getLicenseFromSpdxId "MIT";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -549810,7 +549754,6 @@ self: {
       ];
       description = "Type classes for PostgreSQL type mappings";
       license = lib.meta.getLicenseFromSpdxId "MIT";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -566827,8 +566770,6 @@ self: {
       ];
       description = "QR code library in pure Haskell";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -566858,7 +566799,6 @@ self: {
       ];
       description = "Converts a qrcode-core image to JuicyPixels";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -568203,8 +568143,6 @@ self: {
       ];
       description = "Convenient SQL query language for Haskell (but only for single tables)";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -572460,8 +572398,6 @@ self: {
       ];
       description = "Random access list with a list compatible interface";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -575072,7 +575008,6 @@ self: {
       ];
       description = "Resource-Aware Feldspar";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -581114,7 +581049,6 @@ self: {
       ];
       description = "ClasshSS defined element builders for Reflex";
       license = lib.meta.getLicenseFromSpdxId "MIT";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -588951,7 +588885,6 @@ self: {
       ];
       description = "High performance variable binders";
       license = lib.meta.getLicenseFromSpdxId "BSD-2-Clause";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -596286,8 +596219,6 @@ self: {
       ];
       description = "RON";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -596407,7 +596338,6 @@ self: {
       ];
       description = "Replicated Data Types (RON-RDT)";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -596447,7 +596377,6 @@ self: {
       ];
       description = "RON-Schema";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -596493,7 +596422,6 @@ self: {
       ];
       description = "RON Storage";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -598567,8 +598495,6 @@ self: {
       ];
       description = "Streaming parser/renderer for the RSS standard";
       license = lib.meta.getLicenseFromSpdxId "CC0-1.0";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -604997,8 +604923,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "SCALE v2.0 codec for Haskell Web3 library.";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -610631,8 +610555,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Bindings for secp256k1";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { inherit (pkgs) secp256k1; };
 
@@ -628834,7 +628756,6 @@ self: {
       ];
       description = "Synchronous signal processing for DSLs";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -648811,8 +648732,6 @@ self: {
       ];
       description = "A primitive yet easy to use sqlite library";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -671339,8 +671258,6 @@ self: {
       ];
       description = "An implementation of extensible products and sums";
       license = lib.meta.getLicenseFromSpdxId "MIT";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -677666,8 +677583,6 @@ self: {
       ];
       description = "Generic representation and manipulation of abstract syntax";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -708193,9 +708108,7 @@ self: {
       ];
       description = "A command-line tool for live monitoring";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "trackit";
-      broken = true;
     }
   ) { };
 
@@ -746111,7 +746024,6 @@ self: {
       ];
       description = "Haskell Web3 library";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -746156,7 +746068,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Fixed size big integers for Haskell Web3 library";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -746219,7 +746130,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Cryptograhical primitives for Haskell Web3 library";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -746316,7 +746226,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Ethereum support for Haskell Web3 library";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -746447,7 +746356,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Polkadot support for Haskell Web3 library";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -746485,7 +746393,6 @@ self: {
       ];
       description = "Node connection provider for Haskell Web3 library";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -746560,7 +746467,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Solidity language for Haskell Web3 library";
       license = lib.licenses.asl20;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -746602,7 +746508,6 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Tools for working with Crypto/Web3";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
