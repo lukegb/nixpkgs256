@@ -51237,7 +51237,6 @@ self: {
       doHaddock = false;
       description = "Accelerate backend component generating LLVM IR";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -51315,7 +51314,6 @@ self: {
       ];
       description = "Accelerate backend for multicore CPUs";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -129955,6 +129953,7 @@ self: {
       ];
       description = "An ECS-based 2D game framework";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -175666,6 +175665,7 @@ self: {
       testToolDepends = [ tasty-discover ];
       description = "generates Haskell bindings for CSS classes";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -253271,6 +253271,7 @@ self: {
       ];
       description = "Generate Funcons interpreters from CBS description files";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "cbsc";
     }
   ) { };
@@ -372131,6 +372132,7 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Composable HTTP client middleware for Haskell, built on tower-hs";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -385607,7 +385609,6 @@ self: {
       ];
       description = "Provides the IHP migrate binary";
       license = lib.meta.getLicenseFromSpdxId "MIT";
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "migrate";
       maintainers = [ lib.maintainers.mpscholten ];
     }
@@ -386147,6 +386148,7 @@ self: {
       ];
       description = "Support for making ZIP archives with IHP";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -622199,6 +622201,7 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Use tower-hs middleware with servant clients";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
