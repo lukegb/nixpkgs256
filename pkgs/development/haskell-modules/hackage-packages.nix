@@ -376251,8 +376251,6 @@ self: {
       testToolDepends = [ doctest-discover ];
       description = "Extra hedgehog functionality";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -378099,8 +378097,6 @@ self: {
       ];
       description = "String parser";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
