@@ -6049,8 +6049,6 @@ self: {
       ];
       description = "API for the Hooks build-type";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
