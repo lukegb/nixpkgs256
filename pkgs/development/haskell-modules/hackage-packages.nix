@@ -42465,6 +42465,7 @@ self: {
       ];
       description = "Assorted utility modules";
       license = lib.licenses.mit;
+      platforms = lib.platforms.windows;
     }
   ) { };
 
@@ -391462,6 +391463,7 @@ self: {
       ];
       description = "Win32 API Context for the inline-c library";
       license = lib.licenses.mit;
+      platforms = lib.platforms.windows;
     }
   ) { };
 
