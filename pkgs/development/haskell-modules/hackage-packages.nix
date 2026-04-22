@@ -279596,7 +279596,7 @@ self: {
         libfolly = null;
         inherit (pkgs) libunwind;
         inherit (pkgs) rocksdb;
-        xxhash = null;
+        inherit (pkgs) xxhash;
       };
 
   glean-lsp = callPackage (
@@ -343629,10 +343629,8 @@ self: {
       librarySystemDepends = [ quadprogpp ];
       description = "Bindings to the QuadProg++ quadratic programming library";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
-  ) { quadprogpp = null; };
+  ) { inherit (pkgs) quadprogpp; };
 
   hmatrix-repa = callPackage (
     {
@@ -765418,7 +765416,7 @@ self: {
       description = "Bindings and high-level helpers for xxHash";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
     }
-  ) { xxhash = null; };
+  ) { inherit (pkgs) xxhash; };
 
   xz = callPackage (
     {
