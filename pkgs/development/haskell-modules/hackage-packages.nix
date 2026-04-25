@@ -289742,7 +289742,6 @@ self: {
       description = "Game engine for Prototyping on a Grid";
       license = lib.licenses.bsd3;
       badPlatforms = lib.platforms.darwin;
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -607053,8 +607052,6 @@ self: {
       description = "Haskell bindings to SDL2_mixer";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
       badPlatforms = lib.platforms.darwin;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { inherit (pkgs) SDL2_mixer; };
 
@@ -642413,7 +642410,6 @@ self: {
       description = "A simple programming and debugging environment";
       license = lib.meta.getLicenseFromSpdxId "GPL-3.0-only";
       badPlatforms = lib.platforms.darwin;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "spade";
     }
   ) { };
@@ -735069,8 +735065,6 @@ self: {
       description = "Utils for the vulkan package";
       license = lib.licenses.bsd3;
       badPlatforms = lib.platforms.darwin;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -755001,9 +754995,7 @@ self: {
         "armv7l-linux"
       ]
       ++ lib.platforms.darwin;
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "xgb-agaricus";
-      broken = true;
     }
   ) { inherit (pkgs) xgboost; };
 
