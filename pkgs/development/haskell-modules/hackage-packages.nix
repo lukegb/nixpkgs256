@@ -51312,6 +51312,8 @@ self: {
       ];
       description = "Accelerate backend for multicore CPUs";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -101924,7 +101926,6 @@ self: {
       ];
       description = "DuckDB backend for Beam";
       license = lib.meta.getLicenseFromSpdxId "MIT";
-      hydraPlatforms = lib.platforms.none;
       maintainers = [ lib.maintainers.Ai-Ya-Ya ];
     }
   ) { };
@@ -186314,6 +186315,8 @@ self: {
       ];
       description = "SIMD-accelerated CSV reader for the dataframe library";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -196132,6 +196135,7 @@ self: {
       ];
       description = "query language api for dhscanner knowledge base";
       license = lib.meta.getLicenseFromSpdxId "GPL-3.0-only";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "json-schema-creator";
     }
   ) { };
@@ -256364,6 +256368,8 @@ self: {
       ];
       description = "A Haskell library for working with fuzzy sets and fuzzy relations";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -268251,6 +268257,8 @@ self: {
       ];
       description = "RTS Callstack profiler for GHC";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -302181,7 +302189,9 @@ self: {
       ];
       description = "Dhall compiler for Hakyll";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "hakyll-dhall-test-app";
+      broken = true;
     }
   ) { };
 
@@ -329033,6 +329043,8 @@ self: {
       testToolDepends = [ hspec-discover ];
       description = "Property-based testing powered by Hypothesis";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -335566,7 +335578,9 @@ self: {
       ];
       description = "Haskell Frontend for StableHLO — type-safe ML inference on CPU and GPU";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "hhlo-demo";
+      broken = true;
     }
   ) { };
 
@@ -366513,6 +366527,8 @@ self: {
       ];
       description = "Integration between Hspec and quickcheck-classes";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -378302,6 +378318,8 @@ self: {
       ];
       description = "Streamly bindings for hw-kafka-client";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -410226,6 +410244,8 @@ self: {
       ];
       description = "Effectful effects for hw-kafka-client";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -552248,6 +552268,8 @@ self: {
       ];
       description = "Integration of \"postgresql-simple\" with \"postgresql-types\"";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
@@ -554368,6 +554390,7 @@ self: {
       ];
       description = "Bitcoin transaction formats per BOLT #3";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -554420,6 +554443,7 @@ self: {
       ];
       description = "BOLT4 (onion routing) for Lightning Network";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -554471,6 +554495,7 @@ self: {
       ];
       description = "On-chain transaction handling per BOLT #5";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -554519,6 +554544,7 @@ self: {
       ];
       description = "Routing gossip per BOLT #7";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -554570,6 +554596,7 @@ self: {
       ];
       description = "Encrypted and authenticated transport per BOLT #8";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -555162,6 +555189,7 @@ self: {
       ];
       description = "Minimal Bitcoin transaction primitives";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -631233,6 +631261,7 @@ self: {
       ];
       description = "Kafka adapter for the Shibuya queue processing framework";
       license = lib.meta.getLicenseFromSpdxId "MIT";
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -660653,6 +660682,8 @@ self: {
       ];
       description = "Ring buffer implementation in STM";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { };
 
