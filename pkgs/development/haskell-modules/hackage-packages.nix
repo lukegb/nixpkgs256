@@ -42465,6 +42465,7 @@ self: {
       ];
       description = "Assorted utility modules";
       license = lib.licenses.mit;
+      platforms = lib.platforms.windows;
     }
   ) { };
 
@@ -173170,8 +173171,6 @@ self: {
       testSystemDepends = [ libxcrypt ];
       description = "Pure Haskell implelementation for GNU SHA512 crypt algorithm";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { inherit (pkgs) libxcrypt; };
 
@@ -206844,8 +206843,6 @@ self: {
       ];
       description = "Simple monadic DOM parser";
       license = lib.licenses.mit;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -227690,7 +227687,6 @@ self: {
       ];
       description = "Stream eventlog data to the OpenTelemetry Collector";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "eventlog-live-otelcol";
     }
   ) { };
@@ -289317,7 +289313,6 @@ self: {
       ];
       description = "Native Haskell implementation of the gRPC framework";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -289341,7 +289336,6 @@ self: {
       ];
       description = "grapesy-etcd - GRPC interface to etcd";
       license = lib.meta.getLicenseFromSpdxId "Apache-2.0";
-      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -374233,6 +374227,47 @@ self: {
       base,
       bytestring,
       crypton-x509-store,
+      crypton-x509-validation,
+      http2,
+      network,
+      network-control,
+      network-run,
+      recv,
+      time-manager,
+      tls,
+      utf8-string,
+    }:
+    mkDerivation {
+      pname = "http2-tls";
+      version = "0.4.5";
+      sha256 = "0kc7g8ldgm40fsh73r881pxjb87x0m00xnjd0zsl0baaa85f7r4y";
+      isLibrary = true;
+      isExecutable = true;
+      libraryHaskellDepends = [
+        base
+        bytestring
+        crypton-x509-store
+        crypton-x509-validation
+        http2
+        network
+        network-control
+        network-run
+        recv
+        time-manager
+        tls
+        utf8-string
+      ];
+      description = "Library for HTTP/2 over TLS";
+      license = lib.licenses.bsd3;
+    }
+  ) { };
+
+  http2-tls_0_5_3 = callPackage (
+    {
+      mkDerivation,
+      base,
+      bytestring,
+      crypton-x509-store,
       crypton-x509-system,
       crypton-x509-validation,
       http2,
@@ -374270,7 +374305,6 @@ self: {
       description = "Library for HTTP/2 over TLS";
       license = lib.licenses.bsd3;
       hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -377439,8 +377473,6 @@ self: {
       testToolDepends = [ doctest-discover ];
       description = "Extra hedgehog functionality";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -379326,8 +379358,6 @@ self: {
       ];
       description = "String parser";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 
@@ -392673,6 +392703,7 @@ self: {
       ];
       description = "Win32 API Context for the inline-c library";
       license = lib.licenses.mit;
+      platforms = lib.platforms.windows;
     }
   ) { };
 
