@@ -11746,7 +11746,7 @@
     "FKF_SP": {
       "name": "FKF.SP",
       "version": "0.3.4",
-      "sha256": "13qvlw23flnbi2w2ibksjl9c7k5a4qsn6naas9i6ga98j3a0yrps",
+      "sha256": "17r65hhxn2bcfw2xc5jwsir0p8iqxbd51364z3mqmgw7mnlm5sdm",
       "depends": ["mathjaxr"]
     },
     "FKSUM": {
