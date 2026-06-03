@@ -13732,7 +13732,7 @@
     "GOCompare": {
       "name": "GOCompare",
       "version": "1.0.2.2",
-      "sha256": "05kwdsh0mynavdwmm95vbsx4sy81814ml3fjmk2d3l9y862lmnjk",
+      "sha256": "1ryp1cbd8ix1vkc1zxn76xk84xapxxbd58m8bj7y3bfn072npjyl",
       "depends": ["ape", "ggplot2", "ggrepel", "igraph", "mathjaxr", "stringr", "vegan"]
     },
     "GOFShiny": {
@@ -23068,7 +23068,7 @@
     "NFCP": {
       "name": "NFCP",
       "version": "1.2.2",
-      "sha256": "07wxxmcvclygid88cxl0raphmc858h92dfq7gacq9gvkdcrcn022",
+      "sha256": "15ir7xfq1b0f8idn33sgc5r1g00vdaj8i3jl4bgw2mc9bcsivxw2",
       "depends": ["FKF_SP", "LSMRealOptions", "MASS", "Rdpack", "mathjaxr", "numDeriv", "rgenoud"]
     },
     "NFLSimulatoR": {
@@ -26590,7 +26590,7 @@
     "Path_Analysis": {
       "name": "Path.Analysis",
       "version": "0.1",
-      "sha256": "0xpr05qhlc20i2k8g61jq7grvdvlvai3fx827l77x6z1kcxcbzwa",
+      "sha256": "0dx1asn4rcfcybkpy2vlhwfnrjqpyj95vh93fp74fdim9mfrjj9l",
       "depends": ["ComplexHeatmap", "DiagrammeR", "Hmisc", "corrplot", "corrr", "gplots", "mathjaxr", "metan", "pastecs"]
     },
     "PathwaySpace": {
@@ -42802,7 +42802,7 @@
     "aglm": {
       "name": "aglm",
       "version": "0.4.1",
-      "sha256": "00arvqa7mgx13qk509amdqp9vlv37xlrr0jfz3pqqcsz13z6g4pc",
+      "sha256": "10q8j2hnzad10aay3wr3dkl3mjgvy1wypdf95f55ps7c3kar4sfc",
       "depends": ["assertthat", "glmnet", "mathjaxr"]
     },
     "agop": {
@@ -53896,7 +53896,7 @@
     "clugenr": {
       "name": "clugenr",
       "version": "1.0.4",
-      "sha256": "1p85cbls4syrdc5inbc9rwwd4wz6yj6jdz1vk43h44yvyk4p21c8",
+      "sha256": "11pg8a4d04090lb50f3psmxbgxx541lm8bbrcgp4l83047f5c0dz",
       "depends": ["mathjaxr"]
     },
     "clusEvol": {
@@ -55390,7 +55390,7 @@
     "complexlm": {
       "name": "complexlm",
       "version": "1.1.3",
-      "sha256": "1x6z8s8awh326i8i4ya9ngga1mb1ys9z4dn7262hbbicw0xi0ppb",
+      "sha256": "16sq2aar67291fnx9090cp53wm95ihfwc4qhgcjjv8dbm4yj4z94",
       "depends": ["MASS", "mathjaxr", "pracma"]
     },
     "complmrob": {
@@ -89836,7 +89836,7 @@
     "maczic": {
       "name": "maczic",
       "version": "1.1.0",
-      "sha256": "0h79vhwcidrpr9xgx5iix81jsqbdipn912imy4c2wwa7vjcssmmh",
+      "sha256": "0ij0wd34pfsvmpxygncnjcvfki7g8kl03di3ymcjlpjyykwj2i0n",
       "depends": ["BB", "MASS", "emplik", "mathjaxr", "mediation", "pscl", "sandwich", "survival"]
     },
     "mada": {
@@ -107530,7 +107530,7 @@
     "poolr": {
       "name": "poolr",
       "version": "1.2-0",
-      "sha256": "0a08vak598cq11a2zaazq7iyvk1k8vc45jxsl9cf6fq4k5d5w3la",
+      "sha256": "1i9il1vr8333yh8ip3ls3m4jywxgfkdbn6i2317503618m8vqjg3",
       "depends": ["mathjaxr"]
     },
     "poorman": {
@@ -109228,7 +109228,7 @@
     "prospectr": {
       "name": "prospectr",
       "version": "0.2.8",
-      "sha256": "0hwiwlhz994mrhxr8billcrrpg79zl7b8hijfkxlb0sx2rvidy0l",
+      "sha256": "1vfmsl8s601ak3brikhk682wgf9axzxj7b93lqixss7q094ch8hn",
       "depends": ["Rcpp", "RcppArmadillo", "foreach", "iterators", "lifecycle", "mathjaxr"]
     },
     "protHMM": {
@@ -112264,7 +112264,7 @@
     "rYWAASB": {
       "name": "rYWAASB",
       "version": "0.3",
-      "sha256": "1xnx4c79bfnya07sk70s2qwvss49j450pdjxqc88b0bwvxm727jm",
+      "sha256": "1375915i3phm5r6nqksa66sfh43gyy8h9vsmyif4yc4spsds2v07",
       "depends": ["FactoMineR", "factoextra", "ggplot2", "lifecycle", "mathjaxr"]
     },
     "rYoutheria": {
@@ -117670,7 +117670,7 @@
     "robust2sls": {
       "name": "robust2sls",
       "version": "0.2.3",
-      "sha256": "1c6snijxijc3pkfi2372xvif3yd0716dkcxcdfwba6ajzxa1rm3x",
+      "sha256": "0sizp63ygqigavcs55n6a5lpk3qskx2sk2sl6wjbrjan8v4dj29n",
       "depends": ["MASS", "exactci", "foreach", "ivreg", "mathjaxr", "pracma"]
     },
     "robustDA": {
@@ -125110,7 +125110,7 @@
     "sjSDM": {
       "name": "sjSDM",
       "version": "1.0.7",
-      "sha256": "1jx24w0rga63vfz6jkym48kzbd27ix64kk830d1kbmpradr1xgwl",
+      "sha256": "0h88z6z072b57l2z55c81wkwry511cbff9brsjs5bya7sjihy10v",
       "depends": ["Metrics", "abind", "beeswarm", "checkmate", "cli", "crayon", "ggplot2", "mathjaxr", "mgcv", "mvtnorm", "qgam", "reticulate", "rstudioapi", "scales", "viridis"]
     },
     "sjdbc": {
