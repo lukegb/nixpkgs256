@@ -89836,7 +89836,7 @@
     "maczic": {
       "name": "maczic",
       "version": "1.1.0",
-      "sha256": "0h79vhwcidrpr9xgx5iix81jsqbdipn912imy4c2wwa7vjcssmmh",
+      "sha256": "0ij0wd34pfsvmpxygncnjcvfki7g8kl03di3ymcjlpjyykwj2i0n",
       "depends": ["BB", "MASS", "emplik", "mathjaxr", "mediation", "pscl", "sandwich", "survival"]
     },
     "mada": {
