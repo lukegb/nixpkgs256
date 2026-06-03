@@ -109228,7 +109228,7 @@
     "prospectr": {
       "name": "prospectr",
       "version": "0.2.8",
-      "sha256": "0hwiwlhz994mrhxr8billcrrpg79zl7b8hijfkxlb0sx2rvidy0l",
+      "sha256": "1vfmsl8s601ak3brikhk682wgf9axzxj7b93lqixss7q094ch8hn",
       "depends": ["Rcpp", "RcppArmadillo", "foreach", "iterators", "lifecycle", "mathjaxr"]
     },
     "protHMM": {
