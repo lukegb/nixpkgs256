@@ -26590,7 +26590,7 @@
     "Path_Analysis": {
       "name": "Path.Analysis",
       "version": "0.1",
-      "sha256": "0xpr05qhlc20i2k8g61jq7grvdvlvai3fx827l77x6z1kcxcbzwa",
+      "sha256": "0dx1asn4rcfcybkpy2vlhwfnrjqpyj95vh93fp74fdim9mfrjj9l",
       "depends": ["ComplexHeatmap", "DiagrammeR", "Hmisc", "corrplot", "corrr", "gplots", "mathjaxr", "metan", "pastecs"]
     },
     "PathwaySpace": {
