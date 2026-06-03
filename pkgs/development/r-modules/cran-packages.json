@@ -42802,7 +42802,7 @@
     "aglm": {
       "name": "aglm",
       "version": "0.4.1",
-      "sha256": "00arvqa7mgx13qk509amdqp9vlv37xlrr0jfz3pqqcsz13z6g4pc",
+      "sha256": "10q8j2hnzad10aay3wr3dkl3mjgvy1wypdf95f55ps7c3kar4sfc",
       "depends": ["assertthat", "glmnet", "mathjaxr"]
     },
     "agop": {
