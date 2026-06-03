@@ -23068,7 +23068,7 @@
     "NFCP": {
       "name": "NFCP",
       "version": "1.2.2",
-      "sha256": "07wxxmcvclygid88cxl0raphmc858h92dfq7gacq9gvkdcrcn022",
+      "sha256": "15ir7xfq1b0f8idn33sgc5r1g00vdaj8i3jl4bgw2mc9bcsivxw2",
       "depends": ["FKF_SP", "LSMRealOptions", "MASS", "Rdpack", "mathjaxr", "numDeriv", "rgenoud"]
     },
     "NFLSimulatoR": {
