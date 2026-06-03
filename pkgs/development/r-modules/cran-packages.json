@@ -53896,7 +53896,7 @@
     "clugenr": {
       "name": "clugenr",
       "version": "1.0.4",
-      "sha256": "1p85cbls4syrdc5inbc9rwwd4wz6yj6jdz1vk43h44yvyk4p21c8",
+      "sha256": "11pg8a4d04090lb50f3psmxbgxx541lm8bbrcgp4l83047f5c0dz",
       "depends": ["mathjaxr"]
     },
     "clusEvol": {
