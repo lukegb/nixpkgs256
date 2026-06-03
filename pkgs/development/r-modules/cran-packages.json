@@ -107530,7 +107530,7 @@
     "poolr": {
       "name": "poolr",
       "version": "1.2-0",
-      "sha256": "0a08vak598cq11a2zaazq7iyvk1k8vc45jxsl9cf6fq4k5d5w3la",
+      "sha256": "1i9il1vr8333yh8ip3ls3m4jywxgfkdbn6i2317503618m8vqjg3",
       "depends": ["mathjaxr"]
     },
     "poorman": {
