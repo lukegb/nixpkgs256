@@ -112264,7 +112264,7 @@
     "rYWAASB": {
       "name": "rYWAASB",
       "version": "0.3",
-      "sha256": "1xnx4c79bfnya07sk70s2qwvss49j450pdjxqc88b0bwvxm727jm",
+      "sha256": "1375915i3phm5r6nqksa66sfh43gyy8h9vsmyif4yc4spsds2v07",
       "depends": ["FactoMineR", "factoextra", "ggplot2", "lifecycle", "mathjaxr"]
     },
     "rYoutheria": {
