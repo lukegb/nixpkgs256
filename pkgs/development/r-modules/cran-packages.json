@@ -125110,7 +125110,7 @@
     "sjSDM": {
       "name": "sjSDM",
       "version": "1.0.7",
-      "sha256": "1jx24w0rga63vfz6jkym48kzbd27ix64kk830d1kbmpradr1xgwl",
+      "sha256": "0h88z6z072b57l2z55c81wkwry511cbff9brsjs5bya7sjihy10v",
       "depends": ["Metrics", "abind", "beeswarm", "checkmate", "cli", "crayon", "ggplot2", "mathjaxr", "mgcv", "mvtnorm", "qgam", "reticulate", "rstudioapi", "scales", "viridis"]
     },
     "sjdbc": {
