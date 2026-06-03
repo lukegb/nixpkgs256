@@ -13732,7 +13732,7 @@
     "GOCompare": {
       "name": "GOCompare",
       "version": "1.0.2.2",
-      "sha256": "05kwdsh0mynavdwmm95vbsx4sy81814ml3fjmk2d3l9y862lmnjk",
+      "sha256": "1ryp1cbd8ix1vkc1zxn76xk84xapxxbd58m8bj7y3bfn072npjyl",
       "depends": ["ape", "ggplot2", "ggrepel", "igraph", "mathjaxr", "stringr", "vegan"]
     },
     "GOFShiny": {
