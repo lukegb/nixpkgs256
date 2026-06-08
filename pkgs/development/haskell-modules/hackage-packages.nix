@@ -274676,6 +274676,7 @@ self: {
       description = "Libsoup 2.4.x bindings";
       license = lib.licenses.lgpl21Only;
       hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
   ) { inherit (pkgs) libsoup_2_4; };
 
@@ -650795,6 +650796,7 @@ self: {
       license = lib.licenses.bsd3;
       hydraPlatforms = lib.platforms.none;
       mainProgram = "spike";
+      broken = true;
     }
   ) { inherit (pkgs) libsoup_2_4; };
 
