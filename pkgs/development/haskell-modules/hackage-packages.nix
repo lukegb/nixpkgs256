@@ -197730,6 +197730,7 @@ self: {
       ];
       description = "reflex backend for diagrams drawing EDSL";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -274678,7 +274679,7 @@ self: {
       hydraPlatforms = lib.platforms.none;
       broken = true;
     }
-  ) { inherit (pkgs) libsoup_2_4; };
+  ) { libsoup_2_4 = null; };
 
   gi-soup3 = callPackage (
     {
@@ -427963,6 +427964,7 @@ self: {
       ];
       description = "Haskell IDE written in Haskell";
       license = "GPL";
+      hydraPlatforms = lib.platforms.none;
       mainProgram = "leksah";
     }
   ) { inherit (pkgs) gtk3; };
@@ -584909,6 +584911,7 @@ self: {
       ];
       description = "Functional Reactive Web Apps with Reflex";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
       maintainers = [ lib.maintainers.maralorn ];
     }
   ) { };
@@ -584980,6 +584983,7 @@ self: {
       ];
       description = "Use colonnade with reflex-dom";
       license = lib.licenses.bsd3;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -586042,6 +586046,7 @@ self: {
       description = "Helper widgets for reflex-localize";
       license = lib.licenses.mit;
       badPlatforms = [ "aarch64-linux" ] ++ lib.platforms.darwin;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -650798,7 +650803,7 @@ self: {
       mainProgram = "spike";
       broken = true;
     }
-  ) { inherit (pkgs) libsoup_2_4; };
+  ) { libsoup_2_4 = null; };
 
   spine = callPackage (
     { mkDerivation, base }:
@@ -693001,6 +693006,7 @@ self: {
       ];
       description = "Out of the box reflex-dom elements";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
@@ -714350,6 +714356,7 @@ self: {
       ];
       description = "Reactive Type Safe Routing";
       license = lib.licenses.mit;
+      hydraPlatforms = lib.platforms.none;
     }
   ) { };
 
