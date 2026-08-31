@@ -6,6 +6,8 @@
   plugins ? _ps: [ ],
   nixosTests,
   nix-update-script,
+  runCommand,
+  writers,
 }:
 let
   py = python3.override {
@@ -78,6 +80,7 @@ py.pkgs.buildPythonApplication (finalAttrs: {
         strawberry-graphql-django
         svgwrite
         tablib
+        tzdata
 
         # Optional dependencies, kept here for backward compatibility
 
@@ -120,8 +123,23 @@ py.pkgs.buildPythonApplication (finalAttrs: {
     pythonPath = py.pkgs.makePythonPath finalAttrs.passthru.dependencies;
     inherit (py.pkgs) gunicorn;
     tests = {
-      netbox = nixosTests.netbox_4_6;
-      inherit (nixosTests) netbox-upgrade;
+      inherit (nixosTests) netbox;
+      satisfiesBaseRequirements =
+        runCommand "test-netbox-satisfies-base-requirements"
+          {
+            nativeBuildInputs = [
+              (writers.writePython3Bin "test-netbox-requirements" {
+                libraries = finalAttrs.passthru.dependencies ++ [
+                  py.pkgs.packaging
+                  finalAttrs.passthru.gunicorn
+                ];
+              } (builtins.readFile ./test-netbox-requirements.py))
+            ];
+          }
+          ''
+            test-netbox-requirements ${finalAttrs.src}/base_requirements.txt
+            touch $out
+          '';
     };
     updateScript = nix-update-script { };
     plugins = lib.recurseIntoAttrs (
