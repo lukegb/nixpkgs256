@@ -1,15 +1,17 @@
 diff --git a/.yarnrc.yml b/.yarnrc.yml
 --- a/.yarnrc.yml
 +++ b/.yarnrc.yml
-@@ -6,4 +6,7 @@ enableGlobalCache: false
- 
- nodeLinker: node-modules
- 
--yarnPath: .yarn/releases/yarn-4.9.3.cjs
+@@ -1,5 +1,10 @@
 +approvedGitRepositories:
 +  - "**"
 +
+ checksumBehavior: update
+ 
 +enableScripts: true
++
+ logFilters:
+   - code: YN0013
+     level: discard
 diff --git a/yarn.lock b/yarn.lock
 --- a/yarn.lock
 +++ b/yarn.lock
@@ -18,6 +20,6 @@ diff --git a/yarn.lock b/yarn.lock
  
  __metadata:
 -  version: 8
-+  version: 9
-   cacheKey: 10
++  version: YARN_LOCKFILE_VERSION_PLACEHOLDER
+   cacheKey: 10c0
  
