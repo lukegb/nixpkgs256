@@ -1,5 +1,4 @@
 diff --git a/cmake/modules/MLIRConfig.cmake.in b/cmake/modules/MLIRConfig.cmake.in
-index 71f3e028b1e8..b30b6cdc0de1 100644
 --- a/cmake/modules/MLIRConfig.cmake.in
 +++ b/cmake/modules/MLIRConfig.cmake.in
 @@ -9,9 +9,16 @@ find_package(LLVM ${LLVM_VERSION} EXACT REQUIRED CONFIG
