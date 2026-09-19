@@ -1,7 +1,7 @@
 {
-  stdenv,
   lib,
-  fetchFromGitHub,
+  stdenv,
+  fetchurl,
   pkg-config,
   meson,
   ninja,
@@ -10,13 +10,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libsigc++";
-  version = "3.8.1";
+  version = "2.12.1";
 
-  src = fetchFromGitHub {
-    owner = "libsigcplusplus";
-    repo = "libsigcplusplus";
-    tag = finalAttrs.version;
-    hash = "sha256-ZV1gcq/efFaf4MkkDZP9Z1isNqwnvUWWouVwtTnpyhc=";
+  __structuredAttrs = true;
+  strictDeps = true;
+
+  src = fetchurl {
+    url = "mirror://gnome/sources/libsigc++/${lib.versions.majorMinor finalAttrs.version}/libsigc++-${finalAttrs.version}.tar.xz";
+    hash = "sha256-qdvuMjNR0Qm3ruB0qcuJyj57z4rY7e8YUfTPNZvVCEM=";
   };
 
   outputs = [
@@ -35,17 +36,16 @@ stdenv.mkDerivation (finalAttrs: {
   passthru = {
     updateScript = gnome.updateScript {
       packageName = "libsigc++";
-      attrPath = "libsigcxx30";
+      attrPath = "libsigcxx_2_0";
       versionPolicy = "odd-unstable";
+      freeze = "2.99.1";
     };
   };
 
   meta = {
     homepage = "https://libsigcplusplus.github.io/libsigcplusplus/";
-    changelog = "https://github.com/libsigcplusplus/libsigcplusplus/blob/${finalAttrs.src.tag}/NEWS";
     description = "Typesafe callback system for standard C++";
     license = lib.licenses.lgpl21Plus;
-    teams = [ lib.teams.gnome ];
     platforms = lib.platforms.all;
   };
 })
